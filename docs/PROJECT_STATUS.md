@@ -8,16 +8,23 @@ This is a status record, not a claim that application features have been impleme
 
 ## Verified
 
-- Canonical repository: `mohsinquraishi/TIME-TO-TIME`.
+- Canonical repository: mohsinquraishi/TIME-TO-TIME.
 - GitHub repository access and write permission are available.
 - Core requirements, architecture, database schema, security baseline and roadmap documents are committed.
 - Windows development environment has Git, Node.js, npm, VS Code, Java and Firebase CLI installed.
-- Dedicated Firebase project exists: `time-to-time-stencil-maker`.
+- Dedicated Firebase project exists: time-to-time-stencil-maker.
 - Firebase CLI is authenticated and recognizes the dedicated project.
-- `firebase init firestore` completed locally.
-- Local Firebase config selects project alias `default`, database ID `(default)` and intended region `asia-south1`.
-- The recorded Firestore database listing returned `No databases found.`
+- firebase init firestore completed locally.
+- Local Firebase config selects project alias default, database ID (default) and intended region asia-south1.
+- The recorded Firestore database listing returned No databases found.
 - The generated starter Firestore rules were permissive; they are replaced in this repository with default-deny rules.
+
+## Documentation work on the architecture/data-model review branch
+
+- Added DATA_MODEL_REVIEW.md with proposed collection, snapshot, event, transaction, idempotency, financial-ledger, production and security conventions.
+- Added QUERY_CATALOGUE.md mapping public, admin and later-phase screens to proposed Firestore query shapes.
+- Updated README and roadmap to link and track the design work.
+- These changes are on a review branch until the pull request is merged. They do not mean the model, indexes or security rules are deployed or tested.
 
 ## Not yet verified / not implemented
 
@@ -34,11 +41,11 @@ This is a status record, not a claim that application features have been impleme
 
 ## Current next sequence
 
-1. Pull the reviewed Firebase configuration and documentation from GitHub.
-2. Verify local working tree and Firebase project selection.
-3. Review the Firestore region and billing implications; provision the database only after explicit owner confirmation.
-4. Design and test Firestore data access and rules before deploying.
-5. Finalize application foundation and two-admin authentication before using real business data.
+1. Complete review of the architecture/data-model documentation changes and merge them to main.
+2. Finish local Git synchronization with the merged changes.
+3. Verify local Firebase project selection and working tree.
+4. Review Firestore region and billing implications; provision the database only after explicit owner confirmation.
+5. Implement application foundation and two-admin authentication, with emulator-tested authorization before real customer data.
 
 ## Release discipline
 
