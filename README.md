@@ -71,9 +71,17 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 - Preserve audit history and use reversal/adjustment records rather than silently deleting financial history.
 - Test rules, access boundaries, backups and restore procedures before using real customer or financial data.
 
-## Documentation
+## Architecture and data design
 
-Architecture, data model, security, deployment, testing, roadmap, decisions and backlog documentation will be maintained as the project progresses. See the `docs/` directory.
+- [Application architecture](docs/ARCHITECTURE.md)
+- [Firestore logical schema](docs/DATABASE_SCHEMA.md)
+- [Data model and architecture review](docs/DATA_MODEL_REVIEW.md)
+- [Screen and Firestore query catalogue](docs/QUERY_CATALOGUE.md)
+- [Security and privacy baseline](docs/SECURITY.md)
+- [Delivery roadmap](docs/ROADMAP.md)
+- [Current project status](docs/PROJECT_STATUS.md)
+
+The review and query catalogue are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules or application code.
 
 ## Owner verification required
 
