@@ -1,0 +1,140 @@
+# Time To Time — Data Model and Architecture Review
+
+**Status:** Proposed implementation baseline; not deployed or tested  
+**Reviewed against:** current requirements, architecture, security and Firestore schema documents  
+**Date:** 6 December 2026
+
+## 1. Review outcome
+
+The existing logical schema covers the required business domains and preserves the distinction between authoritative source records and rebuildable projections. It is a sound starting point, but several implementation rules need to be explicit before application code is written.
+
+This review establishes a consistent engineering baseline. It does not provision Firestore, create collections, deploy indexes/rules, authorize billing changes or settle owner/accountant-dependent facts.
+
+## 2. Proposed technical decisions
+
+| Area | Proposed baseline | Reason / constraint |
+|---|---|---|
+| Collection layout | Keep independently queried entities in root collections, linked by Firestore document IDs and explicit reference fields | Supports cross-customer queues and lifecycle queries without unbounded embedded arrays |
+| Technical IDs | Use Firestore-generated IDs; keep human-readable business numbers in separate fields | Business numbers can change format and must never be used as authorization |
+| Child records | Store items, contacts, locations, follow-ups, events, quotation versions and payment allocations as separate documents | Their history, query needs and lifecycle differ from the parent |
+| Snapshots | Copy relevant customer, contact, location, product, specification and commercial details into historical/issued records | Later master-record edits must not rewrite history |
+| Money | Integer minor units plus currency code; no floating-point arithmetic | Avoid rounding errors. INR is intended but owner confirmation is required before issuing documents |
+| Quantities | Numeric quantity with explicit unit and validated precision per item type | Do not assume all products share a unit or precision |
+| Time | Persist Firestore Timestamp; use Asia/Kolkata for display/reporting after configuration is verified | Storage remains independent of display timezone |
+| Durable schema | Include schemaVersion and maintain explicit migration procedures | Supports controlled evolution |
+| Events | Append-only event documents for approvals, status changes, production, fulfilment, allocation reversals and audit | Preserves traceable history |
+| Projections | Keep rebuildable summaries separate; source records remain authoritative | Dashboards must not become the ledger |
+| File storage | Store bytes in Cloud Storage; metadata and access policy in Firestore | Keeps documents small and private assets controlled |
+| Admin access | Verify Firebase session and active admin record on every protected server operation | Admin SDK bypasses Firestore Rules |
+| Public access | Public reads only from deliberately published catalogue/gallery projections; enquiries use a restricted server endpoint | Prevents public access to CRM, order, production and finance records |
+
+## 3. Record ownership and relationships
+
+- A customer owns multiple customer-location and customer-contact records. Server transactions enforce one active primary contact and, where configured, one default location.
+- An enquiry may exist before a customer is known. It retains original submitted/contact details; later linking does not erase that history.
+- A quotation belongs to a customer and may originate from an enquiry. Each issued quotation version is a separate immutable record.
+- An approval references the exact subject type, subject ID and version. It never means “whatever the current version is”.
+- An order may originate from an approved quotation, but conversion is an explicit administrator action. The order and each item retain customer, location, specification and commercial snapshots.
+- Order items progress independently. Job cards reference an order item and represent production work/quantity.
+- Production completion, quality acceptance and fulfilment are separate facts. A completed item is not automatically delivered or collected.
+- A fulfilment event contains fulfilment-item records. Each quantity is checked against remaining active quantity in a transaction.
+- An invoice is a separately issued financial document. Quote approval does not automatically issue an invoice.
+- A payment records money received. Allocation records connect payments to invoices. A receipt documents a payment and must not create a second cash transaction.
+- Refunds and financial corrections are new records linked to source transactions; issued history is not silently overwritten.
+- A purchase does not increase inventory. Accepted goods receipt increases physical stock; reservations affect available stock; consumption reduces physical stock.
+
+## 4. Required document behaviour
+
+### Immutable/versioned records
+
+Treat issued quotation versions, issued invoices, recorded approvals, measurement versions used for manufacture, payment receipt events, refund events, stock movements, fulfilment events and audit events as immutable through normal application operations.
+
+Corrections create a new version, reversal, adjustment or superseding event with actor, timestamp and reason.
+
+### Mutable operational records
+
+Customer contact details, current enquiry status, current order/item stage, job assignment and draft records may be updated through validated server operations. Important transitions also write an event record in the same atomic operation where practical.
+
+### Projections
+
+Paid totals, outstanding balances, fulfilled quantities, current-stage summaries and dashboard totals are projections. They may be updated transactionally for fast reads, but must be rebuildable from authoritative source records. Reconciliation must detect divergence.
+
+## 5. Transaction and idempotency baseline
+
+Use server-side Firestore transactions for atomic operations:
+
+1. Read and validate current state.
+2. Check the idempotency record and request hash.
+3. Allocate a business number where required.
+4. Create/update source records and append event/audit records.
+5. Update only the projections required by the operation.
+6. Store the idempotent result.
+7. Commit without external side effects inside the transaction callback.
+
+Transaction callbacks may run more than once. Never send WhatsApp messages, call Porter, initiate transfers or invoke other non-transactional services from inside them.
+
+Idempotency records are scoped to the authenticated admin and operation, store a request hash and resulting entity/response reference, and reject reuse of the same key with a different request body. Retention/cleanup must not permit retries to create duplicate financial or business operations.
+
+Business-number counters are scoped by document type and year. Counter increment and target-record creation occur in one transaction. Numbers are never reused. A retry with the same idempotency key returns its original result rather than allocating another number.
+
+## 6. Financial ledger safeguards
+
+- Payments, allocations, allocation reversals, refunds, receipts and financial adjustments are distinct records.
+- An allocation reversal is a new immutable event linked to the original allocation; do not delete or overwrite the original allocation.
+- Validate that active allocations never exceed the payment amount or the amount available for allocation under the approved accounting model.
+- Validate refund totals against refundable amount and prior refunds.
+- An issued invoice snapshot is immutable. Corrections require accountant-approved document treatment.
+- Do not calculate GST or enable GST invoice issuance until the accountant confirms registration, rates, place-of-supply handling and document requirements.
+- Do not enable formal cost valuation or audited profit claims. Operational profit remains an estimate only after cost inputs are verified.
+
+## 7. Product and production safeguards
+
+- Product categories and known product facts are controlled catalogue data. Do not invent thickness, grade, material dimensions, prices, tolerances or lead times.
+- Stencil workflow has no online checkout. Design work begins only after feasibility, customer approval and required payment/advance conditions are recorded.
+- Motor-cover fulfilment defaults to collection. Delivery for bulk orders over 10 units remains manual unless a Porter integration is separately verified.
+- Chimney jobs are restricted to Hyderabad and require a completed, versioned site-measurement record before manufacturing. Measurement fields and quality criteria require owner confirmation.
+- Production stages are product-specific. Failed quality checks block readiness until recorded rework and a subsequent accepted check.
+- Cancelled quantities cannot be produced as active work or fulfilled. Order completion must not be inferred from one item.
+
+## 8. Search and duplicate handling
+
+Firestore is not a general full-text search engine. Initial customer lookup uses normalized exact-phone matching and normalized name-prefix queries with bounded pagination. Do not download entire collections to implement “contains” search.
+
+Duplicate prevention is a server workflow, not a uniqueness assumption based only on phone number: family/business customers may share contact details. Show possible matches to the admin, then require an explicit link/merge decision. Preserve merge history and original references.
+
+## 9. Security and privacy constraints
+
+- The browser never receives Firebase Admin credentials or trusted financial totals.
+- Every protected server endpoint verifies session, active admin record, input schema and business invariants.
+- Firestore and Storage rules remain default-deny for direct client access until public-read design and emulator-tested rules are ready.
+- Public catalogue/gallery reads return only explicitly approved published records.
+- Private downloads use short-lived access. Signed URLs are bearer links and cannot be promised to be instantly revocable.
+- Do not log passwords, tokens, full addresses, complete phone numbers or unnecessary financial payloads.
+- Owner must provide the two admin identities/emails. Do not invent them.
+
+## 10. Open gates — do not guess
+
+| Gate | Required evidence | Blocks |
+|---|---|---|
+| Firestore region | Owner confirms permanent database region after reviewing location/latency | Cloud database creation |
+| Billing | Owner approval after current pricing/quotas are reviewed | Paid features or billing upgrade |
+| Admin identities | Owner supplies exact two admin identities/emails | Account provisioning |
+| Business contact/address/assets | Approved phone, WhatsApp, verified shop address/map pin and logo/photos | Public launch content |
+| Product specifications | Verified attributes, dimensions, standards and quality criteria | Detailed production/quality forms |
+| Chimney measurements | Owner defines actual measurement checklist and units | Production-critical chimney form |
+| Finance/tax | Accountant confirms currency, GST status, tax treatment, invoice fields, credit/debit notes and retention | Invoice/tax issuance and formal finance |
+| Retention/anonymisation | Retention requirements confirmed | Customer anonymisation/deletion |
+| Hosting/Storage regions | Compatibility, latency, price and residency reviewed | Production deployment |
+
+## 11. Acceptance before implementation
+
+- Query patterns are mapped to screens and required indexes.
+- Emulator tests cover unauthenticated, non-admin, inactive-admin and active-admin access.
+- Server authorization tests cover every protected operation.
+- Concurrent numbering and idempotent retry tests pass.
+- Approval/version immutability tests pass.
+- Payment allocation, reversal, refund and fulfilment concurrency tests pass.
+- Audit events are written for required transitions.
+- Backup and restore are tested before real business records are used.
+
+This is a proposed engineering baseline, not evidence of deployed schema, tested security or production readiness.
