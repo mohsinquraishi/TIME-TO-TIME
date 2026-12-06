@@ -24,6 +24,8 @@
 - [x] Record repository inconsistencies and audit limits.
 - [x] Create integrated master project plan.
 - [x] Create repository-wide audit.
+- [x] Create requirements traceability matrix.
+- [x] Create confirmed/proposed/verified/blocked decision register.
 - [ ] Align remaining documentation and configuration references.
 - [ ] Review and merge the documentation baseline.
 - [ ] Owner accepts the plan baseline and confirms any major scope changes.
