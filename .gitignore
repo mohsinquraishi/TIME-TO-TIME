@@ -23,6 +23,10 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 
+# Downloaded local agent skills (install locally; do not vendor into the repo)
+.agents/
+skills-lock.json
+
 # Local editor / OS noise
 .DS_Store
 Thumbs.db
