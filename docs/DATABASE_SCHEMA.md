@@ -10,7 +10,7 @@ This is a domain model and starting contract, not a final Firestore export or de
 
 - Firestore document IDs are technical identifiers; business numbers are separate.
 - Persist timestamps as Firestore Timestamp. API payloads use ISO 8601.
-- Money is stored as integer minor units (INR paise) with explicit currency.
+- Money is stored as integer minor units with an explicit currency code. INR is the proposed default; confirm currency with the owner/accountant before issuing financial documents.
 - Quantities carry explicit units; fractional quantities require domain validation.
 - Server derives actor UID and authoritative timestamps.
 - Durable records include `schemaVersion`.

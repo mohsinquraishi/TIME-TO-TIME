@@ -2,64 +2,65 @@
 
 **Last updated:** 6 December 2026  
 **Target launch:** 1 January 2027  
-**Overall phase:** Discovery / architecture and application foundation planning.
+**Current phase:** Phase 0 — Full planning and repository baseline.
 
-This is a status record, not a claim that application features have been implemented.
+This status distinguishes documented plans from implemented and deployed software.
 
-## Verified
+## Verified repository state
 
 - Canonical repository: mohsinquraishi/TIME-TO-TIME.
 - GitHub repository access and write permission are available.
-- Core requirements, architecture, database schema, security baseline, roadmap, data-model review, query catalogue, administrator authentication design and deployment-region research are committed.
-- PR #4 merged: Firestore data-model review and screen-driven query catalogue.
-- PR #5 merged: two-admin authentication design and deployment-region research.
-- Main branch head after PR #5: 75da0689fed0483be47d1661790bbc68aad63bc4.
-- Windows development environment has Git, Node.js, npm, VS Code, Java and Firebase CLI installed (based on prior local checks).
-- Dedicated Firebase project exists: time-to-time-stencil-maker.
-- Firebase CLI is authenticated and recognizes the dedicated project.
-- firebase init firestore completed locally.
-- Local Firebase config was reported to select project alias default, database ID (default) and intended region asia-south1.
-- The recorded Firestore database listing returned No databases found.
-- The repository Firestore rules are default-deny.
+- Main branch at the audit point contained the business requirements, architecture, logical schema, security baseline, Firebase setup, data-model review, query catalogue, administrator authentication design, deployment research, roadmap, status and Firebase configuration files.
+- PR #4 and PR #5 are merged.
+- Firebase project exists: time-to-time-stencil-maker.
+- Firebase CLI authentication and local Firestore initialization were previously verified by the user.
+- Local configuration selects the default Firestore database ID and asia-south1 as intended region.
+- The last recorded Firestore database list returned No databases found.
+- Repository Firestore rules deny all client reads/writes.
+- GitHub documentation work has not provisioned cloud resources.
 
-## Architecture decisions and proposals
+## Phase 0 work in progress
 
-- Firebase Authentication and Cloud Firestore remain confirmed platform choices.
-- DATA_MODEL_REVIEW.md and QUERY_CATALOGUE.md document the proposed data and query baseline; composite indexes remain pending validation against implemented query shapes.
-- ADMIN_AUTH_DESIGN.md proposes Firebase session cookies, recent-auth checks, CSRF controls and admins/{uid} as the authoritative active-admin allowlist. It is not implemented or tested.
-- DEPLOYMENT_REGION_RESEARCH.md records current official region/billing facts and proposes Firebase Hosting + Cloud Run Mumbai + Firestore Mumbai. Firebase App Hosting Singapore remains an alternative.
-- Firestore location is permanent once provisioned. No database region has been finally approved or provisioned.
-- Firebase App Hosting requires Blaze and its documented primary regions currently do not include India. No billing upgrade has been authorized.
-- No hosting, Cloud Run, Storage or other billable cloud resources have been created by this work.
+- [x] Enumerated all tracked repository files at the audited main commit.
+- [x] Inspected all tracked documentation and configuration.
+- [x] Identified hosting/auth/status inconsistencies and billing prerequisite risk.
+- [x] Added integrated full-project master plan.
+- [x] Added repository-wide audit.
+- [ ] Align architecture, security, Firebase setup, deployment research, README, roadmap and status.
+- [ ] Verify all cross-document links and decision labels.
+- [ ] Open, review and merge the consolidated documentation baseline.
+- [ ] Owner accepts the plan baseline before implementation begins.
+
+## Confirmed platform and proposed decisions
+
+- Firebase Authentication and Cloud Firestore are confirmed.
+- Firebase Storage is proposed, not yet provisioned.
+- Next.js/TypeScript and associated libraries remain proposed until implementation compatibility review.
+- admins/{uid} active allowlist and server-managed Firebase session cookies are the proposed two-admin authorization baseline.
+- Firebase Hosting + Cloud Run Mumbai is the current hosting candidate; App Hosting Singapore is an alternative.
+- Cloud Run/App Hosting require billing configuration/Blaze. No billing upgrade or paid resource creation is authorized.
+- Firestore database region asia-south1 is a candidate in local configuration, not a cloud database creation record.
+
+## Not implemented / not verified
+
+- Cloud Firestore database creation.
+- Firebase Authentication provider configuration and two admin accounts.
+- Firebase Storage bucket and rules.
+- Next.js/TypeScript application source.
+- Server sessions, admin authorization and API routes.
+- Customer, enquiry, quote, order, production, finance and public website features.
+- CI, automated tests, emulator tests and deployment.
+- Hosting, custom domain, backups, restore drills and production monitoring.
+- DTP Studio, photography enhancement and 3D.
 
 ## Local PC synchronization
 
-- The last reported git pull --ff-only origin main aborted safely because an untracked local .vscode/extensions.json would be overwritten by the new tracked repository file.
-- Git reported .agents/, .vscode/ and skills-lock.json as untracked at that time.
-- No overwrite or deletion occurred during the aborted pull.
-- A safe backup/remove/pull/compare procedure was provided, but completion has not yet been confirmed. Do not assume the local working copy is synchronized.
+The last reported local pull aborted safely because an untracked local .vscode/extensions.json would be overwritten by the now-tracked repository file. A backup/remove/pull/compare procedure was provided, but completion was not confirmed. Do not assume the local copy is synchronized. The ignored .agents and skills-lock.json local tooling should be retained.
 
-## Not yet verified / not implemented
+## Next action
 
-- Cloud Firestore database creation.
-- Firebase Authentication configuration and the two administrator accounts.
-- Firestore collection creation, composite-index deployment or application data access.
-- Firebase Storage configuration and security rules.
-- Firebase Hosting/Cloud Run or Firebase App Hosting deployment.
-- Next.js/TypeScript application scaffold.
-- Admin session handling, authorization middleware or server APIs.
-- Customer, enquiry, quote, order, production or finance screens and workflows.
-- DTP Studio, image processing or 3D features.
-- Automated tests, CI, emulator tests, backup/restore or production security review.
-
-## Current next sequence
-
-1. Start the Next.js/TypeScript application foundation with test and lint scaffolding, without provisioning cloud services.
-2. Implement Firebase Admin initialization and two-admin server session/auth boundaries behind emulator/local configuration.
-3. Add Firestore/Storage emulator tests and server authorization tests before enabling real customer data.
-4. Finish local Git synchronization and verify the local working tree before asking for local execution/testing.
-5. Confirm permanent Firestore region and billing/deployment approach before provisioning any cloud resources.
+Complete and merge the full-project plan/audit documentation baseline. Only after that baseline is reviewed should Phase 1 implementation begin. Local synchronization and execution instructions will be requested when the local PC is actually needed.
 
 ## Release discipline
 
-A target date is not permission to bypass security, accounting, accessibility, backup or acceptance gates. If mandatory gates are not complete, defer launch.
+1 January 2027 remains a target, not permission to bypass security, accounting, accessibility, recovery or acceptance gates. If mandatory launch criteria are not complete, defer launch.

@@ -81,6 +81,12 @@ git status --short
 
 Do not run `firebase deploy` until rules and indexes have been reviewed and tested.
 
+## Hosting and billing dependency
+
+The current deployment candidate is Firebase Hosting + Cloud Run in asia-south1 (Mumbai), with Firestore in Mumbai. This is not a no-cost deployment assumption: the official Firebase Hosting-to-Cloud-Run guide requires a Cloud Billing account, and associating billing with a Spark Firebase project upgrades it to Blaze. Firebase App Hosting also requires Blaze and currently has no documented India primary region. Do not attach billing, upgrade the project, create Cloud Run/App Hosting backends, or provision billable resources without explicit owner approval and a reviewed spend budget.
+
+Cloud Storage bucket location is a separate provisioning decision and may have dependencies on other default Google Cloud resource locations. Review the current Firebase project location guidance and verify bucket compatibility/cost before creation. Do not assume the Firestore location automatically proves the Storage location.
+
 ## Outstanding decisions and gates
 
 - [ ] Cloud database creation and actual region verified.
@@ -92,3 +98,4 @@ Do not run `firebase deploy` until rules and indexes have been reviewed and test
 - [ ] Storage rules and upload validation implemented.
 - [ ] Backup/restore plan and cost approved.
 - [ ] Hosting region, product, pricing and deployment design verified.
+- [ ] Explicit owner approval for billing/Blaze and a spend budget obtained before Cloud Run/App Hosting provisioning.

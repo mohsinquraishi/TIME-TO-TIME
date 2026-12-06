@@ -18,10 +18,14 @@ This document is a baseline, not a security certification or completed audit.
 - Every protected request verifies the authenticated identity and active admin authorization.
 - Record the actual administrator UID for every business action.
 - Do not rely on hidden navigation or disabled buttons as authorization.
-- Define session expiry and revocation behaviour; test disabling an admin against existing sessions.
+- Use the proposed server-managed Firebase session-cookie design in ADMIN_AUTH_DESIGN.md.
+- Treat admins/{uid}.active as the authoritative allowlist check on every protected server request; custom claims are not the initial source of authorization.
+- Define session expiry/revocation and CSRF protections; test disabling an admin against existing sessions.
 - Do not share admin credentials.
 
 Both initial admins have full administrator permissions. Future role granularity requires an explicit scope/security decision.
+
+The detailed baseline is documented in ADMIN_AUTH_DESIGN.md. The active-admin record is checked even when the Firebase session is valid; a Firebase sign-in alone does not grant application access.
 
 ## 3. Server-side trust boundary
 

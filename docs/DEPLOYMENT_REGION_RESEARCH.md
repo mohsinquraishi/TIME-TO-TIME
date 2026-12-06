@@ -69,9 +69,13 @@ Reasons:
 
 This is a provisional engineering preference, not an approved production region or a promise of measured performance. Test end-to-end latency from Hyderabad and verify the current Hosting rewrite behaviour before committing to deployment.
 
+**Important billing correction:** the official Firebase Hosting-to-Cloud-Run guide requires a Cloud Billing account to use Cloud Run. Associating a billing account with a Spark Firebase project upgrades it to Blaze. Firebase App Hosting also requires Blaze. Therefore this architecture is not an approved no-cost path. Do not attach billing, upgrade the project or create billable resources without explicit owner approval and a reviewed spend budget. See the official Cloud Run guide: https://firebase.google.com/docs/hosting/cloud-run and App Hosting costs: https://firebase.google.com/docs/app-hosting/costs.
+
 Firebase App Hosting in Singapore remains the simpler alternative if the owner prefers the managed GitHub deployment workflow over regional co-location. The measured performance/cost difference should inform the final decision.
 
 ## 5. Billing and provisioning gates
+
+**Deployment status: BLOCKED pending explicit billing approval.** Both the current Cloud Run candidate and App Hosting alternative require billing configuration/Blaze. Firebase Hosting's static CDN alone does not provide the complete dynamic Next.js server/API architecture in this plan.
 
 - Do not upgrade the Firebase project to Blaze without explicit owner approval.
 - Do not create the Firestore database until the owner confirms its permanent region after reviewing the trade-offs.

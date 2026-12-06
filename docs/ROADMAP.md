@@ -1,163 +1,183 @@
 # Time To Time — Delivery Roadmap
 
-**Status:** Planned roadmap; no implementation status is implied  
-**Target launch:** 1 January 2027  
+**Status:** Integrated phase roadmap derived from MASTER_PROJECT_PLAN.md  
+**Target launch:** 1 January 2027 (target only; no quality-gate bypass)  
 **Last updated:** 6 December 2026
 
-## Delivery principles
+## Delivery rules
 
-- Retain the complete planned scope but deliver in controlled phases.
-- Prioritise the launch-critical website and business operations.
-- Security, accessibility, tests and documentation are part of every phase.
-- Do not use real customer or financial data before the relevant security gate passes.
-- Do not launch an unsafe or incomplete finance workflow merely to meet the target date.
-- Mark each task verified only after inspecting the actual implementation and test evidence.
+- MASTER_PROJECT_PLAN.md is the integrated scope, dependency, risk and acceptance baseline.
+- PROJECT_REQUIREMENTS.md remains the source of confirmed business requirements.
+- DATABASE_SCHEMA.md, DATA_MODEL_REVIEW.md, QUERY_CATALOGUE.md, ADMIN_AUTH_DESIGN.md and SECURITY.md remain detailed technical specifications.
+- Implement one phase at a time. Do not begin a later phase by skipping an unmet dependency or acceptance gate.
+- Mark a task complete only with implementation and test evidence.
+- Full planned scope remains in scope; later-phase work is sequenced after launch-critical foundations.
+- Do not create billable cloud resources or upgrade billing without explicit owner approval.
+- If mandatory release criteria cannot be met by 1 January 2027, defer launch rather than reduce security or quality.
 
-## Phase 0 — Discovery and architecture
+## Phase 0 — Full planning and repository baseline
 
-**Goal:** settle the requirements, domain model, trust boundaries and delivery plan before coding.
+**Goal:** one coherent, reviewed project plan before application implementation.
 
-- [x] Confirm product scope and core customer journeys in project requirements.
-- [x] Confirm no customer accounts/logins.
-- [x] Confirm two separate full-admin accounts.
-- [x] Confirm Firebase Authentication and Cloud Firestore.
-- [x] Establish initial repository README.
-- [x] Complete implementation-focused architecture/data-model review; proposed baseline and unresolved gates documented.
-- [x] Draft screen-driven query catalogue for public, admin and later-phase workflows.
-- [ ] Validate composite indexes against implemented query shapes and Firebase Emulator/Firestore feedback.
-- [ ] Verify Firebase regions, pricing, quotas, billing and hosting fit.
-- [ ] Confirm owner-specific facts and accountant-dependent finance settings.
+- [x] Enumerate and inspect all tracked repository files on main.
+- [x] Review business requirements, architecture, logical schema, security, Firebase setup, authentication, deployment research, query catalogue and existing roadmap/status.
+- [x] Record repository inconsistencies and audit limits.
+- [x] Create integrated master project plan.
+- [x] Create repository-wide audit.
+- [ ] Align remaining documentation and configuration references.
+- [ ] Review and merge the documentation baseline.
+- [ ] Owner accepts the plan baseline and confirms any major scope changes.
 
-## Phase 1 — Application foundation and security (P0)
+**Exit gate:** no contradictory architecture/auth/hosting/status statements; all requirements mapped to modules/phases; owner/accountant/billing gates explicit; plan reviewed.
 
-**Goal:** safe, testable base before real business data.
+## Phase 1 — Engineering foundation and secure admin identity (P0)
 
-- [ ] Next.js App Router + TypeScript foundation.
-- [ ] Environment configuration and secret handling.
-- [ ] Firebase project/environment setup.
-- [ ] Firebase Authentication for exactly two administrators.
-- [ ] Secure server session and admin authorization.
-- [ ] Admin provisioning/disablement workflow.
-- [ ] Firestore and Storage rules, emulator tests.
-- [ ] Server validation, request IDs, typed errors.
-- [ ] Audit event foundation.
-- [ ] Transaction-safe numbering and idempotency foundation.
-- [ ] CI checks, unit tests and browser-test baseline.
-- [ ] Initial deployment rehearsal to non-production.
+**Dependencies:** Phase 0 accepted; local repository synchronized for local execution. Cloud provisioning is not required for initial local work.
 
-**Gate A:** security and access tests pass before real customer data is entered.
+- [ ] Next.js App Router + TypeScript scaffold.
+- [ ] Pinned dependencies, scripts, formatting, lint, type-check and test setup.
+- [ ] Environment schema and safe .env.example.
+- [ ] Firebase client/server initialization.
+- [ ] Firebase Emulator Suite configuration and synthetic fixtures.
+- [ ] Exactly two pre-provisioned admin sign-in flow; no public registration.
+- [ ] Server-managed session cookies, CSRF controls, expiry and revocation.
+- [ ] admins/{uid} active allowlist and controlled provisioning/disablement.
+- [ ] Protected server routes/domain services and typed errors.
+- [ ] Default-deny Firestore/Storage rules and emulator tests.
+- [ ] Audit, idempotency and numbering foundations.
+- [ ] CI workflow and dependency/secret scanning.
 
-## Phase 2 — Public website and enquiries (P0)
+**Exit gate:** auth/session, inactive-admin, CSRF, actor-spoofing and rules tests pass; build/lint/type-check/unit tests pass; no secrets in client or repository.
 
-- [ ] Responsive public site shell and navigation.
-- [ ] Verified business information and contact routes.
-- [ ] Product catalogue for the three confirmed product categories.
+## Phase 2 — Public website and enquiry intake (P0)
+
+**Dependencies:** Phase 1; owner-approved public business content/contact details.
+
+- [ ] Responsive website shell and navigation.
+- [ ] Verified business introduction and three confirmed product categories.
+- [ ] Product catalogue/detail pages.
 - [ ] Approved product gallery and zoom.
-- [ ] Public enquiry form and restricted server endpoint.
-- [ ] Rate limiting/abuse controls and App Check evaluation.
-- [ ] Public content approval and visibility management.
-- [ ] Responsive, keyboard and accessibility tests.
+- [ ] Phone/WhatsApp contact routes using approved details.
+- [ ] Public enquiry endpoint, validation, rate limiting and abuse controls.
+- [ ] Admin publication controls for products/media.
+- [ ] SEO metadata, sitemap, error/empty/success states.
+- [ ] Keyboard, responsive and WCAG 2.2 AA-oriented tests.
 
-## Phase 3 — CRM and enquiry operations (P0)
+**Exit gate:** public users can access only published records; private data remains inaccessible; no unverified claims published.
 
-- [ ] Individual/business customer records.
-- [ ] Customer IDs and duplicate prevention.
-- [ ] Multiple locations and contacts.
-- [ ] Historical contact/location snapshots.
-- [ ] Quick incomplete enquiry creation.
-- [ ] Enquiry assignment, status and source.
-- [ ] Follow-up reminders and history.
-- [ ] Communications and approval records.
-- [ ] Customer archive and controlled merge baseline.
+## Phase 3 — CRM, enquiries and follow-ups (P0)
 
-## Phase 4 — Quotations, orders and production (P0)
+**Dependencies:** Phase 1 and enquiry contract from Phase 2.
 
-- [ ] Versioned quotations and immutable issued versions.
-- [ ] Approval records tied to exact versions.
-- [ ] Explicit enquiry-to-order conversion.
-- [ ] Multi-category orders and item-level tracking.
-- [ ] Product-specific production stages.
-- [ ] Chimney measurement records.
-- [ ] Quality checks and rework.
-- [ ] Order/item cancellation and change requests.
-- [ ] Partial collection/delivery and quantity safeguards.
-- [ ] Production dashboard and overdue work views.
+- [ ] Individual/business customer records and customer numbering.
+- [ ] Multiple locations and contacts, one primary contact.
+- [ ] Duplicate review, explicit merge/link and history.
+- [ ] Quick incomplete enquiry creation and later customer linkage.
+- [ ] Enquiry sources, status, assignment, notes and files.
+- [ ] WhatsApp/phone/walk-in/website communication log.
+- [ ] In-app follow-ups, overdue views and reschedule lineage.
+- [ ] Customer archive; controlled anonymisation remains retention-gated.
+
+**Exit gate:** numbering concurrency/idempotency, primary contact, snapshot and duplicate-link tests pass.
+
+## Phase 4 — Quotations, approvals, orders and production (P0)
+
+**Dependencies:** Phases 1 and 3; owner-confirmed product/measurement/quality inputs.
+
+- [ ] Versioned quotations, issue/revision and print/PDF output.
+- [ ] Approval record tied to exact quote/specification/design version.
+- [ ] Explicit enquiry/quote-to-order conversion.
+- [ ] Multi-category orders and independent order items.
+- [ ] Product-specific job cards and production stages.
+- [ ] Chimney measurement visits and versioned measurement records.
+- [ ] Quality checks, failed-check rework and reinspection.
+- [ ] Cancellation reasons and specification change requests.
+- [ ] Partial production and collection/delivery events.
+- [ ] Transaction-safe remaining-quantity controls.
+
+**Exit gate:** quote immutability, exact-version approval, duplicate conversion, failed-quality blocking, cancellation and concurrent fulfilment tests pass.
 
 ## Phase 5 — Core finance (P0, accountant-gated)
 
-- [ ] Confirm accountant-approved GST/non-GST operating configuration.
-- [ ] Invoice issue and immutable invoice snapshots.
-- [ ] Payments and allocations, including advances.
-- [ ] Receipts.
-- [ ] Refunds and adjustments.
-- [ ] Expense tracking.
-- [ ] Customer statements and due/overdue views.
-- [ ] Reconciliation and concurrency tests.
-- [ ] PDF/Excel financial exports.
+**Dependencies:** Phase 4 and written accountant-approved accounting/tax decisions.
 
-**Gate B:** operational workflows pass acceptance tests before live orders.  
-**Gate C:** finance remains disabled until accountant-approved tax and document rules are configured and tested.
+- [ ] Invoices with immutable issued snapshots.
+- [ ] Payments, partial allocations and unallocated advances.
+- [ ] Receipts, refunds and financial adjustments.
+- [ ] Expenses and optional receipt files.
+- [ ] Billed/paid/balance/due/overdue views.
+- [ ] Customer statements.
+- [ ] Monthly reports from January 2027.
+- [ ] PDF/Excel exports and reconciliation.
+
+**Exit gate:** accountant-approved rules; allocation/refund concurrency; no duplicate receipts/payments; audit/reconciliation tests. Do not enable GST/tax issuance before approval.
 
 ## Phase 6 — Operational expansion (P1)
 
-- [ ] Supplier records and purchasing.
-- [ ] Goods receipts.
-- [ ] Raw material and finished stock tracking.
-- [ ] Stock movements, reservations and consumption.
-- [ ] Low-stock alerts.
-- [ ] Complaints and after-sales management.
-- [ ] Advanced operational reports and export centre.
-- [ ] Customer merge/anonymisation controls after retention review.
-- [ ] Porter/manual delivery workflow review and integration feasibility.
+**Dependencies:** stable orders, production and finance foundations.
 
-## Phase 7 — DTP Studio (P2)
+- [ ] Suppliers, purchases and goods receipts.
+- [ ] Raw material and finished goods inventory.
+- [ ] Stock movements, reservations, consumption, damage, returns and adjustments.
+- [ ] Low-stock views.
+- [ ] Complaints/after-sales.
+- [ ] Porter feasibility; manual delivery fallback.
 
-- [ ] DTP project and version foundation.
-- [ ] Letter/number layout editor.
+**Exit gate:** stock receipt/reservation/consumption invariants and complaint closure tests pass. Formal costing/valuation remains accountant-gated.
+
+## Phase 7 — Product/media management and photography (P2)
+
+**Dependencies:** secure Storage, publication workflow and asset metadata.
+
+- [ ] Original/enhanced photo management.
+- [ ] Processing jobs, retries, review and approval.
+- [ ] Public/private/customer-specific visibility and downloads.
+- [ ] Product/customer/order media linkage.
+
+**Exit gate:** upload signature/size/type validation, private access tests and original preservation pass.
+
+## Phase 8 — DTP Studio (P2)
+
+**Dependencies:** stable media handling and approved editor requirements/test fixtures.
+
+- [ ] Letter/number design editor.
 - [ ] Picture-outline editor and manual refinement.
-- [ ] Bridge editing and stencil modes.
-- [ ] Sheet layout, overflow and exact-scale export.
-- [ ] PDF/SVG/PNG/JPG/DOCX exports.
-- [ ] DXF/EPS only if reliable and testable.
-- [ ] Physical print-scale and clipping test suite.
+- [ ] Outline/physical-stencil modes and bridges.
+- [ ] Sheet-first layout, margins, orientation, units and overflow warnings.
+- [ ] Exact-scale PDF/SVG/PNG/JPG/DOCX export.
+- [ ] DXF/EPS only if reliable.
 
-## Phase 8 — Photography and 3D (P2)
+**Exit gate:** dimensions, clipping, bridges, counters and physical print scale verified.
 
-- [ ] Original/enhanced media management.
-- [ ] Image processing pipeline and review workflow.
-- [ ] Public/private/customer-specific visibility.
-- [ ] 3D viewer for uploaded measured models.
-- [ ] AI-generated 3D as presentation-only capability.
-- [ ] Model processing and access controls.
+## Phase 9 — 3D capabilities (P2)
 
-## Phase 9 — Release readiness
+**Dependencies:** secure media pipeline and model metadata/access controls.
 
-- [ ] Verify all public business claims, products, prices/contact routes and assets.
-- [ ] Complete privacy and security review.
-- [ ] Complete WCAG 2.2 AA-oriented accessibility review.
-- [ ] Complete responsive and cross-browser tests.
-- [ ] Test enquiries, CRM, quotes, orders, production, fulfilment and finance end-to-end.
-- [ ] Test concurrency, idempotency and audit trails.
-- [ ] Complete backup and successful restore drill.
-- [ ] Complete deployment and rollback rehearsal.
-- [ ] Owner acceptance of launch-critical workflows.
-- [ ] Confirm support/incident procedure.
+- [ ] Uploaded measured model viewer with rotate/zoom.
+- [ ] AI-generated presentation-only model workflow.
+- [ ] Admin visibility and download controls.
 
-**Gate D:** launch only when mandatory release criteria pass. If they do not, defer launch rather than bypassing controls.
+**Exit gate:** presentation-only AI label and manufacturing-reference safeguards verified.
+
+## Phase 10 — Release readiness and launch
+
+**Dependencies:** accepted launch-critical phases.
+
+- [ ] Production hosting, domain and environment configuration.
+- [ ] Security/privacy review; no unresolved critical/high defects.
+- [ ] Accessibility, responsive and browser tests.
+- [ ] End-to-end customer/admin workflow acceptance.
+- [ ] Concurrency, idempotency and reconciliation tests.
+- [ ] Backup and successful restore drill.
+- [ ] Monitoring, incident response, rollback and deployment runbooks.
+- [ ] Owner approval of public content and launch-critical workflows.
+
+**Release gate:** launch only after all mandatory criteria pass. If any critical gate remains open, defer launch.
 
 ## Definition of done
 
-A feature is not complete merely because a screen exists. Each feature requires:
-- documented data contract and invariants;
-- server-side validation and authorization;
-- audit behaviour where appropriate;
-- loading, empty, success and error states;
-- responsive and accessible UI;
-- automated tests and relevant manual acceptance evidence;
-- documentation and migration/index/rules updates;
-- verified deployment where applicable.
+Each feature requires documented requirements/data contracts, server authorization, validation and business invariants, audit behaviour, loading/empty/success/error states, responsive/accessibility checks, automated and manual tests, updated rules/indexes/docs, and verified deployment evidence where applicable.
 
-## Current verified implementation status
+## Schedule note
 
-- Repository README committed and fetched back from GitHub.
-- No application code, Firebase resources, authentication, database schema deployment, rules, tests or hosting have been verified as implemented.
+The target date is not a commitment to deliver the entire platform by that date. The remaining window is short and team capacity, owner content, accountant decisions and billing approval are not verified. A smaller safe P0 release may be considered only if all relevant gates pass; otherwise defer. DTP, advanced AI, inventory and 3D remain planned scope, not silently removed.
