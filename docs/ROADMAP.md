@@ -22,8 +22,9 @@
 - [x] Confirm two separate full-admin accounts.
 - [x] Confirm Firebase Authentication and Cloud Firestore.
 - [x] Establish initial repository README.
-- [ ] Review and approve architecture/data model through implementation-focused design review.
-- [ ] Derive concrete screen/query catalogue and Firestore indexes.
+- [x] Complete implementation-focused architecture/data-model review; proposed baseline and unresolved gates documented.
+- [x] Draft screen-driven query catalogue for public, admin and later-phase workflows.
+- [ ] Validate composite indexes against implemented query shapes and Firebase Emulator/Firestore feedback.
 - [ ] Verify Firebase regions, pricing, quotas, billing and hosting fit.
 - [ ] Confirm owner-specific facts and accountant-dependent finance settings.
 
