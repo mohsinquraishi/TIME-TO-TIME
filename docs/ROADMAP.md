@@ -26,8 +26,8 @@
 - [x] Create repository-wide audit.
 - [x] Create requirements traceability matrix.
 - [x] Create confirmed/proposed/verified/blocked decision register.
-- [ ] Align remaining documentation and configuration references.
-- [ ] Review and merge the documentation baseline.
+- [x] Align remaining documentation and configuration references.
+- [x] Review and merge the documentation baseline (PR #6).
 - [ ] Owner accepts the plan baseline and confirms any major scope changes.
 
 **Exit gate:** no contradictory architecture/auth/hosting/status statements; all requirements mapped to modules/phases; owner/accountant/billing gates explicit; plan reviewed.
