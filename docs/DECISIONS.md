@@ -1,0 +1,79 @@
+# Time To Time — Decision Register
+
+**Status:** Living decision record  
+**Last updated:** 6 December 2026  
+**Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
+
+Use these labels consistently:
+- **Confirmed:** explicitly established by the owner or existing project agreement.
+- **Proposed:** recommended default; can be refined through normal planning.
+- **Verified:** independently checked against a current source or repository/environment evidence.
+- **Blocked:** cannot proceed until the named evidence or approval exists.
+
+## Confirmed decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-001 | Business is Time To Time, GI-sheet manufacturing in Hyderabad, India | Confirmed project requirement |
+| D-002 | Products are GI-sheet stencils (0.5–24 in; larger on request; limited designs), motor covers (0.5/1/1.5/2 HP), and custom GI-sheet chimneys (site measurement; Hyderabad only) | Confirmed project requirement |
+| D-003 | No customer accounts, logins or customer self-service tracking | Confirmed |
+| D-004 | Exactly two initial administrators, owner and father, separate logins, both full administrators | Confirmed |
+| D-005 | Fresh operational start 1 January 2027; no 2026 customers/orders/dues/pending payments/expenses imported; opening balances zero unless owner changes this | Confirmed |
+| D-006 | Firebase Authentication is selected | Confirmed |
+| D-007 | Cloud Firestore is the primary database | Confirmed |
+| D-008 | Preserve existing logo and green brand identity; green/white/charcoal are proposed UI colours | Confirmed brand constraint; palette proposed |
+| D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |
+
+## Proposed technical decisions
+
+| ID | Decision | Rationale / constraint |
+|---|---|---|
+| D-101 | TypeScript + React + Next.js App Router | Proposed maintainable full-stack web foundation; verify versions/compatibility at implementation |
+| D-102 | Server-only Firebase Admin SDK for privileged operations | Admin SDK bypasses Firestore Rules; enforce server authorization independently |
+| D-103 | Firebase session cookies for admin workspace; admins/{uid}.active is authoritative allowlist | Clear server boundary and immediate active-admin check; see ADMIN_AUTH_DESIGN.md |
+| D-104 | No custom claims required for initial two-admin release | Avoid relying on potentially stale token claims as sole authorization |
+| D-105 | Firestore-generated technical IDs; separate human-readable numbers | Keep identity independent from business numbering |
+| D-106 | Server transaction + idempotency for numbering, conversion, allocations, refunds and fulfilment | Prevent duplicates and over-allocation under retries/concurrency |
+| D-107 | Integer minor-unit money and explicit currency code; INR proposed | Avoid floating-point errors; confirm currency before financial issuance |
+| D-108 | Asia/Kolkata reporting/display timezone proposed | Matches business location; verify configuration and date-boundary tests |
+| D-109 | Firebase Emulator Suite, Vitest and Playwright proposed test stack | Test domain, Firebase rules and browser journeys before production |
+| D-110 | Firebase Storage proposed for binary assets | Region, access rules, pricing and retention must be reviewed before bucket provisioning |
+| D-111 | Firebase Hosting + Cloud Run Mumbai is current hosting candidate; App Hosting Singapore alternative | Current regional research; both require billing/Blaze and owner budget approval |
+| D-112 | DTP SVG/Fabric.js, 3D Three.js/R3F, image Sharp/OpenCV are candidates | Select only after technical spikes and compatibility review |
+
+## Verified repository/environment facts
+
+| ID | Fact | Evidence / limitation |
+|---|---|---|
+| D-201 | Canonical GitHub repository is mohsinquraishi/TIME-TO-TIME | Repository verified |
+| D-202 | GitHub write access is available | PRs #1–#6 and commits verified |
+| D-203 | Dedicated Firebase project ID is time-to-time-stencil-maker | Previously verified in Firebase CLI/Console |
+| D-204 | Local Firebase CLI initialization selected default database and asia-south1 | Local config and prior user CLI output; not proof of cloud DB |
+| D-205 | Last recorded Firestore database listing returned no databases | Prior CLI output; recheck before provisioning |
+| D-206 | Repository Firestore rules are default-deny | Current tracked rules file inspected |
+| D-207 | No app source, package manifest, tests or deployed resources were present in audited tree | GitHub tree at audited main commit |
+
+## Blocked owner/accountant/infrastructure decisions
+
+| ID | Decision needed | Why blocked |
+|---|---|---|
+| D-301 | Exact owner/father admin identities and emails | Must not invent account identities |
+| D-302 | Public phone and WhatsApp numbers | Owner must approve publication |
+| D-303 | Verified shop address/map pin | Owner's listing must be checked before publishing |
+| D-304 | Final logo and approved product photographs | Need original approved assets/usage permission |
+| D-305 | Product prices, descriptions, quotation terms and additional specifications | Owner-supplied facts required |
+| D-306 | Chimney measurement checklist, units and quality criteria | Manufacturing-critical; must reflect actual shop process |
+| D-307 | Currency, GST registration/status, rates, place of supply, invoice/credit/debit note requirements and retention | Accountant confirmation required |
+| D-308 | Any non-zero opening balances | Owner must explicitly override zero-opening baseline |
+| D-309 | Customer record retention/anonymisation policy | Legal/accounting retention review required |
+| D-310 | Firestore permanent region | Location cannot be changed after provisioning; review cost, latency and dependencies |
+| D-311 | Billing account/Blaze upgrade and spend budget | Cloud Run/App Hosting require billing configuration; no paid resources without approval |
+| D-312 | Storage bucket location and backup/retention | Region dependency, cost and recovery review |
+| D-313 | Final production hosting topology/domain | Latency, cost, IAM, deployment and rollback tests needed |
+
+## Change control
+
+- Do not silently turn a Proposed decision into Confirmed.
+- Routine library/version choices may be made during implementation after compatibility review.
+- Any change to confirmed business workflows, customer access, two-admin scope, financial/tax behaviour, permanent region, billing, security boundary or data-retention policy requires explicit owner/professional approval as appropriate.
+- Every material decision change must update this register, MASTER_PROJECT_PLAN.md and affected detailed documents.

@@ -529,7 +529,13 @@ Exit criteria:
 
 A feature is complete only when its requirement and user journey are documented; its data contract, query and indexes are documented; its authorization and privacy boundary are implemented; server-side validation and business invariants are enforced; audit/history behaviour is correct; loading, empty, success and failure states exist; keyboard, responsive and accessibility checks pass; appropriate unit/integration/e2e tests pass; emulator/rules tests pass where Firebase access is involved; documentation and deployment configuration are updated; manual acceptance evidence is recorded; and it is verified in the target environment before being labelled deployed.
 
-## 13. Project operating rules
+## 13. Traceability and decision control
+
+- REQUIREMENTS_TRACEABILITY.md maps requirements to modules, phases and acceptance evidence.
+- DECISIONS.md is the authoritative register of confirmed, proposed, verified and blocked decisions.
+- Update the matrix and decision register whenever scope or architecture changes.
+
+## 14. Project operating rules
 
 - Canonical repository: mohsinquraishi/TIME-TO-TIME.
 - Work directly against the canonical repository through reviewed branches and PRs.

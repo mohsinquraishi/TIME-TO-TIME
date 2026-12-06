@@ -75,6 +75,8 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 
 - [Full project master plan](docs/MASTER_PROJECT_PLAN.md)
 - [Repository-wide audit](docs/REPOSITORY_AUDIT.md)
+- [Requirements traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Decision register](docs/DECISIONS.md)
 
 The master plan is the integrated scope, dependency, risk and acceptance baseline. Detailed requirements and domain documents remain the source specifications. Work proceeds phase by phase only after the planning baseline is reviewed.
 
