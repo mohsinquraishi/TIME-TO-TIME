@@ -71,6 +71,13 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 - Preserve audit history and use reversal/adjustment records rather than silently deleting financial history.
 - Test rules, access boundaries, backups and restore procedures before using real customer or financial data.
 
+## Project planning baseline
+
+- [Full project master plan](docs/MASTER_PROJECT_PLAN.md)
+- [Repository-wide audit](docs/REPOSITORY_AUDIT.md)
+
+The master plan is the integrated scope, dependency, risk and acceptance baseline. Detailed requirements and domain documents remain the source specifications. Work proceeds phase by phase only after the planning baseline is reviewed.
+
 ## Architecture and data design
 
 - [Application architecture](docs/ARCHITECTURE.md)
@@ -83,7 +90,7 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 - [Delivery roadmap](docs/ROADMAP.md)
 - [Current project status](docs/PROJECT_STATUS.md)
 
-The architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
+The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 
 ## Owner verification required
 
