@@ -2,7 +2,7 @@
 
 **Last updated:** 6 December 2026  
 **Target launch:** 1 January 2027  
-**Overall phase:** Discovery / architecture and local environment setup.
+**Overall phase:** Discovery / architecture and application foundation planning.
 
 This is a status record, not a claim that application features have been implemented.
 
@@ -10,24 +10,27 @@ This is a status record, not a claim that application features have been impleme
 
 - Canonical repository: mohsinquraishi/TIME-TO-TIME.
 - GitHub repository access and write permission are available.
-- Core requirements, architecture, database schema, security baseline, roadmap, data-model review and query catalogue are committed.
-- PR #4 merged to main: documentation for the implementation-focused data-model review and screen-driven query catalogue.
-- Main branch head after PR #4: 308b4688c44d3f25bd739276f20e118cf7042107.
-- Windows development environment has Git, Node.js, npm, VS Code, Java and Firebase CLI installed (based on the user's prior local checks).
+- Core requirements, architecture, database schema, security baseline, roadmap, data-model review, query catalogue, administrator authentication design and deployment-region research are committed.
+- PR #4 merged: Firestore data-model review and screen-driven query catalogue.
+- PR #5 merged: two-admin authentication design and deployment-region research.
+- Main branch head after PR #5: 75da0689fed0483be47d1661790bbc68aad63bc4.
+- Windows development environment has Git, Node.js, npm, VS Code, Java and Firebase CLI installed (based on prior local checks).
 - Dedicated Firebase project exists: time-to-time-stencil-maker.
 - Firebase CLI is authenticated and recognizes the dedicated project.
 - firebase init firestore completed locally.
 - Local Firebase config was reported to select project alias default, database ID (default) and intended region asia-south1.
 - The recorded Firestore database listing returned No databases found.
-- The generated starter Firestore rules were permissive; they are replaced in the repository with default-deny rules.
+- The repository Firestore rules are default-deny.
 
-## Architecture/documentation milestone
+## Architecture decisions and proposals
 
-- DATA_MODEL_REVIEW.md documents proposed collection relationships, historical snapshots, immutable/versioned records, transactions, idempotency, financial-ledger safeguards, production constraints, security boundaries and unresolved owner/accountant gates.
-- QUERY_CATALOGUE.md maps public, admin and later-phase screens to proposed Firestore query shapes.
-- README links the architecture and data-design documents.
-- ROADMAP tracks the design review and query catalogue as documented; composite-index validation remains open.
-- These are proposed engineering baselines. They do not mean collections, indexes, rules or application code are deployed or tested.
+- Firebase Authentication and Cloud Firestore remain confirmed platform choices.
+- DATA_MODEL_REVIEW.md and QUERY_CATALOGUE.md document the proposed data and query baseline; composite indexes remain pending validation against implemented query shapes.
+- ADMIN_AUTH_DESIGN.md proposes Firebase session cookies, recent-auth checks, CSRF controls and admins/{uid} as the authoritative active-admin allowlist. It is not implemented or tested.
+- DEPLOYMENT_REGION_RESEARCH.md records current official region/billing facts and proposes Firebase Hosting + Cloud Run Mumbai + Firestore Mumbai. Firebase App Hosting Singapore remains an alternative.
+- Firestore location is permanent once provisioned. No database region has been finally approved or provisioned.
+- Firebase App Hosting requires Blaze and its documented primary regions currently do not include India. No billing upgrade has been authorized.
+- No hosting, Cloud Run, Storage or other billable cloud resources have been created by this work.
 
 ## Local PC synchronization
 
@@ -42,7 +45,7 @@ This is a status record, not a claim that application features have been impleme
 - Firebase Authentication configuration and the two administrator accounts.
 - Firestore collection creation, composite-index deployment or application data access.
 - Firebase Storage configuration and security rules.
-- Firebase App Hosting deployment.
+- Firebase Hosting/Cloud Run or Firebase App Hosting deployment.
 - Next.js/TypeScript application scaffold.
 - Admin session handling, authorization middleware or server APIs.
 - Customer, enquiry, quote, order, production or finance screens and workflows.
@@ -51,11 +54,11 @@ This is a status record, not a claim that application features have been impleme
 
 ## Current next sequence
 
-1. Complete local Git synchronization and verify the local working tree.
-2. Verify local Firebase project selection.
-3. Continue architecture decisions for the application foundation and two-admin authentication.
-4. Review Firestore region and billing implications; provision the database only after explicit owner confirmation.
-5. Implement the application foundation and two-admin authentication, with emulator-tested authorization before real customer data.
+1. Start the Next.js/TypeScript application foundation with test and lint scaffolding, without provisioning cloud services.
+2. Implement Firebase Admin initialization and two-admin server session/auth boundaries behind emulator/local configuration.
+3. Add Firestore/Storage emulator tests and server authorization tests before enabling real customer data.
+4. Finish local Git synchronization and verify the local working tree before asking for local execution/testing.
+5. Confirm permanent Firestore region and billing/deployment approach before provisioning any cloud resources.
 
 ## Release discipline
 
