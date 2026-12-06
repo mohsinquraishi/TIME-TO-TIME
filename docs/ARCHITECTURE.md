@@ -50,8 +50,12 @@ The diagram is logical, not a deployment topology. Final hosting and region choi
 ### Confirmed platform choices
 - Firebase Authentication.
 - Cloud Firestore as the primary database.
-- Firebase Storage for file objects.
-- Firebase hosting direction; Firebase App Hosting is the current candidate.
+- Cloud Firestore as primary database.
+
+### Proposed services and deployment candidates
+- Firebase Storage for file objects, subject to bucket-region, rules and pricing review.
+- Firebase Hosting + Cloud Run in Mumbai is the current deployment candidate, blocked pending billing approval, cost review and latency/IAM tests.
+- Firebase App Hosting in Singapore is an alternative managed option, also requiring Blaze billing; it is not the approved default.
 
 ### Proposed libraries/frameworks
 - TypeScript.
@@ -107,7 +111,8 @@ Use retryable jobs for work that may be slow or externally dependent: image proc
 - No customer accounts.
 - Admin provisioning is a controlled server-side operation.
 - An admin must be active and authorized on every protected server request.
-- Use custom claims and/or an authoritative admin allowlist document; decide exact mechanism before implementation.
+- Use admins/{uid} as the authoritative active-admin allowlist on every protected server request, as specified in ADMIN_AUTH_DESIGN.md.
+- Custom claims are not required for the initial two-admin release; do not use stale token claims as the sole authorization source.
 - Both initial admins are full administrators, but actor attribution remains individual.
 - Disabling an admin must revoke application access promptly; session revocation strategy must be tested.
 
@@ -192,7 +197,7 @@ Proposed environments:
 
 Do not use real customer/financial data in local or staging environments. Do not commit secrets. Require reviewed changes, tests, rules validation and deployment approval before production release.
 
-Firebase region choices are not yet provisioned. Firestore Mumbai is a candidate; App Hosting region compatibility and cross-region latency must be measured. Check billing, quotas, region availability and costs before creating production resources.
+Firestore Mumbai (asia-south1) is the current region candidate, not an approved/provisioned database. Cloud Run Mumbai is the current runtime candidate; Firebase App Hosting's documented Asian primary regions do not include India. Cloud Run/App Hosting require billing configuration; do not associate billing, upgrade to Blaze or create billable resources without explicit owner approval and a spend budget. Review Firestore/Storage location dependencies, current availability, pricing, quotas and latency before provisioning. See DEPLOYMENT_REGION_RESEARCH.md.
 
 ## 12. Observability and recovery
 
