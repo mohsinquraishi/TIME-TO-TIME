@@ -23,7 +23,7 @@ The two initial administrators are the owner and the owner's father, with separa
 
 **Confirmed:** Firebase Authentication and Cloud Firestore as the primary database.
 
-**Proposed:** Firebase Storage and Firebase App Hosting; TypeScript, React, Next.js App Router, Tailwind CSS, Zod, Vitest and Playwright. Additional libraries require compatibility and suitability review before adoption.
+**Proposed:** Firebase Storage; Firebase Hosting for public/static delivery with a Next.js server on Cloud Run in Mumbai as the current regional deployment preference. Firebase App Hosting in Singapore remains an alternative. TypeScript, React, Next.js App Router, Tailwind CSS, Zod, Vitest and Playwright remain proposed libraries/frameworks pending implementation compatibility review.
 
 ## Firebase environment status
 
@@ -77,11 +77,13 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 - [Firestore logical schema](docs/DATABASE_SCHEMA.md)
 - [Data model and architecture review](docs/DATA_MODEL_REVIEW.md)
 - [Screen and Firestore query catalogue](docs/QUERY_CATALOGUE.md)
+- [Administrator authentication design](docs/ADMIN_AUTH_DESIGN.md)
+- [Hosting and region research](docs/DEPLOYMENT_REGION_RESEARCH.md)
 - [Security and privacy baseline](docs/SECURITY.md)
 - [Delivery roadmap](docs/ROADMAP.md)
 - [Current project status](docs/PROJECT_STATUS.md)
 
-The review and query catalogue are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules or application code.
+The architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 
 ## Owner verification required
 
