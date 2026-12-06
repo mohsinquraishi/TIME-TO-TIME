@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Discovery and architecture; implementation has not yet been verified.
+**Project status:** Discovery, architecture and local Firebase CLI initialization. Application implementation and cloud database provisioning are not yet verified.
 
 ## Confirmed products
 
@@ -21,9 +21,21 @@ The two initial administrators are the owner and the owner's father, with separa
 
 ## Technology direction
 
-**Confirmed:** Firebase Authentication and Cloud Firestore as the primary database; Firebase Storage and Firebase hosting direction.
+**Confirmed:** Firebase Authentication and Cloud Firestore as the primary database.
 
-**Proposed:** TypeScript, React, Next.js App Router, Tailwind CSS, Zod, Vitest and Playwright. Additional libraries require compatibility and suitability review before adoption.
+**Proposed:** Firebase Storage and Firebase App Hosting; TypeScript, React, Next.js App Router, Tailwind CSS, Zod, Vitest and Playwright. Additional libraries require compatibility and suitability review before adoption.
+
+## Firebase environment status
+
+- Firebase project ID: `time-to-time-stencil-maker`.
+- Firebase CLI project alias: `default`.
+- Intended Firestore database: `(default)`.
+- Selected target region: `asia-south1` (Mumbai); database creation is a separate cloud action and has not been verified.
+- Local Firebase configuration is tracked in the repository.
+- Firestore rules are default-deny. Do not deploy permissive test rules.
+- No billing upgrade, database provisioning, hosting deployment or production data migration is authorized by this documentation update.
+
+See [Firebase setup and environment status](docs/FIREBASE_SETUP.md).
 
 ## Delivery approach
 
@@ -61,7 +73,7 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 
 ## Documentation
 
-Architecture, data model, security, deployment, testing, roadmap, decisions and backlog documentation will be maintained as the project progresses.
+Architecture, data model, security, deployment, testing, roadmap, decisions and backlog documentation will be maintained as the project progresses. See the `docs/` directory.
 
 ## Owner verification required
 
