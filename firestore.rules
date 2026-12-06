@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny. Public catalogue access and authenticated admin access
+    // must be introduced only with explicit data-model rules and emulator tests.
+    // Server-side Firebase Admin SDK access is governed by IAM and server auth;
+    // Admin SDK bypasses these Firestore Security Rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
