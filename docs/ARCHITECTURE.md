@@ -124,7 +124,7 @@ Firebase Admin SDK is privileged and bypasses Firestore Security Rules. Every se
 - Use subcollections only where parent-child ownership and access patterns justify them.
 - Use Firestore document IDs as technical identity; human-readable business numbers are separate fields.
 - Store timestamps as Firestore Timestamp; serialize API boundaries as ISO 8601.
-- Store money as integer minor units (INR paise) plus currency, not floating-point values.
+- Store money as integer minor units plus an explicit currency code, not floating-point values. INR is the proposed default pending owner/accountant confirmation before issuing documents.
 - Store explicit units with quantities; only allow fractional quantities where the product/workflow supports them.
 - Use server-derived actor and authoritative timestamps.
 - Add schemaVersion to durable records and versioned migration procedures.
@@ -221,7 +221,7 @@ Firestore Mumbai (asia-south1) is the current region candidate, not an approved/
 
 ## 14. Decisions still open
 
-- Exact Firebase Auth session/cookie and admin allowlist implementation.
+- Final cookie/session settings and operational tests, based on ADMIN_AUTH_DESIGN.md.
 - Hosting product/region and runtime IAM configuration.
 - Firestore region and Storage bucket region.
 - Exact dependency versions and package manager.
