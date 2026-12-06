@@ -1,0 +1,420 @@
+# Time To Time — Firestore Data Model
+
+**Status:** Proposed logical schema; not deployed  
+**Database:** Cloud Firestore (confirmed)  
+**Last updated:** 6 December 2026
+
+This is a domain model and starting contract, not a final Firestore export or deployed schema. Final fields, indexes, rules and query shapes must be validated against actual screens and Firestore limits.
+
+## 1. Conventions
+
+- Firestore document IDs are technical identifiers; business numbers are separate.
+- Persist timestamps as Firestore Timestamp. API payloads use ISO 8601.
+- Money is stored as integer minor units (INR paise) with explicit currency.
+- Quantities carry explicit units; fractional quantities require domain validation.
+- Server derives actor UID and authoritative timestamps.
+- Durable records include `schemaVersion`.
+- Common metadata where appropriate: `createdAt`, `createdBy`, `updatedAt`, `updatedBy`.
+- Events include `occurredAt`, `recordedAt`, `actorUid`, `requestId`, `schemaVersion`.
+- Avoid unbounded arrays, large embedded histories and file binaries in documents.
+
+## 2. Proposed collection catalogue
+
+| Domain | Collections |
+|---|---|
+| Access/config | `admins`, `systemSettings` |
+| Numbering/retries | `numberCounters`, `idempotencyRecords` |
+| Customers | `customers`, `customerLocations`, `customerContacts`, `customerMergeEvents` |
+| Enquiries | `enquiries`, `followUps`, `communications` |
+| Approvals | `approvals` |
+| Orders | `orders`, `orderItems`, `orderStatusEvents`, `orderChangeRequests` |
+| Production | `jobCards`, `productionEvents`, `qualityChecks`, `measurementVisits` |
+| Fulfilment | `fulfilments`, `fulfilmentItems` |
+| Catalogue | `products`, `productVariants`, `productDesigns` |
+| Quotations | `quotations`, `quotationVersions` |
+| Finance | `invoices`, `payments`, `paymentAllocations`, `receipts`, `refunds`, `financialAdjustments` |
+| Expenses/purchasing | `expenses`, `suppliers`, `purchases`, `goodsReceipts` |
+| Inventory | `stockItems`, `stockMovements`, `stockReservations`, `stockBalances` |
+| After-sales | `complaints`, `complaintEvents` |
+| Media/DTP | `mediaAssets`, `mediaProcessingJobs`, `designProjects`, `designVersions`, `designExports` |
+| Governance | `auditEvents`, `backgroundJobs` |
+| Projections | `monthlySummaries`, `customerFinancialSummaries`, `orderSummaries`, `jobSummaries` |
+
+Some collections are later-phase candidates. Avoid creating every collection before its feature is approved and its access/query patterns are designed.
+
+## 3. Core entities
+
+### 3.1 Admins
+
+`admins/{uid}`
+- `uid`
+- `displayName`
+- `email` (owner-supplied)
+- `role` (initially full administrator)
+- `active`
+- `createdAt`, `updatedAt`
+- `provisionedBy`
+
+Only controlled server-side provisioning may create or change admin authorization records. Never store passwords in Firestore.
+
+### 3.2 Customers
+
+`customers/{customerId}`
+- `customerNumber` — unique server-generated ID, e.g. TT/CUS/2027/001
+- `customerType` — individual | business
+- `displayName`
+- `businessName` (business customers where applicable)
+- `primaryPhone`
+- `email` (optional)
+- `primaryContactId`
+- `primaryLocationId`
+- `status` — active | archived
+- `mergedIntoCustomerId` (optional)
+- common metadata and schemaVersion
+
+`customerLocations/{locationId}`
+- `customerId`
+- `label` (Home, Shop, Factory, Site, or owner-defined)
+- address fields: address lines, area, city, state, PIN, country
+- `landmarkOrDirections`
+- `locationType`
+- `isDefault`
+- optional location contact name/phone snapshot
+- active/status and metadata
+
+`customerContacts/{contactId}`
+- `customerId`
+- `name`, `phone`, optional `email`
+- `roleOrRelationship`
+- optional `locationId`
+- `isPrimary`
+- `active`
+- `notes`
+- metadata
+
+Enforce one primary contact per customer in server logic/transaction. Historical order and visit records snapshot the contact/location used; do not rely on mutable current customer data to reconstruct history.
+
+### 3.3 Enquiries and follow-ups
+
+`enquiries/{enquiryId}`
+- `enquiryNumber` (proposed TT/ENQ/YYYY/NNN)
+- `customerId` (optional for quick enquiries)
+- temporary customer name/phone/details when not yet linked
+- `source`
+- `productCategories[]`
+- `initialRequirements`
+- `assignedAdminUid`
+- `status`
+- `followUpAt` (optional projection)
+- quotation IDs, converted order ID (when applicable)
+- `closureReason`
+- metadata/schemaVersion
+
+`followUps/{followUpId}`
+- `enquiryId`, `customerId`
+- `assignedAdminUid`
+- `dueAt`
+- `notes`
+- `outcome`
+- `status` — scheduled | completed | cancelled
+- `previousFollowUpId` (for reschedule lineage)
+- actor and timestamps
+
+`communications/{communicationId}`
+- customer/enquiry/order references
+- channel (WhatsApp, phone, walk-in, website, other)
+- summary/notes, occurredAt, recordedBy
+- optional evidence reference
+
+### 3.4 Approvals
+
+`approvals/{approvalId}`
+- customer, enquiry, order and relevant item references
+- `subjectType` (quotation_version, design_version, specification, change_request, other)
+- `subjectId` and `subjectVersion`
+- `method` (whatsapp, phone_verbal, in_person)
+- `approvedAt`
+- `recordedBy`
+- `notes`
+- optional evidence asset reference
+
+Approval records are append-only from the application perspective. A later approval does not erase earlier approval history.
+
+### 3.5 Quotations
+
+`quotations/{quotationId}`
+- `quotationNumber` (proposed TT/QTN/YYYY/NNN)
+- `customerId`, `enquiryId`
+- `status`
+- `currentVersionId`
+- issue/validity metadata
+- metadata/schemaVersion
+
+`quotationVersions/{versionId}`
+- `quotationId`, `versionNumber`
+- customer/billing snapshot
+- item lines: description, product category, quantity, unit, rateMinor, amountMinor
+- additional charge lines
+- item and overall discounts
+- tax configuration snapshot only after accountant approval
+- subtotalMinor, totalMinor, currency
+- `issuedAt`, `validUntil`, `issuedBy`
+- immutable issued content
+
+An issued version is never edited in place. A revision creates a new version. Approval links to an exact version.
+
+### 3.6 Orders and items
+
+`orders/{orderId}`
+- `orderNumber` (proposed TT/ORD/YYYY/NNN)
+- `customerId`, source enquiry and approved quotation/version references
+- customer/contact/location snapshots
+- `status`
+- order date and notes
+- financial summary projections (rebuildable)
+- metadata/schemaVersion
+
+`orderItems/{itemId}`
+- `orderId`
+- `productCategory`
+- product/variant reference if applicable
+- `description`
+- `quantity`, `unit`
+- specification snapshot
+- relevant file references
+- `productionStage`
+- completed/cancelled/fulfilled quantity projections
+- item status and metadata
+
+`orderStatusEvents/{eventId}`
+- orderId, fromStatus, toStatus, reason, actorUid, occurredAt
+
+`orderChangeRequests/{changeId}`
+- orderId/itemId
+- old specification snapshot
+- proposed new specification snapshot
+- customer approval reference
+- status, requestedBy, timestamps
+
+### 3.7 Production
+
+`jobCards/{jobCardId}`
+- orderId, orderItemId, productCategory
+- quantity and unit
+- product-specific currentStage
+- target date if agreed
+- assigned admin
+- required measurement/design references
+- status and metadata
+
+`productionEvents/{eventId}`
+- jobCardId, fromStage, toStage
+- actorUid, occurredAt, notes, evidence references
+
+`qualityChecks/{checkId}`
+- jobCardId, inspected quantity
+- result (pass/fail/partial)
+- criteria/checklist version
+- notes, evidence, inspectedBy, inspectedAt
+- rework reference if failed
+
+`measurementVisits/{visitId}`
+- order/enquiry/customer references
+- location snapshot
+- scheduled/visited timestamps
+- measurements with explicit units and labelled dimensions
+- measurement version, recordedBy, notes, evidence
+
+Do not invent chimney measurement fields or quality criteria. Define them with the owner before implementing production-critical forms.
+
+### 3.8 Fulfilment
+
+`fulfilments/{fulfilmentId}`
+- orderId
+- method (collection, delivery, other)
+- fulfilledAt
+- destination and recipient snapshots
+- recordedBy
+- proof asset reference
+- notes
+
+`fulfilmentItems/{fulfilmentItemId}`
+- fulfilmentId, orderId, orderItemId
+- quantity and unit
+- item snapshot
+
+Fulfilment writes must transactionally check remaining active quantity and prevent over-fulfilment.
+
+## 4. Finance entities
+
+Finance model is operational and must be reviewed by the business accountant before enabling tax/legal documents.
+
+### 4.1 Invoices
+
+`invoices/{invoiceId}`
+- `invoiceNumber` (proposed TT/INV/YYYY/NNN)
+- order/customer references
+- immutable customer/billing and item snapshots
+- issue/due dates
+- tax snapshot only after accountant approval
+- subtotalMinor, totalMinor, currency
+- status and metadata
+
+### 4.2 Payments and allocations
+
+`payments/{paymentId}`
+- customerId
+- amountMinor, currency
+- receivedAt, method, reference
+- status, recordedBy
+- idempotency key/reference
+
+`paymentAllocations/{allocationId}`
+- paymentId, invoiceId
+- amountMinor
+- allocatedAt, allocatedBy
+- reversal/status reference where applicable
+
+A payment may be allocated across invoices; an invoice may receive multiple payments. Available payment amount and invoice outstanding must be computed and validated server-side.
+
+### 4.3 Receipts, refunds and adjustments
+
+`receipts/{receiptId}`
+- `receiptNumber` (proposed TT/REC/YYYY/NNN)
+- paymentId and customer snapshot
+- amount/method/date snapshot
+- issuedBy, issuedAt
+- document reference
+
+A receipt evidences a payment; it is not a second payment.
+
+`refunds/{refundId}`
+- original payment and optional invoice references
+- amountMinor, date, method/reference
+- reason, status, recordedBy
+- external transfer evidence where available
+
+`financialAdjustments/{adjustmentId}`
+- affected invoice/payment references
+- type, amountMinor, reason
+- approval/actor/timestamp
+- accountant-approved treatment reference
+
+Credit/debit note treatment and tax consequences require accountant verification. Never silently mutate issued financial records.
+
+### 4.4 Expenses
+
+`expenses/{expenseId}`
+- `expenseNumber` (proposed TT/EXP/YYYY/NNN)
+- expenseDate, category, amountMinor, currency
+- supplier reference/name snapshot
+- description
+- paymentStatus, paymentMethod, paidAt/reference
+- receipt asset reference
+- recordedBy and metadata
+
+Avoid recording the same cash outflow twice as both a supplier payment and an unrelated expense.
+
+## 5. Purchasing and inventory (later phase)
+
+`suppliers/{supplierId}`: supplier identity and contact details supplied by the owner.
+
+`purchases/{purchaseId}`: supplier, purchase lines, agreed amounts, status and source document.
+
+`goodsReceipts/{receiptId}`: accepted quantities and inspection outcome linked to purchase lines.
+
+`stockItems/{stockItemId}`: material/product identity, verified attributes, unit and reorder threshold.
+
+`stockMovements/{movementId}`: immutable movement type, quantity/unit, time, actor, reason and related purchase/order/job.
+
+`stockReservations/{reservationId}`: reserved quantity against order/job; release/consume status.
+
+`stockBalances/{stockItemId}`: rebuildable physical/reserved projections.
+
+A purchase alone does not increase stock. Accepted goods receipt increases physical stock. Reservation changes reserved quantity; consumption changes physical stock. Costing/valuation is blocked pending accountant approval.
+
+## 6. Complaints and media
+
+`complaints/{complaintId}`: customer/order/item references, category, description, source, status, assigned admin, resolution and closure metadata.
+
+`complaintEvents/{eventId}`: append-only status/action/communication history.
+
+`mediaAssets/{assetId}`: storage path, owner entity references, media type, visibility, approval status, original/enhanced relationship, file metadata, uploader and timestamps.
+
+`mediaProcessingJobs/{jobId}`: source asset, requested operation, job state, attempts and output asset references.
+
+Do not store binary file content in Firestore. Public media must have explicit approval and publication state.
+
+## 7. DTP and background jobs (later phase)
+
+`designProjects/{projectId}`: owner/customer/order references, canvas/page settings, unit, project status and current version.
+
+`designVersions/{versionId}`: projectId, version number, source document reference, preview asset and creation metadata.
+
+`designExports/{exportId}`: project/version, format, requested dimensions/scale, job state and output asset.
+
+`backgroundJobs/{jobId}`: jobType, entityType/entityId, status, attempts/maxAttempts, retryAfter, lock metadata, error summary and timestamps.
+
+Large vector documents, previews and exports belong in Storage; Firestore stores metadata and version references.
+
+## 8. Audit and projections
+
+`auditEvents/{eventId}`
+- entityType, entityId, action
+- actorUid, occurredAt, requestId
+- reason where required
+- selective before/after summary
+- schemaVersion
+
+Never log passwords, tokens, secret values or unnecessary personal data. Audit records should be append-only through application pathways. Client writes to audit records are denied.
+
+Projection collections such as monthlySummaries, customerFinancialSummaries, orderSummaries and jobSummaries are derived and rebuildable. Source business records remain authoritative.
+
+## 9. Number counters
+
+`numberCounters/{counterKey}`
+- documentType
+- year
+- lastAllocatedSequence
+- updatedAt
+
+Allocate numbers transactionally with the target record and idempotency record where feasible. Ensure concurrent requests cannot receive duplicate numbers. Never reuse an issued number. Proposed formats and numbering scope are specified in PROJECT_REQUIREMENTS.md.
+
+## 10. Candidate indexes
+
+Derive final indexes from implemented query patterns. Initial candidates:
+- customers: status + displayName; customerType + createdAt
+- enquiries: status + createdAt; assignedAdminUid + status + updatedAt
+- followUps: status + dueAt; assignedAdminUid + status + dueAt
+- quotations: customerId + issuedAt
+- orders: status + createdAt; customerId + createdAt
+- orderItems: orderId + createdAt
+- jobCards: productCategory + currentStage + targetDate; assignedAdminUid + currentStage + targetDate
+- productionEvents: jobCardId + occurredAt
+- fulfilments: orderId + fulfilledAt
+- invoices: customerId + invoiceDate; status + dueDate
+- payments: customerId + receivedAt
+- expenses: expenseDate + category
+- stockMovements: stockItemId + occurredAt
+- complaints: status + createdAt
+- mediaAssets: visibility + approvalStatus + createdAt
+- auditEvents: entityType + entityId + occurredAt
+
+These are candidates, not deployed index definitions. Add indexes only after validating query shapes. Exempt large fields from indexing where they are not queried.
+
+## 11. Core invariants
+
+- One primary contact per customer at a time.
+- Historical orders/visits retain address and contact snapshots.
+- Enquiry conversion is explicit and idempotent.
+- Issued quotation versions and invoices are immutable.
+- Approval refers to an exact version.
+- Order items progress independently.
+- Cancelled quantity cannot be fulfilled.
+- Fulfilment quantity cannot exceed active remaining quantity.
+- Failed quality checks block readiness.
+- Payments cannot be over-allocated or over-refunded.
+- Financial corrections are represented by separate auditable events.
+- Stock reservations do not change physical quantity.
+- Public reads return only approved published content.
+- Projections can be rebuilt from source records.
