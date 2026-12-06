@@ -12,6 +12,7 @@ This status distinguishes documented plans from implemented and deployed softwar
 - GitHub repository access and write permission are available.
 - PR #4 and PR #5 are merged.
 - PR #6 merged the integrated master plan, repository audit and cross-document alignment.
+- PR #7 merged the requirements traceability matrix and decision register.
 - The main branch contains requirements, architecture, logical schema, security, Firebase setup, data-model review, query catalogue, admin authentication design, deployment research, master plan, audit, roadmap and status.
 - Dedicated Firebase project exists: time-to-time-stencil-maker.
 - Firebase CLI authentication and local Firestore initialization were previously verified by the user.
@@ -30,7 +31,7 @@ This status distinguishes documented plans from implemented and deployed softwar
 - [x] Aligned README, architecture, schema currency wording, security, Firebase setup, deployment research, roadmap and status.
 - [x] Added requirements traceability matrix mapping business requirements to modules, phases and acceptance evidence.
 - [x] Added decision register separating confirmed, proposed, verified and blocked items.
-- [ ] Verify final cross-document links and merge the traceability/decision-register update.
+- [x] Verify final cross-document links and merge the traceability/decision-register update.
 - [ ] Owner reviews and accepts the integrated planning baseline before implementation.
 
 ## Confirmed platform and proposed decisions
@@ -62,7 +63,7 @@ The last reported local pull aborted safely because an untracked local .vscode/e
 
 ## Next action
 
-Complete and merge the traceability and decision-register update, verify the full planning baseline, and present it for owner review. Only after the plan is accepted should Phase 1 implementation begin. Local synchronization and execution instructions will be requested when the local PC is actually needed.
+Present the merged full-project plan, audit, traceability matrix and decision register for owner review. Only after the plan is accepted should Phase 1 implementation begin. Local synchronization and execution instructions will be requested when the local PC is actually needed.
 
 ## Release discipline
 
