@@ -37,7 +37,7 @@ export function AdminLoginForm() {
       }
       router.replace("/admin");
       router.refresh();
-    } catch (cause) {
+    } catch {
       setError("Unable to sign in. Check your credentials or contact the owner.");
     } finally {
       if (auth) await signOut(auth).catch(() => undefined);
