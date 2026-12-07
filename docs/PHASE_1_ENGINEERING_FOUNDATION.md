@@ -17,7 +17,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
 - Firebase client authentication uses in-memory persistence for the sign-in handoff.
 - Admin session endpoint checks recent sign-in, active admins/{uid} allowlist, exact Origin and double-submit CSRF token.
-- Session cookies are HttpOnly, SameSite=Strict, Secure in production, host-only in production, and capped at 12 hours.
+- Session cookies are HttpOnly, SameSite=Strict, Secure in production, host-only in production, and capped at the proposed 12 hours; owner approval remains pending.
 - Protected admin page rechecks the session and active-admin record on every server render.
 - Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.
 - Firestore Rules Unit Testing suite covers unauthenticated, authenticated non-admin and forged admin-claim direct client access; execution still requires the Firestore emulator.
@@ -28,7 +28,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 ## Security limits still to resolve
 
-- A Firestore-transaction-backed per-admin session-creation limiter (10 attempts per 15 minutes) and unit-tested decision function are authored; concurrent emulator verification remains pending. Firebase Authentication's own abuse controls handle password sign-in attempts.
+- A Firestore-transaction-backed per-admin session-creation limiter (proposed 10 attempts per 15 minutes) and unit-tested decision function are authored; owner approval and concurrent emulator verification remain pending. Firebase Authentication's own abuse controls handle password sign-in attempts.
 - Logout clears the browser session cookie; stolen session cookies remain valid until expiry or revocation. The design intentionally avoids global token revocation on ordinary logout.
 - Admin provisioning and disablement workflows are not yet implemented. Firebase Authentication user self-service account creation/deletion must be disabled in project settings and verified before login is enabled.
 - Firestore Rules Unit Testing cases are authored but have not yet been executed; server authorization and rate-limit transaction integration tests are not yet implemented.
