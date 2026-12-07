@@ -100,6 +100,35 @@ describe("administrator session route against Firebase emulators", () => {
     expect(response.status).toBe(401);
   });
 
+  it("rejects inactive administrator records", async () => {
+    const email = `inactive-${suffix}@example.test`;
+    const user = await createUser(email, true);
+    await adminDb.collection("admins").doc(user.uid).set({ email, role: "admin", active: false });
+    const { response } = await postSession(user.idToken);
+    expect(response.status).toBe(401);
+  });
+
+  it("rejects an email that does not match the administrator allowlist record", async () => {
+    const email = `mismatch-${suffix}@example.test`;
+    const user = await createUser(email, true);
+    await adminDb.collection("admins").doc(user.uid).set({
+      email: `different-${suffix}@example.test`,
+      role: "admin",
+      active: true,
+    });
+    const { response } = await postSession(user.idToken);
+    expect(response.status).toBe(401);
+  });
+
+  it("rejects revoked Firebase ID tokens", async () => {
+    const email = `revoked-${suffix}@example.test`;
+    const user = await createUser(email, true);
+    await adminDb.collection("admins").doc(user.uid).set({ email, role: "admin", active: true });
+    await adminAuth.revokeRefreshTokens(user.uid);
+    const { response } = await postSession(user.idToken);
+    expect(response.status).toBe(401);
+  });
+
   it("rejects CSRF and untrusted-origin requests before token processing", async () => {
     const csrf = randomBytes(32).toString("base64url");
     const csrfResponse = await createAdminSession(new Request("http://localhost:3000/api/admin/session", {
