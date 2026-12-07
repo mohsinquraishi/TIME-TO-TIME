@@ -72,7 +72,7 @@ The last reported local pull aborted safely because an untracked local .vscode/e
 - [x] Added initial CSRF/origin validation, recent-auth session creation, active-admin allowlist checks and protected admin page.
 - [x] Configured local Auth and Firestore emulator ports.
 - [ ] Generate and review package-lock.json; run lint, type-check, tests and production build.
-- [ ] Run guarded Auth/Firestore emulator tests for default-deny rules, concurrent rate limiting, audit writes and idempotency replay/conflict; complete session/auth tests, controlled admin provisioning and CI.
+- [ ] Run guarded Auth/Firestore emulator tests for default-deny rules, session/CSRF/revocation, concurrent rate limiting, audit writes and idempotency replay/conflict; complete protected-page/recent-auth tests, controlled admin provisioning and CI.
 
 These are code-authored items, not yet independently build/test verified. No cloud resources or real admin accounts have been created.
 
