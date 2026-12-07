@@ -17,6 +17,7 @@ export default defineConfig({
     include: [
       "src/lib/firebase/firestore.rules.test.ts",
       "src/lib/security/firebase-emulator.integration.test.ts",
+      "src/lib/auth/admin-session.integration.test.ts",
     ],
     setupFiles: ["src/test/emulator-guard.ts"],
     testTimeout: 30_000,
