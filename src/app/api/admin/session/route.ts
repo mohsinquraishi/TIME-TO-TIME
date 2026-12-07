@@ -30,31 +30,35 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid sign-in request" }, { status: 400 });
 
-  let decoded;
+  let uid: string;
+  let authTime: number;
   try {
-    decoded = await adminAuth.verifyIdToken(parsed.data.idToken, true);
+    const decoded = await adminAuth.verifyIdToken(parsed.data.idToken, true);
+    uid = decoded.uid;
+    authTime = decoded.auth_time;
   } catch {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
 
   const now = Math.floor(Date.now() / 1000);
-  if (decoded.auth_time > now + 60 || now - decoded.auth_time > 5 * 60) {
+  if (authTime > now + 60 || now - authTime > 5 * 60) {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
 
-  let adminRecord;
+  let isAllowedAdmin = false;
   try {
-    adminRecord = await adminDb.collection("admins").doc(decoded.uid).get();
+    const adminRecord = await adminDb.collection("admins").doc(uid).get();
+    isAllowedAdmin = adminRecord.exists && isActiveFullAdmin(adminRecord.data());
   } catch {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
-  if (!adminRecord.exists || !isActiveFullAdmin(adminRecord.data())) {
+  if (!isAllowedAdmin) {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
 
   let rateLimitAllowed: boolean;
   try {
-    rateLimitAllowed = await consumeAdminSessionRateLimit(decoded.uid);
+    rateLimitAllowed = await consumeAdminSessionRateLimit(uid);
   } catch {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
