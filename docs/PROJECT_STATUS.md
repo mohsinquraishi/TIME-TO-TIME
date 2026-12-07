@@ -58,6 +58,7 @@ This status distinguishes documented plans from implemented and deployed softwar
 - DTP Studio, photography enhancement and 3D.
 
 Initial Next.js/TypeScript application source and an initial server-managed admin session boundary have been authored on the Phase 1 working branch; they are not yet merged or independently build/test verified.
+
 ## Local PC synchronization
 
 The last reported local pull aborted safely because an untracked local .vscode/extensions.json would be overwritten by the now-tracked repository file. A backup/remove/pull/compare procedure was provided, but completion was not confirmed. Do not assume the local copy is synchronized. Retain ignored .agents and skills-lock.json local tooling.
