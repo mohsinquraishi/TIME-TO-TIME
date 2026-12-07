@@ -42,7 +42,8 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 5. Complete Auth and Firestore emulator setup and default-deny rule tests.
 6. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
 7. Complete concurrent emulator validation of the durable session rate limit and test abuse handling.
-8. Verify Firebase Auth user self-service account creation/deletion is disabled; test that end-user registration is rejected while controlled Admin SDK provisioning remains available.\n9. Complete session/logout/CSRF/revocation and inactive-admin tests.
+8. Verify Firebase Auth user self-service account creation/deletion is disabled; test that end-user registration is rejected while controlled Admin SDK provisioning remains available.
+9. Complete session/logout/CSRF/revocation and inactive-admin tests.
 10. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
 11. Add typed route/service boundaries, request IDs, audit-event primitives and transaction-safe idempotency/numbering foundations.
 12. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
@@ -52,7 +53,8 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 - Next.js installation documentation states Node.js 20.9 or later: https://nextjs.org/docs/app/getting-started/installation
 - Firebase Admin Node.js SDK requires Node.js 22 or later: https://firebase.google.com/docs/admin/setup
-- Firebase Emulator Suite supports local Auth/Firestore testing and reads emulator settings from firebase.json: https://firebase.google.com/docs/emulator-suite/install_and_configure\n- Firebase Authentication supports disabling end-user self-service account creation/deletion for projects where administrators provision users: https://firebase.google.com/docs/auth/users. This avoids requiring Identity Platform blocking functions solely to prevent public sign-up.
+- Firebase Emulator Suite supports local Auth/Firestore testing and reads emulator settings from firebase.json: https://firebase.google.com/docs/emulator-suite/install_and_configure
+- Firebase Authentication supports disabling end-user self-service account creation/deletion for projects where administrators provision users: https://firebase.google.com/docs/auth/users. This avoids requiring Identity Platform blocking functions solely to prevent public sign-up.
 - Firestore Admin SDK connects to the emulator using FIRESTORE_EMULATOR_HOST without a URL scheme: https://firebase.google.com/docs/emulator-suite/connect_firestore
 - The initial dependency pins were checked against current npm package listings on 7 December 2026. They remain provisional until a clean npm install and lockfile validation complete.
 
