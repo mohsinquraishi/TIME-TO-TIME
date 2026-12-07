@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { appendAuditEvent, createRequestId } from "@/lib/audit/audit-event";
+import { appendAuditEvent } from "@/lib/audit/audit-event";
+import { createRequestId } from "@/lib/audit/request-id";
 import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { isActiveFullAdmin } from "@/lib/auth/admin-access";
