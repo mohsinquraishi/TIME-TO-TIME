@@ -21,7 +21,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Protected admin page rechecks the session and active-admin record on every server render.
 - Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.
 - Firestore Rules Unit Testing suite covers unauthenticated, authenticated non-admin and forged admin-claim direct client access; execution still requires the Firestore emulator.
-- Guarded emulator integration tests cover concurrent session rate limiting, idempotency replay/conflict and append-only audit writes; they refuse to run unless both emulators and a demo-* project are configured.
+- Guarded emulator integration tests cover active/inactive/non-admin/verified-email allowlist checks, CSRF/origin rejection, revoked tokens, session/logout cookies, concurrent session rate limiting, idempotency replay/conflict and append-only audit writes; they refuse to run unless both emulators and a demo-* project are configured.
 - Vitest and Playwright harnesses with initial environment, CSRF and browser smoke tests.
 - Server-only append-only audit event writer records successful administrator session creation with a server-generated request ID; no passwords or tokens are stored.
 - Generic Firestore transaction idempotency helper hashes keys/payloads, returns prior results for matching retries and rejects key reuse with a different payload.
@@ -32,7 +32,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - A Firestore-transaction-backed per-admin session-creation limiter (proposed 10 attempts per 15 minutes) and unit-tested decision function are authored; owner approval and concurrent emulator verification remain pending. Firebase Authentication's own abuse controls handle password sign-in attempts.
 - Logout clears the browser session cookie; stolen session cookies remain valid until expiry or revocation. The design intentionally avoids global token revocation on ordinary logout.
 - Admin provisioning and disablement workflows are not yet implemented. Firebase Authentication user self-service account creation/deletion must be disabled and email enumeration protection enabled in project settings; both must be verified before login/password reset is enabled.
-- Firestore Rules Unit Testing cases are authored but have not yet been executed; server authorization and rate-limit transaction integration tests are not yet implemented.
+- Firestore Rules Unit Testing cases are authored but have not yet been executed; protected-page authorization and recent-auth age integration tests remain outstanding; emulator route tests are authored but not yet executed.
 - No real admin users are created. Exact admin emails and account ownership are still owner-provided inputs.
 - No Cloud Firestore database, Storage bucket, hosting service or billing change has been provisioned.
 
