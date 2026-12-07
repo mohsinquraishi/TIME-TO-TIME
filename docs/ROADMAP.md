@@ -2,7 +2,7 @@
 
 **Status:** Integrated phase roadmap derived from MASTER_PROJECT_PLAN.md  
 **Target launch:** 1 January 2027 (target only; no quality-gate bypass)  
-**Last updated:** 6 December 2026
+**Last updated:** 7 December 2026
 
 ## Delivery rules
 
@@ -11,6 +11,7 @@
 - DATABASE_SCHEMA.md, DATA_MODEL_REVIEW.md, QUERY_CATALOGUE.md, ADMIN_AUTH_DESIGN.md and SECURITY.md remain detailed technical specifications.
 - Implement one phase at a time. Do not begin a later phase by skipping an unmet dependency or acceptance gate.
 - Mark a task complete only with implementation and test evidence.
+- Use [~] for work authored/in progress but not yet verified; use [x] only after the acceptance evidence exists.
 - Full planned scope remains in scope; later-phase work is sequenced after launch-critical foundations.
 - Do not create billable cloud resources or upgrade billing without explicit owner approval.
 - If mandatory release criteria cannot be met by 1 January 2027, defer launch rather than reduce security or quality.
@@ -28,25 +29,30 @@
 - [x] Create confirmed/proposed/verified/blocked decision register.
 - [x] Align remaining documentation and configuration references.
 - [x] Review and merge the documentation baseline (PR #6).
-- [ ] Owner accepts the plan baseline and confirms any major scope changes.
+- [x] Owner accepted the integrated planning baseline on 7 December 2026.
 
-**Exit gate:** no contradictory architecture/auth/hosting/status statements; all requirements mapped to modules/phases; owner/accountant/billing gates explicit; plan reviewed.
+**Exit gate:** no contradictory architecture/auth/hosting/status statements; all requirements mapped to modules/phases; owner/accountant/billing gates explicit; plan reviewed. Owner acceptance recorded 7 December 2026 — Phase 0 complete.
 
 ## Phase 1 — Engineering foundation and secure admin identity (P0)
 
-**Dependencies:** Phase 0 accepted; local repository synchronized for local execution. Cloud provisioning is not required for initial local work.
+**Status:** In progress. Initial scaffold, environment validation, Firebase server/client boundaries, CSRF/session foundation and emulator port configuration have been authored on the Phase 1 branch. Executable verification is pending.
 
-- [ ] Next.js App Router + TypeScript scaffold.
-- [ ] Pinned dependencies, scripts, formatting, lint, type-check and test setup.
-- [ ] Environment schema and safe .env.example.
-- [ ] Firebase client/server initialization.
-- [ ] Firebase Emulator Suite configuration and synthetic fixtures.
-- [ ] Exactly two pre-provisioned admin sign-in flow; no public registration.
-- [ ] Server-managed session cookies, CSRF controls, expiry and revocation.
-- [ ] admins/{uid} active allowlist and controlled provisioning/disablement.
+**Dependencies:** Phase 0 accepted; local repository synchronized for dependency installation and executable validation. Cloud provisioning is not required for initial local work.
+
+**Current blockers:** package-lock.json generation and clean install; emulator verification of session/rate-limit transactions and security rules; controlled admin provisioning inputs; CI.
+
+- [~] Next.js App Router + TypeScript scaffold authored; build verification pending.
+- [~] Initial pinned dependencies, scripts, ESLint, TypeScript and test harness authored; lockfile/clean install pending.
+- [~] Environment schema and safe .env.example authored; runtime validation pending.
+- [~] Firebase client/server initialization authored; emulator and credential tests pending.
+- [~] Firebase Auth/Firestore emulator ports configured; synthetic fixtures and rules tests pending.
+- [~] Initial admin sign-in/session flow with active-admin check authored; two-account provisioning and rate-limit emulator verification pending.
+- [~] Server-managed session cookies, CSRF controls and expiry authored; revocation/CSRF tests pending.
+- [~] admins/{uid} active full-admin allowlist enforcement authored; controlled provisioning/disablement pending.
+- [~] Firestore-transaction-backed per-admin session rate limit and unit tests authored; concurrent emulator verification pending.
 - [ ] Protected server routes/domain services and typed errors.
 - [ ] Default-deny Firestore/Storage rules and emulator tests.
-- [ ] Audit, idempotency and numbering foundations.
+- [~] Append-only audit writer, generic idempotency transaction helper and guarded emulator tests authored; execution, review and numbering foundation pending.
 - [ ] CI workflow and dependency/secret scanning.
 
 **Exit gate:** auth/session, inactive-admin, CSRF, actor-spoofing and rules tests pass; build/lint/type-check/unit tests pass; no secrets in client or repository.

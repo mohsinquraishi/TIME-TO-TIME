@@ -63,6 +63,19 @@ The current rules intentionally deny every client read and write. This is a safe
 - Add narrowly scoped public published-catalogue reads only after the collection schema and publication workflow are defined.
 - Keep financial, customer, production, audit, counters and private media records inaccessible to public clients.
 
+## Authentication configuration gate
+
+Authentication is not yet configured in the Firebase project. Before enabling the application login route:
+
+1. In Firebase Console, open Authentication and enable only the Email/Password sign-in provider required by the administrator login flow.
+2. Open Authentication → Settings → User actions. Disable end-user self-service account creation and deletion. Firebase documents that this setting prevents end users from creating/deleting accounts while administrators can provision users through the Admin SDK or Firebase Console: https://firebase.google.com/docs/auth/users.
+3. In the same User actions settings, enable email enumeration protection. Firebase recommends this to reduce account discovery through sign-in and password-reset endpoints: https://firebase.google.com/docs/auth/web/password-auth.
+4. Verify the settings by testing that end-user registration/deletion is rejected and password reset responses do not disclose whether an email exists.
+5. Only after the owner supplies and verifies the two administrator email identities should the owner create exactly those two accounts and their matching inactive/active allowlist records through the controlled provisioning process.
+6. Do not create customer accounts, public registration routes or extra admin users. The application session endpoint additionally requires an active role=admin record and a verified email matching that record.
+
+No Firebase Authentication provider, self-service setting, email enumeration setting or real administrator account has been changed/configured by this repository work.
+
 ## Environment separation
 
 Before production use, define separate development/staging and production environments. Do not copy real customer or financial data into development. Document project IDs, hosting targets, secrets and deployment approvals for each environment without committing secret values.
@@ -93,8 +106,8 @@ Cloud Storage bucket location is a separate provisioning decision and may have d
 - [ ] Billing plan and current quotas reviewed before paid features.
 - [ ] Firestore collection/query catalogue finalized.
 - [ ] Indexes derived from real query requirements.
-- [ ] Admin identity provisioning design and server authorization implemented.
-- [ ] Firestore rules and emulator tests implemented.
+- [~] Admin authentication/session code and allowlist enforcement authored on the Phase 1 branch; Firebase provider/user-action settings, two identities, provisioning workflow and executable verification remain pending.
+- [~] Default-deny Firestore rules test cases authored; emulator execution and full authorization coverage remain pending.
 - [ ] Storage rules and upload validation implemented.
 - [ ] Backup/restore plan and cost approved.
 - [ ] Hosting region, product, pricing and deployment design verified.
