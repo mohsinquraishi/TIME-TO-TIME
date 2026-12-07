@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { getClientAuth } from "@/lib/firebase/client";
@@ -38,7 +38,7 @@ export function AdminLoginForm() {
       router.replace("/admin");
       router.refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Unable to sign in.");
+      setError("Unable to sign in. Check your credentials or contact the owner.");
     } finally {
       setBusy(false);
     }
