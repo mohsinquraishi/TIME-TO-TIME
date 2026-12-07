@@ -41,7 +41,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 4. Verify installed package peer compatibility and update exact pins if needed.
 5. Complete Auth and Firestore emulator setup and default-deny rule tests.
 6. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
-7. Implement durable rate limiting and test abuse handling.
+7. Complete concurrent emulator validation of the durable session rate limit and test abuse handling.
 8. Complete session/logout/CSRF/revocation and inactive-admin tests.
 9. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
 10. Add typed route/service boundaries, request IDs, audit-event primitives and transaction-safe idempotency/numbering foundations.
