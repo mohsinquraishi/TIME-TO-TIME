@@ -49,7 +49,7 @@ This status distinguishes documented plans from implemented and deployed softwar
 ## Not implemented / not verified
 
 - Cloud Firestore database creation.
-- Firebase Authentication provider configuration and the two real admin accounts.
+- Firebase Authentication provider configuration, end-user self-service sign-up/deletion disablement and the two real admin accounts.
 - Firebase Storage bucket and rules.
 - Customer, enquiry, quote, order, production, finance and public website features.
 - Executed emulator security and rate-limit transaction tests, CI and deployment.
