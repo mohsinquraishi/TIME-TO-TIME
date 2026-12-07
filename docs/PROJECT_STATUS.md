@@ -1,8 +1,8 @@
 # Time To Time — Project Status
 
-**Last updated:** 6 December 2026  
+**Last updated:** 7 December 2026  
 **Target launch:** 1 January 2027  
-**Current phase:** Phase 0 — Full planning and repository baseline.
+**Current phase:** Phase 1 — Engineering foundation and secure admin identity (in progress).
 
 This status distinguishes documented plans from implemented and deployed software.
 
@@ -32,7 +32,7 @@ This status distinguishes documented plans from implemented and deployed softwar
 - [x] Added requirements traceability matrix mapping business requirements to modules, phases and acceptance evidence.
 - [x] Added decision register separating confirmed, proposed, verified and blocked items.
 - [x] Verify final cross-document links and merge the traceability/decision-register update.
-- [ ] Owner reviews and accepts the integrated planning baseline before implementation.
+- [x] Owner reviewed and accepted the integrated planning baseline on 7 December 2026.
 
 ## Confirmed platform and proposed decisions
 
@@ -61,9 +61,21 @@ This status distinguishes documented plans from implemented and deployed softwar
 
 The last reported local pull aborted safely because an untracked local .vscode/extensions.json would be overwritten by the now-tracked repository file. A backup/remove/pull/compare procedure was provided, but completion was not confirmed. Do not assume the local copy is synchronized. Retain ignored .agents and skills-lock.json local tooling.
 
+## Phase 1 — initial implementation evidence
+
+- [x] Created the Phase 1 working branch and added a Next.js App Router/TypeScript scaffold.
+- [x] Added pinned initial dependencies, scripts, ESLint, TypeScript, Vitest and Playwright configuration (lockfile and clean install pending).
+- [x] Added server environment validation and server-only Firebase Admin initialization.
+- [x] Added initial CSRF/origin validation, recent-auth session creation, active-admin allowlist checks and protected admin page.
+- [x] Configured local Auth and Firestore emulator ports.
+- [ ] Generate and review package-lock.json; run lint, type-check, tests and production build.
+- [ ] Add durable sign-in rate limiting, full auth/session emulator tests, controlled admin provisioning and CI.
+
+These are code-authored items, not yet independently build/test verified. No cloud resources or real admin accounts have been created.
+
 ## Next action
 
-Present the merged full-project plan, audit, traceability matrix and decision register for owner review. Only after the plan is accepted should Phase 1 implementation begin. Local synchronization and execution instructions will be requested when the local PC is actually needed.
+Continue Phase 1 implementation and verification on the working branch. Request local PC synchronization only when dependency installation, lockfile generation and executable tests are required.
 
 ## Release discipline
 
