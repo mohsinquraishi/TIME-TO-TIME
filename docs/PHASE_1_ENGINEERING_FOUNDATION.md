@@ -1,0 +1,59 @@
+# Phase 1 — Engineering Foundation and Secure Admin Identity
+
+**Status:** In progress — initial scaffold and first session-boundary code authored; executable validation remains pending.  
+**Planning baseline accepted:** 7 December 2026.
+
+## Scope and guardrails
+
+Phase 1 establishes the application runtime, reproducible dependency setup, environment validation, server-only Firebase initialization, local emulator workflow, CI checks and the two-admin identity boundary. It must not provision paid cloud resources or create owner/father accounts without the required identities and environment approval.
+
+## Initial implementation authored
+
+- Next.js App Router and TypeScript application shell.
+- Strict TypeScript configuration and ESLint flat config.
+- Node.js 22+ runtime requirement, compatible with the owner's previously verified Node.js 24 environment.
+- Explicit dependency versions in package.json; a generated and reviewed npm lockfile is still required before CI can be trusted.
+- Zod-based server environment validation.
+- Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
+- Firebase client authentication uses in-memory persistence for the sign-in handoff.
+- Admin session endpoint checks recent sign-in, active admins/{uid} allowlist, exact Origin and double-submit CSRF token.
+- Session cookies are HttpOnly, SameSite=Strict, Secure in production, host-only in production, and capped at 12 hours.
+- Protected admin page rechecks the session and active-admin record on every server render.
+- Local Auth and Firestore emulator ports configured in firebase.json.
+- Vitest and Playwright harnesses with initial environment, CSRF and browser smoke tests.
+- Existing default-deny Firestore rules remain unchanged.
+
+## Security limits still to resolve
+
+- Shared, durable rate limiting for sign-in/session endpoints is not yet implemented. Do not expose the login endpoint publicly until this is addressed and tested.
+- Logout clears the browser session cookie; stolen session cookies remain valid until expiry or revocation. The design intentionally avoids global token revocation on ordinary logout.
+- Admin provisioning and disablement workflows are not yet implemented.
+- Firestore emulator rule tests and server authorization tests are not yet implemented.
+- No real admin users are created. Exact admin emails and account ownership are still owner-provided inputs.
+- No Cloud Firestore database, Storage bucket, hosting service or billing change has been provisioned.
+
+## Required next work
+
+1. Synchronize a clean local checkout and install dependencies.
+2. Generate and commit package-lock.json using the pinned package versions.
+3. Run lint, type-check, unit tests, production build and Playwright smoke test; fix all findings.
+4. Verify installed package peer compatibility and update exact pins if needed.
+5. Complete Auth and Firestore emulator setup and default-deny rule tests.
+6. Implement durable rate limiting and test abuse handling.
+7. Complete session/logout/CSRF/revocation and inactive-admin tests.
+8. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
+9. Add typed route/service boundaries, request IDs, audit-event primitives and transaction-safe idempotency/numbering foundations.
+10. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
+11. Update this document and roadmap only when implementation and test evidence exist.
+
+## Dependency and runtime research
+
+- Next.js installation documentation states Node.js 20.9 or later: https://nextjs.org/docs/app/getting-started/installation
+- Firebase Admin Node.js SDK requires Node.js 22 or later: https://firebase.google.com/docs/admin/setup
+- Firebase Emulator Suite supports local Auth/Firestore testing and reads emulator settings from firebase.json: https://firebase.google.com/docs/emulator-suite/install_and_configure
+- Firestore Admin SDK connects to the emulator using FIRESTORE_EMULATOR_HOST without a URL scheme: https://firebase.google.com/docs/emulator-suite/connect_firestore
+- The initial dependency pins were checked against current npm package listings on 7 December 2026. They remain provisional until a clean npm install and lockfile validation complete.
+
+## Acceptance evidence
+
+Phase 1 is not complete until clean-install reproducibility, lint/type/build/unit/e2e tests, emulator rule tests, unauthenticated/non-admin/inactive-admin denial, CSRF/session/revocation behaviour, actor-spoofing protection, durable rate limiting, default-deny rules, secret scanning and CI are all verified.
