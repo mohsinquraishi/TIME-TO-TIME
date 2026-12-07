@@ -51,8 +51,11 @@ async function postSession(idToken: string, csrfToken = randomBytes(32).toString
 
 afterAll(async () => {
   await Promise.all(createdUserIds.map(async (uid) => {
-    await adminDb.collection("admins").doc(uid).delete();
-    await adminAuth.deleteUser(uid).catch(() => undefined);
+    await Promise.all([
+      adminDb.collection("admins").doc(uid).delete(),
+      adminDb.collection("securityRateLimits").doc(`admin-session-${uid}`).delete(),
+      adminAuth.deleteUser(uid).catch(() => undefined),
+    ]);
   }));
   for (const requestId of auditRequestIds) {
     const events = await adminDb.collection("auditEvents").where("requestId", "==", requestId).get();
