@@ -15,7 +15,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Explicit dependency versions in package.json; a generated and reviewed npm lockfile is still required before CI can be trusted.
 - Zod-based server environment validation.
 - Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
-- Firebase client authentication uses in-memory persistence for the sign-in handoff.
+- Firebase client authentication uses in-memory persistence for the sign-in handoff; the login form includes a generic password-reset response to avoid revealing account existence.
 - Admin session endpoint checks recent sign-in, active admins/{uid} allowlist, exact Origin and double-submit CSRF token.
 - Session cookies are HttpOnly, SameSite=Strict, Secure in production, host-only in production, and capped at the proposed 12 hours; owner approval remains pending.
 - Protected admin page rechecks the session and active-admin record on every server render.
@@ -30,7 +30,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 - A Firestore-transaction-backed per-admin session-creation limiter (proposed 10 attempts per 15 minutes) and unit-tested decision function are authored; owner approval and concurrent emulator verification remain pending. Firebase Authentication's own abuse controls handle password sign-in attempts.
 - Logout clears the browser session cookie; stolen session cookies remain valid until expiry or revocation. The design intentionally avoids global token revocation on ordinary logout.
-- Admin provisioning and disablement workflows are not yet implemented. Firebase Authentication user self-service account creation/deletion must be disabled in project settings and verified before login is enabled.
+- Admin provisioning and disablement workflows are not yet implemented. Firebase Authentication user self-service account creation/deletion must be disabled and email enumeration protection enabled in project settings; both must be verified before login/password reset is enabled.
 - Firestore Rules Unit Testing cases are authored but have not yet been executed; server authorization and rate-limit transaction integration tests are not yet implemented.
 - No real admin users are created. Exact admin emails and account ownership are still owner-provided inputs.
 - No Cloud Firestore database, Storage bucket, hosting service or billing change has been provisioned.
@@ -44,7 +44,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 5. Complete Auth and Firestore emulator setup and default-deny rule tests.
 6. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
 7. Complete concurrent emulator validation of the durable session rate limit and test abuse handling.
-8. Verify Firebase Auth user self-service account creation/deletion is disabled; test that end-user registration is rejected while controlled Admin SDK provisioning remains available.
+8. Verify Firebase Auth user self-service account creation/deletion is disabled and email enumeration protection is enabled; test that end-user registration is rejected while controlled Admin SDK provisioning and generic password-reset behaviour work.
 9. Complete session/logout/CSRF/revocation and inactive-admin tests.
 10. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
 11. Add transaction/emulator tests for audit writes, idempotency retry/conflict and concurrent rate limiting.
@@ -57,7 +57,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Next.js installation documentation states Node.js 20.9 or later: https://nextjs.org/docs/app/getting-started/installation
 - Firebase Admin Node.js SDK requires Node.js 22 or later: https://firebase.google.com/docs/admin/setup
 - Firebase Emulator Suite supports local Auth/Firestore testing and reads emulator settings from firebase.json: https://firebase.google.com/docs/emulator-suite/install_and_configure
-- Firebase Authentication supports disabling end-user self-service account creation/deletion for projects where administrators provision users: https://firebase.google.com/docs/auth/users. This avoids requiring Identity Platform blocking functions solely to prevent public sign-up.
+- Firebase Authentication supports disabling end-user self-service account creation/deletion for projects where administrators provision users: https://firebase.google.com/docs/auth/users. This avoids requiring Identity Platform blocking functions solely to prevent public sign-up.\n- Firebase recommends email enumeration protection to reduce account discovery through sign-in and password-reset endpoints: https://firebase.google.com/docs/auth/web/password-auth
 - Firestore Admin SDK connects to the emulator using FIRESTORE_EMULATOR_HOST without a URL scheme: https://firebase.google.com/docs/emulator-suite/connect_firestore
 - The initial dependency pins were checked against current npm package listings on 7 December 2026. They remain provisional until a clean npm install and lockfile validation complete.
 
