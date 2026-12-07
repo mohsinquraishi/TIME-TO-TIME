@@ -6,6 +6,7 @@ describe("durable rate-limit decision", () => {
     expect(evaluateRateLimit(undefined, 1_000, 3, 60_000)).toEqual({
       allowed: true,
       nextState: { windowStartedAtMs: 1_000, count: 1 },
+      retryAfterSeconds: 0,
     });
   });
   it("blocks after the configured limit inside the window", () => {
