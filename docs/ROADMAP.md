@@ -39,7 +39,7 @@
 
 **Dependencies:** Phase 0 accepted; local repository synchronized for dependency installation and executable validation. Cloud provisioning is not required for initial local work.
 
-**Current blockers:** package-lock.json generation and clean install; shared durable rate limiting; complete emulator security tests; controlled admin provisioning inputs; CI.
+**Current blockers:** package-lock.json generation and clean install; emulator verification of session/rate-limit transactions and security rules; controlled admin provisioning inputs; CI.
 
 - [~] Next.js App Router + TypeScript scaffold authored; build verification pending.
 - [~] Initial pinned dependencies, scripts, ESLint, TypeScript and test harness authored; lockfile/clean install pending.
@@ -48,7 +48,8 @@
 - [~] Firebase Auth/Firestore emulator ports configured; synthetic fixtures and rules tests pending.
 - [~] Initial admin sign-in/session flow with active-admin check authored; two-account provisioning and abuse controls pending.
 - [~] Server-managed session cookies, CSRF controls and expiry authored; revocation/CSRF tests pending.
-- [~] admins/{uid} active allowlist enforcement authored; controlled provisioning/disablement pending.
+- [~] admins/{uid} active full-admin allowlist enforcement authored; controlled provisioning/disablement pending.
+- [~] Firestore-transaction-backed per-admin session rate limit and unit tests authored; concurrent emulator verification pending.
 - [ ] Protected server routes/domain services and typed errors.
 - [ ] Default-deny Firestore/Storage rules and emulator tests.
 - [ ] Audit, idempotency and numbering foundations.
