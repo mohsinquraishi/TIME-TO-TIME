@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut, type Auth } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { getClientAuth } from "@/lib/firebase/client";
 
@@ -16,11 +16,12 @@ export function AdminLoginForm() {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    let auth: Auth | null = null;
     try {
       const csrfResponse = await fetch("/api/admin/csrf", { credentials: "same-origin" });
       if (!csrfResponse.ok) throw new Error("Unable to initialize secure sign-in.");
       const { token } = (await csrfResponse.json()) as { token: string };
-      const auth = getClientAuth();
+      auth = getClientAuth();
       await setPersistence(auth, inMemoryPersistence);
       const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
       const idToken = await credential.user.getIdToken();
@@ -30,7 +31,6 @@ export function AdminLoginForm() {
         headers: { "content-type": "application/json", "x-csrf-token": token },
         body: JSON.stringify({ idToken }),
       });
-      await signOut(auth);
       if (!sessionResponse.ok) {
         const result = (await sessionResponse.json().catch(() => ({}))) as { error?: string };
         throw new Error(result.error ?? "Administrator sign-in was rejected.");
@@ -40,6 +40,7 @@ export function AdminLoginForm() {
     } catch (cause) {
       setError("Unable to sign in. Check your credentials or contact the owner.");
     } finally {
+      if (auth) await signOut(auth).catch(() => undefined);
       setBusy(false);
     }
   }
