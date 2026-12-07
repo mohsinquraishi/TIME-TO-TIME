@@ -3,7 +3,7 @@ import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { createRequestId } from "@/lib/audit/request-id";
 import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { isActiveFullAdmin } from "@/lib/auth/admin-access";
+import { isActiveFullAdmin, isVerifiedAdminIdentity } from "@/lib/auth/admin-access";
 import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
 import type { RateLimitDecision } from "@/lib/security/rate-limit-core";
 import { CSRF_COOKIE_NAME, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf";
@@ -40,10 +40,15 @@ export async function POST(request: Request) {
 
   let uid: string;
   let authTime: number;
+  let tokenEmail: string | undefined;
   try {
     const decoded = await adminAuth.verifyIdToken(parsed.data.idToken, true);
     uid = decoded.uid;
     authTime = decoded.auth_time;
+    tokenEmail = decoded.email;
+    if (decoded.email_verified !== true) {
+      return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
+    }
   } catch {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
@@ -56,7 +61,9 @@ export async function POST(request: Request) {
   let isAllowedAdmin = false;
   try {
     const adminRecord = await adminDb.collection("admins").doc(uid).get();
-    isAllowedAdmin = adminRecord.exists && isActiveFullAdmin(adminRecord.data());
+    isAllowedAdmin = adminRecord.exists
+      && isActiveFullAdmin(adminRecord.data())
+      && isVerifiedAdminIdentity(adminRecord.data() ?? {}, tokenEmail, true);
   } catch {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
