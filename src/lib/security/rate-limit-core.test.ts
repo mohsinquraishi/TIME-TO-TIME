@@ -9,7 +9,7 @@ describe("durable rate-limit decision", () => {
     });
   });
   it("blocks after the configured limit inside the window", () => {
-    expect(evaluateRateLimit({ windowStartedAtMs: 1_000, count: 3 }, 2_000, 3, 60_000).allowed).toBe(false);
+    expect(evaluateRateLimit({ windowStartedAtMs: 1_000, count: 3 }, 2_000, 3, 60_000)).toMatchObject({ allowed: false, retryAfterSeconds: 59 });
   });
   it("resets an expired or future-dated window", () => {
     expect(evaluateRateLimit({ windowStartedAtMs: 1_000, count: 3 }, 61_000, 3, 60_000).nextState).toEqual({ windowStartedAtMs: 61_000, count: 1 });
