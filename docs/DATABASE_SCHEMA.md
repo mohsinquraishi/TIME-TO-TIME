@@ -23,7 +23,7 @@ This is a domain model and starting contract, not a final Firestore export or de
 | Domain | Collections |
 |---|---|
 | Access/config | `admins`, `systemSettings` |
-| Numbering/retries | `numberCounters`, `idempotencyRecords` |
+| Numbering/retries | `numberCounters`, `idempotencyRecords`, `securityRateLimits` |
 | Customers | `customers`, `customerLocations`, `customerContacts`, `customerMergeEvents` |
 | Enquiries | `enquiries`, `followUps`, `communications` |
 | Approvals | `approvals` |
@@ -370,7 +370,7 @@ Never log passwords, tokens, secret values or unnecessary personal data. Audit r
 
 Projection collections such as monthlySummaries, customerFinancialSummaries, orderSummaries and jobSummaries are derived and rebuildable. Source business records remain authoritative.
 
-## 9. Number counters
+## 9. Security rate limits\n\n`securityRateLimits/{scopeKey}` stores a bounded server-only rate-limit window, count and update timestamp. The initial admin session endpoint uses one document per admin UID, a 15-minute window and a maximum of 10 session creations. The collection is not readable or writable by clients; cleanup/retention should be reviewed before production.\n\n## 10. Number counters
 
 `numberCounters/{counterKey}`
 - documentType
@@ -380,7 +380,7 @@ Projection collections such as monthlySummaries, customerFinancialSummaries, ord
 
 Allocate numbers transactionally with the target record and idempotency record where feasible. Ensure concurrent requests cannot receive duplicate numbers. Never reuse an issued number. Proposed formats and numbering scope are specified in PROJECT_REQUIREMENTS.md.
 
-## 10. Candidate indexes
+## 11. Candidate indexes
 
 Derive final indexes from implemented query patterns. Initial candidates:
 - customers: status + displayName; customerType + createdAt
@@ -402,7 +402,7 @@ Derive final indexes from implemented query patterns. Initial candidates:
 
 These are candidates, not deployed index definitions. Add indexes only after validating query shapes. Exempt large fields from indexing where they are not queried.
 
-## 11. Core invariants
+## 12. Core invariants
 
 - One primary contact per customer at a time.
 - Historical orders/visits retain address and contact snapshots.
