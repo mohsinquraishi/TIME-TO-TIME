@@ -80,7 +80,8 @@ Use Firebase Authentication's password-reset flow for the pre-provisioned accoun
 - Verify the supplied email and account ownership before activation.
 - Never store passwords in Firestore, repository files or application logs.
 - Never commit service-account keys. Prefer the hosting runtime's Application Default Credentials with least-privilege IAM.
-- Disable Firebase Authentication user self-service account creation/deletion and enable email enumeration protection in Authentication Settings; verify both before enabling login or password reset. Firebase documents this as a supported setting for projects where admins manually/programmatically create users: https://firebase.google.com/docs/auth/users\n- Enable email enumeration protection to reduce account discovery via sign-in and password-reset endpoints: https://firebase.google.com/docs/auth/web/password-auth
+- Disable Firebase Authentication user self-service account creation/deletion and enable email enumeration protection in Authentication Settings; verify both before enabling login or password reset. Firebase documents this as a supported setting for projects where admins manually/programmatically create users: https://firebase.google.com/docs/auth/users
+- Enable email enumeration protection to reduce account discovery via sign-in and password-reset endpoints: https://firebase.google.com/docs/auth/web/password-auth
 - Do not create or activate either account until the owner supplies the exact identities/emails and the deployment environment is approved.
 
 ## 7. Firestore and Storage boundaries
