@@ -7,6 +7,7 @@ export const runtime = "nodejs";
 export async function GET() {
   const token = randomBytes(32).toString("base64url");
   const response = NextResponse.json({ token });
+  response.headers.set("Cache-Control", "no-store");
   response.cookies.set(CSRF_COOKIE_NAME, token, {
     httpOnly: false,
     secure: process.env.NODE_ENV === "production",
