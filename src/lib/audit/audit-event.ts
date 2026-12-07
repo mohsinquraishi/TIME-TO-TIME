@@ -1,6 +1,6 @@
 import "server-only";
 
-import { Timestamp } from "firebase-admin/firestore";
+import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 
 export type AuditEventInput = {
@@ -14,11 +14,10 @@ export type AuditEventInput = {
 
 export async function appendAuditEvent(input: AuditEventInput): Promise<string> {
   const eventRef = adminDb.collection("auditEvents").doc();
-  const now = Timestamp.now();
   await eventRef.create({
     ...input,
-    occurredAt: now,
-    recordedAt: now,
+    occurredAt: FieldValue.serverTimestamp(),
+    recordedAt: FieldValue.serverTimestamp(),
     schemaVersion: 1,
   });
   return eventRef.id;
