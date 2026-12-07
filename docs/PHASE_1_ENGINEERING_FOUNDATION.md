@@ -22,7 +22,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.
 - Firestore Rules Unit Testing suite covers unauthenticated, authenticated non-admin and forged admin-claim direct client access; execution still requires the Firestore emulator.
 - Vitest and Playwright harnesses with initial environment, CSRF and browser smoke tests.
-- Existing default-deny Firestore rules remain unchanged.
+- Server-only append-only audit event writer records successful administrator session creation with a server-generated request ID; no passwords or tokens are stored.\n- Generic Firestore transaction idempotency helper hashes keys/payloads, returns prior results for matching retries and rejects key reuse with a different payload.\n- Existing default-deny Firestore rules remain unchanged.
 
 ## Security limits still to resolve
 
