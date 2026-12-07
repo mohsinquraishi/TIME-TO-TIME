@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { CSRF_COOKIE_NAME, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf";
+import { getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getServerEnv } from "@/lib/env";
 
 export const runtime = "nodejs";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "CSRF validation failed" }, { status: 403 });
   }
 
-  const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
+  const cookieName = getSessionCookieName();
   const response = NextResponse.json({ ok: true });
   response.headers.set("Cache-Control", "no-store");
   response.cookies.set(cookieName, "", {
