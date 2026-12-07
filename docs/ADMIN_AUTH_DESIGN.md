@@ -18,9 +18,9 @@ Both initial accounts have the full administrator role. Their actual email addre
 2. Firebase Web SDK signs in with the Email/Password provider. Public account creation is not exposed.
 3. Client sends the resulting Firebase ID token to a same-origin server session endpoint.
 4. Server verifies the ID token and requires a recent authentication time (proposed maximum age: five minutes).
-5. Server loads admins/{uid}; reject missing, inactive or non-admin records.
+5. Server loads admins/{uid}; reject missing, inactive or non-admin records; the initial role value is admin.
 6. Server creates a Firebase session cookie with a proposed 12-hour lifetime.
-7. Set the cookie as HttpOnly, Secure in production, SameSite=Lax, Path=/, with no Domain attribute. Use a __Host- prefixed cookie name in production.
+7. Set the cookie as HttpOnly, Secure in production, SameSite=Strict, Path=/, with no Domain attribute. Use a __Host- prefixed cookie name in production.
 8. Clear client-side Firebase Auth persistence/state and redirect to the admin workspace.
 
 Firebase supports session-cookie durations from five minutes to two weeks. The five-minute recent-auth check follows the sensitive-session example in Firebase's documentation. The proposed 12-hour duration is a Time To Time security/usability default, not a Firebase requirement.
@@ -42,13 +42,13 @@ The active admin document is the authoritative allowlist. Custom claims are not 
 
 ## 4. Cookie and CSRF controls
 
-- Production cookie: Secure, HttpOnly, SameSite=Lax, Path=/, no Domain; use a __Host- prefix.
+- Production cookie: Secure, HttpOnly, SameSite=Strict, Path=/, no Domain; use a __Host- prefix.
 - Do not put session tokens in localStorage, sessionStorage, URLs or browser-readable JavaScript.
 - Protect session creation and every state-changing request with CSRF controls. Use a same-origin anti-CSRF token and validate Origin/Referer as an additional boundary.
 - Do not rely on SameSite alone as the only CSRF defence.
 - Require POST for logout and state-changing actions; do not mutate business data through GET requests.
 - Apply strict content types, request-size limits and server-side schema validation.
-- Rate-limit login/session endpoints and return generic authentication errors.
+- Rate-limit login/session endpoints and return generic authentication errors. The session endpoint uses a Firestore-transaction-backed per-admin limit of 10 session creations per 15-minute window; Firebase Authentication's own abuse controls remain responsible for password sign-in attempts.
 
 ## 5. Logout, disablement and recovery
 
@@ -108,4 +108,4 @@ Use Firebase Authentication's password-reset flow for the pre-provisioned accoun
 - Firebase custom claims: https://firebase.google.com/docs/auth/admin/custom-claims
 - Firestore server client libraries bypass Security Rules: https://firebase.google.com/docs/firestore/solutions/role-based-access
 
-This is a proposed security design, not evidence that authentication or authorization has been implemented or tested.
+This is a proposed security design. Initial session code and a durable session-creation limiter have been authored on the Phase 1 branch; neither is considered verified until executable and emulator tests pass.
