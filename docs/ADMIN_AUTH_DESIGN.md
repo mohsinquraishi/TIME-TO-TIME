@@ -18,7 +18,7 @@ Both initial accounts have the full administrator role. Their actual email addre
 2. Firebase Web SDK signs in with the Email/Password provider. The application exposes no registration route. In Firebase Authentication Settings, disable end-user self-service account creation and deletion and enable email enumeration protection; only the owner-controlled Admin SDK/Console provisioning process may create the two accounts.
 3. Client sends the resulting Firebase ID token to a same-origin server session endpoint.
 4. Server verifies the ID token and requires a recent authentication time (proposed maximum age: five minutes).
-5. Server loads admins/{uid}; reject missing, inactive or non-admin records; the initial role value is admin.
+5. Server requires a verified token email matching the admins/{uid}.email value, then rejects missing, inactive or non-admin records; the initial role value is admin.
 6. Server creates a Firebase session cookie with a proposed 12-hour lifetime.
 7. Set the cookie as HttpOnly, Secure in production, SameSite=Strict, Path=/, with no Domain attribute. Use a __Host- prefixed cookie name in production.
 8. Clear client-side Firebase Auth persistence/state and redirect to the admin workspace.
