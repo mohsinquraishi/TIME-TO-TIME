@@ -1,7 +1,7 @@
 # Time To Time — Administrator Authentication Design
 
-**Status:** Proposed implementation design; not implemented or tested  
-**Date:** 6 December 2026  
+**Status:** Proposed design; initial implementation authored on Phase 1 branch, not yet verified  
+**Date:** 7 December 2026  
 **Scope:** Exactly two initial administrators; no customer accounts and no public administrator registration.
 
 ## 1. Recommended approach
