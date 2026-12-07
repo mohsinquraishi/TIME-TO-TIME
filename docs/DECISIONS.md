@@ -40,7 +40,9 @@ Use these labels consistently:
 | D-109 | Firebase Emulator Suite, Vitest and Playwright proposed test stack | Test domain, Firebase rules and browser journeys before production |
 | D-110 | Firebase Storage proposed for binary assets | Region, access rules, pricing and retention must be reviewed before bucket provisioning |
 | D-111 | Firebase Hosting + Cloud Run Mumbai is current hosting candidate; App Hosting Singapore alternative | Current regional research; both require billing/Blaze and owner budget approval |
-| D-112 | DTP SVG/Fabric.js, 3D Three.js/R3F, image Sharp/OpenCV are candidates | Select only after technical spikes and compatibility review |\n| D-113 | Admin session policy: 12-hour session cookie, five-minute recent-auth window and SameSite=Strict | Proposed implementation default; owner approval and security tests required before production |\n| D-114 | Admin session creation limit: 10 per admin UID per 15-minute window | Proposed abuse-control default; owner approval and concurrent emulator tests required before production |
+| D-112 | DTP SVG/Fabric.js, 3D Three.js/R3F, image Sharp/OpenCV are candidates | Select only after technical spikes and compatibility review |
+| D-113 | Admin session policy: 12-hour session cookie, five-minute recent-auth window and SameSite=Strict | Proposed implementation default; owner approval and security tests required before production |
+| D-114 | Admin session creation limit: 10 per admin UID per 15-minute window | Proposed abuse-control default; owner approval and concurrent emulator tests required before production |
 
 ## Verified repository/environment facts
 
