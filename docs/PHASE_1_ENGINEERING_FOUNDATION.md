@@ -22,7 +22,9 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.
 - Firestore Rules Unit Testing suite covers unauthenticated, authenticated non-admin and forged admin-claim direct client access; execution still requires the Firestore emulator.
 - Vitest and Playwright harnesses with initial environment, CSRF and browser smoke tests.
-- Server-only append-only audit event writer records successful administrator session creation with a server-generated request ID; no passwords or tokens are stored.\n- Generic Firestore transaction idempotency helper hashes keys/payloads, returns prior results for matching retries and rejects key reuse with a different payload.\n- Existing default-deny Firestore rules remain unchanged.
+- Server-only append-only audit event writer records successful administrator session creation with a server-generated request ID; no passwords or tokens are stored.
+- Generic Firestore transaction idempotency helper hashes keys/payloads, returns prior results for matching retries and rejects key reuse with a different payload.
+- Existing default-deny Firestore rules remain unchanged.
 
 ## Security limits still to resolve
 
@@ -45,9 +47,10 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 8. Verify Firebase Auth user self-service account creation/deletion is disabled; test that end-user registration is rejected while controlled Admin SDK provisioning remains available.
 9. Complete session/logout/CSRF/revocation and inactive-admin tests.
 10. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
-11. Add typed route/service boundaries, request IDs, audit-event primitives and transaction-safe idempotency/numbering foundations.
-12. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
-13. Update this document and roadmap only when implementation and test evidence exist.
+11. Add transaction/emulator tests for audit writes, idempotency retry/conflict and concurrent rate limiting.
+12. Add typed route/service boundaries and numbering foundations.
+13. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
+14. Update this document and roadmap only when implementation and test evidence exist.
 
 ## Dependency and runtime research
 
