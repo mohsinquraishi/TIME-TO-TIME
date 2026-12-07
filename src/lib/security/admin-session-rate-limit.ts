@@ -2,12 +2,12 @@ import "server-only";
 
 import { Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { evaluateRateLimit } from "./rate-limit-core";
+import { evaluateRateLimit, type RateLimitDecision } from "./rate-limit-core";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 10;
 
-export async function consumeAdminSessionRateLimit(uid: string): Promise<boolean> {
+export async function consumeAdminSessionRateLimit(uid: string): Promise<RateLimitDecision> {
   const ref = adminDb.collection("securityRateLimits").doc(`admin-session-${uid}`);
   const nowMs = Date.now();
 
@@ -30,6 +30,6 @@ export async function consumeAdminSessionRateLimit(uid: string): Promise<boolean
         updatedAt: Timestamp.fromMillis(nowMs),
       });
     }
-    return decision.allowed;
+    return decision;
   });
 }
