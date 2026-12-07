@@ -1,7 +1,17 @@
+import { fileURLToPath } from "node:url";
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 
+const loadedEnv = loadEnv("development", process.cwd(), "");
+for (const [key, value] of Object.entries(loadedEnv)) {
+  if (process.env[key] === undefined) process.env[key] = value;
+}
+
 export default defineConfig({
-  resolve: { conditions: ["react-server"] },
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    conditions: ["react-server"],
+  },
   test: {
     environment: "node",
     include: [
