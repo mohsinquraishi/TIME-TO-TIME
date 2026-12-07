@@ -59,6 +59,8 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Firebase Authentication supports disabling end-user self-service account creation/deletion for projects where administrators provision users: https://firebase.google.com/docs/auth/users. This avoids requiring Identity Platform blocking functions solely to prevent public sign-up.
 - Firebase recommends email enumeration protection to reduce account discovery through sign-in and password-reset endpoints: https://firebase.google.com/docs/auth/web/password-auth
 - Firestore Admin SDK connects to the emulator using FIRESTORE_EMULATOR_HOST without a URL scheme: https://firebase.google.com/docs/emulator-suite/connect_firestore
+- Auth emulator accepts emulator-issued ID tokens and session cookies through the Admin SDK only when FIREBASE_AUTH_EMULATOR_HOST is configured; never set it in production: https://firebase.google.com/docs/emulator-suite/connect_auth
+- Auth emulator does not reproduce production rate limiting/anti-abuse controls, so emulator success does not replace production configuration review: https://firebase.google.com/docs/emulator-suite/connect_auth
 - The initial dependency pins were checked against current npm package listings on 7 December 2026. They remain provisional until a clean npm install and lockfile validation complete.
 
 ## Acceptance evidence
