@@ -10,7 +10,7 @@ for (const [key, value] of Object.entries(loadedEnv)) {
 export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
-    conditions: ["react-server"],
+    conditions: ["module", "node", "development", "react-server"],
   },
   test: {
     environment: "node",
