@@ -50,7 +50,7 @@ Some collections are later-phase candidates. Avoid creating every collection bef
 - `uid`
 - `displayName`
 - `email` (owner-supplied)
-- `role` (initially full administrator)
+- `role` — `admin` for the two initial full administrators
 - `active`
 - `createdAt`, `updatedAt`
 - `provisionedBy`
