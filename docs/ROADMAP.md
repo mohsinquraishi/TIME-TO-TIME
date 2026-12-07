@@ -52,7 +52,7 @@
 - [~] Firestore-transaction-backed per-admin session rate limit and unit tests authored; concurrent emulator verification pending.
 - [ ] Protected server routes/domain services and typed errors.
 - [ ] Default-deny Firestore/Storage rules and emulator tests.
-- [~] Append-only audit writer and generic idempotency transaction helper authored; emulator retry/conflict tests and numbering foundation pending.
+- [~] Append-only audit writer, generic idempotency transaction helper and guarded emulator tests authored; execution, review and numbering foundation pending.
 - [ ] CI workflow and dependency/secret scanning.
 
 **Exit gate:** auth/session, inactive-admin, CSRF, actor-spoofing and rules tests pass; build/lint/type-check/unit tests pass; no secrets in client or repository.
