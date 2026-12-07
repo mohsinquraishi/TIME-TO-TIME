@@ -13,6 +13,7 @@ This status distinguishes documented plans from implemented and deployed softwar
 - PR #4 and PR #5 are merged.
 - PR #6 merged the integrated master plan, repository audit and cross-document alignment.
 - PR #7 merged the requirements traceability matrix and decision register.
+- PR #8 is the open draft Phase 1 foundation change; code is authored but not yet merged or tested.
 - The main branch contains requirements, architecture, logical schema, security, Firebase setup, data-model review, query catalogue, admin authentication design, deployment research, master plan, audit, roadmap and status.
 - Dedicated Firebase project exists: time-to-time-stencil-maker.
 - Firebase CLI authentication and local Firestore initialization were previously verified by the user.
@@ -57,9 +58,6 @@ This status distinguishes documented plans from implemented and deployed softwar
 - DTP Studio, photography enhancement and 3D.
 
 Initial Next.js/TypeScript application source and an initial server-managed admin session boundary have been authored on the Phase 1 working branch; they are not yet merged or independently build/test verified.
-- Hosting, custom domain, backups, restore drills and production monitoring.
-- DTP Studio, photography enhancement and 3D.
-
 ## Local PC synchronization
 
 The last reported local pull aborted safely because an untracked local .vscode/extensions.json would be overwritten by the now-tracked repository file. A backup/remove/pull/compare procedure was provided, but completion was not confirmed. Do not assume the local copy is synchronized. Retain ignored .agents and skills-lock.json local tooling.
