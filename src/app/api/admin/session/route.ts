@@ -4,6 +4,7 @@ import { createRequestId } from "@/lib/audit/request-id";
 import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { isActiveFullAdmin, isVerifiedAdminIdentity } from "@/lib/auth/admin-access";
+import { getSessionCookieName } from "@/lib/auth/cookie-names";
 import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
 import type { RateLimitDecision } from "@/lib/security/rate-limit-core";
 import { CSRF_COOKIE_NAME, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf";
@@ -106,7 +107,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
 
-  const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
+  const cookieName = getSessionCookieName();
   const response = NextResponse.json({ ok: true, requestId });
   response.headers.set("X-Request-Id", requestId);
   response.headers.set("Cache-Control", "no-store");
