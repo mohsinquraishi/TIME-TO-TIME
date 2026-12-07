@@ -3,6 +3,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { getServerEnv } from "@/lib/env";
+import { isActiveFullAdmin } from "./admin-access";
 
 export class AdminAuthenticationError extends Error {
   constructor(message = "Administrator authentication required") {
@@ -28,7 +29,7 @@ export async function requireActiveAdmin(): Promise<{ uid: string }> {
   }
 
   const adminSnapshot = await adminDb.collection("admins").doc(decoded.uid).get();
-  if (!adminSnapshot.exists || adminSnapshot.get("active") !== true) {
+  if (!adminSnapshot.exists || !isActiveFullAdmin(adminSnapshot.data())) {
     throw new AdminAuthenticationError();
   }
 
