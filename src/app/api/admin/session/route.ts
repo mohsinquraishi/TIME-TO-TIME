@@ -24,11 +24,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "CSRF validation failed" }, { status: 403 });
   }
 
-  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return NextResponse.json({ error: "Invalid sign-in request" }, { status: 415 });
   }
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 16_384) return NextResponse.json({ error: "Request too large" }, { status: 413 });
+  const contentLengthHeader = request.headers.get("content-length");
+  if (contentLengthHeader !== null) {
+    const contentLength = Number(contentLengthHeader);
+    if (!Number.isSafeInteger(contentLength) || contentLength < 0 || contentLength > 16_384) {
+      return NextResponse.json({ error: "Request too large" }, { status: 413 });
+    }
+  }
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid sign-in request" }, { status: 400 });
