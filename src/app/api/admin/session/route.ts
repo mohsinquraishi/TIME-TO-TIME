@@ -117,6 +117,12 @@ export async function POST(request: Request) {
     path: "/",
     maxAge: env.FIREBASE_SESSION_MAX_AGE_SECONDS,
   });
-  response.cookies.set(CSRF_COOKIE_NAME, "", { path: "/", maxAge: 0 });
+  response.cookies.set(CSRF_COOKIE_NAME, "", {
+    httpOnly: false,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    maxAge: 0,
+  });
   return response;
 }
