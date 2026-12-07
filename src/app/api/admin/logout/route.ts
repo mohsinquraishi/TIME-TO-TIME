@@ -18,6 +18,7 @@ export async function POST(request: Request) {
 
   const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
   const response = NextResponse.json({ ok: true });
+  response.headers.set("Cache-Control", "no-store");
   response.cookies.set(cookieName, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
