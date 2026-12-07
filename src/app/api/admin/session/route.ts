@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { isActiveFullAdmin } from "@/lib/auth/admin-access";
+import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
 import { CSRF_COOKIE_NAME, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf";
 import { getServerEnv } from "@/lib/env";
 
@@ -46,8 +48,18 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
-  if (!adminRecord.exists || adminRecord.get("active") !== true) {
+  if (!adminRecord.exists || !isActiveFullAdmin(adminRecord.data())) {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
+  }
+
+  let rateLimitAllowed: boolean;
+  try {
+    rateLimitAllowed = await consumeAdminSessionRateLimit(decoded.uid);
+  } catch {
+    return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
+  }
+  if (!rateLimitAllowed) {
+    return NextResponse.json({ error: "Too many sign-in attempts. Please wait and try again." }, { status: 429 });
   }
 
   let sessionCookie: string;
