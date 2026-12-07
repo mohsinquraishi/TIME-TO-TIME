@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Discovery, architecture and local Firebase CLI initialization. Application implementation and cloud database provisioning are not yet verified.
+**Project status:** Phase 1 engineering foundation in progress. Initial application/authentication scaffolding is authored; executable verification and cloud provisioning are not yet verified.
 
 ## Confirmed products
 
@@ -78,7 +78,7 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 - [Requirements traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md)
 - [Decision register](docs/DECISIONS.md)
 
-The master plan is the integrated scope, dependency, risk and acceptance baseline. Detailed requirements and domain documents remain the source specifications. Work proceeds phase by phase only after the planning baseline is reviewed.
+The master plan is the integrated scope, dependency, risk and acceptance baseline. The owner accepted this baseline on 7 December 2026. Detailed requirements and domain documents remain the source specifications. Work proceeds phase by phase with verification gates.
 
 ## Architecture and data design
 
@@ -91,6 +91,7 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Security and privacy baseline](docs/SECURITY.md)
 - [Delivery roadmap](docs/ROADMAP.md)
 - [Current project status](docs/PROJECT_STATUS.md)
+- [Phase 1 engineering foundation](docs/PHASE_1_ENGINEERING_FOUNDATION.md)
 
 The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 
