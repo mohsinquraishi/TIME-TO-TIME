@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 6 December 2026  
+**Last updated:** 7 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -22,7 +22,7 @@ Use these labels consistently:
 | D-006 | Firebase Authentication is selected | Confirmed |
 | D-007 | Cloud Firestore is the primary database | Confirmed |
 | D-008 | Preserve existing logo and green brand identity; green/white/charcoal are proposed UI colours | Confirmed brand constraint; palette proposed |
-| D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |
+| D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |\n| D-010 | Integrated master project plan, repository audit, traceability matrix and decision register are accepted as the delivery baseline | Owner explicitly approved on 7 December 2026 |
 
 ## Proposed technical decisions
 
