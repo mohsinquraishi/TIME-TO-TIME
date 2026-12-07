@@ -43,7 +43,7 @@
 
 - [~] Next.js App Router + TypeScript scaffold authored; build verification pending.
 - [~] Initial pinned dependencies, scripts, ESLint, TypeScript and test harness authored; lockfile/clean install pending.
-- [x] Environment schema and safe .env.example authored.
+- [~] Environment schema and safe .env.example authored; runtime validation pending.
 - [~] Firebase client/server initialization authored; emulator and credential tests pending.
 - [~] Firebase Auth/Firestore emulator ports configured; synthetic fixtures and rules tests pending.
 - [~] Initial admin sign-in/session flow with active-admin check authored; two-account provisioning and abuse controls pending.
