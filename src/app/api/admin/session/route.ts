@@ -58,16 +58,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
 
-  let rateLimitAllowed: boolean;
+  let rateLimitDecision;
   try {
-    rateLimitAllowed = await consumeAdminSessionRateLimit(uid);
+    rateLimitDecision = await consumeAdminSessionRateLimit(uid);
   } catch {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
-  if (!rateLimitAllowed) {
+  if (!rateLimitDecision.allowed) {
     const response = NextResponse.json({ error: "Too many sign-in attempts. Please wait and try again." }, { status: 429 });
     response.headers.set("Cache-Control", "no-store");
-    response.headers.set("Retry-After", "900");
+    response.headers.set("Retry-After", String(rateLimitDecision.retryAfterSeconds));
     return response;
   }
 
