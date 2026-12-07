@@ -21,17 +21,18 @@ export async function requireActiveAdmin(): Promise<{ uid: string }> {
 
   if (!sessionCookie) throw new AdminAuthenticationError();
 
-  let decoded;
+  let uid: string;
   try {
-    decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
+    const decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
+    uid = decoded.uid;
   } catch {
     throw new AdminAuthenticationError();
   }
 
-  const adminSnapshot = await adminDb.collection("admins").doc(decoded.uid).get();
+  const adminSnapshot = await adminDb.collection("admins").doc(uid).get();
   if (!adminSnapshot.exists || !isActiveFullAdmin(adminSnapshot.data())) {
     throw new AdminAuthenticationError();
   }
 
-  return { uid: decoded.uid };
+  return { uid };
 }
