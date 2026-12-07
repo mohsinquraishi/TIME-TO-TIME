@@ -2,7 +2,7 @@
 
 **Status:** Integrated phase roadmap derived from MASTER_PROJECT_PLAN.md  
 **Target launch:** 1 January 2027 (target only; no quality-gate bypass)  
-**Last updated:** 6 December 2026
+**Last updated:** 7 December 2026
 
 ## Delivery rules
 
@@ -28,13 +28,17 @@
 - [x] Create confirmed/proposed/verified/blocked decision register.
 - [x] Align remaining documentation and configuration references.
 - [x] Review and merge the documentation baseline (PR #6).
-- [ ] Owner accepts the plan baseline and confirms any major scope changes.
+- [x] Owner accepted the integrated planning baseline on 7 December 2026.
 
-**Exit gate:** no contradictory architecture/auth/hosting/status statements; all requirements mapped to modules/phases; owner/accountant/billing gates explicit; plan reviewed.
+**Exit gate:** no contradictory architecture/auth/hosting/status statements; all requirements mapped to modules/phases; owner/accountant/billing gates explicit; plan reviewed. Owner acceptance recorded 7 December 2026 — Phase 0 complete.
 
 ## Phase 1 — Engineering foundation and secure admin identity (P0)
 
-**Dependencies:** Phase 0 accepted; local repository synchronized for local execution. Cloud provisioning is not required for initial local work.
+**Status:** In progress. Initial scaffold, environment validation, Firebase server/client boundaries, CSRF/session foundation and emulator port configuration have been authored on the Phase 1 branch. Executable verification is pending.
+
+**Dependencies:** Phase 0 accepted; local repository synchronized for dependency installation and executable validation. Cloud provisioning is not required for initial local work.
+
+**Current blockers:** package-lock.json generation and clean install; shared durable rate limiting; complete emulator security tests; controlled admin provisioning inputs; CI.
 
 - [ ] Next.js App Router + TypeScript scaffold.
 - [ ] Pinned dependencies, scripts, formatting, lint, type-check and test setup.
