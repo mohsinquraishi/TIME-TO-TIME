@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { getClientAuth } from "@/lib/firebase/client";
 
@@ -21,6 +21,7 @@ export function AdminLoginForm() {
       if (!csrfResponse.ok) throw new Error("Unable to initialize secure sign-in.");
       const { token } = (await csrfResponse.json()) as { token: string };
       const auth = getClientAuth();
+      await setPersistence(auth, inMemoryPersistence);
       const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
       const idToken = await credential.user.getIdToken();
       const sessionResponse = await fetch("/api/admin/session", {
