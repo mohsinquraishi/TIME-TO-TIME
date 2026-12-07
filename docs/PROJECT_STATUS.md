@@ -48,12 +48,15 @@ This status distinguishes documented plans from implemented and deployed softwar
 ## Not implemented / not verified
 
 - Cloud Firestore database creation.
-- Firebase Authentication provider configuration and two admin accounts.
+- Firebase Authentication provider configuration and the two real admin accounts.
 - Firebase Storage bucket and rules.
-- Next.js/TypeScript application source.
-- Server sessions, admin authorization and API routes.
 - Customer, enquiry, quote, order, production, finance and public website features.
-- CI, automated tests, emulator tests and deployment.
+- Durable sign-in rate limiting, complete emulator security tests, CI and deployment.
+- Dependency lockfile generation and executable build/test verification for the Phase 1 branch.
+- Hosting, custom domain, backups, restore drills and production monitoring.
+- DTP Studio, photography enhancement and 3D.
+
+Initial Next.js/TypeScript application source and an initial server-managed admin session boundary have been authored on the Phase 1 working branch; they are not yet merged or independently build/test verified.
 - Hosting, custom domain, backups, restore drills and production monitoring.
 - DTP Studio, photography enhancement and 3D.
 
