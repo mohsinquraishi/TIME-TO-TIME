@@ -376,8 +376,8 @@ Projection collections such as monthlySummaries, customerFinancialSummaries, ord
 
 ## 10. Security rate limits
 
-
 `securityRateLimits/{scopeKey}` stores a bounded server-only rate-limit window, count and update timestamp. The initial admin session endpoint uses one document per admin UID, a 15-minute window and a maximum of 10 session creations. The collection is not readable or writable by clients; cleanup/retention should be reviewed before production.
+
 ## 11. Number counters
 
 `numberCounters/{counterKey}`
