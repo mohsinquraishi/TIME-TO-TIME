@@ -26,10 +26,10 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 ## Security limits still to resolve
 
-- Shared, durable rate limiting for sign-in/session endpoints is not yet implemented. Do not expose the login endpoint publicly until this is addressed and tested.
+- A Firestore-transaction-backed per-admin session-creation limiter (10 attempts per 15 minutes) and unit-tested decision function are authored; concurrent emulator verification remains pending. Firebase Authentication's own abuse controls handle password sign-in attempts.
 - Logout clears the browser session cookie; stolen session cookies remain valid until expiry or revocation. The design intentionally avoids global token revocation on ordinary logout.
 - Admin provisioning and disablement workflows are not yet implemented.
-- Firestore Rules Unit Testing cases are authored but have not yet been executed; server authorization integration tests are not yet implemented.
+- Firestore Rules Unit Testing cases are authored but have not yet been executed; server authorization and rate-limit transaction integration tests are not yet implemented.
 - No real admin users are created. Exact admin emails and account ownership are still owner-provided inputs.
 - No Cloud Firestore database, Storage bucket, hosting service or billing change has been provisioned.
 
