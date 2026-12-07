@@ -1,6 +1,6 @@
 import "server-only";
 
-import { randomUUID } from "node:crypto";
+import { createRequestId } from "./request-id";
 import { Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 
@@ -25,6 +25,3 @@ export async function appendAuditEvent(input: AuditEventInput): Promise<string> 
   return eventRef.id;
 }
 
-export function createRequestId(): string {
-  return randomUUID();
-}
