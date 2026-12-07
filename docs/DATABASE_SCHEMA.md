@@ -370,7 +370,10 @@ Never log passwords, tokens, secret values or unnecessary personal data. Audit r
 
 Projection collections such as monthlySummaries, customerFinancialSummaries, orderSummaries and jobSummaries are derived and rebuildable. Source business records remain authoritative.
 
-## 9. Security rate limits\n\n`securityRateLimits/{scopeKey}` stores a bounded server-only rate-limit window, count and update timestamp. The initial admin session endpoint uses one document per admin UID, a 15-minute window and a maximum of 10 session creations. The collection is not readable or writable by clients; cleanup/retention should be reviewed before production.\n\n## 10. Number counters
+## 9. Security rate limits
+
+`securityRateLimits/{scopeKey}` stores a bounded server-only rate-limit window, count and update timestamp. The initial admin session endpoint uses one document per admin UID, a 15-minute window and a maximum of 10 session creations. The collection is not readable or writable by clients; cleanup/retention should be reviewed before production.
+## 10. Number counters
 
 `numberCounters/{counterKey}`
 - documentType
