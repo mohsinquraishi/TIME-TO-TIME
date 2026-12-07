@@ -19,36 +19,56 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "CSRF validation failed" }, { status: 403 });
   }
 
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ error: "Invalid sign-in request" }, { status: 415 });
+  }
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 16_384) return NextResponse.json({ error: "Request too large" }, { status: 413 });
+
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid sign-in request" }, { status: 400 });
 
+  let decoded;
   try {
-    const decoded = await adminAuth.verifyIdToken(parsed.data.idToken, true);
-    const now = Math.floor(Date.now() / 1000);
-    if (decoded.auth_time > now + 60 || now - decoded.auth_time > 5 * 60) {
-      return NextResponse.json({ error: "Recent sign-in required" }, { status: 401 });
-    }
-
-    const adminRecord = await adminDb.collection("admins").doc(decoded.uid).get();
-    if (!adminRecord.exists || adminRecord.get("active") !== true) {
-      return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
-    }
-
-    const expiresIn = env.FIREBASE_SESSION_MAX_AGE_SECONDS * 1000;
-    const sessionCookie = await adminAuth.createSessionCookie(parsed.data.idToken, { expiresIn });
-    const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
-    const response = NextResponse.json({ ok: true });
-    response.headers.set("Cache-Control", "no-store");
-    response.cookies.set(cookieName, sessionCookie, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      path: "/",
-      maxAge: env.FIREBASE_SESSION_MAX_AGE_SECONDS,
-    });
-    response.cookies.set(CSRF_COOKIE_NAME, "", { path: "/", maxAge: 0 });
-    return response;
+    decoded = await adminAuth.verifyIdToken(parsed.data.idToken, true);
   } catch {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
+
+  const now = Math.floor(Date.now() / 1000);
+  if (decoded.auth_time > now + 60 || now - decoded.auth_time > 5 * 60) {
+    return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
+  }
+
+  let adminRecord;
+  try {
+    adminRecord = await adminDb.collection("admins").doc(decoded.uid).get();
+  } catch {
+    return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
+  }
+  if (!adminRecord.exists || adminRecord.get("active") !== true) {
+    return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
+  }
+
+  let sessionCookie: string;
+  try {
+    sessionCookie = await adminAuth.createSessionCookie(parsed.data.idToken, {
+      expiresIn: env.FIREBASE_SESSION_MAX_AGE_SECONDS * 1000,
+    });
+  } catch {
+    return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
+  }
+
+  const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
+  const response = NextResponse.json({ ok: true });
+  response.headers.set("Cache-Control", "no-store");
+  response.cookies.set(cookieName, sessionCookie, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    maxAge: env.FIREBASE_SESSION_MAX_AGE_SECONDS,
+  });
+  response.cookies.set(CSRF_COOKIE_NAME, "", { path: "/", maxAge: 0 });
+  return response;
 }
