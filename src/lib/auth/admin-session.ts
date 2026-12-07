@@ -2,7 +2,6 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { getServerEnv } from "@/lib/env";
 import { isActiveFullAdmin, isVerifiedAdminIdentity } from "./admin-access";
 import { getSessionCookieName } from "./cookie-names";
 
@@ -14,7 +13,6 @@ export class AdminAuthenticationError extends Error {
 }
 
 export async function requireActiveAdmin(): Promise<{ uid: string }> {
-  const env = getServerEnv();
   const cookieStore = await cookies();
   const cookieName = getSessionCookieName();
   const sessionCookie = cookieStore.get(cookieName)?.value;
