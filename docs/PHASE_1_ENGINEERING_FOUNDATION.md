@@ -13,7 +13,8 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Strict TypeScript configuration and ESLint flat config.
 - Node.js 24.12+ runtime requirement (the owner previously verified Node.js 24.22.3; Rules Unit Testing 6.0.0 requires Node.js 24.12+).
 - Explicit dependency versions in package.json; a generated and reviewed npm lockfile is still required before CI can be trusted.
-- Zod-based server environment validation.
+- Zod-based server environment validation with bare-origin enforcement and HTTPS required in production.
+- Baseline browser security headers, with production HSTS; a tested CSP remains a release gate.
 - Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
 - Firebase client authentication uses in-memory persistence for the sign-in handoff; the login form includes a generic password-reset response to avoid revealing account existence.
 - Admin session endpoint checks recent sign-in, verified email matching the admins/{uid} record, active full-admin allowlist, exact Origin and double-submit CSRF token.
