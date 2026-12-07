@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { getServerEnv } from "@/lib/env";
 import { isActiveFullAdmin, isVerifiedAdminIdentity } from "./admin-access";
+import { getSessionCookieName } from "./cookie-names";
 
 export class AdminAuthenticationError extends Error {
   constructor(message = "Administrator authentication required") {
@@ -15,8 +16,7 @@ export class AdminAuthenticationError extends Error {
 export async function requireActiveAdmin(): Promise<{ uid: string }> {
   const env = getServerEnv();
   const cookieStore = await cookies();
-  const cookieName =
-    process.env.NODE_ENV === "production" ? "__Host-tt_session" : env.FIREBASE_SESSION_COOKIE_NAME.replace(/^__Host-/, "");
+  const cookieName = getSessionCookieName();
   const sessionCookie = cookieStore.get(cookieName)?.value;
 
   if (!sessionCookie) throw new AdminAuthenticationError();
