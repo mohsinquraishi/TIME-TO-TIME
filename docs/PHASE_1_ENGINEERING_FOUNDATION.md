@@ -11,7 +11,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 - Next.js App Router and TypeScript application shell.
 - Strict TypeScript configuration and ESLint flat config.
-- Node.js 22+ runtime requirement, compatible with the owner's previously verified Node.js 24 environment.
+- Node.js 24.12+ runtime requirement (the owner previously verified Node.js 24.22.3; Rules Unit Testing 6.0.0 requires Node.js 24.12+)., compatible with the owner's previously verified Node.js 24 environment.
 - Explicit dependency versions in package.json; a generated and reviewed npm lockfile is still required before CI can be trusted.
 - Zod-based server environment validation.
 - Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
@@ -19,7 +19,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Admin session endpoint checks recent sign-in, active admins/{uid} allowlist, exact Origin and double-submit CSRF token.
 - Session cookies are HttpOnly, SameSite=Strict, Secure in production, host-only in production, and capped at 12 hours.
 - Protected admin page rechecks the session and active-admin record on every server render.
-- Local Auth and Firestore emulator ports configured in firebase.json.
+- Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.\n- Firestore Rules Unit Testing suite covers unauthenticated, authenticated non-admin and forged admin-claim direct client access; execution still requires the Firestore emulator.
 - Vitest and Playwright harnesses with initial environment, CSRF and browser smoke tests.
 - Existing default-deny Firestore rules remain unchanged.
 
@@ -34,10 +34,10 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 ## Required next work
 
-1. Synchronize a clean local checkout and install dependencies.
+1. Synchronize a clean local checkout and install dependencies on Node.js 24.12 or later.
 2. Generate and commit package-lock.json using the pinned package versions.
 3. Run lint, type-check, unit tests, production build and Playwright smoke test; fix all findings.
-4. Verify installed package peer compatibility and update exact pins if needed.
+4. Verify installed package peer compatibility and update exact pins if needed.\n5. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
 5. Complete Auth and Firestore emulator setup and default-deny rule tests.
 6. Implement durable rate limiting and test abuse handling.
 7. Complete session/logout/CSRF/revocation and inactive-admin tests.
