@@ -2,7 +2,7 @@
   "name": "time-to-time",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=22.0.0" },
+  "engines": { "node": ">=24.12.0" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:rules": "vitest run src/lib/firebase/firestore.rules.test.ts",
+    "test:emulated": "firebase emulators:exec --only firestore \"npm run test:rules\"",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test"
@@ -26,6 +28,7 @@
     "@tailwindcss/postcss": "4.3.5",
     "postcss": "8.5.34",
     "tailwindcss": "4.3.5",
+    "@firebase/rules-unit-testing": "6.0.0",
     "@playwright/test": "1.57.0",
     "@types/node": "24.10.1",
     "@types/react": "19.3.3",
