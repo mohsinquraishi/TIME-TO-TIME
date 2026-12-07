@@ -16,7 +16,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Zod-based server environment validation.
 - Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
 - Firebase client authentication uses in-memory persistence for the sign-in handoff; the login form includes a generic password-reset response to avoid revealing account existence.
-- Admin session endpoint checks recent sign-in, active admins/{uid} allowlist, exact Origin and double-submit CSRF token.
+- Admin session endpoint checks recent sign-in, verified email matching the admins/{uid} record, active full-admin allowlist, exact Origin and double-submit CSRF token.
 - Session cookies are HttpOnly, SameSite=Strict, Secure in production, host-only in production, and capped at the proposed 12 hours; owner approval remains pending.
 - Protected admin page rechecks the session and active-admin record on every server render.
 - Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.
