@@ -46,7 +46,7 @@
 - [~] Environment schema and safe .env.example authored; runtime validation pending.
 - [~] Firebase client/server initialization authored; emulator and credential tests pending.
 - [~] Firebase Auth/Firestore emulator ports configured; synthetic fixtures and rules tests pending.
-- [~] Initial admin sign-in/session flow with active-admin check authored; two-account provisioning and abuse controls pending.
+- [~] Initial admin sign-in/session flow with active-admin check authored; two-account provisioning and rate-limit emulator verification pending.
 - [~] Server-managed session cookies, CSRF controls and expiry authored; revocation/CSRF tests pending.
 - [~] admins/{uid} active full-admin allowlist enforcement authored; controlled provisioning/disablement pending.
 - [~] Firestore-transaction-backed per-admin session rate limit and unit tests authored; concurrent emulator verification pending.
