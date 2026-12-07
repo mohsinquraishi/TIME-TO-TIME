@@ -1,6 +1,5 @@
 import "server-only";
 
-import { createRequestId } from "./request-id";
 import { Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 
