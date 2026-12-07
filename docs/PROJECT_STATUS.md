@@ -52,8 +52,8 @@ This status distinguishes documented plans from implemented and deployed softwar
 - Firebase Authentication provider configuration and the two real admin accounts.
 - Firebase Storage bucket and rules.
 - Customer, enquiry, quote, order, production, finance and public website features.
-- Durable sign-in rate limiting, executed emulator security tests, CI and deployment.
-- Firestore rules tests have been authored but not executed.
+- Executed emulator security and rate-limit transaction tests, CI and deployment.
+- Firestore rules tests and rate-limit unit tests have been authored but not executed.
 - Dependency lockfile generation and executable build/test verification for the Phase 1 branch.
 - Hosting, custom domain, backups, restore drills and production monitoring.
 - DTP Studio, photography enhancement and 3D.
