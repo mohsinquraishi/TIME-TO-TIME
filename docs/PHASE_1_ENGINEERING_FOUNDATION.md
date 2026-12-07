@@ -21,6 +21,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Protected admin page rechecks the session and active-admin record on every server render.
 - Local Auth and Firestore emulator ports configured in firebase.json; browser Auth emulator connection is opt-in through NEXT_PUBLIC_USE_FIREBASE_EMULATORS.
 - Firestore Rules Unit Testing suite covers unauthenticated, authenticated non-admin and forged admin-claim direct client access; execution still requires the Firestore emulator.
+- Guarded emulator integration tests cover concurrent session rate limiting, idempotency replay/conflict and append-only audit writes; they refuse to run unless both emulators and a demo-* project are configured.
 - Vitest and Playwright harnesses with initial environment, CSRF and browser smoke tests.
 - Server-only append-only audit event writer records successful administrator session creation with a server-generated request ID; no passwords or tokens are stored.
 - Generic Firestore transaction idempotency helper hashes keys/payloads, returns prior results for matching retries and rejects key reuse with a different payload.
@@ -42,15 +43,13 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 3. Run lint, type-check, unit tests, production build and Playwright smoke test; fix all findings.
 4. Verify installed package peer compatibility and update exact pins if needed.
 5. Complete Auth and Firestore emulator setup and default-deny rule tests.
-6. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
-7. Complete concurrent emulator validation of the durable session rate limit and test abuse handling.
+6. Run Firestore Rules Unit Testing and the rate-limit/idempotency/audit integration suite against the demo emulators; fix all findings.
 8. Verify Firebase Auth user self-service account creation/deletion is disabled and email enumeration protection is enabled; test that end-user registration is rejected while controlled Admin SDK provisioning and generic password-reset behaviour work.
 9. Complete session/logout/CSRF/revocation and inactive-admin tests.
 10. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
-11. Add transaction/emulator tests for audit writes, idempotency retry/conflict and concurrent rate limiting.
-12. Add typed route/service boundaries and numbering foundations.
-13. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
-14. Update this document and roadmap only when implementation and test evidence exist.
+11. Add typed route/service boundaries and numbering foundations.
+12. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
+13. Update this document and roadmap only when implementation and test evidence exist.
 
 ## Dependency and runtime research
 
