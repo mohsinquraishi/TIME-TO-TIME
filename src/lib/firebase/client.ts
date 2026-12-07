@@ -1,7 +1,9 @@
 "use client";
 
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
+
+let authEmulatorConnected = false;
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -15,5 +17,10 @@ export function getClientAuth() {
     throw new Error("Firebase web configuration is incomplete. Set the NEXT_PUBLIC_FIREBASE_* values.");
   }
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-  return getAuth(app);
+  const auth = getAuth(app);
+  if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true" && !authEmulatorConnected) {
+    connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    authEmulatorConnected = true;
+  }
+  return auth;
 }
