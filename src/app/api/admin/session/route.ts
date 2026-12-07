@@ -5,6 +5,7 @@ import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { isActiveFullAdmin } from "@/lib/auth/admin-access";
 import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
+import type { RateLimitDecision } from "@/lib/security/rate-limit-core";
 import { CSRF_COOKIE_NAME, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf";
 import { getServerEnv } from "@/lib/env";
 
@@ -58,7 +59,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
 
-  let rateLimitDecision;
+  let rateLimitDecision: RateLimitDecision;
   try {
     rateLimitDecision = await consumeAdminSessionRateLimit(uid);
   } catch {
