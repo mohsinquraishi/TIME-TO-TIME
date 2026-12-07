@@ -11,7 +11,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 
 - Next.js App Router and TypeScript application shell.
 - Strict TypeScript configuration and ESLint flat config.
-- Node.js 24.12+ runtime requirement (the owner previously verified Node.js 24.22.3; Rules Unit Testing 6.0.0 requires Node.js 24.12+)., compatible with the owner's previously verified Node.js 24 environment.
+- Node.js 24.12+ runtime requirement (the owner previously verified Node.js 24.22.3; Rules Unit Testing 6.0.0 requires Node.js 24.12+).
 - Explicit dependency versions in package.json; a generated and reviewed npm lockfile is still required before CI can be trusted.
 - Zod-based server environment validation.
 - Firebase Admin SDK isolated in a server-only module and initialized with Application Default Credentials outside emulator mode.
@@ -29,7 +29,7 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 - Shared, durable rate limiting for sign-in/session endpoints is not yet implemented. Do not expose the login endpoint publicly until this is addressed and tested.
 - Logout clears the browser session cookie; stolen session cookies remain valid until expiry or revocation. The design intentionally avoids global token revocation on ordinary logout.
 - Admin provisioning and disablement workflows are not yet implemented.
-- Firestore emulator rule tests and server authorization tests are not yet implemented.
+- Firestore Rules Unit Testing cases are authored but have not yet been executed; server authorization integration tests are not yet implemented.
 - No real admin users are created. Exact admin emails and account ownership are still owner-provided inputs.
 - No Cloud Firestore database, Storage bucket, hosting service or billing change has been provisioned.
 
@@ -39,14 +39,14 @@ Phase 1 establishes the application runtime, reproducible dependency setup, envi
 2. Generate and commit package-lock.json using the pinned package versions.
 3. Run lint, type-check, unit tests, production build and Playwright smoke test; fix all findings.
 4. Verify installed package peer compatibility and update exact pins if needed.
-5. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
 5. Complete Auth and Firestore emulator setup and default-deny rule tests.
-6. Implement durable rate limiting and test abuse handling.
-7. Complete session/logout/CSRF/revocation and inactive-admin tests.
-8. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
-9. Add typed route/service boundaries, request IDs, audit-event primitives and transaction-safe idempotency/numbering foundations.
-10. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
-11. Update this document and roadmap only when implementation and test evidence exist.
+6. Run Firestore Rules Unit Testing against the emulator and capture passing evidence.
+7. Implement durable rate limiting and test abuse handling.
+8. Complete session/logout/CSRF/revocation and inactive-admin tests.
+9. Add controlled admin provisioning/disablement service; do not activate real accounts before the owner supplies both identities.
+10. Add typed route/service boundaries, request IDs, audit-event primitives and transaction-safe idempotency/numbering foundations.
+11. Add CI after the lockfile exists; include secret/dependency scanning and build/test gates.
+12. Update this document and roadmap only when implementation and test evidence exist.
 
 ## Dependency and runtime research
 
