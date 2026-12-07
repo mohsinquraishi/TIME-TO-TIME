@@ -59,7 +59,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
   if (!rateLimitAllowed) {
-    return NextResponse.json({ error: "Too many sign-in attempts. Please wait and try again." }, { status: 429 });
+    const response = NextResponse.json({ error: "Too many sign-in attempts. Please wait and try again." }, { status: 429 });
+    response.headers.set("Cache-Control", "no-store");
+    response.headers.set("Retry-After", "900");
+    return response;
   }
 
   let sessionCookie: string;
