@@ -11,6 +11,7 @@
 - DATABASE_SCHEMA.md, DATA_MODEL_REVIEW.md, QUERY_CATALOGUE.md, ADMIN_AUTH_DESIGN.md and SECURITY.md remain detailed technical specifications.
 - Implement one phase at a time. Do not begin a later phase by skipping an unmet dependency or acceptance gate.
 - Mark a task complete only with implementation and test evidence.
+- Use [~] for work authored/in progress but not yet verified; use [x] only after the acceptance evidence exists.
 - Full planned scope remains in scope; later-phase work is sequenced after launch-critical foundations.
 - Do not create billable cloud resources or upgrade billing without explicit owner approval.
 - If mandatory release criteria cannot be met by 1 January 2027, defer launch rather than reduce security or quality.
@@ -40,14 +41,14 @@
 
 **Current blockers:** package-lock.json generation and clean install; shared durable rate limiting; complete emulator security tests; controlled admin provisioning inputs; CI.
 
-- [ ] Next.js App Router + TypeScript scaffold.
-- [ ] Pinned dependencies, scripts, formatting, lint, type-check and test setup.
-- [ ] Environment schema and safe .env.example.
-- [ ] Firebase client/server initialization.
-- [ ] Firebase Emulator Suite configuration and synthetic fixtures.
-- [ ] Exactly two pre-provisioned admin sign-in flow; no public registration.
-- [ ] Server-managed session cookies, CSRF controls, expiry and revocation.
-- [ ] admins/{uid} active allowlist and controlled provisioning/disablement.
+- [~] Next.js App Router + TypeScript scaffold authored; build verification pending.
+- [~] Initial pinned dependencies, scripts, ESLint, TypeScript and test harness authored; lockfile/clean install pending.
+- [x] Environment schema and safe .env.example authored.
+- [~] Firebase client/server initialization authored; emulator and credential tests pending.
+- [~] Firebase Auth/Firestore emulator ports configured; synthetic fixtures and rules tests pending.
+- [~] Initial admin sign-in/session flow with active-admin check authored; two-account provisioning and abuse controls pending.
+- [~] Server-managed session cookies, CSRF controls and expiry authored; revocation/CSRF tests pending.
+- [~] admins/{uid} active allowlist enforcement authored; controlled provisioning/disablement pending.
 - [ ] Protected server routes/domain services and typed errors.
 - [ ] Default-deny Firestore/Storage rules and emulator tests.
 - [ ] Audit, idempotency and numbering foundations.
