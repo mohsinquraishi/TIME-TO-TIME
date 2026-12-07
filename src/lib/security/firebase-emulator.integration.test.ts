@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import type { Transaction } from "firebase-admin/firestore";
 import { afterAll, describe, expect, it } from "vitest";
 import { adminDb } from "@/lib/firebase/admin";
 import { appendAuditEvent } from "@/lib/audit/audit-event";
@@ -43,7 +44,7 @@ describe("Firebase Admin emulator integration", () => {
   });
 
   it("commits the idempotency record with the domain write and replays matching retries", async () => {
-    const work = async (transaction: Parameters<Parameters<typeof runIdempotentTransaction>[0]["work"]>[0]) => {
+    const work = async (transaction: Transaction) => {
       const existing = await transaction.get(counterRef);
       const nextValue = Number(existing.get("value") ?? 0) + 1;
       transaction.set(counterRef, { value: nextValue });
