@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { appendAuditEvent, createRequestId } from "@/lib/audit/audit-event";
 import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { isActiveFullAdmin } from "@/lib/auth/admin-access";
@@ -78,8 +79,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
   }
 
+  const requestId = createRequestId();
+  try {
+    await appendAuditEvent({
+      entityType: "admin",
+      entityId: uid,
+      action: "admin.session.created",
+      actorUid: uid,
+      requestId,
+    });
+  } catch {
+    return NextResponse.json({ error: "Authentication service temporarily unavailable" }, { status: 503 });
+  }
+
   const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
-  const response = NextResponse.json({ ok: true });
+  const response = NextResponse.json({ ok: true, requestId });
+  response.headers.set("X-Request-Id", requestId);
   response.headers.set("Cache-Control", "no-store");
   response.cookies.set(cookieName, sessionCookie, {
     httpOnly: true,
