@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: "Invalid sign-in request" }, { status: 400 });
 
   try {
     const decoded = await adminAuth.verifyIdToken(parsed.data.idToken, true);
@@ -31,13 +31,14 @@ export async function POST(request: Request) {
 
     const adminRecord = await adminDb.collection("admins").doc(decoded.uid).get();
     if (!adminRecord.exists || adminRecord.get("active") !== true) {
-      return NextResponse.json({ error: "Administrator access is not enabled" }, { status: 403 });
+      return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
     }
 
     const expiresIn = env.FIREBASE_SESSION_MAX_AGE_SECONDS * 1000;
     const sessionCookie = await adminAuth.createSessionCookie(parsed.data.idToken, { expiresIn });
     const cookieName = process.env.NODE_ENV === "production" ? "__Host-tt_session" : "tt_session";
     const response = NextResponse.json({ ok: true });
+    response.headers.set("Cache-Control", "no-store");
     response.cookies.set(cookieName, sessionCookie, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -48,6 +49,6 @@ export async function POST(request: Request) {
     response.cookies.set(CSRF_COOKIE_NAME, "", { path: "/", maxAge: 0 });
     return response;
   } catch {
-    return NextResponse.json({ error: "Unable to establish administrator session" }, { status: 401 });
+    return NextResponse.json({ error: "Unable to sign in with these details" }, { status: 401 });
   }
 }
