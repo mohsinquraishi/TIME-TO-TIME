@@ -23,7 +23,7 @@ Both initial accounts have the full administrator role. Their actual email addre
 7. Set the cookie as HttpOnly, Secure in production, SameSite=Strict, Path=/, with no Domain attribute. Use a __Host- prefixed cookie name in production.
 8. Clear client-side Firebase Auth persistence/state and redirect to the admin workspace.
 
-Firebase supports session-cookie durations from five minutes to two weeks. The five-minute recent-auth check follows the sensitive-session example in Firebase's documentation. The proposed 12-hour duration is a Time To Time security/usability default, not a Firebase requirement.
+Firebase supports session-cookie durations from five minutes to two weeks. The five-minute recent-auth check follows the sensitive-session example in Firebase's documentation. The proposed 12-hour duration is a Time To Time security/usability default, not a Firebase requirement. The 12-hour lifetime, five-minute recent-auth window and SameSite=Strict policy remain proposed pending owner approval.
 
 ## 3. Protected request flow
 
@@ -48,7 +48,7 @@ The active admin document is the authoritative allowlist. Custom claims are not 
 - Do not rely on SameSite alone as the only CSRF defence.
 - Require POST for logout and state-changing actions; do not mutate business data through GET requests.
 - Apply strict content types, request-size limits and server-side schema validation.
-- Rate-limit login/session endpoints and return generic authentication errors. The session endpoint uses a Firestore-transaction-backed per-admin limit of 10 session creations per 15-minute window; Firebase Authentication's own abuse controls remain responsible for password sign-in attempts.
+- Rate-limit login/session endpoints and return generic authentication errors. The session endpoint has a Firestore-transaction-backed per-admin limit of 10 session creations per 15-minute window; this threshold is proposed pending owner approval. Firebase Authentication's own abuse controls remain responsible for password sign-in attempts.
 
 ## 5. Logout, disablement and recovery
 
