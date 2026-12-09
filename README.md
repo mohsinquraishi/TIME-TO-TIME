@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Repository transition audit completed. Main contains the planning baseline; initial application/auth code is on unmerged draft PR #8 and is not yet executable-verified.
+**Project status:** Phase 0 repository transition is merged into main. Phase 1 UX architecture is in progress as a reviewable proposal; initial application/auth code remains on unmerged draft PR #8 and is not yet executable-verified.
 
 ## Confirmed products
 
@@ -102,7 +102,9 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Hosting and region research](docs/DEPLOYMENT_REGION_RESEARCH.md)
 - [Security and privacy baseline](docs/SECURITY.md)
 - [Delivery roadmap](docs/ROADMAP.md)
-- [Current project status](docs/PROJECT_STATUS.md)\n- [Repository transition audit](docs/TRANSITION_AUDIT.md)
+- [Current project status](docs/PROJECT_STATUS.md)
+- [Repository transition audit](docs/TRANSITION_AUDIT.md)
+- [Phase 1 UX architecture](docs/UX_ARCHITECTURE.md)
 
 The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 

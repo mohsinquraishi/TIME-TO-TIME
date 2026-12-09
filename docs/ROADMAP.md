@@ -1,6 +1,6 @@
 # Time To Time — Sequential Delivery Roadmap
 
-**Status:** Proposed transition roadmap; repository audit completed, owner review of phase specifications pending  
+**Status:** Phase 0 transition baseline merged and accepted; Phase 1 UX architecture proposal in progress, owner approval pending  
 **Target launch:** 1 January 2027 (target only; mandatory quality gates take priority)  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Last updated:** 9 December 2026
@@ -30,21 +30,25 @@ The repository transition audit in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md) re
 
 ## Phase 0 — Repository transition and requirements baseline
 
-**Status:** Static repository audit completed; documentation transition is being reconciled.
+**Status:** Complete — transition audit and dependency-first roadmap merged into main through PR #9.
 
 - [x] Audit main and the Phase 1 working branch inventories.
 - [x] Inspect the Phase 1 scaffold, authentication, security utilities, tests and configuration.
 - [x] Map existing files/features to the new phase structure.
 - [x] Identify gaps, duplicated test scope, shared dependencies and defects.
 - [x] Record immediate freeze/hold decisions.
-- [ ] Reconcile master plan, roadmap, status, README, decisions and traceability to this sequence.
-- [ ] Owner reviews the transition audit and accepts the reordered baseline.
+- [x] Reconcile master plan, roadmap, status, README, decisions and traceability to this sequence.
+- [x] Owner authorized and completed acceptance of the reordered baseline; PR #9 merged into main.
 
 **Exit gate:** one authoritative phase sequence, repository status reflects main versus unmerged PR work, existing files have ownership/disposition, and the P0 test-isolation issue is recorded as a mandatory correction.
 
 ## Phase 1 — Product discovery and UX architecture
 
+**Status:** In progress — draft UX architecture created; owner review pending.
+
 **Dependencies:** Phase 0 accepted.
+
+**Working document:** [UX_ARCHITECTURE.md](UX_ARCHITECTURE.md).
 
 - Map all customer and administrator journeys.
 - Define product-specific workflows: stencils, motor covers and Hyderabad-only custom chimneys.

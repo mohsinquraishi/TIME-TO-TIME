@@ -2,18 +2,19 @@
 
 **Last updated:** 9 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 0 — Repository transition and requirements baseline.
+**Current phase:** Phase 1 — Product discovery and UX architecture (proposal drafted; owner approval pending).
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
-- Current main ref audited: `77bcedc1453c08252ac415cde1969ddce0989bc8`.
-- Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
+- Current main ref after Phase 0 merge: `5788c54a178bbf139f19101245ab95060fc8428b`.
+- Main contains the merged transition/documentation baseline and Firebase local configuration; it still has no application source tree.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
-- The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
+- PR #9 (repository transition audit and dependency-first roadmap) was merged into main on 9 December 2026 as `5788c54a178bbf139f19101245ab95060fc8428b`.
+- The complete static inventory and code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
 - Firebase project ID is `time-to-time-stencil-maker`; prior user-reported CLI initialization and database listing are historical evidence, not a live cloud audit.
 - Main Firestore rules deny all client reads and writes.
 - No cloud resource was provisioned by this repository documentation work.
@@ -26,8 +27,8 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Mapped existing work to the new UX-first phase sequence.
 - [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
 - [x] Recorded files to preserve, hold and review.
-- [ ] Reconcile and merge the documentation transition baseline.
-- [ ] Owner accepts the reordered roadmap and audit findings.
+- [x] Reconcile and merge the documentation transition baseline in PR #9.
+- [x] Owner authorized the transition baseline merge on 9 December 2026.
 
 ## Implementation state
 
@@ -62,9 +63,15 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - GST/tax and formal finance issuance remain accountant-gated.
 - 1 January 2027 is a target, not permission to bypass quality gates.
 
+## Phase 1 — UX architecture in progress
+
+- Drafted [UX_ARCHITECTURE.md](UX_ARCHITECTURE.md) on branch `phase-1/ux-architecture`.
+- The draft covers public and admin journeys, product-specific workflows, sitemap, screen inventory, permissions, interaction states, responsive behaviour, dependencies and acceptance criteria.
+- Owner review and approval remain pending. The document is a proposal, not an approved design or implementation specification.
+
 ## Next sequential action
 
-Complete Phase 1 product UX architecture: journeys, sitemap, screen inventory, permissions and UI states. Do not begin new feature implementation while UX/UI/architecture/data/security specifications remain unapproved.
+Review the Phase 1 UX architecture proposal and request corrections or approve it. Phase 2 visual design remains blocked until Phase 1 is accepted. Do not begin feature implementation while UX/UI/architecture/data/security specifications remain unapproved.
 
 ## Release discipline
 
