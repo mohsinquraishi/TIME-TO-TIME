@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 6 December 2026  
+**Last updated:** 9 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -22,7 +22,7 @@ Use these labels consistently:
 | D-006 | Firebase Authentication is selected | Confirmed |
 | D-007 | Cloud Firestore is the primary database | Confirmed |
 | D-008 | Preserve existing logo and green brand identity; green/white/charcoal are proposed UI colours | Confirmed brand constraint; palette proposed |
-| D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |
+| D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |\n| D-010 | Adopt the owner-directed dependency-first transition: audit the repository, map and freeze sound work, reconcile documentation, then execute phases sequentially | Confirmed by owner instruction on 9 December 2026 |
 
 ## Proposed technical decisions
 
@@ -39,19 +39,19 @@ Use these labels consistently:
 | D-109 | Firebase Emulator Suite, Vitest and Playwright proposed test stack | Test domain, Firebase rules and browser journeys before production |
 | D-110 | Firebase Storage proposed for binary assets | Region, access rules, pricing and retention must be reviewed before bucket provisioning |
 | D-111 | Firebase Hosting + Cloud Run Mumbai is current hosting candidate; App Hosting Singapore alternative | Current regional research; both require billing/Blaze and owner budget approval |
-| D-112 | DTP SVG/Fabric.js, 3D Three.js/R3F, image Sharp/OpenCV are candidates | Select only after technical spikes and compatibility review |
+| D-112 | DTP SVG/Fabric.js, 3D Three.js/R3F, image Sharp/OpenCV are candidates | Select only after technical spikes and compatibility review |\n| D-113 | Feature-owned files, shared-service boundaries and phase freeze/change-control are required | Proposed implementation governance; approve folder ownership in Phase 3 |
 
 ## Verified repository/environment facts
 
 | ID | Fact | Evidence / limitation |
 |---|---|---|
 | D-201 | Canonical GitHub repository is mohsinquraishi/TIME-TO-TIME | Repository verified |
-| D-202 | GitHub write access is available | PRs #1–#6 and commits verified |
+| D-202 | GitHub write access is available | Repository permissions and current documentation branch operations verified |
 | D-203 | Dedicated Firebase project ID is time-to-time-stencil-maker | Previously verified in Firebase CLI/Console |
 | D-204 | Local Firebase CLI initialization selected default database and asia-south1 | Local config and prior user CLI output; not proof of cloud DB |
 | D-205 | Last recorded Firestore database listing returned no databases | Prior CLI output; recheck before provisioning |
 | D-206 | Repository Firestore rules are default-deny | Current tracked rules file inspected |
-| D-207 | No app source, package manifest, tests or deployed resources were present in audited tree | GitHub tree at audited main commit |
+| D-207 | Main has no application source; initial scaffold/auth/test source exists only on draft PR #8 | Main and PR #8 trees inspected; code is unmerged and not executable-verified |\n| D-208 | PR #8 is an open draft with 56 changed files and no reported CI checks | PR metadata and head status inspected 9 December 2026 |
 
 ## Blocked owner/accountant/infrastructure decisions
 

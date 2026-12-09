@@ -1,7 +1,7 @@
 # Time To Time — Repository-Wide Audit
 
-**Audit status:** Initial documentation/configuration audit completed  
-**Audit date:** 6 December 2026  
+**Audit status:** Historical main-branch documentation/configuration audit; superseded for current repository state by [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md)  
+**Audit date:** 6 December 2026 (historical snapshot)  
 **Audited ref:** main at 64fbd9ba628c2fe1c9b36450aca31d237fc7b543  
 **Scope:** Every tracked file in the repository tree at the audited ref. This is not a code, runtime, penetration or cloud-resource audit.
 
@@ -138,7 +138,7 @@ The default-deny Firestore rules must remain until actual feature rules are desi
 
 ## 6. Audit limits
 
-This audit inspected tracked GitHub files at the stated main-branch commit. It did not inspect the user's current PC filesystem, untracked local files, Firebase Console state in real time, cloud IAM, billing account, deployed services, application runtime, test results, domain DNS, or private business assets. Those items remain unverified unless separately checked.
+This historical audit inspected tracked GitHub files at the stated main-branch commit. It predates the Phase 1 working branch and must not be used as the current inventory; see [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md) for the 9 December 2026 audit of main and draft PR #8. It did not inspect the user's current PC filesystem, untracked local files, Firebase Console state in real time, cloud IAM, billing account, deployed services, application runtime, test results, domain DNS, or private business assets. Those items remain unverified unless separately checked.
 
 ## 7. Audit exit result
 

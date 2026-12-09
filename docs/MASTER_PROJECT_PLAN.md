@@ -1,9 +1,9 @@
 # Time To Time — Full Project Master Plan
 
-**Plan status:** Proposed integrated delivery baseline, pending owner review  
+**Plan status:** Owner-approved business baseline; dependency-driven transition roadmap governs delivery  
 **Target launch:** 1 January 2027 (target only; not a promise to bypass release gates)  
 **Business:** Time To Time, Hyderabad, Telangana, India  
-**Plan revision:** 1.0 — 6 December 2026
+**Plan revision:** 2.0 — 9 December 2026
 
 ## 1. Executive direction
 
@@ -351,153 +351,36 @@ A no-billing/static-only option cannot be assumed to satisfy the full dynamic Ne
 
 ## 9. Delivery phases and dependencies
 
-### Phase 0 — Full planning and repository baseline
-**Goal:** one coherent approved plan before implementation.
+The authoritative sequential phase plan is maintained in [ROADMAP.md](ROADMAP.md). The repository inventory, code-to-phase mapping, defects, shared-file dependencies and freeze decisions are maintained in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
 
-Deliverables: master plan, repository audit, requirements, architecture, schema, query catalogue, security design, deployment decision record, roadmap, status and decision log; requirements traceability matrix; risk register and release acceptance checklist; confirmed/proposed/blocked decision register; cross-linked consistent project documentation.
+The new dependency order is:
 
-Exit criteria:
-- No contradictory architecture/security/hosting statements.
-- Every requirement mapped to a module, data entity, phase and acceptance test.
-- All owner/accountant/billing gates explicitly recorded.
-- User accepts the baseline; later changes are recorded.
+0. Repository transition and requirements baseline.
+1. Product discovery and UX architecture.
+2. UI design system and visual specification.
+3. System and software architecture.
+4. Database and data architecture.
+5. Security, privacy and authentication architecture.
+6. Application foundation.
+7. Shared platform infrastructure.
+8. Public website and enquiry intake.
+9. CRM and enquiry operations.
+10. Quotations, orders and production.
+11. Finance and reporting (accountant-gated).
+12. Operational expansion.
+13. Product media and photography.
+14. DTP Studio.
+15. 3D capabilities.
+16. Full QA and release verification.
+17. Production deployment and launch.
 
-### Phase 1 — Engineering foundation and secure admin identity (P0)
-**Dependencies:** Phase 0; local repo synchronized; no cloud provisioning required for local implementation.
+This sequence supersedes the earlier phase numbering in this document and earlier roadmap revisions. Business modules, database implementation and production UI must not be advanced ahead of their required UX, UI, architecture, data and security specifications.
 
-Deliverables:
-- Next.js/TypeScript scaffold, pinned dependencies, scripts and lint/type/test setup.
-- Environment variable schema and safe .env.example.
-- Firebase client/server initialization modules.
-- Emulator configuration and fixtures.
-- Admin sign-in, session creation/verification/logout/revocation.
-- Active-admin allowlist, provisioning/disablement scripts or protected workflow.
-- Server authorization middleware/helpers and typed errors.
-- Default-deny Firestore/Storage rules with emulator tests.
-- Audit and idempotency primitives.
-- CI workflow and secure branch/PR workflow.
-
-Exit tests:
-- Unauthenticated, non-admin, inactive-admin, expired and revoked sessions rejected.
-- CSRF/session protections pass.
-- Actor identity cannot be spoofed.
-- No secrets in client bundle or repository.
-- Emulator rule tests pass.
-- Build, lint, type-check and unit tests pass.
-
-### Phase 2 — Public website and enquiry intake (P0)
-**Dependencies:** Phase 1; owner-approved content/contact details for public launch.
-
-Deliverables: responsive public site, navigation, product catalogue/detail pages, approved media gallery and zoom, enquiry endpoint with validation/rate limits/abuse controls, admin product/media publication controls (minimum viable), SEO metadata, sitemap, error states and privacy-safe logging.
-
-Exit tests:
-- Public users see only published records.
-- Enquiry creation cannot read private customer records or create admin access.
-- Mobile/desktop, keyboard, contrast, zoom and WCAG 2.2 AA-oriented tests.
-- No unverified claims or contact/address data published.
-
-### Phase 3 — CRM, enquiries and follow-ups (P0)
-**Dependencies:** Phase 1; public enquiry contract from Phase 2.
-
-Deliverables: customers, contacts, locations, IDs and duplicate review; quick enquiries, source/status/assignment, communications; follow-up reminders, reschedule lineage and history; customer archive and merge history; customer detail and enquiry pipeline screens.
-
-Exit tests:
-- Customer numbering concurrency/idempotency.
-- One active primary contact and default location invariants.
-- Enquiries can exist before customer linkage.
-- Historical snapshots survive profile changes.
-- Merge/link actions are explicit and audited.
-
-### Phase 4 — Quotations, approvals, orders and production (P0)
-**Dependencies:** Phases 1 and 3; owner-confirmed product/measurement/quality fields as applicable.
-
-Deliverables: quote drafting, versioning, issuance and print/PDF output; approval capture tied to exact version; explicit conversion to order; multi-category order and independent items; product-specific job cards/stages; chimney measurement visits/versioning; quality/rework, cancellations/change requests; partial fulfilment and collection/delivery records.
-
-Exit tests:
-- Numbering concurrency and retry.
-- Issued quote versions immutable.
-- Exact-version approval enforced.
-- Duplicate conversion blocked.
-- Failed quality check blocks readiness.
-- Cancelled quantity cannot be produced/fulfilled.
-- Partial fulfilment and concurrent fulfilment cannot exceed remaining quantity.
-- Production completion is not treated as delivery.
-
-### Phase 5 — Core finance (P0, accountant-gated)
-**Dependencies:** Phase 4 and accountant-approved accounting/tax decisions.
-
-Deliverables: invoice issue and immutable snapshots; payments, allocations and unallocated advances; receipts, refunds, adjustments and expenses; due/overdue, balances and customer statements; monthly summaries and PDF/Excel exports.
-
-Exit tests:
-- Concurrent allocations cannot over-allocate.
-- Refunds cannot exceed refundable balance.
-- Receipts do not duplicate payment entries.
-- Financial correction history is append-only.
-- GST calculations/document fields match accountant-approved written rules.
-- Reconciliation distinguishes invoiced sales and cash received.
-- Finance remains disabled until accountant gate passes.
-
-### Phase 6 — Operational expansion (P1)
-**Dependencies:** core order/production/finance foundations.
-
-Deliverables: suppliers, purchases, goods receipts; raw material and finished goods inventory; stock movement ledger, reservations, consumption and adjustments; low-stock views; complaints/after-sales; delivery workflow improvements and Porter feasibility review.
-
-Exit tests:
-- Purchases do not increase stock until accepted receipt.
-- Reservation and consumption semantics are correct.
-- Concurrent stock movements do not produce negative/incorrect balances.
-- Complaint closure requires resolution notes and actor.
-- Manual delivery remains available.
-
-### Phase 7 — Product/media management and photography (P2)
-**Dependencies:** secure Storage and publication workflow.
-
-Deliverables: original/enhanced image asset management; processing jobs, retry, review and approval; visibility/download permissions; product/customer/order linkage.
-
-Exit tests:
-- File signature, size, type and access validation.
-- Private files cannot be retrieved by public users.
-- Original files remain preserved.
-- AI-enhanced media is reviewed before publication.
-
-### Phase 8 — DTP Studio (P2)
-**Dependencies:** stable media/file handling and requirements/test fixtures.
-
-Deliverables: letter/number editor; image-outline editor and refinement; bridges and physical-stencil mode; sheet layout and exact-scale export; export history/versioning.
-
-Exit tests:
-- Exact dimensions verified in exported files and physical prints.
-- Clipping, overflow, margins, orientation and units tested.
-- Bridges/counters remain editable and preview warnings work.
-- Unsupported formats are not offered as reliable.
-
-### Phase 9 — 3D capabilities (P2)
-**Dependencies:** secure media pipeline and model metadata/access controls.
-
-Deliverables: uploaded measured model viewer; AI-generated presentation models; rotation/zoom and visibility/download controls.
-
-Exit tests:
-- AI-generated models are labelled presentation-only.
-- Manufacturing reference requires measured CAD/manual model.
-- Large files, model formats and access are validated.
-
-### Phase 10 — Release readiness and launch
-**Dependencies:** all launch-critical phases and release gates.
-
-Deliverables: production hosting and domain configuration; security/privacy review; accessibility, responsive and browser testing; backup/restore and rollback drill; monitoring, incident response and support procedures; owner acceptance and verified public content; deployment runbook and recovery documentation.
-
-Exit criteria:
-- All mandatory P0 workflows pass.
-- No unresolved critical/high security defects.
-- No financial/accounting blockers for enabled finance features.
-- Successful restore test and documented recovery objectives.
-- Accessibility and performance acceptance thresholds documented and passed.
-- Owner signs off on public content and launch-critical workflows.
-- If gates fail, defer launch.
+Each phase has explicit deliverables, dependencies and an exit gate in ROADMAP.md. Phase-owned files are frozen after acceptance; justified corrections remain possible through documented impact analysis and regression tests. The existing Phase 1 engineering work on draft PR #8 is a review candidate mapped to new Phases 6–7, not an accepted or production-ready implementation.
 
 ## 10. Schedule and scope control
 
-1 January 2027 is the target, not a reason to reduce quality. As of 6 December 2026, the remaining calendar window is short relative to the complete scope. There is no verified team capacity, content readiness, accountant response or billing approval in this plan. Therefore:
+1 January 2027 is the target, not a reason to reduce quality. As of 9 December 2026, the remaining calendar window is short relative to the complete scope. There is no verified team capacity, content readiness, accountant response or billing approval in this plan. Therefore:
 - Do not promise the full platform by the target date.
 - Prioritize a secure, limited P0 release only if all gates pass.
 - DTP, advanced AI, 3D and P1 inventory may follow later without being silently dropped.
