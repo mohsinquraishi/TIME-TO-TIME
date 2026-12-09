@@ -102,7 +102,9 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Hosting and region research](docs/DEPLOYMENT_REGION_RESEARCH.md)
 - [Security and privacy baseline](docs/SECURITY.md)
 - [Delivery roadmap](docs/ROADMAP.md)
-- [Current project status](docs/PROJECT_STATUS.md)\n- [Repository transition audit](docs/TRANSITION_AUDIT.md)
+- [Current project status](docs/PROJECT_STATUS.md)
+- [Repository transition audit](docs/TRANSITION_AUDIT.md)
+- [Phase 1 UX architecture](docs/UX_ARCHITECTURE.md)
 
 The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 
