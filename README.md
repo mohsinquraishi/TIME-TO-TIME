@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Discovery, architecture and local Firebase CLI initialization. Application implementation and cloud database provisioning are not yet verified.
+**Project status:** Repository transition audit completed. Main contains the planning baseline; initial application/auth code is on unmerged draft PR #8 and is not yet executable-verified.
 
 ## Confirmed products
 
@@ -39,16 +39,28 @@ See [Firebase setup and environment status](docs/FIREBASE_SETUP.md).
 
 ## Delivery approach
 
-1. Discovery and architecture.
-2. Application foundation, authentication and authorization.
-3. Public website, product catalogue and enquiries.
-4. Customer management, quotations, approvals, orders and production.
-5. Core finance after accountant-approved tax and accounting configuration.
-6. Operational expansion.
-7. DTP Studio, media enhancement and 3D.
-8. Security, accessibility, recovery and launch testing.
+The project follows a sequential, dependency-driven roadmap. Every phase is reviewed against engineering, product and experience quality. Phase-owned files are frozen after acceptance; changes require documented impact analysis and regression tests.
 
-The complete planned scope is retained, but delivery is phased. Launch must not proceed unless mandatory acceptance and security tests pass.
+0. Repository transition and requirements baseline.
+1. Product discovery and UX architecture.
+2. UI design system and visual specification.
+3. System and software architecture.
+4. Database and data architecture.
+5. Security, privacy and authentication architecture.
+6. Application foundation.
+7. Shared platform infrastructure.
+8. Public website and enquiry intake.
+9. CRM and enquiry operations.
+10. Quotations, orders and production.
+11. Finance and reporting (accountant-gated).
+12. Operational expansion.
+13. Product media and photography.
+14. DTP Studio.
+15. 3D capabilities.
+16. Full QA and release verification.
+17. Production deployment and launch.
+
+The [transition audit](docs/TRANSITION_AUDIT.md) records existing files, code-to-phase mapping, defects, dependencies and freeze decisions. The [roadmap](docs/ROADMAP.md) is the authoritative phase/exit-gate plan. Existing Phase 1 code is held in [draft PR #8](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) pending review and verification.
 
 ## Important business workflows
 
@@ -90,7 +102,7 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Hosting and region research](docs/DEPLOYMENT_REGION_RESEARCH.md)
 - [Security and privacy baseline](docs/SECURITY.md)
 - [Delivery roadmap](docs/ROADMAP.md)
-- [Current project status](docs/PROJECT_STATUS.md)
+- [Current project status](docs/PROJECT_STATUS.md)\n- [Repository transition audit](docs/TRANSITION_AUDIT.md)
 
 The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 
