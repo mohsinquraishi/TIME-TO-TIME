@@ -380,7 +380,7 @@ Each phase has explicit deliverables, dependencies and an exit gate in ROADMAP.m
 
 ## 10. Schedule and scope control
 
-1 January 2027 is the target, not a reason to reduce quality. As of 6 December 2026, the remaining calendar window is short relative to the complete scope. There is no verified team capacity, content readiness, accountant response or billing approval in this plan. Therefore:
+1 January 2027 is the target, not a reason to reduce quality. As of 9 December 2026, the remaining calendar window is short relative to the complete scope. There is no verified team capacity, content readiness, accountant response or billing approval in this plan. Therefore:
 - Do not promise the full platform by the target date.
 - Prioritize a secure, limited P0 release only if all gates pass.
 - DTP, advanced AI, 3D and P1 inventory may follow later without being silently dropped.
