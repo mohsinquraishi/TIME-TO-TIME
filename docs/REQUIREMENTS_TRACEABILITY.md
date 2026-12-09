@@ -14,7 +14,7 @@ This matrix connects the agreed business scope to its design documents, delivery
 | PUB-03 | Product pages, gallery, image zoom | PROJECT_REQUIREMENTS §3 | Catalogue/media | 8, 13 | Keyboard/touch zoom tests; media approval and visibility tests |
 | PUB-04 | Approved phone/WhatsApp contact routes | PROJECT_REQUIREMENTS §2.2–3 | Contact | 8 | Owner verifies numbers before publication |
 | PUB-05 | Public enquiry intake with abuse protection | PROJECT_REQUIREMENTS §3 | Enquiries | 8 | Validation, rate-limit, abuse and privacy tests |
-| PUB-06 | No customer accounts, login or self-service tracking | PROJECT_REQUIREMENTS §1, §8 | Global constraint | 8 | Route/API and rules tests prove no customer auth/tracking access |
+| PUB-06 | No customer accounts, login or self-service tracking | PROJECT_REQUIREMENTS §1, §8 | Global constraint | All | Route/API and rules tests prove no customer auth/tracking access |
 | ADM-01 | Exactly two separate full-admin accounts | PROJECT_REQUIREMENTS §8 | Identity | 5, 7 | Only two owner-provisioned admin identities active; separate actor audit |
 | ADM-02 | No public admin registration; controlled provisioning/disablement | PROJECT_REQUIREMENTS §8; ADMIN_AUTH_DESIGN | Identity | 5, 7 | No sign-up route; provisioning/disablement integration tests |
 | ADM-03 | Server authorization on every protected operation | SECURITY; ADMIN_AUTH_DESIGN | Security | 5, 7 | Unauthenticated/non-admin/inactive-admin/revoked-session tests |
@@ -22,7 +22,7 @@ This matrix connects the agreed business scope to its design documents, delivery
 | CRM-01 | Individual and business customer records | PROJECT_REQUIREMENTS §4 | CRM | 9 | Customer CRUD and type validation tests |
 | CRM-02 | Unique customer IDs TT/CUS/YYYY/NNN | PROJECT_REQUIREMENTS §4.1 | CRM/numbering | 9 | Concurrent allocation, retry and no-reuse tests |
 | CRM-03 | Multiple customer locations and contacts; one primary contact | PROJECT_REQUIREMENTS §4.1 | CRM | 9 | Transaction/invariant tests for primary contact and location |
-| CRM-04 | Location-specific contact and historical snapshots | PROJECT_REQUIREMENTS §4.1 | CRM/orders | 9 | Change current profile; historical order/visit snapshot unchanged |
+| CRM-04 | Location-specific contact and historical snapshots | PROJECT_REQUIREMENTS §4.1 | CRM/orders | 9, 10 | Change current profile; historical order/visit snapshot unchanged |
 | CRM-05 | Duplicate prevention, quick enquiry and later customer linking | PROJECT_REQUIREMENTS §4.1–4.2 | CRM/enquiries | 9 | Duplicate suggestions; explicit link/merge; history preserved |
 | CRM-06 | Archive by default; controlled anonymisation after retention review | PROJECT_REQUIREMENTS §4.1 | CRM/privacy | 9 | Archive tests; anonymisation disabled until retention approval |
 | ENQ-01 | Record WhatsApp, phone, walk-in, website and other sources | PROJECT_REQUIREMENTS §4.2–4.4 | Enquiries | 9 | Source capture and communication history tests |
