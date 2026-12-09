@@ -22,7 +22,7 @@ The correct strategy is to preserve useful work and move it into the new depende
 
 ### main branch
 
-The audited main tree contains 24 tree entries, including 20 tracked files and directory entries. Its tracked files are:
+The audited main tree contains 24 tree entries, including 22 tracked files and directory entries. Its tracked files are:
 
 - Root: `.firebaserc`, `.gitignore`, `.vscode/extensions.json`, `README.md`, `firebase.json`, `firestore.indexes.json`, `firestore.rules`.
 - Documentation: administrator authentication design, architecture, database schema, data-model review, decisions, deployment-region research, Firebase setup, master plan, project requirements, project status, query catalogue, repository audit, requirements traceability, roadmap and security.
