@@ -1,70 +1,71 @@
 # Time To Time — Project Status
 
-**Last updated:** 6 December 2026  
-**Target launch:** 1 January 2027  
-**Current phase:** Phase 0 — Full planning and repository baseline.
+**Last updated:** 9 December 2026  
+**Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
+**Current phase:** Phase 0 — Repository transition and requirements baseline.
 
-This status distinguishes documented plans from implemented and deployed software.
+This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
 ## Verified repository state
 
-- Canonical repository: mohsinquraishi/TIME-TO-TIME.
-- GitHub repository access and write permission are available.
-- PR #4 and PR #5 are merged.
-- PR #6 merged the integrated master plan, repository audit and cross-document alignment.
-- PR #7 merged the requirements traceability matrix and decision register.
-- The main branch contains requirements, architecture, logical schema, security, Firebase setup, data-model review, query catalogue, admin authentication design, deployment research, master plan, audit, roadmap and status.
-- Dedicated Firebase project exists: time-to-time-stencil-maker.
-- Firebase CLI authentication and local Firestore initialization were previously verified by the user.
-- Local configuration selects the default Firestore database ID and asia-south1 as intended region.
-- The last recorded Firestore database list returned No databases found.
-- Repository Firestore rules deny all client reads/writes.
-- GitHub documentation work has not provisioned cloud resources.
+- Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
+- Current main ref audited: `77bcedc1453c08252ac415cde1969ddce0989bc8`.
+- Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
+- Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
+- PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
+- The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
+- Firebase project ID is `time-to-time-stencil-maker`; prior user-reported CLI initialization and database listing are historical evidence, not a live cloud audit.
+- Main Firestore rules deny all client reads and writes.
+- No cloud resource was provisioned by this repository documentation work.
 
-## Phase 0 — planning baseline
+## Transition audit — completed statically
 
-- [x] Enumerated all tracked repository files at the audited main commit.
-- [x] Inspected all tracked documentation and configuration.
-- [x] Identified hosting/auth/status inconsistencies and billing prerequisite risk.
-- [x] Added integrated full-project master plan.
-- [x] Added repository-wide audit.
-- [x] Aligned README, architecture, schema currency wording, security, Firebase setup, deployment research, roadmap and status.
-- [x] Added requirements traceability matrix mapping business requirements to modules, phases and acceptance evidence.
-- [x] Added decision register separating confirmed, proposed, verified and blocked items.
-- [x] Verify final cross-document links and merge the traceability/decision-register update.
-- [ ] Owner reviews and accepts the integrated planning baseline before implementation.
+- [x] Inspected the full tracked main inventory.
+- [x] Inspected the full tracked Phase 1 branch inventory and PR #8 metadata.
+- [x] Reviewed the initial application, auth/session, security, audit, idempotency, rate-limit and test source.
+- [x] Mapped existing work to the new UX-first phase sequence.
+- [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
+- [x] Recorded files to preserve, hold and review.
+- [ ] Reconcile and merge the documentation transition baseline.
+- [ ] Owner accepts the reordered roadmap and audit findings.
 
-## Confirmed platform and proposed decisions
+## Implementation state
 
-- Firebase Authentication and Cloud Firestore are confirmed.
-- Firebase Storage is proposed, not provisioned.
-- Next.js/TypeScript and associated libraries remain proposed until implementation compatibility review.
-- admins/{uid} active allowlist and server-managed Firebase session cookies are the proposed two-admin authorization baseline.
-- Firebase Hosting + Cloud Run Mumbai is the current hosting candidate; App Hosting Singapore is an alternative.
-- Cloud Run/App Hosting require billing configuration/Blaze. No billing upgrade or paid resource creation is authorized.
-- Firestore database region asia-south1 is a candidate in local configuration, not a cloud database creation record.
-- INR is a proposed currency default, pending owner/accountant confirmation before financial documents.
+### Authored but not merged or executable-verified
 
-## Not implemented / not verified
+- Next.js App Router / TypeScript scaffold.
+- Firebase client/server initialization.
+- Initial administrator sign-in and server session boundary.
+- CSRF/origin checks, active-admin allowlist and protected placeholder admin page.
+- Request IDs, audit event writer, rate-limit and idempotency utilities.
+- Unit, emulator integration, rules and Playwright test sources.
 
-- Cloud Firestore database creation.
-- Firebase Authentication provider configuration and two admin accounts.
-- Firebase Storage bucket and rules.
-- Next.js/TypeScript application source.
-- Server sessions, admin authorization and API routes.
-- Customer, enquiry, quote, order, production, finance and public website features.
-- CI, automated tests, emulator tests and deployment.
-- Hosting, custom domain, backups, restore drills and production monitoring.
-- DTP Studio, photography enhancement and 3D.
+### Not implemented or not verified
 
-## Local PC synchronization
+- Product UX/screen specifications and approved UI design system.
+- Approved application architecture, final data contracts and final security specification under the new sequence.
+- Clean dependency install and `package-lock.json`.
+- Lint, formatting, type-check, unit tests, production build and Playwright execution.
+- Emulator test execution and correction of the P0 test isolation defect.
+- CI, dependency/secret scanning and protected admin parent layout.
+- Admin provisioning/disablement and verified Firebase Auth settings.
+- Public website, CRM, quotations, orders, production, finance and reporting.
+- Inventory, media, DTP Studio and 3D.
+- Firestore database provisioning, Storage bucket, hosting, custom domain, backups, restore drill and production monitoring.
 
-The last reported local pull aborted safely because an untracked local .vscode/extensions.json would be overwritten by the now-tracked repository file. A backup/remove/pull/compare procedure was provided, but completion was not confirmed. Do not assume the local copy is synchronized. Retain ignored .agents and skills-lock.json local tooling.
+## Current blockers and controls
 
-## Next action
+- PR #8 must remain unmerged until Phases 1–5 specifications are approved and its P0 test-isolation defect and Phase 6–7 acceptance gaps are resolved.
+- Local PC synchronization is not verified. The last reported pull was blocked by an untracked `.vscode/extensions.json`; do not assume the local copy is current.
+- Do not enable production login before verifying Firebase Authentication provider and user-action settings and supplying the two owner-approved admin identities.
+- Do not provision Firestore, Storage, hosting or billing resources without the relevant region, cost and owner approvals.
+- GST/tax and formal finance issuance remain accountant-gated.
+- 1 January 2027 is a target, not permission to bypass quality gates.
 
-Present the merged full-project plan, audit, traceability matrix and decision register for owner review. Only after the plan is accepted should Phase 1 implementation begin. Local synchronization and execution instructions will be requested when the local PC is actually needed.
+## Next sequential action
+
+Complete Phase 1 product UX architecture: journeys, sitemap, screen inventory, permissions and UI states. Do not begin new feature implementation while UX/UI/architecture/data/security specifications remain unapproved.
 
 ## Release discipline
 
-1 January 2027 remains a target, not permission to bypass security, accounting, accessibility, recovery or acceptance gates. If mandatory launch criteria are not complete, defer launch.
+Defer launch if any mandatory security, data integrity, finance, accessibility, recovery or owner-acceptance gate remains incomplete.
