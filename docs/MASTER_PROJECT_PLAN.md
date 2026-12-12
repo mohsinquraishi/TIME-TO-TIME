@@ -351,33 +351,33 @@ A no-billing/static-only option cannot be assumed to satisfy the full dynamic Ne
 
 ## 9. Delivery phases and dependencies
 
-The authoritative sequential phase plan is maintained in [ROADMAP.md](ROADMAP.md). The repository inventory, code-to-phase mapping, defects, shared-file dependencies and freeze decisions are maintained in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
+The owner-approved authoritative phase sequence is maintained in [ROADMAP.md](ROADMAP.md): **Phase 0 transition/audit, followed by 15 delivery phases (1–15)**. This replaces earlier 18-phase and other numbering schemes in historical audit snapshots. Do not combine old phase numbers with the approved sequence.
 
-The new dependency order is:
+The delivery order is:
 
-0. Repository transition and requirements baseline.
-1. Product discovery and UX architecture.
-2. UI design system and visual specification.
-3. System and software architecture.
-4. Database and data architecture.
-5. Security, privacy and authentication architecture.
-6. Application foundation.
-7. Shared platform infrastructure.
-8. Public website and enquiry intake.
-9. CRM and enquiry operations.
-10. Quotations, orders and production.
+0. Repository transition and audit.
+1. Product requirements and system blueprint.
+2. UI/UX and experience architecture.
+3. Design system and visual specification.
+4. Frontend architecture and foundation.
+5. Backend and server architecture.
+6. Database and persistence architecture.
+7. Authentication, authorization and security foundation.
+8. Shared business platform.
+9. Public website and enquiry intake.
+10. CRM, quotations, orders and production.
 11. Finance and reporting (accountant-gated).
 12. Operational expansion.
-13. Product media and photography.
-14. DTP Studio.
-15. 3D capabilities.
-16. Full QA and release verification.
-17. Production deployment and launch.
+13. DTP Studio, product media and 3D.
+14. Integrated quality, security and release verification.
+15. Production deployment and launch.
 
-This sequence supersedes the earlier phase numbering in this document and earlier roadmap revisions. Business modules, database implementation and production UI must not be advanced ahead of their required UX, UI, architecture, data and security specifications.
+The detailed phase deliverables, dependencies and exit gates are in ROADMAP.md. The actionable phase backlog is in [BACKLOG.md](BACKLOG.md). File ownership and change-control rules are in FILE_OWNERSHIP.md; actual freeze/hold decisions are in FILE_FREEZE_REGISTER.md.
 
-Each phase has explicit deliverables, dependencies and an exit gate in ROADMAP.md. Phase-owned files are frozen after acceptance; justified corrections remain possible through documented impact analysis and regression tests. The existing Phase 1 engineering work on draft PR #8 is a review candidate mapped to new Phases 6–7, not an accepted or production-ready implementation.
+Phase-owned files should be implemented and verified within their owning phase, then frozen after acceptance. A frozen file may be reopened for a demonstrated defect or necessary approved change, with impact analysis and regression evidence.
 
+Existing work is preserved, not automatically accepted: draft PR #8 contains candidate frontend/backend/auth/security work mapped across Phases 4–8; draft PR #10 contains a proposed UX baseline mapped to Phase 2. Neither draft is merged or production-ready.
+ 
 ## 10. Schedule and scope control
 
 1 January 2027 is the target, not a reason to reduce quality. As of 9 December 2026, the remaining calendar window is short relative to the complete scope. There is no verified team capacity, content readiness, accountant response or billing approval in this plan. Therefore:

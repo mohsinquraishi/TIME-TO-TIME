@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Repository transition audit completed. Main contains the planning baseline; initial application/auth code is on unmerged draft PR #8 and is not yet executable-verified.
+**Project status:** Phase 0 static repository audit and documentation reconciliation are recorded on an unmerged documentation-only PR. Owner review remains pending. Main contains the planning baseline; initial application/auth code is on unmerged draft PR #8 and is not executable-verified.
 
 ## Confirmed products
 
@@ -39,28 +39,28 @@ See [Firebase setup and environment status](docs/FIREBASE_SETUP.md).
 
 ## Delivery approach
 
-The project follows a sequential, dependency-driven roadmap. Every phase is reviewed against engineering, product and experience quality. Phase-owned files are frozen after acceptance; changes require documented impact analysis and regression tests.
+The owner-approved roadmap contains **15 delivery phases (1–15), preceded by Phase 0 transition and audit**. Every phase must pass Engineering, Product and Experience acceptance gates. The sequence is:
 
-0. Repository transition and requirements baseline.
-1. Product discovery and UX architecture.
-2. UI design system and visual specification.
-3. System and software architecture.
-4. Database and data architecture.
-5. Security, privacy and authentication architecture.
-6. Application foundation.
-7. Shared platform infrastructure.
-8. Public website and enquiry intake.
-9. CRM and enquiry operations.
-10. Quotations, orders and production.
+0. Repository transition and audit.
+1. Product requirements and system blueprint.
+2. UI/UX and experience architecture.
+3. Design system and visual specification.
+4. Frontend architecture and foundation.
+5. Backend and server architecture.
+6. Database and persistence architecture.
+7. Authentication, authorization and security foundation.
+8. Shared business platform.
+9. Public website and enquiry intake.
+10. CRM, quotations, orders and production.
 11. Finance and reporting (accountant-gated).
 12. Operational expansion.
-13. Product media and photography.
-14. DTP Studio.
-15. 3D capabilities.
-16. Full QA and release verification.
-17. Production deployment and launch.
+13. DTP Studio, product media and 3D.
+14. Integrated quality, security and release verification.
+15. Production deployment and launch.
 
-The [transition audit](docs/TRANSITION_AUDIT.md) records existing files, code-to-phase mapping, defects, dependencies and freeze decisions. The [roadmap](docs/ROADMAP.md) is the authoritative phase/exit-gate plan. Existing Phase 1 code is held in [draft PR #8](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) pending review and verification.
+Phase-owned files are frozen only after verification and acceptance. Shared/frozen files can be changed for justified defects or approved requirements, with documented impact analysis and regression testing. See [approved roadmap](docs/ROADMAP.md), [file ownership](docs/FILE_OWNERSHIP.md), and [file freeze register](docs/FILE_FREEZE_REGISTER.md).
+
+Existing draft PRs are preserved as candidates, not accepted implementation: [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) and [PR #10 UX architecture](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10). Their work is mapped to the new phases and must pass the appropriate review gates before merge.
 
 ## Important business workflows
 
@@ -89,6 +89,9 @@ Operational records begin on 1 January 2027. Do not import 2026 customers, order
 - [Repository-wide audit](docs/REPOSITORY_AUDIT.md)
 - [Requirements traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md)
 - [Decision register](docs/DECISIONS.md)
+- [Phase-based backlog](docs/BACKLOG.md)
+- [File ownership register](docs/FILE_OWNERSHIP.md)
+- [File freeze register](docs/FILE_FREEZE_REGISTER.md)
 
 The master plan is the integrated scope, dependency, risk and acceptance baseline. Detailed requirements and domain documents remain the source specifications. Work proceeds phase by phase only after the planning baseline is reviewed.
 
@@ -102,7 +105,8 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Hosting and region research](docs/DEPLOYMENT_REGION_RESEARCH.md)
 - [Security and privacy baseline](docs/SECURITY.md)
 - [Delivery roadmap](docs/ROADMAP.md)
-- [Current project status](docs/PROJECT_STATUS.md)\n- [Repository transition audit](docs/TRANSITION_AUDIT.md)
+- [Current project status](docs/PROJECT_STATUS.md)
+- [Repository transition audit](docs/TRANSITION_AUDIT.md)
 
 The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
 

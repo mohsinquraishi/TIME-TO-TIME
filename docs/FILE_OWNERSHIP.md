@@ -1,0 +1,188 @@
+# Time To Time — File Ownership and Change-Control Register
+
+**Status:** Proposed governance baseline under the owner-approved roadmap  
+**Applies to:** Canonical repository `mohsinquraishi/TIME-TO-TIME`
+
+## Purpose
+
+Reduce avoidable rework by assigning every file or file group one primary owner phase. Other phases should consume stable interfaces rather than repeatedly rewriting shared files.
+
+This register defines intended ownership. It does not claim that proposed directories or files already exist. Exact path-level assignments must be completed against the implementation tree when Phase 0 audit is refreshed and Phase 4 frontend / Phase 5 backend architecture are approved.
+
+## Ownership principles
+
+1. Every tracked file has one primary owning phase.
+2. Shared files have one designated contract owner, even when many modules consume them.
+3. Feature-specific UI, schemas, services and tests live with the owning feature where practical.
+4. Shared components contain no domain-specific business rules.
+5. Server-side business logic does not live in page components.
+6. Other phases consume stable interfaces rather than duplicating or casually altering implementations.
+7. Ownership does not prohibit necessary fixes; it requires documented impact analysis and regression verification.
+
+## Phase ownership map
+
+| Phase | Primary ownership | Examples / boundaries |
+|---|---|---|
+| 0 | Transition governance | Audit, inventory, file ownership and freeze registers |
+| 1 | Product requirements | Workflows, business rules, module map, acceptance criteria and traceability |
+| 2 | UX architecture | Sitemap, journeys, screen inventory, interaction states and responsive behaviour |
+| 3 | Design system | Design tokens, typography, reusable visual components and accessibility patterns |
+| 4 | Frontend foundation | App Router, route composition, layouts, frontend configuration and shared client patterns |
+| 5 | Backend foundation | Server entrypoints, API contracts, service boundaries, validation and job conventions |
+| 6 | Data architecture | Firestore schemas, repositories/data access contracts, indexes and migrations |
+| 7 | Identity/security | Auth/session, authorization, rules, security middleware and security tests |
+| 8 | Shared business platform | Admin shell, shared CRM primitives, audit, references, attachments and common operations |
+| 9 | Public website | Public pages, product presentation, gallery and enquiry intake |
+| 10 | Core operations | Customers, enquiries, quotes, orders, production, quality and fulfilment |
+| 11 | Finance | Invoices, receipts, payments, expenses, statements and reports |
+| 12 | Operational expansion | Suppliers, purchasing, stock, complaints and delivery integrations |
+| 13 | Specialist studio/media | DTP, exports, image enhancement and 3D presentation |
+| 14 | Quality/release verification | Test suites, regression, accessibility, security and recovery evidence |
+| 15 | Deployment/operations | Deployment workflows, production configuration, monitoring and rollback |
+
+## Shared-file contracts
+
+| Shared file/group | Contract owner | Consumers | Change requirements |
+|---|---|---|---|
+| Root app layout and global styles | Phase 4; visual tokens governed by Phase 3 | All routes | Design-system review and broad visual/accessibility regression |
+| Shared UI primitives | Phase 3 specification; Phase 4 implementation | All features | Preserve API; add variants deliberately; component tests |
+| Route tree and admin/public layouts | Phase 4 | Public/admin modules | Route/security review and navigation regression |
+| Server environment validation | Phase 5 | All server modules | Config schema and deployment tests |
+| Firebase Admin initialization | Phase 5/7 boundary | Server services | Server-only and emulator isolation tests |
+| Firestore schema/query contracts | Phase 6 | All persisted features | Migration, query/index and emulator review |
+| Auth/session/authorization guard | Phase 7 | Every admin route and mutation | Security review; never rely on UI-only hiding |
+| CSRF/origin/request validation | Phase 5/7 | State-changing endpoints | Security regression suite |
+| Audit and request ID contracts | Phase 8 platform; security policy Phase 7 | Sensitive mutations | Actor attribution and append-only verification |
+| Idempotency/numbering primitives | Phase 5/8 platform | Orders, finance and state transitions | Concurrency, replay and conflict tests |
+| Firestore/Storage rules | Phase 7 | All client access | Default-deny baseline; feature-specific emulator tests |
+| Test harness and CI | Phase 4 foundation; Phase 14 acceptance | All phases | Separate unit/integration/e2e scopes and CI verification |
+
+## Expected feature structure (proposed)
+
+The following is an architectural direction, not an existing-tree claim:
+
+- `src/app/**`: routing, layouts and page-level composition.
+- `src/features/<domain>/**`: domain UI, schemas, types and feature-specific client logic.
+- `src/components/ui/**`: reusable presentation primitives only.
+- `src/components/shared/**`: cross-feature composition, no domain policy.
+- `src/lib/firebase/**`: SDK initialization only.
+- `src/lib/auth/**`, `src/lib/security/**`: shared identity/security primitives.
+- `src/server/**`: server-only domain services, authorization-aware data access and transactions.
+- `src/types/**`, `src/config/**`: genuinely cross-cutting contracts/configuration.
+- `tests/**` or colocated tests: explicit unit, integration and end-to-end boundaries.
+
+Final directories, aliases, import restrictions and module contracts are approved in Phases 4–5 before broad feature development.
+
+## File lifecycle
+
+| State | Meaning | Required evidence |
+|---|---|---|
+| Planned | Ownership and intended contract assigned | Requirements and dependencies identified |
+| In progress | Current owner phase is implementing | Scope and acceptance criteria recorded |
+| Implemented | Code or document exists | Reviewable change and linked tests |
+| Verified | Required checks pass | Test/build/security/UX evidence appropriate to file |
+| Frozen | Accepted stable contract | Owner/phase acceptance and freeze-register entry |
+| Reopened | Necessary change to frozen file | Reason, impact analysis, approval and regression plan |
+
+## Change procedure for shared or frozen files
+
+1. Identify the file owner and all known consumers.
+2. Explain the defect or required change; avoid speculative refactoring.
+3. Record API/schema/behaviour compatibility impact.
+4. Identify migration, rollback and regression risks.
+5. Obtain owner approval if confirmed requirements, security, finance, tax, billing or infrastructure gates change.
+6. Update the file and its tests in one coherent change.
+7. Run all affected checks and update this register/freeze register.
+8. Re-freeze only after acceptance.
+
+## Audited path-level assignments (13 December 2026 snapshot)
+
+The following maps each tracked main-branch file and each file changed by the two relevant draft PRs to one primary owning phase. A file may be consumed by other phases, but it has only one primary owner. Shared contract consumers are described above. This is a static ownership proposal pending the relevant architecture/design phase approvals.
+
+| Path / ref | Primary owner phase | Notes |
+|---|---:|---|
+| `.firebaserc` (main) | 15 | Canonical Firebase project alias; environment/deployment control. |
+| `.gitignore` (main) | 4 | Repository and local-tool hygiene. |
+| `.vscode/extensions.json` (main) | 4 | Developer workspace tooling. |
+| `README.md` (main) | 0 | Project entry point and links to authoritative planning documents. |
+| `firebase.json` (main) | 15 | Firebase CLI/deployment configuration; no cloud provisioning implied. |
+| `firestore.indexes.json` (main) | 6 | Firestore index definitions. |
+| `firestore.rules` (main) | 7 | Client authorization rules; default-deny baseline. |
+| `docs/ADMIN_AUTH_DESIGN.md` (main) | 7 | Detailed administrator identity/session proposal. |
+| `docs/ARCHITECTURE.md` (main) | 5 | System/backend architecture source; reconcile with Phase 4 frontend contracts. |
+| `docs/DATABASE_SCHEMA.md` (main) | 6 | Logical Firestore schema proposal. |
+| `docs/DATA_MODEL_REVIEW.md` (main) | 6 | Data integrity, transaction and ledger review. |
+| `docs/DECISIONS.md` (main) | 0 | Cross-phase decision register and approval history. |
+| `docs/DEPLOYMENT_REGION_RESEARCH.md` (main) | 15 | Hosting/region/billing research and deployment gates. |
+| `docs/FIREBASE_SETUP.md` (main) | 15 | Firebase environment and provisioning instructions. |
+| `docs/MASTER_PROJECT_PLAN.md` (main) | 1 | Integrated product scope and system blueprint. |
+| `docs/PROJECT_REQUIREMENTS.md` (main) | 1 | Authoritative business requirements. |
+| `docs/PROJECT_STATUS.md` (main) | 0 | Current progress, blockers and next action. |
+| `docs/QUERY_CATALOGUE.md` (main) | 6 | Screen-driven query and index planning. |
+| `docs/REPOSITORY_AUDIT.md` (main) | 0 | Historical repository audit; retained as history. |
+| `docs/REQUIREMENTS_TRACEABILITY.md` (main) | 1 | Requirement-to-module/phase/acceptance mapping. |
+| `docs/ROADMAP.md` (main) | 0 | Approved roadmap and phase exit gates. |
+| `docs/SECURITY.md` (main) | 7 | Security/privacy requirements and threat controls. |
+| `docs/TRANSITION_AUDIT.md` (main) | 0 | Current static repository and code-to-phase audit. |
+| `.env.emulator.example` (PR #8) | 4 | Safe local emulator environment template. |
+| `.env.example` (PR #8) | 4 | Environment variable template; secrets must remain untracked. |
+| `.nvmrc` (PR #8) | 4 | Local Node runtime selector. |
+| `README.md` (PR #8) | 0 | Branch-specific documentation update; main README remains the project entry point. |
+| `docs/ADMIN_AUTH_DESIGN.md` (PR #8) | 7 | Authentication design candidate. |
+| `docs/DATABASE_SCHEMA.md` (PR #8) | 6 | Data-model documentation candidate. |
+| `docs/DECISIONS.md` (PR #8) | 0 | Decision register update on draft branch. |
+| `docs/FIREBASE_SETUP.md` (PR #8) | 15 | Firebase setup documentation candidate. |
+| `docs/PHASE_1_ENGINEERING_FOUNDATION.md` (PR #8) | 7 | Admin/security foundation implementation notes. |
+| `docs/PROJECT_STATUS.md` (PR #8) | 0 | Draft branch status update. |
+| `docs/ROADMAP.md` (PR #8) | 0 | Draft branch roadmap update; superseded by approved roadmap. |
+| `e2e/smoke.spec.ts` (PR #8) | 14 | Browser end-to-end smoke test. |
+| `eslint.config.mjs` (PR #8) | 4 | Frontend lint tooling. |
+| `firebase.json` (PR #8) | 15 | Firebase CLI/emulator configuration candidate. |
+| `next.config.ts` (PR #8) | 4 | Next.js application configuration. |
+| `package.json` (PR #8) | 4 | Runtime dependencies and scripts. |
+| `playwright.config.ts` (PR #8) | 14 | Browser test runner configuration; foundation begins in Phase 4. |
+| `postcss.config.mjs` (PR #8) | 4 | Frontend CSS build tooling. |
+| `src/app/admin/login/login-form.tsx` (PR #8) | 7 | Admin sign-in interaction. |
+| `src/app/admin/login/page.tsx` (PR #8) | 7 | Admin login route. |
+| `src/app/admin/logout-button.tsx` (PR #8) | 7 | Admin logout interaction. |
+| `src/app/admin/page.tsx` (PR #8) | 8 | Protected admin shell placeholder. |
+| `src/app/api/admin/csrf/route.ts` (PR #8) | 7 | CSRF token endpoint. |
+| `src/app/api/admin/logout/route.ts` (PR #8) | 7 | Session logout endpoint. |
+| `src/app/api/admin/session/route.ts` (PR #8) | 7 | Admin session creation endpoint. |
+| `src/app/globals.css` (PR #8) | 4 | Frontend global styles; tokens must follow Phase 3 design system. |
+| `src/app/layout.tsx` (PR #8) | 4 | Root frontend layout. |
+| `src/app/page.tsx` (PR #8) | 9 | Public homepage placeholder. |
+| `src/lib/audit/audit-event.test.ts` (PR #8) | 14 | Audit behaviour test. |
+| `src/lib/audit/audit-event.ts` (PR #8) | 8 | Shared append-only audit writer candidate. |
+| `src/lib/audit/request-id.ts` (PR #8) | 5 | Cross-request server tracing utility. |
+| `src/lib/auth/admin-access.test.ts` (PR #8) | 14 | Authorization unit test. |
+| `src/lib/auth/admin-access.ts` (PR #8) | 7 | Active-admin authorization check. |
+| `src/lib/auth/admin-session.integration.test.ts` (PR #8) | 14 | Auth emulator integration test. |
+| `src/lib/auth/admin-session.ts` (PR #8) | 7 | Session lifecycle implementation candidate. |
+| `src/lib/auth/cookie-names.ts` (PR #8) | 7 | Authentication cookie contract. |
+| `src/lib/auth/csrf-core.test.ts` (PR #8) | 14 | CSRF behaviour test. |
+| `src/lib/auth/csrf-core.ts` (PR #8) | 7 | CSRF core implementation. |
+| `src/lib/auth/csrf.ts` (PR #8) | 7 | CSRF integration helper. |
+| `src/lib/env.test.ts` (PR #8) | 14 | Environment validation unit test. |
+| `src/lib/env.ts` (PR #8) | 5 | Server environment validation. |
+| `src/lib/firebase/admin.ts` (PR #8) | 5 | Server-only Firebase Admin initialization. |
+| `src/lib/firebase/client.ts` (PR #8) | 4 | Browser Firebase client initialization. |
+| `src/lib/firebase/firestore.rules.test.ts` (PR #8) | 14 | Firestore rules emulator test. |
+| `src/lib/security/admin-session-rate-limit.ts` (PR #8) | 7 | Admin session abuse protection. |
+| `src/lib/security/firebase-emulator.integration.test.ts` (PR #8) | 14 | Firebase emulator integration tests. |
+| `src/lib/security/idempotency-core.test.ts` (PR #8) | 14 | Idempotency unit tests. |
+| `src/lib/security/idempotency-core.ts` (PR #8) | 5 | Reusable server transaction/idempotency primitive. |
+| `src/lib/security/idempotent-transaction.ts` (PR #8) | 5 | Server transaction wrapper. |
+| `src/lib/security/rate-limit-core.test.ts` (PR #8) | 14 | Rate-limit unit tests. |
+| `src/lib/security/rate-limit-core.ts` (PR #8) | 7 | Rate-limit decision logic. |
+| `src/test/emulator-guard.ts` (PR #8) | 14 | Guard preventing integration tests against non-demo projects. |
+| `tsconfig.json` (PR #8) | 4 | TypeScript compiler configuration. |
+| `vitest.config.ts` (PR #8) | 4 | Default unit-test runner config; must exclude integration suites. |
+| `vitest.emulator.config.ts` (PR #8) | 14 | Emulator integration test runner config. |
+| `vitest.rules.config.ts` (PR #8) | 14 | Firestore rules test runner config. |
+| `README.md` (PR #10) | 0 | UX proposal branch project overview update. |
+| `docs/PROJECT_STATUS.md` (PR #10) | 0 | UX proposal branch status update. |
+| `docs/ROADMAP.md` (PR #10) | 0 | UX proposal branch roadmap update; superseded by approved roadmap. |
+| `docs/UX_ARCHITECTURE.md` (PR #10) | 2 | Proposed UX journeys, sitemap, screen inventory and interaction states. |
+
+**Inventory scope:** 23 tracked files on main, 56 changed paths in PR #8 and 4 changed paths in PR #10. Repeated paths across refs are intentionally listed separately because each branch contains a different version of the same path. PR #8 and PR #10 remain unmerged candidates.

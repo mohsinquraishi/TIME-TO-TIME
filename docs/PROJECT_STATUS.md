@@ -1,15 +1,17 @@
 # Time To Time — Project Status
 
-**Last updated:** 9 December 2026  
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static audit and documentation reconciliation are complete on the transition branch; owner review/acceptance and documentation-only merge remain pending. No application code is merged to main.
+
+**Last updated:** 13 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 0 — Repository transition and requirements baseline.
+**Current phase:** Phase 0 — final owner review and acceptance. Phase 1 system-blueprint preparation is being carried out on a separate documentation-only branch.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
-- Current main ref audited: `77bcedc1453c08252ac415cde1969ddce0989bc8`.
+- Current main ref audited: `5788c54a178bbf139f19101245ab95060fc8428b`.
 - Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
@@ -23,11 +25,12 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Inspected the full tracked main inventory.
 - [x] Inspected the full tracked Phase 1 branch inventory and PR #8 metadata.
 - [x] Reviewed the initial application, auth/session, security, audit, idempotency, rate-limit and test source.
-- [x] Mapped existing work to the new UX-first phase sequence.
+- [x] Mapped existing work to the owner-approved Phase 0 + 15 delivery-phase structure.
 - [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
 - [x] Recorded files to preserve, hold and review.
-- [ ] Reconcile and merge the documentation transition baseline.
-- [ ] Owner accepts the reordered roadmap and audit findings.
+- [x] Reconcile roadmap, status, decisions, backlog, ownership/freeze records and requirements traceability against the approved phase sequence.\n- [ ] Owner review/acceptance and merge of the documentation-only transition PR.
+- [x] Owner approved the new Phase 0 + 15 delivery-phase structure on 13 December 2026.
+- [ ] Review and merge the documentation-only transition PR after reconciliation.
 
 ## Implementation state
 
@@ -55,16 +58,20 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Current blockers and controls
 
-- PR #8 must remain unmerged until Phases 1–5 specifications are approved and its P0 test-isolation defect and Phase 6–7 acceptance gaps are resolved.
-- Local PC synchronization is not verified. The last reported pull was blocked by an untracked `.vscode/extensions.json`; do not assume the local copy is current.
-- Do not enable production login before verifying Firebase Authentication provider and user-action settings and supplying the two owner-approved admin identities.
-- Do not provision Firestore, Storage, hosting or billing resources without the relevant region, cost and owner approvals.
+- Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are recorded on the documentation-only transition branch. Owner review/acceptance and merge remain pending; no application code or cloud resources were changed.
+- PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
+- PR #10 remains an open draft containing a proposed UX architecture; owner approval of the roadmap does not automatically approve that UX document.
+- The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
+- Clean dependency install, lockfile, lint, type-check, unit tests, production build, emulator tests and Playwright execution remain unverified.
+- CI, protected admin parent layout, request-body bounds, append-only audit enforcement, admin provisioning/disablement and production Auth settings remain outstanding.
+- Local PC synchronization is not verified.
+- Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
-- 1 January 2027 is a target, not permission to bypass quality gates.
+- The 1 January 2027 launch date is a target, not permission to bypass quality gates.
 
 ## Next sequential action
 
-Complete Phase 1 product UX architecture: journeys, sitemap, screen inventory, permissions and UI states. Do not begin new feature implementation while UX/UI/architecture/data/security specifications remain unapproved.
+Complete the Phase 0 owner review and documentation-only merge. In parallel, prepare the Phase 1 product requirements and system blueprint on a separate documentation-only branch. Phase 1 exit requires owner approval of the consolidated scope, workflows, module map, dependencies and traceability. Do not begin feature implementation until its prerequisite specifications and acceptance criteria are approved.
 
 ## Release discipline
 

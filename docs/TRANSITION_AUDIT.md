@@ -1,235 +1,228 @@
 # Time To Time — Repository Transition Audit
 
-**Status:** Static repository audit completed; executable verification remains blocked on a synchronized local checkout and safe test setup.  
-**Audit date:** 9 December 2026  
+**Status:** Static GitHub audit and phase mapping refreshed; executable verification remains outstanding  
+**Audit refresh:** 13 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
-**Main ref audited:** `77bcedc1453c08252ac415cde1969ddce0989bc8`  
-**Phase 1 working ref audited:** `6c0e7b79ea4050a13e7cb245685b81034476d23e`  
-**Related change:** [Draft PR #8](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8)
+**Main ref inspected:** `5788c54a178bbf139f19101245ab95060fc8428b`  
+**Engineering candidate:** PR #8, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`  
+**UX candidate:** PR #10, head `3dc6a0e831a8a17bacc4f59f5e682dc6293ce743`
 
-This audit covers the complete tracked file inventories on `main` and the Phase 1 working branch, the Phase 1 source/configuration files, the PR description and changed-file summary, and the current documentation baseline. It is a static repository audit, not a local build, runtime, penetration, Firebase Console, IAM, billing or cloud-resource audit.
+This is a static repository and pull-request audit. It does not establish a successful local build, runtime behaviour, security certification, accessibility conformance, Firebase Console state, cloud IAM, billing or deployed resources.
 
 ## 1. Executive result
 
-The repository has two distinct states:
+The canonical repository has three distinct states:
 
-- **main:** planning documentation and Firebase local configuration; no application source tree.
-- **Phase 1 branch / PR #8:** a real initial Next.js/TypeScript scaffold and first administrator authentication/security utilities, plus tests and updated documentation. PR #8 is still a draft, unmerged and not production-ready.
+- **main:** planning documentation and local Firebase configuration; no application source tree.
+- **PR #8 — engineering foundation:** a 56-file draft containing a Next.js/TypeScript scaffold and initial admin authentication/security utilities and tests. It is open, unmerged, not executable-verified and was reported non-mergeable at inspection.
+- **PR #10 — UX architecture:** a four-file draft containing a proposed UX architecture and related documentation updates. It is open and unmerged. The owner-approved master roadmap does not automatically approve the UX content.
 
-The correct strategy is to preserve useful work and move it into the new dependency-driven roadmap. Do not discard PR #8, merge it as-is, or start business modules before the preceding UX, UI, architecture, data and security specifications are approved.
+The owner approved a new structure on 13 December 2026: Phase 0 transition/audit followed by 15 delivery phases (1–15). Preserve useful work, map it to the new phase owners and do not merge either draft as a shortcut around the new gates.
 
 ## 2. Repository inventory
 
-### main branch
+### main
 
-The audited main tree contains 24 tree entries, including 22 tracked files and directory entries. Its tracked files are:
+The recursive main tree at the inspected commit contains 23 tracked files, plus directory entries. Tracked files comprise:
 
-- Root: `.firebaserc`, `.gitignore`, `.vscode/extensions.json`, `README.md`, `firebase.json`, `firestore.indexes.json`, `firestore.rules`.
-- Documentation: administrator authentication design, architecture, database schema, data-model review, decisions, deployment-region research, Firebase setup, master plan, project requirements, project status, query catalogue, repository audit, requirements traceability, roadmap and security.
+- Root/configuration: `.firebaserc`, `.gitignore`, `.vscode/extensions.json`, `README.md`, `firebase.json`, `firestore.indexes.json`, `firestore.rules`.
+- Documentation: `ADMIN_AUTH_DESIGN.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `DATA_MODEL_REVIEW.md`, `DECISIONS.md`, `DEPLOYMENT_REGION_RESEARCH.md`, `FIREBASE_SETUP.md`, `MASTER_PROJECT_PLAN.md`, `PROJECT_REQUIREMENTS.md`, `PROJECT_STATUS.md`, `QUERY_CATALOGUE.md`, `REPOSITORY_AUDIT.md`, `REQUIREMENTS_TRACEABILITY.md`, `ROADMAP.md`, `SECURITY.md`, `TRANSITION_AUDIT.md`.
 
 There is no `package.json`, `src/`, application route, automated test source, lockfile or CI workflow on main.
 
-### Phase 1 working branch
+### PR #8 — engineering foundation
 
-The Phase 1 branch tree contains 56 tracked files (88 tree entries including directories). It adds:
+- 56 changed files; open draft; not merged.
+- Adds a Next.js App Router / React / TypeScript scaffold.
+- Adds public and placeholder admin pages, admin login/logout and session API routes.
+- Adds Firebase client/server initialization, active-admin checks, session/CSRF utilities.
+- Adds request ID, audit, rate-limit and idempotency primitives.
+- Adds unit, emulator integration, Firestore rules and Playwright test sources.
+- Adds environment examples and configuration.
+- No successful clean install, lockfile, lint, type-check, unit run, production build, emulator run or Playwright run is evidenced.
+- The PR head was reported non-mergeable at inspection; no CI status checks were reported in the earlier static review.
 
-- Next.js App Router / React / TypeScript scaffold and configuration.
-- Public development placeholder at `src/app/page.tsx`.
-- Admin login, logout and a protected placeholder admin page.
-- Session, CSRF and logout API routes.
-- Firebase client and server initialization.
-- Admin allowlist checks and server session verification.
-- Audit event and request-ID utilities.
-- Rate-limit and idempotency utilities.
-- Unit, emulator integration, Firestore rules and Playwright smoke-test sources.
-- Emulator and environment examples.
-- Phase 1 documentation and status/roadmap updates.
+### PR #10 — UX architecture
 
-PR #8 reports 56 changed files, is open and marked draft. No CI status checks were reported for its head commit. No `.github/workflows/` files appear in the audited branch tree.
+- Four changed files; open draft; not merged.
+- Adds `docs/UX_ARCHITECTURE.md` and updates README, project status and roadmap on its branch.
+- Covers public sitemap, product journeys, admin workspace, screen inventory, interaction states, responsive behaviour and proposed UX acceptance criteria.
+- The UX document is a proposal awaiting its own review; roadmap approval is not UX approval.
+- No application code, database schema, Firebase rules, cloud resources, billing or production data are changed by this draft.
 
 ## 3. Implementation classification
 
-| Area | Existing state | Disposition |
+| Area | Existing state | Approved phase / disposition |
 |---|---|---|
-| Business requirements and workflows | Documented on main | Preserve as business source of truth |
-| Product UX and screen specifications | Not found | Create in Phase 1 |
-| Visual design system and approved UI | Only minimal CSS tokens and placeholder pages | Design in Phase 2; do not treat current styles as final |
-| System architecture | Proposed documentation | Reconcile in Phase 3 |
-| Logical Firestore schema and query catalogue | Detailed proposals, not deployed schema | Review and approve in Phase 4 |
-| Security and admin-auth design | Detailed proposals | Reconcile in Phase 5 |
-| Next.js / TypeScript scaffold | Authored on PR #8 | Preserve as candidate foundation; verify in Phase 6 |
-| Firebase Admin/client separation | Authored on PR #8 | Preserve subject to review and tests |
-| Admin sign-in/session/CSRF | Initial implementation on PR #8 | Preserve as candidate; security verification required |
-| Audit/idempotency/rate-limit primitives | Initial implementation on PR #8 | Preserve as candidate; review contracts and emulator tests |
-| Public website | Development placeholder only | Build in Phase 8 |
-| CRM, quotations, orders, production, finance | Not implemented | Build in their assigned phases |
-| Inventory, media, DTP and 3D | Not implemented | Later phases |
-| Automated tests | Sources authored, not executed | Fix isolation and execute in Phase 16 |
-| CI, deployment and recovery | Not present/verified | Add and verify in Phases 6/16/17 as appropriate |
+| Business requirements and workflows | Documented on main | Phase 1; preserve as source of truth |
+| Product UX and screen specifications | Proposed in PR #10 | Phase 2; owner review required |
+| Visual design system | Not approved | Phase 3 |
+| Frontend scaffold | Candidate code on PR #8 | Phase 4; verify and align |
+| Backend/server contracts | Proposed docs and candidate utilities | Phase 5 |
+| Logical Firestore schema/query catalogue | Detailed proposals, not deployed schema | Phase 6 |
+| Admin authentication/security | Detailed proposals and candidate code | Phase 7 |
+| Shared admin/business platform | Not implemented as complete product | Phase 8 |
+| Public website | Placeholder only on PR #8 | Phase 9 |
+| CRM, quotations, orders, production | Not implemented | Phase 10 |
+| Finance and reporting | Not implemented; accountant gates remain | Phase 11 |
+| Inventory, purchasing, complaints | Not implemented | Phase 12 |
+| DTP, media and 3D | Not implemented | Phase 13 |
+| Automated verification | Test sources authored on PR #8, not executed | Phase 4 foundation and Phase 14 acceptance |
+| Deployment/recovery | Not implemented or verified | Phase 15 |
 
-## 4. Existing code mapped to the new phases
+No customer, order, production, finance, inventory, DTP, media or 3D feature implementation was found in the audited main/PR #8 trees.
 
-| Existing path / group | New phase | Audit disposition |
-|---|---|---|
-| `package.json`, `.nvmrc`, `tsconfig.json`, `next.config.ts`, ESLint/PostCSS config | 6 — Application foundation | Candidate foundation; lockfile/runtime/tooling verification required |
-| `src/app/layout.tsx`, `src/app/globals.css` | 6 — Foundation; visual decisions in 2 | Keep only as scaffold until design tokens are approved |
-| `src/app/page.tsx` | 8 — Public website | Placeholder, not a finished website |
-| `src/app/admin/login/**`, `logout-button.tsx`, `admin/page.tsx` | 7 — Shared platform / admin shell | Candidate; redesign against approved UX/UI |
-| `src/app/api/admin/**` | 7 — Shared platform | Candidate; strengthen shared authorization, request validation and body limits |
-| `src/lib/firebase/**` | 7 — Shared platform | Preserve server/client boundary; emulator tests pending |
-| `src/lib/auth/**` | 7 — Shared platform | Candidate; security and session lifecycle review required |
-| `src/lib/audit/**` | 7 — Shared platform | Candidate; define enforced append-only and actor contracts |
-| `src/lib/security/**` | 7 — Shared platform | Candidate; test isolation is currently defective |
-| `src/test/**`, `vitest*.config.ts`, `e2e/**` | 16 — QA (harness foundations begin in 6) | Preserve after test-scope correction |
-| `firebase.json`, `firestore.rules`, `firestore.indexes.json`, `.firebaserc` | 4/5/6/7 depending on concern | Keep safe defaults; do not provision cloud resources without approval |
-| Existing docs | 0–5 and 16–17 | Retain as source documents; reconcile phase references and ownership |
+## 4. Existing code mapped to approved phases
 
-No customer, order, production, finance, DTP, media or 3D implementation was found in either audited tree.
+| Existing path / group | Phase | Audit disposition |
+|---|---:|---|
+| `package.json`, `.nvmrc`, `tsconfig.json`, `next.config.ts`, ESLint/PostCSS config on PR #8 | 4 | Candidate foundation; lockfile/runtime/tooling verification required |
+| `src/app/layout.tsx`, `src/app/globals.css` on PR #8 | 3–4 | Keep as scaffold; visual tokens and shared components must follow Phase 3 approval |
+| `src/app/page.tsx` on PR #8 | 9 | Placeholder, not a finished public website |
+| `src/app/admin/login/**`, `logout-button.tsx`, `admin/page.tsx` on PR #8 | 7–8 | Candidate auth/admin shell; security and UX/UI review required |
+| `src/app/api/admin/**` on PR #8 | 5/7/8 | Candidate server routes; review request validation, body bounds, authorization and shared service boundaries |
+| `src/lib/firebase/**` on PR #8 | 5–7 | Preserve server/client separation; emulator verification pending |
+| `src/lib/auth/**` on PR #8 | 7 | Candidate; security and session lifecycle review required |
+| `src/lib/audit/**` on PR #8 | 8 | Candidate shared platform; verify append-only semantics and actor attribution |
+| `src/lib/security/**` on PR #8 | 5/7/8 | Candidate primitives; test isolation defect and emulator verification remain |
+| `src/test/**`, `vitest*.config.ts`, `e2e/**` on PR #8 | 4/14 | Preserve after test-scope correction; execute in isolated environments |
+| `docs/UX_ARCHITECTURE.md` and related edits on PR #10 | 2 | Proposed UX deliverable; review against Phase 1 requirements and Phase 2 exit gate |
+| `firebase.json`, `firestore.rules`, `firestore.indexes.json`, `.firebaserc` on main | 4/6/7 | Keep safe defaults; no cloud provisioning implied |
+| Requirements and business workflow documents | 1 | Preserve as source requirements; changes require owner approval |
+| Architecture, schema, query and security documents | 5/6/7 | Preserve as proposals; reconcile and approve in their owning phases |
+
+The exact final file/folder boundaries remain subject to Phase 4 frontend and Phase 5 backend architecture approval. See [FILE_OWNERSHIP.md](FILE_OWNERSHIP.md).
 
 ## 5. Defects, gaps and review findings
 
 ### P0 — Default test command can include emulator integration tests
 
-`vitest.config.ts` includes `src/**/*.test.ts`, which also matches `*.integration.test.ts`. The default `npm test` therefore includes Firebase integration suites. The demo-project / both-emulators guard is only installed by `vitest.emulator.config.ts`.
+`vitest.config.ts` includes `src/**/*.test.ts`, which also matches `*.integration.test.ts`. The default unit command may therefore load Firebase integration suites. The demo-project / both-emulators guard is only installed by `vitest.emulator.config.ts`.
 
-**Risk:** a normal unit-test command may execute integration code without the emulator guard. Some integration tests create and delete Auth users and Firestore records. With production credentials/environment, this creates a risk of touching a real Firebase project.
+**Risk:** an ordinary unit-test command may execute integration code without the emulator guard, potentially touching a real Firebase project if production credentials/environment are present.
 
-**Required correction:** exclude all integration tests from the default unit suite and make every emulator integration entrypoint require the demo project and both emulator hosts. Add a test proving that the ordinary unit command cannot load integration suites.
+**Required correction:** exclude integration tests from the default unit suite; make every emulator integration entrypoint require a `demo-*` project and both emulator hosts; add a test proving the ordinary unit command cannot load integration suites.
 
-### High — Phase 1 verification is incomplete
+### High — PR #8 verification is incomplete
 
-- No `package-lock.json`; clean reproducible installation is not established.
+- No `package-lock.json`; reproducible clean installation is not established.
 - No successful lint, type-check, unit test, production build or Playwright run is evidenced.
-- Firestore Rules Unit Testing and Auth/Firestore emulator integration tests are authored but unexecuted.
-- No CI workflow or dependency/secret scanning workflow is present.
+- Firestore Rules Unit Testing and Auth/Firestore emulator tests are authored but unexecuted.
+- No CI workflow or dependency/secret scanning workflow is present in the audited PR #8 tree.
 - Admin provisioning and disablement are not implemented.
 - Firebase Authentication provider and self-service account settings are not verified.
-- Protected-page and recent-auth-age tests are explicitly outstanding.
+- Protected-page and recent-auth-age tests remain outstanding.
 - No cloud Firestore database, Storage bucket, hosting or production admin accounts are verified.
 
 ### High — Admin protection is page-local
 
-The current `/admin` page calls `requireActiveAdmin()`, but there is no protected parent admin layout or shared protected-route boundary. Before adding nested admin pages, enforce protection centrally in the admin route layout and provide a shared server-side authorization guard for every admin API/domain operation. Do not rely on developers remembering to add checks page by page.
+The current `/admin` page calls `requireActiveAdmin()`, but there is no protected parent admin layout or shared protected-route boundary. Before adding nested admin pages, enforce protection centrally in the admin route layout and provide a shared server-side authorization guard for every admin API/domain operation.
 
 ### Medium — Request body bound is incomplete
 
-The session route checks Content-Length only when the header is present, then parses JSON. The declared token length limit is applied after parsing. Add a bounded streaming/body reader or another server-enforced maximum so requests without Content-Length cannot bypass the intended request-size limit.
+The session route checks Content-Length only when the header is present, then parses JSON. Add a bounded streaming/body reader or another server-enforced maximum so requests without Content-Length cannot bypass the intended request-size limit.
 
 ### Medium — Runtime version declaration differs
 
-`.nvmrc` contains `24`, while `package.json` requires Node `>=24.12.0`. Align the local runtime selector with the documented minimum and validate the chosen exact runtime.
+`.nvmrc` contains `24`, while `package.json` requires Node `>=24.12.0`. Align the local runtime selector with the documented minimum and validate the chosen runtime.
 
 ### Medium — Audit append-only semantics are not enforced
 
-The audit helper uses document creation, which is a good start, but Firebase Admin SDK bypasses Firestore Rules. Append-only behaviour currently depends on application code convention and privileged service access. Define a narrow write API and least-privilege operational boundary; prohibit update/delete paths and test the invariant.
+The audit helper uses document creation, but Firebase Admin SDK bypasses Firestore Rules. Append-only behaviour currently depends on application code convention and privileged service access. Define a narrow write API, least-privilege operational boundary and tests prohibiting update/delete paths.
 
-### Medium — Logout limitation is acknowledged but remains a design decision
+### Medium — Logout/revocation policy needs a final decision
 
-Logout clears the browser cookie but does not invalidate a copied cookie server-side. The Phase 1 document acknowledges that a stolen cookie remains usable until expiry or revocation. Before production, decide whether to retain this bounded risk or introduce per-session server-side revocation. Avoid global refresh-token revocation on ordinary logout unless the owner explicitly accepts its effect on the other admin's sessions.
+Logout clears the browser cookie but does not invalidate a copied cookie server-side. Decide whether to retain this bounded risk or introduce per-session server-side revocation. Avoid global refresh-token revocation on ordinary logout unless the owner accepts its effect on the other administrator's sessions.
 
-### Medium — UI and feature structure are not yet established
+### Medium — UI and feature structure are not established
 
-There is no reusable design system, approved navigation, feature-module structure, service layer, shared form/table patterns or business module code. Existing placeholder CSS and pages must not become accidental final UI decisions.
+There is no approved reusable design system, navigation, feature-module structure, service layer or shared form/table pattern. Placeholder CSS/pages must not become accidental final UI decisions.
 
-### Documentation/configuration cleanups
+### Other configuration/test cleanups
 
-- The ordinary test command and emulator test command overlap in scope; define one safe, unambiguous test matrix.
-- `test:rules` does not itself start the emulator; document or wrap the required emulator lifecycle.
-- `.env.emulator.example` is a template, not automatically loaded by its filename; document the safe copy/selection procedure or make the script load it explicitly.
-- No formatting script or agreed formatter configuration is present.
-- No application-level CSP is implemented; the Phase 1 document correctly records CSP as a release gate.
+- Define one safe, unambiguous unit/integration/e2e test matrix.
+- `test:rules` does not itself start the emulator; document or wrap emulator lifecycle.
+- `.env.emulator.example` is not automatically loaded by its filename; document safe selection or load it explicitly.
+- No formatter configuration/format script is established.
+- No application-level CSP is implemented; retain as a release gate.
 
-## 6. Duplicated, misplaced and shared responsibilities
-
-No duplicate business feature implementations were found because no business modules exist yet. The principal risks are overlapping test entrypoints and future responsibility leakage.
+## 6. Shared responsibilities and dependency boundaries
 
 - `src/app/**`: route composition, layouts and page-level orchestration only.
-- `src/features/<domain>/**`: domain-specific UI, schemas, hooks, types and feature services.
+- `src/features/<domain>/**`: domain UI, schemas, hooks, types and feature services.
 - `src/components/ui/**`: reusable presentation primitives only; no business logic.
 - `src/components/shared/**`: cross-feature composition and shared interactions.
 - `src/lib/firebase/**`: Firebase SDK initialization only.
-- `src/lib/auth/**` and `src/lib/security/**`: shared identity/security primitives; never feature-specific business rules.
+- `src/lib/auth/**` and `src/lib/security/**`: shared identity/security primitives.
 - `src/server/**` (proposed): server-only domain services, authorization-aware data access and transaction boundaries.
 - `src/types/**` and `src/config/**`: genuinely shared contracts/configuration only.
 - `tests/**`: unit, integration and end-to-end suites with explicit environment boundaries.
 
-The final folder structure and import boundaries must be approved in Phase 3 before broad implementation. This is a proposed ownership model, not a claim that these directories already exist.
+These are proposed boundaries, not a claim that all directories already exist. Phase 4/5 must approve the actual structure before broad implementation.
 
-## 7. Files and decisions to freeze
+## 7. Freeze and hold decisions
 
-### Freeze immediately as stable constraints
+The authoritative live register is [FILE_FREEZE_REGISTER.md](FILE_FREEZE_REGISTER.md). Current summary:
 
-- `docs/PROJECT_REQUIREMENTS.md`: authoritative business requirements and workflow constraints. Change only through an owner-approved requirement change.
-- `firestore.rules`: retain default-deny client access until a feature-specific rule change is designed and emulator-tested.
-- `.firebaserc`: retain the canonical Firebase project mapping; no alternate project or repository.
+### Frozen constraints / safe baselines
+- `docs/PROJECT_REQUIREMENTS.md`: preserve confirmed business requirements; changes require owner approval.
+- `.firebaserc`: retain canonical Firebase project mapping.
+- `firestore.rules`: retain default-deny client access until feature rules are designed and emulator-tested.
 - `firestore.indexes.json`: keep empty until real approved query patterns require indexes.
-- Existing logo and green brand identity: preserve; do not invent a replacement identity.
+- Existing logo and green identity: preserve.
+- Firebase Authentication and Cloud Firestore selections: confirmed; implementation/provisioning remain separately gated.
 
-### Freeze as proposals until their designated review phase
+### Hold for designated review
+- UX proposal on PR #10: Phase 2.
+- Frontend design tokens/components: Phase 3.
+- Architecture and server boundaries: Phases 4–5.
+- Database/schema/query proposals: Phase 6.
+- Security/admin-auth proposals: Phase 7.
+- Deployment region/hosting research: Phase 15.
 
-- `docs/DATABASE_SCHEMA.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/QUERY_CATALOGUE.md`: no casual edits; review and approve in Phase 4.
-- `docs/SECURITY.md`, `docs/ADMIN_AUTH_DESIGN.md`: no casual edits; reconcile and approve in Phase 5.
-- `docs/ARCHITECTURE.md`: reconcile and approve in Phase 3.
-- Firebase region, hosting, Storage and billing choices: do not treat local configuration or research as production approval.
+### Candidate code — do not merge as-is
+- PR #8 remains a review candidate. Map and verify its files in their owning phases; correct the P0 test isolation defect and all security/foundation gaps before merge.
+- PR #10 remains a proposed UX deliverable. Review it against Phase 1 requirements before approval.
+- Placeholder pages/styles are scaffolding, not finished product UX.
 
-### Hold / do not merge yet
+## 8. Backlog and phase exit control
 
-- PR #8: preserve as a review candidate. Do not merge until the new Phase 1–5 specifications are approved, the P0 test-isolation defect is corrected, and Phase 6/7 acceptance evidence is complete.
-- Existing placeholder pages and CSS: retain as scaffold only; do not expand into production UX before Phases 1–2.
+The actionable backlog is maintained in [BACKLOG.md](BACKLOG.md). The approved phase sequence is:
 
-## 8. Shared-file dependency map
+0. Repository transition and audit.
+1. Product requirements and system blueprint.
+2. UI/UX and experience architecture.
+3. Design system and visual specification.
+4. Frontend architecture and foundation.
+5. Backend and server architecture.
+6. Database and persistence architecture.
+7. Authentication, authorization and security foundation.
+8. Shared business platform.
+9. Public website and enquiry intake.
+10. CRM, quotations, orders and production.
+11. Finance and reporting (accountant-gated).
+12. Operational expansion.
+13. DTP Studio, product media and 3D.
+14. Integrated quality, security and release verification.
+15. Production deployment and launch.
 
-| Shared file/group | Consumed by | Change control |
-|---|---|---|
-| Root layout and global CSS | Every route | UI tokens/components approval; broad regression check |
-| Firebase Admin initialization | All server data/auth services | Server-only review and emulator tests |
-| Firebase client initialization | Browser Firebase features | Public env and emulator boundary review |
-| Admin session/auth guard | All admin pages and APIs | Security review; central contract |
-| CSRF/origin helpers | Every state-changing browser API | Security regression suite |
-| Audit writer/request ID | All sensitive mutations | Actor attribution and append-only tests |
-| Idempotency transaction helper | Financial/order/numbering operations | Concurrency, replay and conflict tests |
-| Environment schema | Every server entrypoint | Config validation and deployment tests |
-| Firestore rules/indexes | All client access/query shapes | Feature-specific emulator tests |
-| Shared UI primitives | All feature screens | Accessibility and visual regression |
+Each phase must pass Engineering, Product and Experience acceptance. Phase 0 documentation reconciliation is in progress on the dedicated transition branch. Feature implementation must not bypass prerequisite approvals.
 
-## 9. Reorganised backlog
+## 9. Verification limits and next actions
 
-The complete feature scope is retained. The new sequence is:
-
-0. Repository transition, requirements baseline and audit.
-1. Product discovery, UX journeys, sitemap and complete screen/state inventory.
-2. UI design system, responsive rules, reusable component specifications and accessibility.
-3. System/software architecture, module boundaries, APIs, folder ownership and shared contracts.
-4. Database/data architecture, Firestore model, relationships, queries, indexes, transactions and migrations.
-5. Security/privacy/authentication architecture, admin lifecycle, file access and threat model.
-6. Application foundation: runtime, dependencies, Next.js scaffold, Firebase initialization, environment, lint/type/test tooling and CI baseline.
-7. Shared platform infrastructure: protected admin shell, API/service boundaries, auth/session, validation, audit, idempotency, error handling and common UI primitives.
-8. Public website and enquiry intake.
-9. CRM, customers, contacts, locations, communications and follow-ups.
-10. Quotations, approvals, orders, production, quality and fulfilment.
-11. Finance, payments, receipts, expenses, statements, reports and exports (accountant-gated).
-12. Operational expansion: suppliers, purchasing, inventory, complaints and delivery integrations.
-13. Product/media management and photography enhancement.
-14. DTP Studio and exact-scale exports.
-15. 3D viewing and presentation-only AI models.
-16. Full QA, security, accessibility, performance, backup/restore and acceptance.
-17. Production deployment, monitoring, rollback and launch.
-
-Each phase has an explicit exit gate in `ROADMAP.md`. Work proceeds sequentially; later phases may not bypass unresolved dependencies.
-
-## 10. Verification limits and next actions
-
-Verified from repository evidence:
-- canonical repository and main/head refs;
-- branch inventories and PR #8 draft/unmerged state;
-- tracked source/configuration/documents listed above;
-- absence of CI workflow files in the Phase 1 branch tree;
-- no CI status checks reported for the PR head.
+Verified from GitHub evidence:
+- canonical repository identity, default branch and connected repository permissions;
+- recursive main tree at the stated commit;
+- PR #8 and PR #10 metadata and changed-file inventories;
+- PR #8 draft/unmerged state and its known source/configuration/test contents;
+- PR #10 draft/unmerged state and its UX documentation scope;
+- existing default-deny Firestore rules in main;
+- absence of application source, lockfile and CI workflow on main.
 
 Not verified:
 - local PC working-copy synchronization;
 - dependency installation, lockfile generation, lint, type-check, tests or production build;
 - Firebase Console Auth settings, Firestore database, Storage, IAM, billing, hosting or production data;
-- actual runtime security or accessibility.
+- actual runtime security, accessibility or browser usability.
 
-**Next sequential action:** approve and complete Phase 1 UX/product specifications. Do not start new feature implementation. Preserve PR #8 for later controlled foundation verification and correction.
+**Next sequential action:** complete Phase 0 documentation/backlog reconciliation and owner review of the transition PR. Then begin Phase 1 product requirements and system blueprint. Do not start feature implementation before its required specifications and acceptance criteria are approved.
