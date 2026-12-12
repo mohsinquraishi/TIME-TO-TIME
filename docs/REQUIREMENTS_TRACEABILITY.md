@@ -3,32 +3,32 @@
 **Status:** Planning baseline; acceptance tests are to be implemented with each phase  
 **Source of business truth:** PROJECT_REQUIREMENTS.md  
 **Integrated plan:** MASTER_PROJECT_PLAN.md  
-**Last updated:** 9 December 2026
+**Last updated:** 13 December 2026
 
-This matrix connects the agreed business scope to its design documents, delivery phase and evidence required for acceptance. It does not claim any requirement is implemented. Phase numbers use the new sequential roadmap in ROADMAP.md; earlier phase numbering is superseded.
+This matrix connects the agreed business scope to its design documents, delivery phase and evidence required for acceptance. It does not claim any requirement is implemented. Phase assignments have been reconciled to the approved Phase 0 + 15-phase sequence in ROADMAP.md. Phase 0 is transition governance; delivery requirements begin in Phase 1. A requirement may span multiple phases where shared foundations and feature delivery are distinct.
 
 | ID | Requirement / outcome | Source specification | Module | New phase(s) | Acceptance evidence / gate |
 |---|---|---|---|---|---|
-| PUB-01 | Responsive public business website with verified content | PROJECT_REQUIREMENTS §3 | Public website | 8 | Responsive browser tests; owner approves all published claims |
-| PUB-02 | Three confirmed GI-sheet product categories only; no invented specs/prices | PROJECT_REQUIREMENTS §2 | Catalogue | 8 | Catalogue content reviewed against owner-approved facts |
-| PUB-03 | Product pages, gallery, image zoom | PROJECT_REQUIREMENTS §3 | Catalogue/media | 8, 13 | Keyboard/touch zoom tests; media approval and visibility tests |
-| PUB-04 | Approved phone/WhatsApp contact routes | PROJECT_REQUIREMENTS §2.2–3 | Contact | 8 | Owner verifies numbers before publication |
-| PUB-05 | Public enquiry intake with abuse protection | PROJECT_REQUIREMENTS §3 | Enquiries | 8 | Validation, rate-limit, abuse and privacy tests |
+| PUB-01 | Responsive public business website with verified content | PROJECT_REQUIREMENTS §3 | Public website | 9 | Responsive browser tests; owner approves all published claims |
+| PUB-02 | Three confirmed GI-sheet product categories only; no invented specs/prices | PROJECT_REQUIREMENTS §2 | Catalogue | 9 | Catalogue content reviewed against owner-approved facts |
+| PUB-03 | Product pages, gallery, image zoom | PROJECT_REQUIREMENTS §3 | Catalogue/media | 9, 13 | Keyboard/touch zoom tests; media approval and visibility tests |
+| PUB-04 | Approved phone/WhatsApp contact routes | PROJECT_REQUIREMENTS §2.2–3 | Contact | 9 | Owner verifies numbers before publication |
+| PUB-05 | Public enquiry intake with abuse protection | PROJECT_REQUIREMENTS §3 | Enquiries | 9 | Validation, rate-limit, abuse and privacy tests |
 | PUB-06 | No customer accounts, login or self-service tracking | PROJECT_REQUIREMENTS §1, §8 | Global constraint | All | Route/API and rules tests prove no customer auth/tracking access |
-| ADM-01 | Exactly two separate full-admin accounts | PROJECT_REQUIREMENTS §8 | Identity | 5, 7 | Only two owner-provisioned admin identities active; separate actor audit |
-| ADM-02 | No public admin registration; controlled provisioning/disablement | PROJECT_REQUIREMENTS §8; ADMIN_AUTH_DESIGN | Identity | 5, 7 | No sign-up route; provisioning/disablement integration tests |
-| ADM-03 | Server authorization on every protected operation | SECURITY; ADMIN_AUTH_DESIGN | Security | 5, 7 | Unauthenticated/non-admin/inactive-admin/revoked-session tests |
-| ADM-04 | Session expiry, CSRF, logout and revocation | ADMIN_AUTH_DESIGN | Security | 5, 7 | Cookie attributes, CSRF and revocation tests |
-| CRM-01 | Individual and business customer records | PROJECT_REQUIREMENTS §4 | CRM | 9 | Customer CRUD and type validation tests |
-| CRM-02 | Unique customer IDs TT/CUS/YYYY/NNN | PROJECT_REQUIREMENTS §4.1 | CRM/numbering | 9 | Concurrent allocation, retry and no-reuse tests |
-| CRM-03 | Multiple customer locations and contacts; one primary contact | PROJECT_REQUIREMENTS §4.1 | CRM | 9 | Transaction/invariant tests for primary contact and location |
-| CRM-04 | Location-specific contact and historical snapshots | PROJECT_REQUIREMENTS §4.1 | CRM/orders | 9, 10 | Change current profile; historical order/visit snapshot unchanged |
-| CRM-05 | Duplicate prevention, quick enquiry and later customer linking | PROJECT_REQUIREMENTS §4.1–4.2 | CRM/enquiries | 9 | Duplicate suggestions; explicit link/merge; history preserved |
-| CRM-06 | Archive by default; controlled anonymisation after retention review | PROJECT_REQUIREMENTS §4.1 | CRM/privacy | 9 | Archive tests; anonymisation disabled until retention approval |
-| ENQ-01 | Record WhatsApp, phone, walk-in, website and other sources | PROJECT_REQUIREMENTS §4.2–4.4 | Enquiries | 9 | Source capture and communication history tests |
-| ENQ-02 | Enquiry can exist before full customer details | PROJECT_REQUIREMENTS §4.1–4.2 | Enquiries | 9 | Quick-enquiry create/link workflow test |
-| ENQ-03 | Enquiry status, assignment, notes, files and closure reason | PROJECT_REQUIREMENTS §4.2 | Enquiries | 9 | Pipeline filters, authorization and event history |
-| ENQ-04 | Upcoming/overdue in-app follow-ups with reschedule history | PROJECT_REQUIREMENTS §4.3 | Follow-ups | 9 | Due/overdue query, reschedule lineage and no external auto-message |
+| ADM-01 | Exactly two separate full-admin accounts | PROJECT_REQUIREMENTS §8 | Identity | 7 | Only two owner-provisioned admin identities active; separate actor audit |
+| ADM-02 | No public admin registration; controlled provisioning/disablement | PROJECT_REQUIREMENTS §8; ADMIN_AUTH_DESIGN | Identity | 7 | No sign-up route; provisioning/disablement integration tests |
+| ADM-03 | Server authorization on every protected operation | SECURITY; ADMIN_AUTH_DESIGN | Security | 7 | Unauthenticated/non-admin/inactive-admin/revoked-session tests |
+| ADM-04 | Session expiry, CSRF, logout and revocation | ADMIN_AUTH_DESIGN | Security | 7 | Cookie attributes, CSRF and revocation tests |
+| CRM-01 | Individual and business customer records | PROJECT_REQUIREMENTS §4 | CRM | 10 | Customer CRUD and type validation tests |
+| CRM-02 | Unique customer IDs TT/CUS/YYYY/NNN | PROJECT_REQUIREMENTS §4.1 | CRM/numbering | 10 | Concurrent allocation, retry and no-reuse tests |
+| CRM-03 | Multiple customer locations and contacts; one primary contact | PROJECT_REQUIREMENTS §4.1 | CRM | 10 | Transaction/invariant tests for primary contact and location |
+| CRM-04 | Location-specific contact and historical snapshots | PROJECT_REQUIREMENTS §4.1 | CRM/orders | 10 | Change current profile; historical order/visit snapshot unchanged |
+| CRM-05 | Duplicate prevention, quick enquiry and later customer linking | PROJECT_REQUIREMENTS §4.1–4.2 | CRM/enquiries | 10 | Duplicate suggestions; explicit link/merge; history preserved |
+| CRM-06 | Archive by default; controlled anonymisation after retention review | PROJECT_REQUIREMENTS §4.1 | CRM/privacy | 10 | Archive tests; anonymisation disabled until retention approval |
+| ENQ-01 | Record WhatsApp, phone, walk-in, website and other sources | PROJECT_REQUIREMENTS §4.2–4.4 | Enquiries | 8, 10 | Source capture and communication history tests |
+| ENQ-02 | Enquiry can exist before full customer details | PROJECT_REQUIREMENTS §4.1–4.2 | Enquiries | 8, 10 | Quick-enquiry create/link workflow test |
+| ENQ-03 | Enquiry status, assignment, notes, files and closure reason | PROJECT_REQUIREMENTS §4.2 | Enquiries | 8, 10 | Pipeline filters, authorization and event history |
+| ENQ-04 | Upcoming/overdue in-app follow-ups with reschedule history | PROJECT_REQUIREMENTS §4.3 | Follow-ups | 8, 10 | Due/overdue query, reschedule lineage and no external auto-message |
 | APR-01 | Record approvals by WhatsApp, verbal phone or in-person | PROJECT_REQUIREMENTS §4.4 | Approvals | 10 | Method, actor, time, evidence and notes recorded |
 | APR-02 | Approval binds exact quotation/design/specification version | PROJECT_REQUIREMENTS §4.4, §6 | Approvals | 10 | Attempt to approve changed version rejected; history immutable |
 | QTN-01 | Multi-line/multi-category quotations and commercial calculations | PROJECT_REQUIREMENTS §6.1 | Quotations | 10 | Calculation tests for quantities, charges and discounts |
@@ -65,22 +65,22 @@ This matrix connects the agreed business scope to its design documents, delivery
 | CS-02 | Closure requires resolution, actor and timestamp | PROJECT_REQUIREMENTS §7 | After-sales | 12 | Closure validation test; no implied warranty policy |
 | MED-01 | Preserve original and enhanced photographs | PROJECT_REQUIREMENTS §11.1 | Media | 13 | Original asset remains retrievable and unchanged |
 | MED-02 | Link assets and control visibility/downloads | PROJECT_REQUIREMENTS §11.1 | Media | 13 | Public/private/customer access matrix tests |
-| MED-03 | Validate uploads; private by default | SECURITY §5 | Media/security | 13 | File signature/type/size/path and access tests |
-| DTP-01 | Touch-friendly letter/number editor | PROJECT_REQUIREMENTS §11.2 | DTP | 14 | Interaction and editor acceptance suite |
-| DTP-02 | Editable picture outlines and manual refinement | PROJECT_REQUIREMENTS §11.2 | DTP | 14 | Output remains editable; AI review required |
-| DTP-03 | Outline and physical stencil modes; bridges/counters | PROJECT_REQUIREMENTS §11.2 | DTP | 14 | Bridge editing and O/A/B counter tests |
-| DTP-04 | Sheet-first exact-scale export with warnings | PROJECT_REQUIREMENTS §11.2 | DTP | 14 | File dimension inspection and physical print test |
-| DTP-05 | PDF/SVG/PNG/JPG/DOCX; DXF/EPS only if reliable | PROJECT_REQUIREMENTS §11.2 | DTP | 14 | Format-specific validation; unsupported formats omitted |
-| 3D-01 | Rotate/zoom uploaded and approved 3D models | PROJECT_REQUIREMENTS §11.1 | 3D | 15 | Supported format and access tests |
-| 3D-02 | AI 3D presentation-only; measured CAD/manual for manufacture | PROJECT_REQUIREMENTS §11.1 | 3D | 15 | UI labels and manufacturing workflow rejects AI model as authority |
-| SEC-01 | Default-deny rules, least privilege and server-side Admin SDK auth | SECURITY; ARCHITECTURE | Security | 5, 7, 16 | Emulator and server authorization test suites |
-| SEC-02 | Audit critical actions without secrets/unnecessary personal data | SECURITY §10 | Audit | 7, 16 | Event coverage and redaction review |
-| SEC-03 | Separate environments, secrets and dependency scanning | SECURITY §9 | Delivery | 6, 16 | CI scan; no production secrets in repo/client |
-| SEC-04 | Backup, restore and incident response | SECURITY §11–13 | Operations | 16, 17 | Successful non-production restore drill and runbook |
-| A11Y-01 | WCAG 2.2 AA target, keyboard/contrast/zoom/responsive | PROJECT_REQUIREMENTS §13 | All UI | 2, 8–16 | Automated and manual accessibility review |
-| DATA-01 | Fresh start 1 Jan 2027; no 2026 customer/orders/dues/expenses | PROJECT_REQUIREMENTS §12 | Data setup | 0, 11 | No import path; zero opening balance unless owner authorizes change |
-| INF-01 | Permanent Firestore region, Storage region, hosting and billing gates | FIREBASE_SETUP; DEPLOYMENT_REGION_RESEARCH | Infrastructure | 3, 5, 6, 17 | Owner-approved region and budget before provisioning |
-| REL-01 | Launch only after security, finance, accessibility, backup and owner gates | MASTER_PROJECT_PLAN §10–12 | Release | 16, 17 | Signed release checklist; defer if any mandatory gate fails |
+| MED-03 | Validate uploads; private by default | SECURITY §5 | Media/security | 7, 13 | File signature/type/size/path and access tests |
+| DTP-01 | Touch-friendly letter/number editor | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Interaction and editor acceptance suite |
+| DTP-02 | Editable picture outlines and manual refinement | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Output remains editable; AI review required |
+| DTP-03 | Outline and physical stencil modes; bridges/counters | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Bridge editing and O/A/B counter tests |
+| DTP-04 | Sheet-first exact-scale export with warnings | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | File dimension inspection and physical print test |
+| DTP-05 | PDF/SVG/PNG/JPG/DOCX; DXF/EPS only if reliable | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Format-specific validation; unsupported formats omitted |
+| 3D-01 | Rotate/zoom uploaded and approved 3D models | PROJECT_REQUIREMENTS §11.1 | 3D | 13 | Supported format and access tests |
+| 3D-02 | AI 3D presentation-only; measured CAD/manual for manufacture | PROJECT_REQUIREMENTS §11.1 | 3D | 13 | UI labels and manufacturing workflow rejects AI model as authority |
+| SEC-01 | Default-deny rules, least privilege and server-side Admin SDK auth | SECURITY; ARCHITECTURE | Security | 5, 7, 14 | Emulator and server authorization test suites |
+| SEC-02 | Audit critical actions without secrets/unnecessary personal data | SECURITY §10 | Audit | 7, 8, 14 | Event coverage and redaction review |
+| SEC-03 | Separate environments, secrets and dependency scanning | SECURITY §9 | Delivery | 4, 5, 7, 14, 15 | CI scan; no production secrets in repo/client |
+| SEC-04 | Backup, restore and incident response | SECURITY §11–13 | Operations | 6, 14, 15 | Successful non-production restore drill and runbook |
+| A11Y-01 | WCAG 2.2 AA target, keyboard/contrast/zoom/responsive | PROJECT_REQUIREMENTS §13 | All UI | 2, 3, 4, 8–14 | Automated and manual accessibility review |
+| DATA-01 | Fresh start 1 Jan 2027; no 2026 customer/orders/dues/expenses | PROJECT_REQUIREMENTS §12 | Data setup | 1, 6, 8, 10, 11 | No import path; zero opening balance unless owner authorizes change |
+| INF-01 | Permanent Firestore region, Storage region, hosting and billing gates | FIREBASE_SETUP; DEPLOYMENT_REGION_RESEARCH | Infrastructure | 6, 7, 15 | Owner-approved region and budget before provisioning |
+| REL-01 | Launch only after security, finance, accessibility, backup and owner gates | MASTER_PROJECT_PLAN §10–12 | Release | 14, 15 | Signed release checklist; defer if any mandatory gate fails |
 
 ## Traceability maintenance
 
