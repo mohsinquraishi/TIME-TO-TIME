@@ -1,0 +1,68 @@
+# Time To Time — File Freeze and Hold Register
+
+**Status:** Initial register; static GitHub evidence only  
+**Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
+**Last reviewed:** 13 December 2026
+
+## Meaning of statuses
+
+- **Frozen constraint:** Do not casually alter the confirmed requirement or safe configuration. Necessary changes require documented justification.
+- **Hold for phase review:** Preserve the work, but do not treat it as approved/final until its owning phase reviews it.
+- **Candidate / unverified:** Existing work may be reused, but correctness and runtime quality have not been established.
+- **Not applicable yet:** No implementation file exists on the audited main branch.
+
+A file is not marked fully implementation-frozen merely because it exists. Freeze requires phase acceptance and verification evidence.
+
+## Frozen constraints and safe baselines
+
+| File / item | Status | Reason / change rule |
+|---|---|---|
+| `docs/PROJECT_REQUIREMENTS.md` | Frozen constraint | Source of confirmed business requirements; change only through owner-approved requirement change |
+| `.firebaserc` | Frozen constraint | Canonical Firebase project mapping; do not substitute another project |
+| `.gitignore` | Hold for maintenance | Preserve secret/dependency/local-tool exclusions; change only with repository hygiene review |
+| `firestore.rules` | Frozen safe baseline | Default-deny client access remains until feature-specific rules are designed and emulator-tested |
+| `firestore.indexes.json` | Hold / currently empty | Add only indexes justified by approved implemented query patterns |
+| Existing logo and green identity | Frozen brand constraint | Preserve existing brand; visual treatment may be refined without replacing identity |
+| Firebase Authentication selection | Frozen technology decision | Selected identity provider; detailed implementation remains Phase 7 |
+| Cloud Firestore selection | Frozen technology decision | Primary database; cloud provisioning is a separate approval gate |
+
+## Hold for designated architecture/design review
+
+| File / group | Owning phase | Current disposition |
+|---|---:|---|
+| `docs/UX_ARCHITECTURE.md` on PR #10 | 2 | Proposed UX baseline; not yet owner-approved |
+| `docs/ARCHITECTURE.md` | 5 (backend/system contracts) | Existing proposal; reconcile with approved frontend/backend boundaries |
+| `docs/DATABASE_SCHEMA.md` | 6 | Logical schema proposal; not deployed schema |
+| `docs/DATA_MODEL_REVIEW.md` | 6 | Preserve integrity review; reconcile with approved data model |
+| `docs/QUERY_CATALOGUE.md` | 6 | Candidate queries; indexes await actual query validation |
+| `docs/SECURITY.md` | 7 | Security proposal; reconcile with current threat model and implementation |
+| `docs/ADMIN_AUTH_DESIGN.md` | 7 | Detailed auth proposal; production settings/identities remain blocked |
+| `docs/DEPLOYMENT_REGION_RESEARCH.md` | 15 | Research only; no hosting/billing/region provisioning approval |
+| `firebase.json` | 4/6/7 | Local project configuration; not proof of deployed resources |
+
+## Candidate implementation held for verification
+
+| Source | Status | Required handling |
+|---|---|---|
+| PR #8 — `phase-1/engineering-foundation` | Open draft; 56 changed files; not merged | Preserve. Map scaffold to Phase 4, backend/security utilities to Phases 5/7/8, tests to Phases 4/14. Do not merge as-is. |
+| PR #10 — `phase-1/ux-architecture` | Open draft; 4 changed files; not merged | Preserve. Candidate Phase 2 UX deliverable; review against the approved master roadmap before acceptance. |
+| `src/app/page.tsx` on PR #8 | Placeholder candidate | Not a completed public website |
+| `src/app/admin/**` on PR #8 | Admin-shell/auth candidate | Requires Phase 2/3 UX/UI alignment and Phase 7 security verification |
+| `src/app/api/admin/**` on PR #8 | Server-route candidate | Requires Phase 5/7 review, body-size and shared-boundary checks |
+| `src/lib/firebase/**` on PR #8 | Firebase initialization candidate | Preserve server/client separation; emulator verification pending |
+| `src/lib/auth/**`, `src/lib/security/**` on PR #8 | Security candidate | P0 test isolation and all outstanding Phase 7 checks remain unresolved |
+| `src/lib/audit/**` on PR #8 | Shared platform candidate | Verify append-only semantics and actor/request attribution |
+| `vitest*.config.ts`, `e2e/**` on PR #8 | Test-harness candidate | Separate default unit tests from emulator integration tests; run in isolated demo project |
+
+## Explicit non-freeze items
+
+- Do not freeze placeholder CSS or pages as final UI.
+- Do not freeze proposed colour values as final brand tokens until Phase 3 approval.
+- Do not freeze unexecuted tests as evidence of correctness.
+- Do not treat draft PRs as merged implementation.
+- Do not provision Firestore, Storage, hosting, billing or production accounts from local configuration or documentation alone.
+- Do not publish unverified address, phone/WhatsApp, pricing, tax, warranty, certification or manufacturing details.
+
+## Reopening and freeze approval
+
+A frozen item may be reopened for a demonstrated defect, security issue, approved requirement change or necessary compatibility correction. Record the reason, consumers, impact, regression tests, approval and new verification evidence. No history is silently overwritten.
