@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 documentation transition in progress; no application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static audit and documentation reconciliation are complete on the transition branch; owner review/acceptance and documentation-only merge remain pending. No application code is merged to main.
 
 **Last updated:** 13 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 0 — Repository transition and requirements baseline.
+**Current phase:** Phase 0 — final owner review and acceptance. Phase 1 system-blueprint preparation is being carried out on a separate documentation-only branch.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -28,7 +28,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Mapped existing work to the owner-approved Phase 0 + 15 delivery-phase structure.
 - [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
 - [x] Recorded files to preserve, hold and review.
-- [ ] Reconcile and merge the documentation transition baseline.
+- [x] Reconcile roadmap, status, decisions, backlog, ownership/freeze records and requirements traceability against the approved phase sequence.\n- [ ] Owner review/acceptance and merge of the documentation-only transition PR.
 - [x] Owner approved the new Phase 0 + 15 delivery-phase structure on 13 December 2026.
 - [ ] Review and merge the documentation-only transition PR after reconciliation.
 
@@ -58,7 +58,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Current blockers and controls
 
-- Phase 0 transition documentation is being reconciled on a dedicated branch; this does not change application code or cloud resources.
+- Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are recorded on the documentation-only transition branch. Owner review/acceptance and merge remain pending; no application code or cloud resources were changed.
 - PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
 - PR #10 remains an open draft containing a proposed UX architecture; owner approval of the roadmap does not automatically approve that UX document.
 - The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
@@ -71,7 +71,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Complete Phase 0: finish the repository/file inventory and phase mapping, reconcile all roadmap references, update the backlog and decision/status records, and review the transition branch. Then begin Phase 1 product requirements and system blueprint. Do not begin feature implementation until its prerequisite specifications and acceptance criteria are approved.
+Complete the Phase 0 owner review and documentation-only merge. In parallel, prepare the Phase 1 product requirements and system blueprint on a separate documentation-only branch. Phase 1 exit requires owner approval of the consolidated scope, workflows, module map, dependencies and traceability. Do not begin feature implementation until its prerequisite specifications and acceptance criteria are approved.
 
 ## Release discipline
 
