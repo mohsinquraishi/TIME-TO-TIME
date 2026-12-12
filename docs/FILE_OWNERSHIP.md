@@ -94,3 +94,95 @@ Final directories, aliases, import restrictions and module contracts are approve
 6. Update the file and its tests in one coherent change.
 7. Run all affected checks and update this register/freeze register.
 8. Re-freeze only after acceptance.
+
+## Audited path-level assignments (13 December 2026 snapshot)
+
+The following maps each tracked main-branch file and each file changed by the two relevant draft PRs to one primary owning phase. A file may be consumed by other phases, but it has only one primary owner. Shared contract consumers are described above. This is a static ownership proposal pending the relevant architecture/design phase approvals.
+
+| Path / ref | Primary owner phase | Notes |
+|---|---:|---|
+| `.firebaserc` (main) | 15 | Canonical Firebase project alias; environment/deployment control. |
+| `.gitignore` (main) | 4 | Repository and local-tool hygiene. |
+| `.vscode/extensions.json` (main) | 4 | Developer workspace tooling. |
+| `README.md` (main) | 0 | Project entry point and links to authoritative planning documents. |
+| `firebase.json` (main) | 15 | Firebase CLI/deployment configuration; no cloud provisioning implied. |
+| `firestore.indexes.json` (main) | 6 | Firestore index definitions. |
+| `firestore.rules` (main) | 7 | Client authorization rules; default-deny baseline. |
+| `docs/ADMIN_AUTH_DESIGN.md` (main) | 7 | Detailed administrator identity/session proposal. |
+| `docs/ARCHITECTURE.md` (main) | 5 | System/backend architecture source; reconcile with Phase 4 frontend contracts. |
+| `docs/DATABASE_SCHEMA.md` (main) | 6 | Logical Firestore schema proposal. |
+| `docs/DATA_MODEL_REVIEW.md` (main) | 6 | Data integrity, transaction and ledger review. |
+| `docs/DECISIONS.md` (main) | 0 | Cross-phase decision register and approval history. |
+| `docs/DEPLOYMENT_REGION_RESEARCH.md` (main) | 15 | Hosting/region/billing research and deployment gates. |
+| `docs/FIREBASE_SETUP.md` (main) | 15 | Firebase environment and provisioning instructions. |
+| `docs/MASTER_PROJECT_PLAN.md` (main) | 1 | Integrated product scope and system blueprint. |
+| `docs/PROJECT_REQUIREMENTS.md` (main) | 1 | Authoritative business requirements. |
+| `docs/PROJECT_STATUS.md` (main) | 0 | Current progress, blockers and next action. |
+| `docs/QUERY_CATALOGUE.md` (main) | 6 | Screen-driven query and index planning. |
+| `docs/REPOSITORY_AUDIT.md` (main) | 0 | Historical repository audit; retained as history. |
+| `docs/REQUIREMENTS_TRACEABILITY.md` (main) | 1 | Requirement-to-module/phase/acceptance mapping. |
+| `docs/ROADMAP.md` (main) | 0 | Approved roadmap and phase exit gates. |
+| `docs/SECURITY.md` (main) | 7 | Security/privacy requirements and threat controls. |
+| `docs/TRANSITION_AUDIT.md` (main) | 0 | Current static repository and code-to-phase audit. |
+| `.env.emulator.example` (PR #8) | 4 | Safe local emulator environment template. |
+| `.env.example` (PR #8) | 4 | Environment variable template; secrets must remain untracked. |
+| `.nvmrc` (PR #8) | 4 | Local Node runtime selector. |
+| `README.md` (PR #8) | 0 | Branch-specific documentation update; main README remains the project entry point. |
+| `docs/ADMIN_AUTH_DESIGN.md` (PR #8) | 7 | Authentication design candidate. |
+| `docs/DATABASE_SCHEMA.md` (PR #8) | 6 | Data-model documentation candidate. |
+| `docs/DECISIONS.md` (PR #8) | 0 | Decision register update on draft branch. |
+| `docs/FIREBASE_SETUP.md` (PR #8) | 15 | Firebase setup documentation candidate. |
+| `docs/PHASE_1_ENGINEERING_FOUNDATION.md` (PR #8) | 7 | Admin/security foundation implementation notes. |
+| `docs/PROJECT_STATUS.md` (PR #8) | 0 | Draft branch status update. |
+| `docs/ROADMAP.md` (PR #8) | 0 | Draft branch roadmap update; superseded by approved roadmap. |
+| `e2e/smoke.spec.ts` (PR #8) | 14 | Browser end-to-end smoke test. |
+| `eslint.config.mjs` (PR #8) | 4 | Frontend lint tooling. |
+| `firebase.json` (PR #8) | 15 | Firebase CLI/emulator configuration candidate. |
+| `next.config.ts` (PR #8) | 4 | Next.js application configuration. |
+| `package.json` (PR #8) | 4 | Runtime dependencies and scripts. |
+| `playwright.config.ts` (PR #8) | 14 | Browser test runner configuration; foundation begins in Phase 4. |
+| `postcss.config.mjs` (PR #8) | 4 | Frontend CSS build tooling. |
+| `src/app/admin/login/login-form.tsx` (PR #8) | 7 | Admin sign-in interaction. |
+| `src/app/admin/login/page.tsx` (PR #8) | 7 | Admin login route. |
+| `src/app/admin/logout-button.tsx` (PR #8) | 7 | Admin logout interaction. |
+| `src/app/admin/page.tsx` (PR #8) | 8 | Protected admin shell placeholder. |
+| `src/app/api/admin/csrf/route.ts` (PR #8) | 7 | CSRF token endpoint. |
+| `src/app/api/admin/logout/route.ts` (PR #8) | 7 | Session logout endpoint. |
+| `src/app/api/admin/session/route.ts` (PR #8) | 7 | Admin session creation endpoint. |
+| `src/app/globals.css` (PR #8) | 4 | Frontend global styles; tokens must follow Phase 3 design system. |
+| `src/app/layout.tsx` (PR #8) | 4 | Root frontend layout. |
+| `src/app/page.tsx` (PR #8) | 9 | Public homepage placeholder. |
+| `src/lib/audit/audit-event.test.ts` (PR #8) | 14 | Audit behaviour test. |
+| `src/lib/audit/audit-event.ts` (PR #8) | 8 | Shared append-only audit writer candidate. |
+| `src/lib/audit/request-id.ts` (PR #8) | 5 | Cross-request server tracing utility. |
+| `src/lib/auth/admin-access.test.ts` (PR #8) | 14 | Authorization unit test. |
+| `src/lib/auth/admin-access.ts` (PR #8) | 7 | Active-admin authorization check. |
+| `src/lib/auth/admin-session.integration.test.ts` (PR #8) | 14 | Auth emulator integration test. |
+| `src/lib/auth/admin-session.ts` (PR #8) | 7 | Session lifecycle implementation candidate. |
+| `src/lib/auth/cookie-names.ts` (PR #8) | 7 | Authentication cookie contract. |
+| `src/lib/auth/csrf-core.test.ts` (PR #8) | 14 | CSRF behaviour test. |
+| `src/lib/auth/csrf-core.ts` (PR #8) | 7 | CSRF core implementation. |
+| `src/lib/auth/csrf.ts` (PR #8) | 7 | CSRF integration helper. |
+| `src/lib/env.test.ts` (PR #8) | 14 | Environment validation unit test. |
+| `src/lib/env.ts` (PR #8) | 5 | Server environment validation. |
+| `src/lib/firebase/admin.ts` (PR #8) | 5 | Server-only Firebase Admin initialization. |
+| `src/lib/firebase/client.ts` (PR #8) | 4 | Browser Firebase client initialization. |
+| `src/lib/firebase/firestore.rules.test.ts` (PR #8) | 14 | Firestore rules emulator test. |
+| `src/lib/security/admin-session-rate-limit.ts` (PR #8) | 7 | Admin session abuse protection. |
+| `src/lib/security/firebase-emulator.integration.test.ts` (PR #8) | 14 | Firebase emulator integration tests. |
+| `src/lib/security/idempotency-core.test.ts` (PR #8) | 14 | Idempotency unit tests. |
+| `src/lib/security/idempotency-core.ts` (PR #8) | 5 | Reusable server transaction/idempotency primitive. |
+| `src/lib/security/idempotent-transaction.ts` (PR #8) | 5 | Server transaction wrapper. |
+| `src/lib/security/rate-limit-core.test.ts` (PR #8) | 14 | Rate-limit unit tests. |
+| `src/lib/security/rate-limit-core.ts` (PR #8) | 7 | Rate-limit decision logic. |
+| `src/test/emulator-guard.ts` (PR #8) | 14 | Guard preventing integration tests against non-demo projects. |
+| `tsconfig.json` (PR #8) | 4 | TypeScript compiler configuration. |
+| `vitest.config.ts` (PR #8) | 4 | Default unit-test runner config; must exclude integration suites. |
+| `vitest.emulator.config.ts` (PR #8) | 14 | Emulator integration test runner config. |
+| `vitest.rules.config.ts` (PR #8) | 14 | Firestore rules test runner config. |
+| `README.md` (PR #10) | 0 | UX proposal branch project overview update. |
+| `docs/PROJECT_STATUS.md` (PR #10) | 0 | UX proposal branch status update. |
+| `docs/ROADMAP.md` (PR #10) | 0 | UX proposal branch roadmap update; superseded by approved roadmap. |
+| `docs/UX_ARCHITECTURE.md` (PR #10) | 2 | Proposed UX journeys, sitemap, screen inventory and interaction states. |
+
+**Inventory scope:** 23 tracked files on main, 56 changed paths in PR #8 and 4 changed paths in PR #10. Repeated paths across refs are intentionally listed separately because each branch contains a different version of the same path. PR #8 and PR #10 remain unmerged candidates.
