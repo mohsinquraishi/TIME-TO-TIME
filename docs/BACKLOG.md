@@ -13,8 +13,8 @@
 - [x] Verify relative Markdown links across all current project documents; historical audit documents remain explicitly historical.
 - [x] Map every tracked main file and every changed path in PR #8 and PR #10 to one primary owning phase.
 - [x] Record shared-file dependencies; static audit found no duplicate business feature implementations (no business modules exist yet).
-- [ ] Owner review/acceptance and merge of documentation-only transition PR #11.
-- [ ] Confirm local checkout synchronization before any local runtime test work (required before local runtime verification, not a static-audit claim).
+- [x] Owner-directed review/acceptance and merge of documentation-only transition PR #11 (`ca7f0f17625735e7018a7bc7852813b61b37dec2`).
+- [ ] Confirm local checkout synchronization before any local runtime test work (environment prerequisite for later runtime verification; not a Phase 0 static-audit acceptance item).
 
 ## Phase 1 — Product requirements and system blueprint
 - [ ] Reconcile all confirmed business requirements into one traceable product baseline.
