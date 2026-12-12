@@ -372,7 +372,7 @@ The delivery order is:
 14. Integrated quality, security and release verification.
 15. Production deployment and launch.
 
-The detailed phase deliverables, dependencies and exit gates are in ROADMAP.md. File ownership and change-control rules are in FILE_OWNERSHIP.md; actual freeze/hold decisions are in FILE_FREEZE_REGISTER.md.
+The detailed phase deliverables, dependencies and exit gates are in ROADMAP.md. The actionable phase backlog is in [BACKLOG.md](BACKLOG.md). File ownership and change-control rules are in FILE_OWNERSHIP.md; actual freeze/hold decisions are in FILE_FREEZE_REGISTER.md.
 
 Phase-owned files should be implemented and verified within their owning phase, then frozen after acceptance. A frozen file may be reopened for a demonstrated defect or necessary approved change, with impact analysis and regression evidence.
 
