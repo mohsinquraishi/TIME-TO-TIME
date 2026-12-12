@@ -1,17 +1,17 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static audit and documentation reconciliation are recorded on PR #11; owner review/acceptance and documentation-only merge remain pending. Phase 1 system blueprint is in draft on a separate documentation-only branch. No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static repository audit, documentation reconciliation and documentation-only merge are complete (PR #11; merge commit `ca7f0f17625735e7018a7bc7852813b61b37dec2`). Phase 1 system blueprint is in draft on PR #12. No application code is merged to main.
 
 **Last updated:** 13 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 0 — final owner review and acceptance; Phase 1 — system blueprint preparation (draft only).
+**Current phase:** Phase 1 — product requirements and system blueprint (draft; owner review and acceptance pending). Phase 0 is closed for the documented static transition scope.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
-- Current main ref audited: `5788c54a178bbf139f19101245ab95060fc8428b`.
+- Current main ref after Phase 0 merge: `ca7f0f17625735e7018a7bc7852813b61b37dec2`.
 - Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
@@ -28,9 +28,8 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Mapped existing work to the owner-approved Phase 0 + 15 delivery-phase structure.
 - [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
 - [x] Recorded files to preserve, hold and review.
-- [x] Reconcile roadmap, status, decisions, backlog, ownership/freeze records and requirements traceability against the approved phase sequence.\n- [ ] Owner review/acceptance and merge of the documentation-only transition PR.
+- [x] Reconcile roadmap, status, decisions, backlog, ownership/freeze records and requirements traceability against the approved phase sequence.\n- [x] Owner-directed completion and merge of the documentation-only transition PR #11 (merge commit `ca7f0f17625735e7018a7bc7852813b61b37dec2`).
 - [x] Owner approved the new Phase 0 + 15 delivery-phase structure on 13 December 2026.
-- [ ] Review and merge the documentation-only transition PR after reconciliation.
 
 ## Phase 1 preparation — draft only\n\n- Added `docs/PHASE_1_SYSTEM_BLUEPRINT.md` on branch `phase-1/system-blueprint` for owner review.\n- Consolidated product scope, actors, module boundaries, workflows, conceptual domain vocabulary, business invariants, technology direction and approval gates.\n- Corrected the requirements traceability phase assignments to the approved Phase 0 + 15-phase roadmap.\n- No application source, Firebase rules, cloud resources, billing or production data were changed.\n- Phase 1 is not accepted: detailed cross-document review, owner approval and Phase 1 exit evidence remain outstanding.\n\n## Implementation state
 
@@ -58,7 +57,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Current blockers and controls
 
-- Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are recorded on the documentation-only transition branch. Owner review/acceptance and merge remain pending; no application code or cloud resources were changed.
+- Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are merged to `main` through documentation-only PR #11. No application code or cloud resources were changed.
 - PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
 - PR #10 remains an open draft containing a proposed UX architecture; owner approval of the roadmap does not automatically approve that UX document.
 - The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
@@ -71,7 +70,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Complete owner review and documentation-only merge of PR #11. Continue Phase 1 document reconciliation on `phase-1/system-blueprint`; obtain owner approval of the consolidated scope, workflows, module map, dependencies and traceability before Phase 1 acceptance. Do not begin Phase 2 or application implementation until the relevant phase exit gates are approved.
+Continue Phase 1 document reconciliation in PR #12; obtain owner approval of the consolidated scope, workflows, module map, dependencies and traceability before Phase 1 acceptance. Do not begin Phase 2 or application implementation until the relevant phase exit gates are approved.
 
 ## Release discipline
 
