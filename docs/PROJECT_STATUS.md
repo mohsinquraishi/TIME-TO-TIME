@@ -11,7 +11,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
-- Current main ref after Phase 0 merge: `ca7f0f17625735e7018a7bc7852813b61b37dec2`.
+- Phase 0 merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent changes on `main` in this closeout were documentation-only status corrections.
 - Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
