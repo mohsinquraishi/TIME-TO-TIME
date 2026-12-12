@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static audit and documentation reconciliation are complete on the transition branch; owner review/acceptance and documentation-only merge remain pending. No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static audit and documentation reconciliation are recorded on PR #11; owner review/acceptance and documentation-only merge remain pending. Phase 1 system blueprint is in draft on a separate documentation-only branch. No application code is merged to main.
 
 **Last updated:** 13 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 0 — final owner review and acceptance. Phase 1 system-blueprint preparation is being carried out on a separate documentation-only branch.
+**Current phase:** Phase 0 — final owner review and acceptance; Phase 1 — system blueprint preparation (draft only).
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -32,7 +32,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Owner approved the new Phase 0 + 15 delivery-phase structure on 13 December 2026.
 - [ ] Review and merge the documentation-only transition PR after reconciliation.
 
-## Implementation state
+## Phase 1 preparation — draft only\n\n- Added `docs/PHASE_1_SYSTEM_BLUEPRINT.md` on branch `phase-1/system-blueprint` for owner review.\n- Consolidated product scope, actors, module boundaries, workflows, conceptual domain vocabulary, business invariants, technology direction and approval gates.\n- Corrected the requirements traceability phase assignments to the approved Phase 0 + 15-phase roadmap.\n- No application source, Firebase rules, cloud resources, billing or production data were changed.\n- Phase 1 is not accepted: detailed cross-document review, owner approval and Phase 1 exit evidence remain outstanding.\n\n## Implementation state
 
 ### Authored but not merged or executable-verified
 
@@ -71,7 +71,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Complete the Phase 0 owner review and documentation-only merge. In parallel, prepare the Phase 1 product requirements and system blueprint on a separate documentation-only branch. Phase 1 exit requires owner approval of the consolidated scope, workflows, module map, dependencies and traceability. Do not begin feature implementation until its prerequisite specifications and acceptance criteria are approved.
+Complete owner review and documentation-only merge of PR #11. Continue Phase 1 document reconciliation on `phase-1/system-blueprint`; obtain owner approval of the consolidated scope, workflows, module map, dependencies and traceability before Phase 1 acceptance. Do not begin Phase 2 or application implementation until the relevant phase exit gates are approved.
 
 ## Release discipline
 
