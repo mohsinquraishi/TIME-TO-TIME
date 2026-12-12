@@ -9,7 +9,8 @@
 - [x] Inspect current main tree and relevant draft pull requests.
 - [x] Preserve the earlier static audit and known findings.
 - [x] Establish approved roadmap, file ownership and freeze/hold registers.
-- [ ] Verify all documentation links and reconcile every phase reference.
+- [x] Reconcile phase references and verify relative links in the nine updated planning/governance documents.
+- [ ] Audit remaining legacy documentation links and historical references.
 - [x] Map every tracked main file and every changed path in PR #8 and PR #10 to one primary owning phase.
 - [x] Record shared-file dependencies; static audit found no duplicate business feature implementations (no business modules exist yet).
 - [ ] Review transition PR and approve the reconciled baseline.
