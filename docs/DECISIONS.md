@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 9 December 2026  
+**Last updated:** 13 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -23,6 +23,7 @@ Use these labels consistently:
 | D-007 | Cloud Firestore is the primary database | Confirmed |
 | D-008 | Preserve existing logo and green brand identity; green/white/charcoal are proposed UI colours | Confirmed brand constraint; palette proposed |
 | D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |\n| D-010 | Adopt the owner-directed dependency-first transition: audit the repository, map and freeze sound work, reconcile documentation, then execute phases sequentially | Confirmed by owner instruction on 9 December 2026 |
+| D-011 | Adopt Phase 0 transition/audit followed by 15 delivery phases (1–15), governed by Engineering, Product and Experience acceptance and file ownership/freeze controls | Confirmed by owner approval on 13 December 2026 |
 
 ## Proposed technical decisions
 
