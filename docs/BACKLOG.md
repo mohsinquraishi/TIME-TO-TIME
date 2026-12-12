@@ -1,0 +1,156 @@
+# Time To Time — Phase-Based Backlog
+
+**Status:** Reorganised under the owner-approved roadmap; item-level implementation status remains subject to verification  
+**Last updated:** 13 December 2026  
+**Rule:** A backlog item is not complete until its owning phase acceptance evidence is recorded.
+
+## Phase 0 — Repository transition and audit
+- [x] Confirm canonical repository identity and connected write permissions.
+- [x] Inspect current main tree and relevant draft pull requests.
+- [x] Preserve the earlier static audit and known findings.
+- [x] Establish approved roadmap, file ownership and freeze/hold registers.
+- [ ] Verify all documentation links and reconcile every phase reference.
+- [ ] Complete a path-by-path mapping of every existing file and all relevant PR branch files.
+- [ ] Complete dependency/shared-file map and confirm no duplicate implementations.
+- [ ] Review transition PR and approve the reconciled baseline.
+- [ ] Confirm local checkout synchronization before any local runtime test work.
+
+## Phase 1 — Product requirements and system blueprint
+- [ ] Reconcile all confirmed business requirements into one traceable product baseline.
+- [ ] Define actors, permissions, module boundaries and cross-module workflows.
+- [ ] Define domain invariants and acceptance criteria for each module.
+- [ ] Map public, admin and specialist product journeys to the module plan.
+- [ ] Record owner/accountant/infrastructure gates and unresolved facts.
+
+## Phase 2 — UI/UX and experience architecture
+- [ ] Review PR #10 UX architecture proposal against Phase 1 requirements.
+- [ ] Approve public sitemap and product enquiry journeys.
+- [ ] Approve two-admin navigation, screen inventory and daily workflows.
+- [ ] Specify DTP Studio, media and 3D interaction journeys.
+- [ ] Specify responsive states and WCAG 2.2 AA interaction requirements.
+- [ ] Approve wireframes and usability acceptance criteria.
+
+## Phase 3 — Design system and visual specification
+- [ ] Preserve and inspect the existing logo and green brand identity assets.
+- [ ] Approve colour, typography, spacing, sizing and layout tokens.
+- [ ] Specify reusable components and their APIs/states.
+- [ ] Specify focus, keyboard, touch, contrast and error-state behaviour.
+- [ ] Freeze approved design tokens and component contracts after verification.
+
+## Phase 4 — Frontend architecture and foundation
+- [ ] Review PR #8 scaffold and choose reusable parts after Phase 2/3 alignment.
+- [ ] Approve Next.js App Router, route and layout structure.
+- [ ] Approve feature folder boundaries and import rules.
+- [ ] Align runtime selector with package engine requirement.
+- [ ] Generate and verify reproducible lockfile.
+- [ ] Establish lint, formatting, type-check, unit-test and build commands.
+- [ ] Establish CI and frontend foundation checks.
+- [ ] Ensure default unit tests cannot load emulator integration suites.
+
+## Phase 5 — Backend and server architecture
+- [ ] Approve server-only service, API and domain boundaries.
+- [ ] Define request validation, error contracts and body-size limits.
+- [ ] Define logging, request IDs, idempotency and retry strategy.
+- [ ] Define server-authoritative state changes and financial boundaries.
+- [ ] Review and test shared server error/validation conventions.
+
+## Phase 6 — Database and persistence architecture
+- [ ] Review and approve Firestore schema and relationship model.
+- [ ] Review historical snapshots, immutable records and data lifecycle.
+- [ ] Validate query catalogue and only required indexes.
+- [ ] Define transaction/concurrency/idempotency invariants.
+- [ ] Define migrations, retention, backup and restore procedures.
+- [ ] Keep cloud database provisioning blocked pending region/cost/owner approval.
+
+## Phase 7 — Authentication, authorization and security
+- [ ] Reconcile security architecture and admin authentication design.
+- [ ] Correct and execute isolated Auth/Firestore emulator tests.
+- [ ] Centralise protected admin route and API authorization.
+- [ ] Verify session lifecycle, CSRF/origin checks and logout/revocation policy.
+- [ ] Define secure admin provisioning and disablement for exactly two admins.
+- [ ] Verify Firebase Auth settings before production login.
+- [ ] Review upload access, secrets, audit boundaries and threat model.
+
+## Phase 8 — Shared business platform
+- [ ] Build protected admin shell and navigation.
+- [ ] Implement reusable customer/contact/location primitives.
+- [ ] Implement enquiry and communication records.
+- [ ] Implement attachment metadata/access controls and activity history.
+- [ ] Implement server-controlled references and audit primitives.
+- [ ] Verify reusable search, pagination, validation and error handling.
+
+## Phase 9 — Public website and enquiry intake
+- [ ] Build responsive public pages for the three confirmed products.
+- [ ] Add verified product information and approved media.
+- [ ] Add gallery zoom and accessible product presentation.
+- [ ] Add approved phone/WhatsApp routes and enquiry intake.
+- [ ] Verify spam prevention, privacy and success/error behaviour.
+- [ ] Do not publish unverified contact/address/pricing/tax claims.
+
+## Phase 10 — CRM, quotations, orders and production
+- [ ] Record all WhatsApp, phone, walk-in and website enquiries/orders.
+- [ ] Implement customer records, duplicate review, contacts and saved locations.
+- [ ] Implement quote versions and exact-version approval records.
+- [ ] Implement multi-category orders and item-level progress.
+- [ ] Implement stencil feasibility and approval/payment-before-design controls.
+- [ ] Implement motor-cover collection and bulk transport recording.
+- [ ] Implement Hyderabad chimney site measurement and versioned measurements.
+- [ ] Implement production, quality, rework, partial fulfilment and delivery history.
+
+## Phase 11 — Finance and reporting (accountant-gated)
+- [ ] Confirm currency, GST registration/status and tax treatment with accountant.
+- [ ] Implement server-controlled invoices, receipts, payment allocations and numbering.
+- [ ] Implement partial/full payments, advances, balances, refunds and adjustments.
+- [ ] Implement expenses and statements.
+- [ ] Implement monthly reports from January 2027, separating invoiced sales from collections.
+- [ ] Verify PDF/Excel exports and financial reconciliation.
+- [ ] Keep profit clearly labelled as an estimate.
+
+## Phase 12 — Operational expansion
+- [ ] Implement suppliers, purchasing and goods receipt.
+- [ ] Implement raw-material and finished-goods stock records.
+- [ ] Implement stock movement ledger, reservations, consumption and adjustments.
+- [ ] Implement complaints and after-sales.
+- [ ] Verify Porter feasibility/terms; retain manual delivery fallback.
+
+## Phase 13 — DTP Studio, media and 3D
+- [ ] Implement letter/number editor and spacing/resizing controls.
+- [ ] Implement editable picture outlines and review workflow.
+- [ ] Implement bridge tools and physical-stencil mode.
+- [ ] Verify page size, margins, exact scale and export dimensions.
+- [ ] Implement original/enhanced product photo lifecycle and visibility controls.
+- [ ] Implement 3D rotate/zoom and distinguish presentation models from manufacturing CAD.
+
+## Phase 14 — Integrated quality, security and release verification
+- [ ] Execute unit, integration, emulator and end-to-end suites.
+- [ ] Verify access control, privacy, upload handling and audit integrity.
+- [ ] Verify WCAG 2.2 AA, responsive behaviour and usability.
+- [ ] Verify finance, reports, exports and data reconciliation.
+- [ ] Verify DTP physical dimensions, clipping and print scale.
+- [ ] Verify performance, backup and restore.
+- [ ] Resolve all release-blocking defects and collect owner acceptance.
+
+## Phase 15 — Production deployment and launch
+- [ ] Verify production topology, domain, secrets, IAM and rollback.
+- [ ] Obtain explicit billing and spend-budget approval before billable provisioning.
+- [ ] Verify Firebase regions, quotas, monitoring and backups.
+- [ ] Provision exactly two approved administrator identities.
+- [ ] Run production smoke tests and owner acceptance.
+- [ ] Launch only when every mandatory gate passes.
+
+## Known current blockers / review candidates
+
+- **P0:** PR #8 default Vitest configuration can include emulator integration tests without the emulator-only guard.
+- **High:** PR #8 has no verified clean install/lockfile, lint, type-check, unit run, production build, emulator run or Playwright evidence.
+- **High:** PR #8 is a draft and currently reported non-mergeable; it must not be merged as-is.
+- **Review:** PR #10 is a draft UX proposal; the roadmap approval does not automatically approve its UX contents.
+- **Blocked:** exact admin identities, public contact details, shop address/map pin, product commercial details, chimney measurement/quality standards, GST/tax setup, retention, permanent cloud region and billing budget.
+- **Unverified:** local checkout synchronization and live Firebase Console/cloud resource state.
+
+## Backlog rules
+
+- Keep this backlog grouped by the approved roadmap phases.
+- Every implementation item must link to its requirements, owning files, dependencies and acceptance evidence.
+- Do not mark work complete based solely on authored code or documentation.
+- A blocked item must name the missing decision/evidence.
+- Re-scope only through the decision register and owner approval where required.
