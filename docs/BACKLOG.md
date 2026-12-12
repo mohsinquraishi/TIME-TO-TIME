@@ -13,15 +13,15 @@
 - [x] Verify relative Markdown links across all current project documents; historical audit documents remain explicitly historical.
 - [x] Map every tracked main file and every changed path in PR #8 and PR #10 to one primary owning phase.
 - [x] Record shared-file dependencies; static audit found no duplicate business feature implementations (no business modules exist yet).
-- [ ] Review transition PR and approve the reconciled baseline.
-- [ ] Confirm local checkout synchronization before any local runtime test work.
+- [ ] Owner review/acceptance and merge of documentation-only transition PR #11.
+- [ ] Confirm local checkout synchronization before any local runtime test work (required before local runtime verification, not a static-audit claim).
 
 ## Phase 1 — Product requirements and system blueprint
 - [ ] Reconcile all confirmed business requirements into one traceable product baseline.
 - [ ] Define actors, permissions, module boundaries and cross-module workflows.
 - [ ] Define domain invariants and acceptance criteria for each module.
 - [ ] Map public, admin and specialist product journeys to the module plan.
-- [ ] Record owner/accountant/infrastructure gates and unresolved facts.
+- [x] Record owner/accountant/infrastructure gates and unresolved facts.\n- [ ] Cross-review detailed requirements, architecture, schema, security and UX documents for contradictions.\n- [ ] Owner review and approve the Phase 1 blueprint and traceability before Phase 1 exit.
 
 ## Phase 2 — UI/UX and experience architecture
 - [ ] Review PR #10 UX architecture proposal against Phase 1 requirements.
