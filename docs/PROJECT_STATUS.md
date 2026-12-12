@@ -1,5 +1,7 @@
 # Time To Time — Project Status
 
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 documentation transition in progress; no application code is merged to main.
+
 **Last updated:** 9 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
 **Current phase:** Phase 0 — Repository transition and requirements baseline.
@@ -55,16 +57,20 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Current blockers and controls
 
-- PR #8 must remain unmerged until Phases 1–5 specifications are approved and its P0 test-isolation defect and Phase 6–7 acceptance gaps are resolved.
-- Local PC synchronization is not verified. The last reported pull was blocked by an untracked `.vscode/extensions.json`; do not assume the local copy is current.
-- Do not enable production login before verifying Firebase Authentication provider and user-action settings and supplying the two owner-approved admin identities.
-- Do not provision Firestore, Storage, hosting or billing resources without the relevant region, cost and owner approvals.
+- Phase 0 transition documentation is being reconciled on a dedicated branch; this does not change application code or cloud resources.
+- PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
+- PR #10 remains an open draft containing a proposed UX architecture; owner approval of the roadmap does not automatically approve that UX document.
+- The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
+- Clean dependency install, lockfile, lint, type-check, unit tests, production build, emulator tests and Playwright execution remain unverified.
+- CI, protected admin parent layout, request-body bounds, append-only audit enforcement, admin provisioning/disablement and production Auth settings remain outstanding.
+- Local PC synchronization is not verified.
+- Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
-- 1 January 2027 is a target, not permission to bypass quality gates.
+- The 1 January 2027 launch date is a target, not permission to bypass quality gates.
 
 ## Next sequential action
 
-Complete Phase 1 product UX architecture: journeys, sitemap, screen inventory, permissions and UI states. Do not begin new feature implementation while UX/UI/architecture/data/security specifications remain unapproved.
+Complete Phase 0: finish the repository/file inventory and phase mapping, reconcile all roadmap references, update the backlog and decision/status records, and review the transition branch. Then begin Phase 1 product requirements and system blueprint. Do not begin feature implementation until its prerequisite specifications and acceptance criteria are approved.
 
 ## Release discipline
 
