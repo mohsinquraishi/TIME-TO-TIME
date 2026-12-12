@@ -2,7 +2,7 @@
 
 **Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 documentation transition in progress; no application code is merged to main.
 
-**Last updated:** 9 December 2026  
+**Last updated:** 13 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
 **Current phase:** Phase 0 — Repository transition and requirements baseline.
 
@@ -11,7 +11,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
-- Current main ref audited: `77bcedc1453c08252ac415cde1969ddce0989bc8`.
+- Current main ref audited: `5788c54a178bbf139f19101245ab95060fc8428b`.
 - Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
@@ -25,11 +25,12 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Inspected the full tracked main inventory.
 - [x] Inspected the full tracked Phase 1 branch inventory and PR #8 metadata.
 - [x] Reviewed the initial application, auth/session, security, audit, idempotency, rate-limit and test source.
-- [x] Mapped existing work to the new UX-first phase sequence.
+- [x] Mapped existing work to the owner-approved Phase 0 + 15 delivery-phase structure.
 - [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
 - [x] Recorded files to preserve, hold and review.
 - [ ] Reconcile and merge the documentation transition baseline.
-- [ ] Owner accepts the reordered roadmap and audit findings.
+- [x] Owner approved the new Phase 0 + 15 delivery-phase structure on 13 December 2026.
+- [ ] Review and merge the documentation-only transition PR after reconciliation.
 
 ## Implementation state
 
