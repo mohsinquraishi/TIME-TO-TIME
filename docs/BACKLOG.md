@@ -10,8 +10,8 @@
 - [x] Preserve the earlier static audit and known findings.
 - [x] Establish approved roadmap, file ownership and freeze/hold registers.
 - [ ] Verify all documentation links and reconcile every phase reference.
-- [ ] Complete a path-by-path mapping of every existing file and all relevant PR branch files.
-- [ ] Complete dependency/shared-file map and confirm no duplicate implementations.
+- [x] Map every tracked main file and every changed path in PR #8 and PR #10 to one primary owning phase.
+- [x] Record shared-file dependencies; static audit found no duplicate business feature implementations (no business modules exist yet).
 - [ ] Review transition PR and approve the reconciled baseline.
 - [ ] Confirm local checkout synchronization before any local runtime test work.
 
