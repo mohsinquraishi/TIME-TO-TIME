@@ -106,3 +106,17 @@ A frozen item may be reopened for a demonstrated defect, security issue, approve
 | package-lock.json | Committed and frozen | Generated from exact package pins; npm ci verified in main CI run #19. |
 
 PR #8 (phase-1/engineering-foundation) remains open and unmerged. Do not merge it wholesale. Its Firebase, auth/session, API, audit, rate-limit and idempotency files remain held for their owning phases.
+
+
+## Phase 5 backend/server foundation — in progress, not yet frozen
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `src/server/runtime.ts`, `src/server/http/**` | Phase 5 implementation candidate on `phase-5/backend-server-architecture` | Freeze only after final PR-head CI, merge and post-merge CI pass. Keep modules transport-only and persistence/auth-free. |
+| `scripts/check-server-boundaries.mjs` and boundary tests | Phase 5 implementation candidate | Negative tests must prove alias and relative client imports fail; server component imports remain allowed. |
+| `docs/PHASE_5_BACKEND_ARCHITECTURE.md`, `docs/PHASE_5_BACKEND_ACCEPTANCE.md` | Phase 5 specification/evidence candidate | Acceptance status must match executable evidence; no production/security certification claims. |
+| `docs/ARCHITECTURE.md` | Phase 5-owned system architecture, updated for accepted frontend/server boundaries | Reopen only for an architecture defect or approved change; preserve Phase 4 contracts. |
+| `package.json` | Phase 4-owned shared file, minimally reopened by Phase 5 | Only the boundary-check script was added; dependencies and lockfile remain unchanged. Re-run all CI checks. |
+| `.github/workflows/frontend-ci.yml` | Phase 4-owned shared CI file, minimally reopened by Phase 5 | Added one server-boundary check step; retain read-only permissions and npm ci. Full frontend CI regression required. |
+
+No Phase 5 file is frozen or accepted until CI and merge evidence are recorded. PR #8 remains an unmerged candidate and must not be merged wholesale.
