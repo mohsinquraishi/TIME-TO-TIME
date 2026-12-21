@@ -126,7 +126,7 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Current project status](docs/PROJECT_STATUS.md)
 - [Repository transition audit](docs/TRANSITION_AUDIT.md)
 
-The Phase 6 logical data model and query contract are accepted architecture baselines, not deployed collections, indexes, repositories, security rules, backups or production data. Authentication and deployment documents remain proposals until their owning phases pass acceptance.
+The Phase 6 logical data model and query contract are under Phase 6 review; they are not deployed collections, indexes, repositories, security rules, backups or production data. Authentication and deployment documents remain proposals until their owning phases pass acceptance.
 
 ## Owner verification required
 
