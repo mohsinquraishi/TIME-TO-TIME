@@ -4,7 +4,7 @@
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 6 — database and persistence architecture. Phases 0–5 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 6 — database and persistence architecture (PR review/CI pending). Phases 0–5 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -83,6 +83,20 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Final PR-head CI run [#29](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50812136336) passed. Post-merge main push CI run [#30](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50814524851) passed on the merge commit. All 11 workflow steps completed successfully, including clean install, lint, strict TypeScript, boundary check, unit/component tests, production build, Chromium and Playwright smoke tests.
 - Phase 5 accepted under delegated owner authority for the documented scope. No Firebase persistence, authentication, business features, production deployment, WCAG conformance or full security certification is claimed.
 
+
+## Phase 6 — database and persistence architecture (in review)
+
+- Reconciled the Firestore schema, data-model review and screen-driven query catalogue against the accepted requirements and Phase 5 server contracts.
+- Added [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md) and [Phase 6 Acceptance](PHASE_6_DATABASE_ACCEPTANCE.md).
+- Defined collection ownership, root-collection/subcollection rules, document IDs/business numbers, historical snapshots, immutable event ledgers, rebuildable projections and schema versions.
+- Defined exact integer/scale quantity storage, integer minor-unit money storage with accountant-gated currency/tax semantics, UTC timestamps and date-only fields.
+- Defined transaction read-before-write/retry rules, actor/operation-scoped idempotency, sequential counter contention handling, migrations, archive-first retention, backup/restore and emulator limitations.
+- Added decisions D-123–D-138 and persistence traceability DATA-03–DATA-09; updated ownership/freeze and backlog records.
+- Corrected README wording: asia-south1 is only a local candidate value, not an owner-approved permanent Firestore region.
+- No Firebase SDK/dependency, collection, index, rules, backup schedule, TTL policy, cloud resource, production data or application feature was added. Firestore Rules remain default-deny and the composite index manifest remains empty.
+- Phase 6 acceptance is pending PR-head CI, changed-file review, merge and post-merge main CI. This is an architecture baseline, not runtime/emulator or production recovery evidence.
+
+
 ## Current blockers and controls
 
 - Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are merged to `main` through documentation-only PR #11. No application code or cloud resources were changed.
@@ -98,7 +112,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Begin Phase 6 — database and persistence architecture — using the accepted Phase 5 server contracts. Keep PR #8 open and unmerged; do not merge it wholesale.
+Complete Phase 6 PR review and CI acceptance. Only after Phase 6 is accepted, begin Phase 7 — authentication, authorization and security — while keeping PR #8 open and unmerged; do not merge it wholesale.
 
 ## Release discipline
 
