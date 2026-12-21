@@ -1,12 +1,12 @@
 # Time To Time — Data Model and Architecture Review
 
-**Status:** Proposed implementation baseline; not deployed or tested  
+**Status:** Accepted Phase 6 logical data-model review; not deployed or emulator-tested  
 **Reviewed against:** current requirements, architecture, security and Firestore schema documents  
-**Date:** 6 December 2026
+**Date:** 21 December 2026
 
 ## 1. Review outcome
 
-The existing logical schema covers the required business domains and preserves the distinction between authoritative source records and rebuildable projections. It is a sound starting point, but several implementation rules need to be explicit before application code is written.
+The reviewed logical schema covers the required domains and preserves authoritative source records separately from rebuildable projections. Phase 6 resolves the storage, transaction, query, migration, retention and recovery contracts before feature implementation. This is an architecture acceptance, not proof of deployed or runtime-tested persistence.
 
 This review establishes a consistent engineering baseline. It does not provision Firestore, create collections, deploy indexes/rules, authorize billing changes or settle owner/accountant-dependent facts.
 
@@ -16,14 +16,14 @@ This review establishes a consistent engineering baseline. It does not provision
 |---|---|---|
 | Collection layout | Keep independently queried entities in root collections, linked by Firestore document IDs and explicit reference fields | Supports cross-customer queues and lifecycle queries without unbounded embedded arrays |
 | Technical IDs | Use Firestore-generated IDs; keep human-readable business numbers in separate fields | Business numbers can change format and must never be used as authorization |
-| Child records | Store items, contacts, locations, follow-ups, events, quotation versions and payment allocations as separate documents | Their history, query needs and lifecycle differ from the parent |
+| Child records | Store independently queried items, contacts, locations, follow-ups, events, versions and allocations as separate documents | Independent lifecycle/query needs; no unbounded embedded histories |
 | Snapshots | Copy relevant customer, contact, location, product, specification and commercial details into historical/issued records | Later master-record edits must not rewrite history |
-| Money | Integer minor units plus currency code; no floating-point arithmetic | Avoid rounding errors. INR is intended but owner confirmation is required before issuing documents |
-| Quantities | Numeric quantity with explicit unit and validated precision per item type | Do not assume all products share a unit or precision |
-| Time | Persist Firestore Timestamp; use Asia/Kolkata for display/reporting after configuration is verified | Storage remains independent of display timezone |
+| Money | Integer minor units plus explicit currency code; no floating-point arithmetic | Currency/exponent and tax treatment remain accountant-gated; no financial issuance before approval |
+| Quantities | Integer value + decimal scale + explicit unit code | Exact representation; permitted precision remains product/workflow-specific and must be owner-verified |
+| Time | Firestore Timestamp (UTC) for instants; ISO `YYYY-MM-DD` for date-only values; Asia/Kolkata proposed for display/business-day boundaries | Test local date boundaries; do not infer legal/accounting date policy |
 | Durable schema | Include schemaVersion and maintain explicit migration procedures | Supports controlled evolution |
 | Events | Append-only event documents for approvals, status changes, production, fulfilment, allocation reversals and audit | Preserves traceable history |
-| Projections | Keep rebuildable summaries separate; source records remain authoritative | Dashboards must not become the ledger |
+| Projections | Keep rebuildable summaries separate; source records remain authoritative | Dashboards must not become the ledger; reconciliation and rebuild path required |
 | File storage | Store bytes in Cloud Storage; metadata and access policy in Firestore | Keeps documents small and private assets controlled |
 | Admin access | Verify Firebase session and active admin record on every protected server operation | Admin SDK bypasses Firestore Rules |
 | Public access | Public reads only from deliberately published catalogue/gallery projections; enquiries use a restricted server endpoint | Prevents public access to CRM, order, production and finance records |
@@ -80,7 +80,8 @@ Business-number counters are scoped by document type and year. Counter increment
 ## 6. Financial ledger safeguards
 
 - Payments, allocations, allocation reversals, refunds, receipts and financial adjustments are distinct records.
-- An allocation reversal is a new immutable event linked to the original allocation; do not delete or overwrite the original allocation.
+- An allocation reversal is a new immutable `paymentAllocationReversals` record linked to the original allocation; do not delete or overwrite the original allocation.
+- Refund state transitions are retained in `refundEvents`; the original payment and refund history are not silently overwritten.
 - Validate that active allocations never exceed the payment amount or the amount available for allocation under the approved accounting model.
 - Validate refund totals against refundable amount and prior refunds.
 - An issued invoice snapshot is immutable. Corrections require accountant-approved document treatment.
@@ -106,7 +107,8 @@ Duplicate prevention is a server workflow, not a uniqueness assumption based onl
 
 - The browser never receives Firebase Admin credentials or trusted financial totals.
 - Every protected server endpoint verifies session, active admin record, input schema and business invariants.
-- Firestore and Storage rules remain default-deny for direct client access until public-read design and emulator-tested rules are ready.
+- Firestore and Storage rules remain default-deny for direct client access until Phase 7 public/admin access design and emulator-tested rules are ready.
+- Admin SDK bypasses Firestore Security Rules; every protected server operation must authenticate/authorize independently before accessing privileged persistence.
 - Public catalogue/gallery reads return only explicitly approved published records.
 - Private downloads use short-lived access. Signed URLs are bearer links and cannot be promised to be instantly revocable.
 - Do not log passwords, tokens, full addresses, complete phone numbers or unnecessary financial payloads.
@@ -116,7 +118,7 @@ Duplicate prevention is a server workflow, not a uniqueness assumption based onl
 
 | Gate | Required evidence | Blocks |
 |---|---|---|
-| Firestore region | Owner confirms permanent database region after reviewing location/latency | Cloud database creation |
+| Firestore region | Owner confirms permanent database region after reviewing location/latency; `asia-south1` in local config is only a candidate | Cloud database creation |
 | Billing | Owner approval after current pricing/quotas are reviewed | Paid features or billing upgrade |
 | Admin identities | Owner supplies exact two admin identities/emails | Account provisioning |
 | Business contact/address/assets | Approved phone, WhatsApp, verified shop address/map pin and logo/photos | Public launch content |
@@ -126,15 +128,14 @@ Duplicate prevention is a server workflow, not a uniqueness assumption based onl
 | Retention/anonymisation | Retention requirements confirmed | Customer anonymisation/deletion |
 | Hosting/Storage regions | Compatibility, latency, price and residency reviewed | Production deployment |
 
-## 11. Acceptance before implementation
+## 11. Phase 6 acceptance and later implementation gates
 
-- Query patterns are mapped to screens and required indexes.
-- Emulator tests cover unauthenticated, non-admin, inactive-admin and active-admin access.
-- Server authorization tests cover every protected operation.
-- Concurrent numbering and idempotent retry tests pass.
-- Approval/version immutability tests pass.
-- Payment allocation, reversal, refund and fulfilment concurrency tests pass.
-- Audit events are written for required transitions.
-- Backup and restore are tested before real business records are used.
+- Query patterns are mapped to screens and index governance is explicit; composite indexes remain empty until implemented queries require them.
+- Transaction callbacks are side-effect-free and idempotency, numbering, immutable history and projection reconciliation have defined contracts.
+- Migration procedures are restartable, bounded and recoverable.
+- Archive is the default. Retention periods and TTL remain blocked pending owner/legal/accountant review.
+- Scheduled backup and restore drill are required before real business data. Daily cadence is proposed; activation and retention spend require approval.
+- Emulator tests for persistence, concurrency, migration and synthetic data are required when adapters are implemented in Phase 8/10/11. Auth/Rules tests remain Phase 7.
+- Real non-production Firestore verification is required for composite indexes and service-limit behaviours the emulator does not reproduce.
 
-This is a proposed engineering baseline, not evidence of deployed schema, tested security or production readiness.
+This review is accepted as the Phase 6 logical architecture baseline. It is not evidence of deployed collections, indexes, persistence adapters, security, backups or production readiness. See [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md).
