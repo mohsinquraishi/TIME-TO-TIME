@@ -338,13 +338,13 @@ Avoid recording the same cash outflow twice as both a supplier payment and an un
 
 `goodsReceipts/{receiptId}`: accepted quantityValue, quantityScale and unitCode plus inspection outcome linked to purchase lines.
 
-`stockItems/{stockItemId}`: material/product identity, verified attributes, unit and reorder threshold.
+`stockItems/{stockItemId}`: material/product identity, verified attributes, unitCode and reorder threshold represented with quantityValue/quantityScale.
 
 `stockMovements/{movementId}`: immutable movement type, quantityValue, quantityScale, unitCode, time, actor, reason and related purchase/order/job.
 
 `stockReservations/{reservationId}`: reserved quantityValue, quantityScale and unitCode against order/job; release/consume status.
 
-`stockBalances/{stockItemId}`: rebuildable physical/reserved projections.
+`stockBalances/{stockItemId}`: rebuildable physical/reserved quantityValue/quantityScale projections with unitCode.
 
 A purchase alone does not increase stock. Accepted goods receipt increases physical stock. Reservation changes reserved quantity; consumption changes physical stock. Costing/valuation is blocked pending accountant approval.
 
