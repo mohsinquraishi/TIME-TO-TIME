@@ -1,6 +1,6 @@
 # Time To Time — Phase 5 Backend and Server Architecture Acceptance
 
-**Status:** In progress; acceptance requires successful CI on the final pull-request head and main after merge  
+**Status:** Accepted and closed for the documented Phase 5 scope on 21 December 2026  
 **Phase:** 5 — Backend and server architecture  
 **Owner authority:** Routine technical decisions delegated by the owner on 21 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
@@ -13,14 +13,14 @@ Phase 5 establishes a reusable server foundation only. It does not implement Fir
 
 | ID | Criterion | Required evidence | Status |
 |---|---|---|---|
-| BE-ENG-01 | Server-only code has a clear module boundary | `src/server/**`, runtime guard and import-graph checker | Pending CI |
-| BE-ENG-02 | Client Components cannot import server modules, including transitive imports | Alias/relative/transitive negative tests and CI boundary step | Pending CI |
-| BE-ENG-03 | Request bodies are bounded and validated | Streaming byte limit, media-type, JSON and schema tests | Pending CI |
-| BE-ENG-04 | API errors are stable and do not leak internals | Typed error map and generic unknown-error test | Pending CI |
-| BE-ENG-05 | Request IDs and response safety headers are consistent | Handler tests for request ID, no-store and nosniff | Pending CI |
-| BE-ENG-06 | Service, repository, transaction and job boundaries are explicit | Phase 5 architecture document | Static review pending |
-| BE-ENG-07 | Existing frontend remains stable | Full CI: lint, typecheck, unit tests, build and Playwright | Pending CI |
-| BE-ENG-08 | No later-phase implementation is introduced early | Dependency and changed-file review | Pending review |
+| BE-ENG-01 | Server-only code has a clear module boundary | `src/server/**`, runtime guard and import-graph checker | Verified — PR #19 CI run #29 and post-merge main CI run #30 passed |
+| BE-ENG-02 | Client Components cannot import server modules, including transitive imports | Alias/relative/transitive negative tests and CI boundary step | Verified — PR #19 CI run #29 and post-merge main CI run #30 passed |
+| BE-ENG-03 | Request bodies are bounded and validated | Streaming byte limit, media-type, JSON and schema tests | Verified — PR #19 CI run #29 and post-merge main CI run #30 passed |
+| BE-ENG-04 | API errors are stable and do not leak internals | Typed error map and generic unknown-error test | Verified — PR #19 CI run #29 and post-merge main CI run #30 passed |
+| BE-ENG-05 | Request IDs and response safety headers are consistent | Handler tests for request ID, no-store and nosniff | Verified — PR #19 CI run #29 and post-merge main CI run #30 passed |
+| BE-ENG-06 | Service, repository, transaction and job boundaries are explicit | Phase 5 architecture document | Verified — changed-file and phase-boundary review completed; scope exclusions preserved |
+| BE-ENG-07 | Existing frontend remains stable | Full CI: lint, typecheck, unit tests, build and Playwright | Verified — PR #19 CI run #29 and post-merge main CI run #30 passed |
+| BE-ENG-08 | No later-phase implementation is introduced early | Dependency and changed-file review | Verified — no later-phase implementation introduced |
 
 ## 3. Product acceptance
 
@@ -69,4 +69,6 @@ Complete this section only after:
 4. Post-merge main CI passes.
 5. The final merge SHA and CI run are recorded here and in `PROJECT_STATUS.md`.
 
-**Current disposition:** Not yet accepted. CI evidence is pending.
+**Acceptance decision:** Phase 5 is **Accepted** under the owner's delegated technical authority. PR #19 was merged to canonical `main` as `f370cada41620cd5328673e1b9bcfc48e0717fdb`. Final PR-head CI run [#29](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50812136336) passed; post-merge `push` CI run [#30](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50814524851) on the merge commit also passed. Run #30's completed job passed clean `npm ci`, lint, strict TypeScript, server/client boundary enforcement, unit/component tests, production build, Chromium installation and Playwright browser smoke tests. The changed-file review confirmed the Phase 5 boundary and no premature Phase 6/7 or business implementation.
+
+**Accepted scope limitation:** This acceptance covers the reusable server/backend architecture foundation and automated CI evidence only. It does not claim Firebase persistence, authentication/authorization, production deployment, manual accessibility/usability conformance, comprehensive security certification or zero defects. Those remain in their owning phases.
