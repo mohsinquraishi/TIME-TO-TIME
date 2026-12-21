@@ -1,6 +1,6 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation is accepted and merged to `main` through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`). PR-head CI run #18 passed; post-merge CI run #19 is undergoing final verification. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation is accepted and merged to `main` through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`). PR-head CI run #18 passed; post-merge CI run #19 passed all frontend checks. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
@@ -70,7 +70,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - ESLint 10 is supported by Next.js 16.5.3; bundled plugin peer-range warnings are documented in D-035. jsdom 26.1.0 emits a transitive whatwg-encoding deprecation warning; it does not fail tests.
 - CI now has read-only repository permission and installs only from the committed lockfile.
 - No Firebase, authentication, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
-- Phase 4 is accepted under delegated owner authority; PR #16 merged to `main` as `d7568eff95429f5b71bd79de55ec47e57313c62e`. Post-merge CI run #19 is being checked separately.
+- Phase 4 is accepted under delegated owner authority; PR #16 merged to `main` as `d7568eff95429f5b71bd79de55ec47e57313c62e`. Post-merge CI run #19 passed all frontend checks.
 
 ## Phase 4 disposition
 
