@@ -15,7 +15,7 @@ function createFixture(clientSource: string, helperSource?: string): string {
   mkdirSync(join(root, "src", "server"), { recursive: true });
   mkdirSync(join(root, "src", "components"), { recursive: true });
   mkdirSync(join(root, "src", "lib"), { recursive: true });
-  writeFileSync(join(root, "src", "server", "secret.ts"), "export const secret = true;\\n");
+  writeFileSync(join(root, "src", "server", "secret.ts"), "export const secret = true;\n");
   if (helperSource) writeFileSync(join(root, "src", "lib", "helper.ts"), helperSource);
   writeFileSync(join(root, "src", "components", "client.tsx"), clientSource);
   return root;
@@ -29,7 +29,7 @@ afterEach(() => {
 
 describe("server/client import boundary", () => {
   it("rejects a client component importing a server module through the alias", () => {
-    const root = createFixture('"use client";\\nimport { secret } from "@/server/secret";\\nvoid secret;\\n');
+    const root = createFixture('"use client";\nimport { secret } from "@/server/secret";\nvoid secret;\n');
     const result = spawnSync(process.execPath, [checkerPath], { cwd: root, encoding: "utf8" });
 
     expect(result.status).toBe(1);
@@ -37,7 +37,7 @@ describe("server/client import boundary", () => {
   });
 
   it("rejects a client component importing a server module through a relative path", () => {
-    const root = createFixture('"use client";\\nimport { secret } from "../server/secret";\\nvoid secret;\\n');
+    const root = createFixture('"use client";\nimport { secret } from "../server/secret";\nvoid secret;\n');
     const result = spawnSync(process.execPath, [checkerPath], { cwd: root, encoding: "utf8" });
 
     expect(result.status).toBe(1);
@@ -46,8 +46,8 @@ describe("server/client import boundary", () => {
 
   it("rejects an indirect client-to-server dependency", () => {
     const root = createFixture(
-      '"use client";\\nimport { helper } from "@/lib/helper";\\nvoid helper;\\n',
-      'export { secret as helper } from "../server/secret";\\n',
+      '"use client";\nimport { helper } from "@/lib/helper";\nvoid helper;\n',
+      'export { secret as helper } from "../server/secret";\n',
     );
     const result = spawnSync(process.execPath, [checkerPath], { cwd: root, encoding: "utf8" });
 
@@ -56,7 +56,7 @@ describe("server/client import boundary", () => {
   });
 
   it("allows server components to import server modules", () => {
-    const root = createFixture('import { secret } from "../server/secret";\\nvoid secret;\\n');
+    const root = createFixture('import { secret } from "../server/secret";\nvoid secret;\n');
     const result = spawnSync(process.execPath, [checkerPath], { cwd: root, encoding: "utf8" });
 
     expect(result.status).toBe(0);
