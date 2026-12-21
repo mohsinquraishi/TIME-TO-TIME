@@ -274,7 +274,7 @@ Fresh start from 1 January 2027 must be clear in reports. Monthly dashboard begi
 
 ## 7. Screen inventory
 
-This is a functional inventory, not a final visual layout. Screen names and groupings are proposed and can be refined during Phase 2.
+This is the accepted Phase 2 functional inventory, not a final visual layout. Phase 3 may refine visual grouping and presentation without changing the underlying user journeys or screen responsibilities.
 
 | ID | Screen | Primary user | Main purpose / actions | Key permissions / notes |
 |---|---|---|---|---|
@@ -413,7 +413,7 @@ Exact breakpoints, spacing, typography, colour tokens and component dimensions b
 | DTP Studio | Canvas workflow, bridge modes, sheet-first export requirements | Design files, production reference handling |
 | 3D | Model provenance, access controls, measured-vs-AI distinction | Product detail and admin review |
 
-Do not use UX screens as a reason to pre-create database collections or APIs. Data ownership and query design are Phase 4; authorization/security design is Phase 5; visual tokens and component specifications are Phase 2.
+Do not use UX screens as a reason to pre-create database collections or APIs. Frontend route/layout implementation is Phase 4; server/API contracts are Phase 5; data ownership and query design are Phase 6; authorization/security design is Phase 7; visual tokens and component specifications are Phase 3.
 
 ## 12. Proposed UX acceptance criteria
 
