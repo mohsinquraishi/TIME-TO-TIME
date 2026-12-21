@@ -10,7 +10,7 @@ The reviewed logical schema covers the required domains and preserves authoritat
 
 This review establishes a consistent engineering baseline. It does not provision Firestore, create collections, deploy indexes/rules, authorize billing changes or settle owner/accountant-dependent facts.
 
-## 2. Proposed technical decisions
+## 2. Accepted Phase 6 technical decisions
 
 | Area | Proposed baseline | Reason / constraint |
 |---|---|---|
