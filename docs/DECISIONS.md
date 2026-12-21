@@ -58,6 +58,17 @@ Use these labels consistently:
 | D-027 | Preserve the approved original logo unchanged. Do not invent clear-space, minimum-size or recolouring rules until the source asset is verified. | Confirmed constraint; asset remains blocked under D-304 |
 | D-028 | Phase 3 design-system specification is the visual contract for Phase 4; no component library is selected or installed in Phase 3. | Accepted under delegation; DESIGN_SYSTEM §11 |
 
+## Phase 4 frontend foundation decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-029 | Use Next.js App Router, React 19 and strict TypeScript; standardise on Node.js 24 LTS with a pinned local/CI runtime. | Proposed under owner delegation; FRONTEND_ARCHITECTURE.md |
+| D-030 | Use CSS Modules and semantic CSS custom properties mapped to Phase 3 tokens; do not adopt Tailwind/shadcn in this foundation. | Proposed under owner delegation; avoids unnecessary styling dependencies |
+| D-031 | Use npm, exact direct dependency pins and a committed package-lock.json; CI installs with npm ci. | Proposed; lockfile still pending |
+| D-032 | Use Vitest/Testing Library for component tests and Playwright Chromium for production-build smoke tests. | Proposed under owner delegation; CI evidence pending |
+| D-033 | Keep Phase 4 domain-neutral; no Firebase SDK/Admin SDK, authentication/session, server APIs, domain schemas or business features. | Proposed under owner delegation; preserves phase sequence |
+| D-034 | Default to React Server Components; use local client state only when interaction requires it; no global state library until justified. | Proposed under owner delegation |
+
 ## Proposed technical decisions
 
 | ID | Decision | Rationale / constraint |
