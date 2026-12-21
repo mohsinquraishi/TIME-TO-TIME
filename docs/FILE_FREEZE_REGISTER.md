@@ -91,3 +91,18 @@ A frozen item may be reopened for a demonstrated defect, security issue, approve
 | `docs/PHASE_3_DESIGN_ACCEPTANCE.md` | Frozen Phase 3 acceptance and handoff record | Update only to correct evidence/status or record a formally approved change; never imply runtime or WCAG conformance testing that was not performed. |
 | UI green token `#176B45` and supporting semantic tokens | Accepted Phase 3 interface tokens; not official logo colour evidence | Keep consistent in Phase 4. If the owner-approved original logo establishes a materially different native brand green, reopen only affected brand tokens and rerun contrast checks before public publication. |
 | Original Time To Time logo/native colour values | Blocked owner asset | Do not redraw, substitute or recolour. Verify the approved source asset before public publication (D-304). |
+
+
+## Phase 4 frontend foundation — in progress, not yet frozen
+
+| File / item | Status | Change rule |
+|---|---|---|
+| package.json, .nvmrc, tsconfig.json, next-env.d.ts | Phase 4 candidate baseline | Hold until lockfile, clean install, typecheck and build pass; changes require full CI rerun. |
+| next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.ts | Phase 4 candidate baseline | Hold until corresponding CI jobs pass; changes require relevant regression tests. |
+| src/app/** and src/components/ui/** | Phase 4 candidate implementation | Not frozen until CI and route/component acceptance pass; Phase 3 tokens remain governed by DESIGN_SYSTEM.md. |
+| .github/workflows/frontend-ci.yml | Phase 4 CI candidate | Verify workflow permissions, dependency install and all jobs before freezing. |
+| docs/FRONTEND_ARCHITECTURE.md | Phase 4 architecture baseline | Reopen only for demonstrated dependency/route/import/security defect or approved architecture change. |
+| docs/PHASE_4_FRONTEND_ACCEPTANCE.md | Phase 4 evidence record | Update as tests execute; never mark a pending test as passed. |
+| package-lock.json | Required but not yet committed | Must be generated from package.json and committed before acceptance. |
+
+PR #8 (phase-1/engineering-foundation) remains open and unmerged. Do not merge it wholesale. Its Firebase, auth/session, API, audit, rate-limit and idempotency files remain held for their owning phases.
