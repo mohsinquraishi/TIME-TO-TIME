@@ -32,6 +32,8 @@ export function TextField({
   label,
   hint,
   error,
+  "aria-describedby": externalDescribedBy,
+  "aria-invalid": externalInvalid,
   required = false,
   type = "text",
   className,
@@ -39,7 +41,7 @@ export function TextField({
 }: TextFieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const describedBy = [externalDescribedBy, hintId, errorId].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className={styles.field}>
@@ -52,7 +54,7 @@ export function TextField({
         id={id}
         type={type}
         required={required}
-        aria-invalid={error ? true : undefined}
+        aria-invalid={error ? true : externalInvalid}
         aria-describedby={describedBy}
         className={[styles.input, error ? styles.invalid : "", className].filter(Boolean).join(" ")}
       />
