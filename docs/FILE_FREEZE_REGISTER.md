@@ -81,3 +81,13 @@ A file is not marked fully implementation-frozen merely because it exists. Freez
 ## Reopening and freeze approval
 
 A frozen item may be reopened for a demonstrated defect, security issue, approved requirement change or necessary compatibility correction. Record the reason, consumers, impact, regression tests, approval and new verification evidence. No history is silently overwritten.
+
+
+## Accepted Phase 3 design-system baseline
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/DESIGN_SYSTEM.md` | Frozen Phase 3 visual specification baseline | Phase 4 consumes this contract. Reopen only for a demonstrated accessibility/contrast defect, verified original-brand-asset conflict, Phase 2 inconsistency or approved requirement change; record impact and regression evidence. |
+| `docs/PHASE_3_DESIGN_ACCEPTANCE.md` | Frozen Phase 3 acceptance and handoff record | Update only to correct evidence/status or record a formally approved change; never imply runtime or WCAG conformance testing that was not performed. |
+| UI green token `#176B45` and supporting semantic tokens | Accepted Phase 3 interface tokens; not official logo colour evidence | Keep consistent in Phase 4. If the owner-approved original logo establishes a materially different native brand green, reopen only affected brand tokens and rerun contrast checks before public publication. |
+| Original Time To Time logo/native colour values | Blocked owner asset | Do not redraw, substitute or recolour. Verify the approved source asset before public publication (D-304). |
