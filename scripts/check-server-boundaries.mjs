@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,7 +44,7 @@ function resolveSourceModule(sourceRoot, importer, specifier) {
   for (const extension of SOURCE_EXTENSIONS) candidates.push(base + extension);
   for (const extension of SOURCE_EXTENSIONS) candidates.push(join(base, "index" + extension));
 
-  return candidates.find((candidate) => existsSync(candidate) && !extname(candidate).startsWith(".map")) ?? null;
+  return candidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile()) ?? null;
 }
 
 function isWithin(parent, candidate) {
@@ -54,7 +54,7 @@ function isWithin(parent, candidate) {
 
 function hasUseClientDirective(source) {
   const withoutLeadingComments = source.replace(
-    /^(?:(?:\\s+)|(?:\\/\\/[^^\\n]*\\n)|(?:\\/\\*[\\s\\S]*?\\*\\/))*/,
+    /^(?:(?:\\s+)|(?:\\/\\/[^\\n]*\\n)|(?:\\/\\*[\\s\\S]*?\\*\\/))*/,
     "",
   );
   return /^["']use client["']\\s*;?/.test(withoutLeadingComments);
