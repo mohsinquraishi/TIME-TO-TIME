@@ -28,7 +28,7 @@ describe("shared UI primitives", () => {
     expect(input).toHaveAccessibleDescription("Use a reachable number. Enter a valid number.");
   });
 
-  it("renders a neutral semantic article container", () => {
+  it("renders a neutral presentational container", () => {
     render(<Card data-testid="summary-card"><h2>Summary</h2></Card>);
     expect(screen.getByTestId("summary-card")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Summary" })).toBeInTheDocument();
