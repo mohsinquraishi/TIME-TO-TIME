@@ -3,7 +3,7 @@
 **Status:** Planning baseline; acceptance tests are to be implemented with each phase  
 **Source of business truth:** PROJECT_REQUIREMENTS.md  
 **Integrated plan:** MASTER_PROJECT_PLAN.md  
-**Last updated:** 13 December 2026
+**Last updated:** 21 December 2026
 
 This matrix connects the agreed business scope to its design documents, delivery phase and evidence required for acceptance. It does not claim any requirement is implemented. Phase assignments have been reconciled to the approved Phase 0 + 15-phase sequence in ROADMAP.md. Phase 0 is transition governance; delivery requirements begin in Phase 1. A requirement may span multiple phases where shared foundations and feature delivery are distinct.
 
@@ -81,6 +81,28 @@ This matrix connects the agreed business scope to its design documents, delivery
 | DATA-01 | Fresh start 1 Jan 2027; no 2026 customer/orders/dues/expenses | PROJECT_REQUIREMENTS §12 | Data setup | 1, 6, 8, 10, 11 | No import path; zero opening balance unless owner authorizes change |
 | INF-01 | Permanent Firestore region, Storage region, hosting and billing gates | FIREBASE_SETUP; DEPLOYMENT_REGION_RESEARCH | Infrastructure | 6, 7, 15 | Owner-approved region and budget before provisioning |
 | REL-01 | Launch only after security, finance, accessibility, backup and owner gates | MASTER_PROJECT_PLAN §10–12 | Release | 14, 15 | Signed release checklist; defer if any mandatory gate fails |
+
+| ENQ-05 | Enquiry source, status, assignment, closure reason and communication history are retained independently from customer/order records | PROJECT_REQUIREMENTS §4.2–4.4 | Enquiries | 8, 10 | Create/update/close and source-history tests; enquiry is not an order |
+| FUP-01 | In-app follow-ups support due/overdue states, completion and rescheduling lineage without automatic external messaging | PROJECT_REQUIREMENTS §4.3 | Follow-ups | 8, 10 | Due-date, timezone-boundary and reschedule-history tests |
+| STN-01 | Stencil feasibility, quote, exact approval and required payment/advance are recorded before design begins | PROJECT_REQUIREMENTS §5.1 | Stencils | 10 | Workflow tests reject design start before required recorded gates; amount/advance policy remains configurable and owner-defined |
+| MOT-01 | Motor-cover variants are limited to confirmed 0.5, 1, 1.5 and 2 HP values; normal fulfilment is collection | PROJECT_REQUIREMENTS §2.1, §5.2 | Catalogue/fulfilment | 9, 10 | Catalogue validation and collection-default tests; no unverified variant/specification |
+| CHM-01 | Chimney enquiry is limited to Hyderabad and requires completed, versioned site measurements before quotation/manufacture | PROJECT_REQUIREMENTS §5.3 | Chimneys | 10 | Location and measurement-state transition tests; measurement fields/units require owner input |
+| QTN-03 | Quotations support validity, additional charge lines, item/overall discounts and immutable issued versions | PROJECT_REQUIREMENTS §6.1 | Quotations | 10 | Calculation/version tests; commercial values and terms are owner-supplied |
+| ORD-06 | Orders preserve customer/contact/location/specification snapshots and allow item-level changes with explicit approval | PROJECT_REQUIREMENTS §6.2, §6.5 | Orders | 10 | Historical snapshot and change-approval tests |
+| FIN-10 | Payment records include date, amount, method, reference and recording admin; supported methods are configurable | PROJECT_REQUIREMENTS §9 | Payments | 11 | Required-field, actor attribution and method validation; no financial issuance before accountant gate |
+| FIN-11 | Expenses support approved categories, supplier, description, payment status/method and optional receipt without duplicate cashflow | PROJECT_REQUIREMENTS §9 | Expenses | 11 | Category/field validation and supplier-payment/expense reconciliation tests |
+| FIN-12 | Refund history and statements remain linked to original payments/invoices; corrections are reversible/auditable | PROJECT_REQUIREMENTS §9 | Finance | 11 | Refund ceiling, reversal lineage and statement reconciliation tests |
+| MED-04 | Media retains original/enhanced versions and links assets to products, orders or customers with explicit visibility/download policy | PROJECT_REQUIREMENTS §11.1 | Media | 13 | Original hash/retention, relationship and public/private access tests |
+| MED-05 | Uploaded/AI 3D assets support rotate/zoom; AI-generated models remain presentation-only | PROJECT_REQUIREMENTS §11.1 | 3D | 13 | Format/access tests and manufacturing-authority rejection/label tests |
+| DTP-06 | DTP controls include letter/word/line spacing, alignment, outline thickness, units, page settings and proportional/independent resizing | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Dimension and interaction acceptance suite for each required control |
+| DTP-07 | Picture-outline refinement includes detail/smoothness/thickness/background removal and manual editing | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Editable output and manual-refinement tests; AI output reviewed, not guaranteed cut-ready |
+| DTP-08 | Bridge tools support add/move/rotate/resize/remove, selected/all shapes and counters, with final warnings/preview | PROJECT_REQUIREMENTS §11.2 | DTP | 13 | Geometry, counter and bridge-width tests in mm/inch |
+| EXP-01 | Customer, admin and public journeys expose loading, empty, validation, success, error, offline and confirmation states | PROJECT_REQUIREMENTS §3, §13; PHASE_1_SYSTEM_BLUEPRINT §12 | Experience | 2, 9, 10, 14 | Screen-state inventory and manual/automated accessibility/usability review |
+| EXP-02 | Responsive/touch/keyboard and WCAG 2.2 AA are required across all UI surfaces | PROJECT_REQUIREMENTS §13 | Experience | 2, 3, 4, 8–14 | Keyboard-only, zoom, contrast, touch-target and responsive tests |
+| AUD-01 | Sensitive/business-critical mutations retain actor, timestamp, request correlation and reason where required without secrets/unnecessary personal data | SECURITY §10; PHASE_1_SYSTEM_BLUEPRINT §7, §9 | Audit | 5, 7, 8, 14 | Event coverage, append-only and redaction tests |
+| DATA-02 | Issued commercial/financial records and historical customer/location/specification snapshots are not silently overwritten | PROJECT_REQUIREMENTS §4, §6, §9 | Data integrity | 6, 8, 10, 11 | Mutation/reversal and historical snapshot tests |
+| PRIV-01 | Public content and media require explicit publication approval; private business data and assets remain private by default | PROJECT_REQUIREMENTS §3, §11.1; SECURITY §4–5 | Privacy | 7, 9, 13, 14 | Public/private query, rules and storage access matrix tests |
+| INF-02 | No permanent database/Storage region, paid hosting or billing upgrade without owner review and spend approval | DEPLOYMENT_REGION_RESEARCH §1–6 | Infrastructure | 6, 15 | Recorded region/budget approval before provisioning; no provisioning from local config alone |
 
 ## Traceability maintenance
 
