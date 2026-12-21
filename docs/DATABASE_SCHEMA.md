@@ -20,7 +20,7 @@ This is the accepted logical model for subsequent implementation phases, not a d
 - Events include `occurredAt`, `recordedAt`, `actorUid`, `requestId`, `schemaVersion`.
 - Avoid unbounded arrays, large embedded histories and file binaries in documents.
 
-## 2. Proposed collection catalogue
+## 2. Logical collection catalogue (phase-owned; not deployed)
 
 | Domain | Collections |
 |---|---|
@@ -40,7 +40,7 @@ This is the accepted logical model for subsequent implementation phases, not a d
 | Inventory | `stockItems`, `stockMovements`, `stockReservations`, `stockBalances` |
 | After-sales | `complaints`, `complaintEvents` |
 | Media/DTP | `mediaAssets`, `mediaProcessingJobs`, `designProjects`, `designVersions`, `designExports` |
-| Governance | `auditEvents`, `backgroundJobs` |
+| Governance | `auditEvents`, `backgroundJobs`, `reconciliationExceptions` (derived) |
 | Projections | `monthlySummaries`, `customerFinancialSummaries`, `orderSummaries`, `jobSummaries` |
 
 Some collections are later-phase candidates. Avoid creating every collection before its feature is approved and its access/query patterns are designed.
@@ -401,33 +401,43 @@ Allocate numbers transactionally with the target record and idempotency record w
 
 ## 10. Candidate indexes
 
-Derive final indexes from implemented query patterns. Initial candidates, subject to actual query implementation and index validation:
-- customers: status + normalizedName; customerType + createdAt; normalizedPhone exact lookup
+Derive final indexes from implemented query patterns. Candidate composite indexes (not deployment instructions):
+- customers: status + normalizedName; customerType + createdAt
 - customerLocations/customerContacts: customerId + active + createdAt
 - enquiries: status + updatedAt; assignedAdminUid + status + updatedAt; customerId + createdAt
 - followUps: status + dueAt; assignedAdminUid + status + dueAt; enquiryId + dueAt
 - communications: enquiryId + occurredAt
-- quotations: customerId + createdAt; enquiryId + createdAt
+- quotations: status + createdAt; customerId + createdAt; enquiryId + createdAt
 - quotationVersions: quotationId + versionNumber
 - approvals: subjectType + subjectId + approvedAt
 - orders: status + createdAt; customerId + createdAt
 - orderItems: orderId + createdAt
 - orderStatusEvents: orderId + occurredAt
-- orderChangeRequests: orderId + createdAt
-- jobCards: currentStage + targetDate; assignedAdminUid + currentStage + targetDate
+- orderChangeRequests: orderId + createdAt; orderId + orderItemId + createdAt
+- jobCards: currentStage + targetDate; productCategory + currentStage + targetDate; assignedAdminUid + currentStage + targetDate
 - productionEvents: jobCardId + occurredAt
 - qualityChecks: jobCardId + inspectedAt
-- measurementVisits: orderId/enquiryId + visitedAt
-- fulfilments: orderId + fulfilledAt; fulfilmentItems: fulfilmentId + createdAt
-- invoices: customerId + invoiceDate; status + dueDate
-- payments: customerId + receivedAt; paymentAllocations: invoiceId/paymentId + allocatedAt
-- receipts: paymentId + issuedAt; refunds: paymentId + requestedAt; refundEvents: refundId + occurredAt
-- expenses: expenseDate + category
+- measurementVisits: orderId + visitedAt; enquiryId + visitedAt
+- fulfilments: orderId + fulfilledAt; fulfilmentItems: fulfilmentId + createdAt; orderItemId + createdAt
+- invoices: customerId + invoiceDate; status + invoiceDate; status + dueDate
+- payments: customerId + receivedAt
+- paymentAllocations: invoiceId + allocatedAt; paymentId + allocatedAt
+- paymentAllocationReversals: allocationId + reversedAt
+- receipts: paymentId + issuedAt; customerId + issuedAt
+- refunds: paymentId + requestedAt; refundEvents: refundId + occurredAt
+- expenses: category + expenseDate; paymentStatus + expenseDate
+- suppliers: active + normalizedName
+- purchases: status + createdAt; supplierId + createdAt
+- goodsReceipts: purchaseId + receivedAt
 - stockMovements: stockItemId + occurredAt
-- complaints: status + createdAt
+- complaints: status + createdAt; assignedAdminUid + status + createdAt; customerId + createdAt
 - mediaAssets: ownerType + ownerId + createdAt; approvalStatus + createdAt
 - publicProducts/publicGallery: publicationStatus + displayOrder
-- auditEvents: entityType + entityId + occurredAt
+- designVersions: projectId + versionNumber
+- designExports: projectId + createdAt
+- auditEvents: entityType + entityId + occurredAt; actorUid + occurredAt
+- backgroundJobs: status + retryAfter; status + createdAt
+- reconciliationExceptions: status + detectedAt
 
 These are candidates, not deployed index definitions. Add indexes only after validating query shapes. Exempt large fields from indexing where they are not queried.
 
