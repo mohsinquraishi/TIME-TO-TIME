@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1, Phase 2 and Phase 3 planning/design documentation scopes are complete. Phase 3 design-system specification and acceptance were completed under the owner's explicit delegation on 21 December 2026 and merged through PR #14 (merge commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`). No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation implementation and automated verification are complete on branch `phase-4/frontend-foundation`; PR #16 merge and main-branch verification are pending. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 3 — accepted and merged for its design-system documentation scope. Next sequential phase: Phase 4 — frontend architecture and foundation. Phases 0–2 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 4 — frontend architecture and foundation, in progress. Phases 0–3 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -60,6 +60,18 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Original logo/native brand colour verification remains blocked under D-304; the chosen green is a UI token only.
 - No application source, Firebase rules, cloud resources, billing or production data changed.
 
+## Phase 4 — frontend architecture and foundation (accepted; merge pending)
+
+- Dedicated branch and PR #16 establish Next.js App Router, React 19, strict TypeScript and Node 24.12.0.
+- Public route-group boundary, noindex internal preview, Phase 3 semantic CSS tokens, generic error/loading/not-found states and responsive styles are implemented.
+- Generic Button, TextField, Card and Notice primitives are implemented with 5 passing component tests.
+- Exact npm dependency pins and package-lock.json are committed. CI run #17 on final PR head passed npm ci, ESLint 10.16.0, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright browser smoke tests.
+- Browser smoke coverage includes the noindex preview, security header, keyboard skip link, 320 px horizontal overflow and 404 response.
+- ESLint 10 is supported by Next.js 16.5.3; bundled plugin peer-range warnings are documented in D-035. jsdom 26.1.0 emits a transitive whatwg-encoding deprecation warning; it does not fail tests.
+- CI now has read-only repository permission and installs only from the committed lockfile.
+- No Firebase, authentication, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
+- Phase 4 is accepted under delegated owner authority; PR #16 merge and main SHA verification remain.
+
 ## Implementation state
 
 ### Authored but not merged or executable-verified
@@ -99,7 +111,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Begin Phase 4 — Frontend architecture and foundation — using the accepted Phase 2 UX architecture and merged Phase 3 design-system contract. Phase 4 must first define its implementation scope, dependencies, file ownership, acceptance criteria and tests; do not merge or reuse PR #8 implementation without review.
+Merge accepted PR #16, verify the canonical main SHA and close the Phase 4 freeze register. Do not merge PR #8 wholesale or begin Phase 5 until Phase 4 merge/acceptance is verified.
 
 ## Release discipline
 

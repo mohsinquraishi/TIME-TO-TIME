@@ -1,0 +1,37 @@
+{
+  "name": "time-to-time",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test:unit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@testing-library/jest-dom": "6.8.0",
+    "@testing-library/react": "16.3.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.7",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

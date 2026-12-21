@@ -125,6 +125,15 @@ This matrix connects the agreed business scope to its design documents, delivery
 | DS-06 | Original Time To Time logo is used unchanged; actual asset and native colour values are owner-verified before publication | DESIGN_SYSTEM §1, §9, §12; DECISIONS D-304 | Brand governance | 3, 9 | Owner verifies source asset, aspect ratio, native colours and publication approval |
 | DS-07 | Public/admin UI avoids unverified commercial, tax, contact, address and product claims; gated modules remain unavailable | DESIGN_SYSTEM §7, §10–12; UX_ARCHITECTURE §4–5 | Product experience | 3, 4, 9, 11, 13 | Content and release-gate review |
 
+| FE-01 | Frontend routes and layouts separate public and admin ownership without exposing admin functions before authorization phase | FRONTEND_ARCHITECTURE §3 | Frontend routing | 4, 7, 8, 9 | Route inventory and unauthenticated route tests |
+| FE-02 | Shared UI primitives remain generic, accessible and aligned with Phase 3 tokens | FRONTEND_ARCHITECTURE §5, §7 | Shared UI foundation | 4, 8, 9, 13 | Component tests for labels, states, disabled behaviour and announcements |
+| FE-03 | Frontend dependency graph is pinned and reproducible | FRONTEND_ARCHITECTURE §2, §9 | Build/reproducibility | 4, 14 | Committed lockfile and clean npm ci |
+| FE-04 | Frontend code uses strict TypeScript, lint and explicit import boundaries | FRONTEND_ARCHITECTURE §4 | Maintainability | 4, 5, 8–14 | CI lint and typecheck |
+| FE-05 | Generic error, loading and not-found states do not leak internal details | FRONTEND_ARCHITECTURE §6 | Recovery/privacy | 4, 5, 8–14 | Build and browser route tests |
+| FE-06 | Public preview contains no unapproved business claims and remains noindex until Phase 9 approval | FRONTEND_ARCHITECTURE §1, §8 | Public release gate | 4, 9 | Metadata and browser smoke checks |
+| FE-07 | Frontend CI runs unit/component tests, production build and browser smoke tests | FRONTEND_ARCHITECTURE §9 | Quality automation | 4, 14 | Successful GitHub Actions run on merged commit |
+| FE-08 | Frontend baseline supports keyboard access, reduced motion and narrow-screen reflow | FRONTEND_ARCHITECTURE §5, §7, §9 | Accessibility foundation | 4, 14 | Keyboard/viewport Playwright tests; full WCAG verification in Phase 14 |
+
 ## Traceability maintenance
 
 - Add a row when a new requirement is approved.

@@ -200,3 +200,18 @@ The following maps the tracked main-branch files and the changed paths in PR #8 
 | `docs/PHASE_3_DESIGN_ACCEPTANCE.md` | 3 | Phase 4 handoff and Phase 14 verification planning; records evidence boundary and delegated acceptance |
 
 Phase 3 owns the visual contract. Phase 4 owns token/component implementation files. Phase 2 UX architecture and wireframes remain frozen inputs; Phase 3 does not rewrite their journeys or screen inventory. The approved original logo remains an owner-supplied asset gate (D-304).
+
+
+## Phase 4 frontend foundation ownership
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| package.json, package-lock.json, .nvmrc, tsconfig.json, next-env.d.ts | 4 | Runtime, exact dependency graph and TypeScript configuration |
+| next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mjs | 4 | Frontend framework, lint and test harness |
+| .github/workflows/frontend-ci.yml | 4 | Frontend CI workflow; later shared CI expansion requires regression review |
+| src/app/layout.tsx, globals.css, system-states.css, src/app/(public)/** | 4 | Root document, Phase 3 token integration and temporary public preview route boundary |
+| src/components/ui/primitives.tsx and primitives.module.css | 4 | Generic UI primitive implementation; visual contract remains governed by Phase 3 |
+| src/components/ui/primitives.test.tsx, src/test/setup.ts, e2e/smoke.spec.ts | 4 | Frontend foundation tests |
+| docs/FRONTEND_ARCHITECTURE.md, docs/PHASE_4_FRONTEND_ACCEPTANCE.md | 4 | Frontend architecture and phase acceptance evidence |
+
+PR #8 remains an unmerged candidate. Phase 4 reimplements only the frontend foundation subset; its auth/session, Firebase, audit, idempotency and server utilities remain held for their owning Phases 5–8. Do not copy them into Phase 4.

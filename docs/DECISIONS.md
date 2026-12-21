@@ -58,6 +58,18 @@ Use these labels consistently:
 | D-027 | Preserve the approved original logo unchanged. Do not invent clear-space, minimum-size or recolouring rules until the source asset is verified. | Confirmed constraint; asset remains blocked under D-304 |
 | D-028 | Phase 3 design-system specification is the visual contract for Phase 4; no component library is selected or installed in Phase 3. | Accepted under delegation; DESIGN_SYSTEM §11 |
 
+## Phase 4 accepted frontend foundation decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-029 | Use Next.js App Router, React 19, strict TypeScript and Node.js 24 LTS with a pinned local/CI runtime. | Accepted under owner delegation; Phase 4 CI run #17 passed |
+| D-030 | Use CSS Modules and semantic CSS custom properties mapped to Phase 3 tokens; do not adopt Tailwind/shadcn in this foundation. | Accepted under owner delegation; production build passed |
+| D-031 | Use npm, exact direct dependency pins and a committed package-lock.json; CI installs with npm ci. | Accepted under owner delegation; committed lockfile and clean npm ci verified |
+| D-032 | Use Vitest/Testing Library for component tests and Playwright Chromium for production-build smoke tests. | Accepted under owner delegation; 5 unit/component and 4 browser tests passed |
+| D-033 | Keep Phase 4 domain-neutral; no Firebase SDK/Admin SDK, authentication/session, server APIs, domain schemas or business features. | Accepted under owner delegation; static dependency/source review |
+| D-034 | Default to React Server Components; use local client state only when interaction requires it; no global state library until justified. | Accepted under owner delegation; architecture review |
+| D-035 | Use current ESLint 10.16.0 with eslint-config-next 16.5.3. Next.js officially supports ESLint 10; some bundled plugin peer ranges remain stale and emit npm override warnings, but the lint job passes. Do not downgrade to EOL ESLint 9 or suppress warnings with legacy peer resolution. | Accepted under owner delegation; official Next.js ESLint documentation and CI run #17 |
+
 ## Proposed technical decisions
 
 | ID | Decision | Rationale / constraint |

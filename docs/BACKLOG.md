@@ -55,14 +55,21 @@
 
 
 ## Phase 4 — Frontend architecture and foundation
-- [ ] Review PR #8 scaffold and choose reusable parts after Phase 2/3 alignment.
-- [ ] Approve Next.js App Router, route and layout structure.
-- [ ] Approve feature folder boundaries and import rules.
-- [ ] Align runtime selector with package engine requirement.
-- [ ] Generate and verify reproducible lockfile.
-- [ ] Establish lint, formatting, type-check, unit-test and build commands.
-- [ ] Establish CI and frontend foundation checks.
-- [ ] Ensure default unit tests cannot load emulator integration suites.
+- [x] Review PR #8 scaffold against accepted Phase 2/3 contracts; retain it as an unmerged candidate and do not merge as-is.
+- [x] Reuse only the frontend foundation direction; exclude Firebase/auth/session/server and business feature code from Phase 4.
+- [x] Define App Router public route group and reserve the admin route boundary for Phases 7–8.
+- [x] Define feature/component/lib import boundaries and Server Component default.
+- [x] Select Node 24 LTS, Next.js App Router, React 19, strict TypeScript and CSS Modules with Phase 3 tokens.
+- [x] Establish generic Button, TextField, Card and Notice primitives with accessible contracts.
+- [x] Establish Vitest/Testing Library component tests and Playwright production-build smoke tests.
+- [x] Add GitHub Actions frontend CI workflow for install, lint, typecheck, unit, build and browser checks.
+- [x] Generate and commit exact dependency lockfile; clean npm ci verified.
+- [x] Verify ESLint, TypeScript, five component tests and production build in CI.
+- [x] Verify Chromium and four Playwright browser smoke tests in CI.
+- [x] Review CI findings and resolve the ESLint major-version/peer-range choice; use supported ESLint 10 with the known Next plugin peer metadata warnings documented.
+- [x] Simplify CI to read-only permissions and npm ci only; final checks passed on final PR head in CI run #17.
+- [x] Record Phase 4 Engineering/Product/Experience acceptance under delegated owner authority; PR #16 merge and main SHA closeout remain.
+
 
 ## Phase 5 — Backend and server architecture
 - [ ] Approve server-only service, API and domain boundaries.

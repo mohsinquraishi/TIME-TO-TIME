@@ -437,4 +437,13 @@ Phase 3 design-system specification and delegated acceptance are recorded in [DE
 
 The primary UI green `#176B45` is an accessible interface token, not a verified sampling of the original logo. The logo must be used unchanged; its approved source asset and native colour values remain blocked pending owner verification (D-304). Phase 3 does not select a component library, create application code or certify WCAG conformance.
 
-**Phase 4 handoff:** implement the centralised tokens and shared component contracts without changing accepted Phase 2 journeys. Verify component behaviour, keyboard/focus, responsive layouts and contrast in the actual application. Do not begin Phase 4 until the Phase 3 acceptance record is merged to `main`.
+**Phase 4 handoff:** implement the centralised tokens and shared component contracts without changing accepted Phase 2 journeys. Verify component behaviour, keyboard/focus, responsive layouts and contrast in the actual application. Phase 3 acceptance is merged; Phase 4 may proceed in sequence.
+
+
+## Phase 4 frontend foundation — accepted under delegated owner authority
+
+The current Phase 4 implementation branch is phase-4/frontend-foundation. The accepted Phase 2 UX and Phase 3 design system are treated as frozen inputs. Phase 4 establishes Next.js App Router, React/strict TypeScript, Node 24 LTS, CSS Modules and semantic token integration, generic accessible primitives, route/layout boundaries and automated frontend verification.
+
+The Phase 4 architecture and acceptance records are FRONTEND_ARCHITECTURE.md and PHASE_4_FRONTEND_ACCEPTANCE.md. The exact npm lockfile is committed; CI run #17 passed on the final PR head: npm ci, ESLint 10.16.0, TypeScript, 5 component tests, production build and 4 Playwright smoke tests. The read-only CI workflow is verified; PR #16 merge and main SHA verification remain. PR #8 remains an unmerged candidate; only frontend foundation patterns are reused, while authentication, Firebase and server-side utilities stay deferred to their owning phases.
+
+No Phase 5 work may begin until accepted PR #16 is merged and the canonical main SHA is verified.

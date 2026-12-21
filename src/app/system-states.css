@@ -1,0 +1,11 @@
+.loading-state,.system-state{
+  display:grid;min-height:60vh;align-content:center;justify-items:start;gap:12px;
+  width:min(100% - 32px,720px);margin-inline:auto;padding-block:48px
+}
+.system-state h1{margin:0;font-size:1.75rem;line-height:1.25}
+.system-state p{margin:0;color:var(--color-text-secondary)}
+.system-button{
+  min-height:44px;padding:10px 16px;border:0;border-radius:var(--radius-control);
+  color:#fff;background:var(--color-brand-primary);font-weight:600;cursor:pointer
+}
+.system-button:hover{background:var(--color-brand-primary-hover)}
