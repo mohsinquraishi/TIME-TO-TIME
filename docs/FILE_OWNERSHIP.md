@@ -48,7 +48,7 @@ This register defines intended ownership. It does not claim that proposed direct
 | Shared UI primitives | Phase 3 specification; Phase 4 implementation | All features | Preserve API; add variants deliberately; component tests |
 | Route tree and admin/public layouts | Phase 4 | Public/admin modules | Route/security review and navigation regression |
 | Server environment validation | Phase 5 | All server modules | Config schema and deployment tests |
-| Firebase Admin initialization | Phase 5/7 boundary | Server services | Server-only and emulator isolation tests |
+| Firebase Admin initialization and Firestore client contract | Phase 6 data-access boundary; Phase 7 authorization gate | Server persistence adapters | Server-only, ADC/emulator isolation and authorization-before-access tests |
 | Firestore schema/query contracts | Phase 6 | All persisted features | Migration, query/index and emulator review |
 | Auth/session/authorization guard | Phase 7 | Every admin route and mutation | Security review; never rely on UI-only hiding |
 | CSRF/origin/request validation | Phase 5/7 | State-changing endpoints | Security regression suite |
@@ -231,4 +231,18 @@ PR #8 remains an unmerged candidate. Phase 4 reimplements only the frontend foun
 | `.github/workflows/frontend-ci.yml` boundary-check step | 5 (shared CI change) | Minimal Phase 5 check added to Phase 4 CI; full existing suite remains required |
 | `README.md`, `docs/PROJECT_STATUS.md`, governance registers | 0 | Status/ownership/freeze/decision records only |
 
-Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcfc48e0717fdb`; its implementation files are frozen under `docs/FILE_FREEZE_REGISTER.md`. Phase 5 deliberately does not own or create Firebase adapters, Auth/session code, business services, Firestore schemas, feature routes or financial operations. Phase 6 owns persistence adapters; Phase 7 owns identity and security enforcement; feature phases own their domain services.
+Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcfc48e0717fdb`; its implementation files are frozen under `docs/FILE_FREEZE_REGISTER.md`. Phase 6 owns the logical Firestore schema, relationship/query/index contracts, transaction/idempotency design, migrations and recovery architecture. Phase 7 owns identity and security enforcement. Phase 8 owns shared persistence adapter primitives; feature phases own their domain repositories and services.
+
+
+## Phase 6 database and persistence architecture ownership
+
+| File | Primary owner | Boundary |
+|---|---:|---|
+| `docs/PHASE_6_DATABASE_ARCHITECTURE.md` | 6 | Accepted logical data/persistence architecture; no deployment or runtime claim |
+| `docs/PHASE_6_DATABASE_ACCEPTANCE.md` | 6 | Phase 6 acceptance criteria and evidence boundary |
+| `docs/DATABASE_SCHEMA.md` | 6 | Logical Firestore collection/entity/field catalogue; feature-owned collections created only by their owning phase |
+| `docs/DATA_MODEL_REVIEW.md` | 6 | Relationships, snapshots, immutable events, projections and integrity invariants |
+| `docs/QUERY_CATALOGUE.md` | 6 | Screen-driven query shapes and index governance; composite indexes added with implemented queries |
+| `firestore.indexes.json` | 6 (manifest contract) | Keep empty until an implemented query requires a validated composite index |
+| `firebase.json` Firestore config | 6/15 shared boundary | Local emulator/database config only; permanent region remains blocked pending owner approval |
+| `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
