@@ -1,12 +1,12 @@
 # Time To Time — Phase 1 Product Requirements and System Blueprint
 
-**Status:** Draft for owner review — not approved for implementation  
+**Status:** Phase 1 accepted planning baseline — 21 December 2026 (owner-delegated acceptance); not an implementation approval  
 **Phase:** 1 — Product requirements and system blueprint  
 **Last updated:** 13 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Authority:** `PROJECT_REQUIREMENTS.md` remains the source of confirmed business requirements; this document consolidates scope and system boundaries.
 
-> This is a product/system blueprint, not an implementation specification, final database schema, UI design, tax/accounting policy or deployment approval. Proposed decisions remain proposed until explicitly approved.
+> This is the accepted Phase 1 product/system planning baseline, not an implementation specification, final database schema, UI design, tax/accounting policy or deployment approval. The owner explicitly delegated Phase 1 completion decisions and acceptance on 21 December 2026. This delegation does not waive accountant/legal, unverified business-fact, permanent-region or billing gates. Proposed decisions remain proposed until approved in their owning phase.
 
 ## 1. Purpose and outcomes
 
@@ -257,10 +257,44 @@ These gates do not prevent requirements analysis. They prevent dependent publica
 - [x] Draft module boundaries, actors, workflows, domain vocabulary and invariants.
 - [x] Record technology proposals separately from confirmed choices.
 - [x] Record owner, accountant, infrastructure and external dependencies.
-- [ ] Cross-review all detailed requirement/schema/security documents for contradictions.
-- [ ] Complete the full requirement-to-acceptance traceability review.
-- [ ] Owner review and approval of this blueprint.
-- [ ] Record Phase 1 acceptance before starting Phase 2.
+- [x] Cross-review project requirements, master plan, architecture, proposed schema/data-model review, query catalogue, security/authentication, Firebase setup, region research, roadmap, traceability, ownership and freeze documents for contradictions and phase-boundary conflicts.
+- [x] Complete the requirement-to-acceptance traceability review and add missing workflow, finance, privacy, media and experience acceptance rows.
+- [x] Record owner-delegated review/approval under the explicit instruction dated 21 December 2026; preserve professional and infrastructure blockers.
+- [x] Record Phase 1 acceptance across Engineering, Product and Experience before Phase 2.
+
+
+## 15. Phase 1 acceptance record
+
+**Status:** <strong>Accepted</strong> as the Phase 1 product requirements and system blueprint planning baseline on 21 December 2026.
+
+**Authority:** The owner explicitly instructed the project assistant to continue through Phase 1, make decisions on the owner's behalf where decisions were required, and complete the phase. This is recorded as delegated owner acceptance (Decision D-012), not as a claim that the owner personally reviewed each line of the documents.
+
+### Acceptance by dimension
+
+| Dimension | Accepted Phase 1 outcome | Evidence and boundary |
+|---|---|---|
+| Engineering | Module boundaries, dependency order, trust boundaries, data invariants, audit/idempotency requirements and proposed-vs-confirmed technology are documented and cross-reviewed. | Static review of the planning documents and repository branch. No code, build, emulator, cloud or runtime verification is claimed. Final schema/API/deployment decisions remain in their owning phases. |
+| Product | Three product journeys, public/admin actors, two-admin scope, enquiry-to-fulfilment lifecycle, finance boundaries, fresh-start rule and exception controls are captured and traceable. | PROJECT_REQUIREMENTS and the expanded REQUIREMENTS_TRACEABILITY matrix. Unknown business facts and accountant-dependent decisions remain blocked. |
+| Experience | Public/admin boundaries, responsive/touch/keyboard requirements, WCAG 2.2 AA target and required loading/empty/error/success/offline/confirmation states are specified for Phase 2. | Experience architecture and wireframes are explicitly deferred to Phase 2; no usability or accessibility execution is claimed. |
+
+### Phase 1 decisions resolved under delegation
+
+- The accepted product scope and workflow constraints in PROJECT_REQUIREMENTS remain authoritative; no new product, commercial promise or customer-facing claim was invented.
+- The two initial administrators remain equal full administrators with separate identities; exact emails remain owner-supplied before provisioning.
+- Asia/Kolkata remains the proposed display/reporting timezone pending implementation boundary tests.
+- INR remains a provisional currency proposal only; formal finance issuance and tax treatment remain accountant-gated.
+- Existing technical proposals, including hosting topology, libraries, data schema, session parameters and Storage region, are not promoted to confirmed decisions in Phase 1.
+
+### Explicitly not accepted or authorised by Phase 1
+
+- Phase 2 UX architecture, wireframes or design-system choices.
+- Application code merge, implementation or production readiness.
+- Final Firestore schema, indexes, API contracts or security implementation.
+- Admin account provisioning, public contact/address publication or product/commercial claims.
+- GST/tax policy, invoice issuance, accounting retention or non-zero opening balances.
+- Firestore/Storage region selection, billing upgrade, paid resource provisioning or deployment.
+
+**Next phase:** Phase 2 — UI/UX and experience architecture. PR #10 remains a candidate and must be reviewed against this accepted baseline before acceptance.
 
 ## 14. Change control
 
