@@ -265,7 +265,7 @@ These gates do not prevent requirements analysis. They prevent dependent publica
 
 ## 15. Phase 1 acceptance record
 
-**Status:** <strong>Accepted</strong> as the Phase 1 product requirements and system blueprint planning baseline on 21 December 2026.
+**Status:** **Accepted** as the Phase 1 product requirements and system blueprint planning baseline on 21 December 2026.
 
 **Authority:** The owner explicitly instructed the project assistant to continue through Phase 1, make decisions on the owner's behalf where decisions were required, and complete the phase. This is recorded as delegated owner acceptance (Decision D-012), not as a claim that the owner personally reviewed each line of the documents.
 
