@@ -117,7 +117,7 @@ The following maps each tracked main-branch file and each file changed by the tw
 | `docs/FIREBASE_SETUP.md` (main) | 15 | Firebase environment and provisioning instructions. |
 | `docs/MASTER_PROJECT_PLAN.md` (main) | 1 | Integrated product scope and system blueprint. |
 | `docs/PROJECT_REQUIREMENTS.md` (main) | 1 | Authoritative business requirements. |
-| `docs/PHASE_1_SYSTEM_BLUEPRINT.md` (Phase 1 branch) | 1 | Draft consolidated product requirements and system blueprint; owner approval required. |
+| `docs/PHASE_1_SYSTEM_BLUEPRINT.md` | 1 | Accepted product requirements/system blueprint; frozen Phase 1 planning baseline. |
 | `docs/PROJECT_STATUS.md` (main) | 0 | Current progress, blockers and next action. |
 | `docs/QUERY_CATALOGUE.md` (main) | 6 | Screen-driven query and index planning. |
 | `docs/REPOSITORY_AUDIT.md` (main) | 0 | Historical repository audit; retained as history. |
@@ -184,6 +184,9 @@ The following maps each tracked main-branch file and each file changed by the tw
 | `README.md` (PR #10) | 0 | UX proposal branch project overview update. |
 | `docs/PROJECT_STATUS.md` (PR #10) | 0 | UX proposal branch status update. |
 | `docs/ROADMAP.md` (PR #10) | 0 | UX proposal branch roadmap update; superseded by approved roadmap. |
-| `docs/UX_ARCHITECTURE.md` (PR #10) | 2 | Proposed UX journeys, sitemap, screen inventory and interaction states. |
+| `docs/UX_ARCHITECTURE.md` | 2 | Accepted Phase 2 information architecture, journeys, screen inventory and interaction contracts; frozen after Phase 2 acceptance. |
+| `docs/PHASE_2_UX_WIREFRAMES.md` | 2 | Accepted low-fidelity structural wireframes and responsive composition; frozen after Phase 2 acceptance. |
+| `docs/PHASE_2_UX_ACCEPTANCE.md` | 2 | Phase 2 Engineering/Product/Experience criteria, task scenarios and verification boundaries; frozen after Phase 2 acceptance. |
+| `docs/UX_ARCHITECTURE.md` (PR #10 historical branch) | 2 | Original candidate superseded by the accepted main-branch Phase 2 version; stale PR status updates excluded. |
 
 **Inventory scope:** 23 tracked files on main, 56 changed paths in PR #8 and 4 changed paths in PR #10. Repeated paths across refs are intentionally listed separately because each branch contains a different version of the same path. PR #8 and PR #10 remain unmerged candidates.
