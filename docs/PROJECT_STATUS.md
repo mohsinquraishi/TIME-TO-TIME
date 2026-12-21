@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1, Phase 2 and Phase 3 planning/design documentation scopes are complete. Phase 3 design-system specification and acceptance were completed under the owner's explicit delegation on 21 December 2026; merge is pending in PR #14. No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1, Phase 2 and Phase 3 planning/design documentation scopes are complete. Phase 3 design-system specification and acceptance were completed under the owner's explicit delegation on 21 December 2026 and merged through PR #14 (merge commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`). No application code is merged to main.
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 3 — design-system documentation accepted under delegated owner authority; PR #14 merge is pending. Next sequential phase after merge: Phase 4 — frontend architecture and foundation. Phases 0–2 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 3 — accepted and merged for its design-system documentation scope. Next sequential phase: Phase 4 — frontend architecture and foundation. Phases 0–2 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -99,7 +99,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-After PR #14 merges, begin Phase 4 — Frontend architecture and foundation — using the accepted Phase 2 UX architecture and Phase 3 design-system contract. Do not begin Phase 4 implementation before Phase 3 merge/acceptance.
+Begin Phase 4 — Frontend architecture and foundation — using the accepted Phase 2 UX architecture and merged Phase 3 design-system contract. Phase 4 must first define its implementation scope, dependencies, file ownership, acceptance criteria and tests; do not merge or reuse PR #8 implementation without review.
 
 ## Release discipline
 
