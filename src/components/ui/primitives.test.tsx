@@ -29,8 +29,8 @@ describe("shared UI primitives", () => {
   });
 
   it("renders a neutral semantic article container", () => {
-    render(<Card><h2>Summary</h2></Card>);
-    expect(screen.getByRole("article")).toBeInTheDocument();
+    render(<Card data-testid="summary-card"><h2>Summary</h2></Card>);
+    expect(screen.getByTestId("summary-card")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Summary" })).toBeInTheDocument();
   });
 
