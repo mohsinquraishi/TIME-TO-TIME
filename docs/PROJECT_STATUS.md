@@ -90,7 +90,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
 - The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
 - Phase 4 frontend clean install, lockfile, lint, type-check, component tests, production build and Playwright smoke tests are verified through PR #16 and main CI run #19. Firebase emulator/integration tests and the separate PR #8 auth/security test suite remain unverified.
-- Frontend CI is configured and passing. Protected admin route enforcement, request-body bounds, append-only audit enforcement, admin provisioning/disablement, Firebase Auth production settings and emulator tests remain outstanding for their owning phases.
+- Frontend CI is configured and passing. Phase 5 now adds bounded request-body handling and server/client import-boundary enforcement on the working branch; these remain unverified until PR CI passes and the branch is merged. Protected admin route enforcement, append-only audit enforcement, admin provisioning/disablement, Firebase Auth production settings and emulator tests remain outstanding for Phases 7–8 and 14.
 - Local PC synchronization is not verified.
 - Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
