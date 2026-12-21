@@ -181,7 +181,7 @@ Transaction callbacks may execute more than once. They must not send WhatsApp me
 
 - Use one counter document per document type and business year, e.g. `numberCounters/{type}_{year}`.
 - Counter increment and target record creation occur in the same transaction.
-- Determine business year from the approved business timezone and server clock, not a caller-supplied date.
+- Determine business year from the configured business timezone and server clock, not a caller-supplied date. Asia/Kolkata is the proposed timezone, not yet confirmed; do not enable business-number issuance until timezone and numbering formats are approved.
 - Never reuse a number after issuance. Failed transactions do not consume a committed number; committed numbers remain reserved even if a record is later cancelled.
 - Sequential numbering intentionally serializes writes to one counter per type/year. This is acceptable for the expected low-volume single-business workflow; handle contention with bounded retry and a safe retryable error, never by allocating duplicate numbers or sharding a sequential counter.
 - Proposed quotation/invoice/receipt/expense number formats remain owner-approval gated; do not treat draft proposals as final numbering policy.
