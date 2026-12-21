@@ -92,11 +92,11 @@ Use these labels consistently:
 
 | ID | Decision | Status / boundary |
 |---|---|---|
-| D-114 | Use Next.js Route Handlers as the common mutation/API boundary; keep handlers thin and do not use Server Actions for initial business mutations. | Accepted under owner delegation; implementation and CI pending |
+| D-114 | Use Next.js Route Handlers as the common mutation/API boundary; keep handlers thin and do not use Server Actions for initial business mutations. | Accepted and implemented in Phase 5; PR #19 merged and CI runs #29/#30 passed |
 | D-115 | Use transport → application service → domain → ports → infrastructure layering; keep domain logic independent of Next.js and Firebase. | Accepted under owner delegation |
-| D-116 | Enforce server/client separation with a runtime guard and CI static import-graph checker; do not add a dependency solely for a marker import. | Accepted under owner delegation; tests pending CI |
+| D-116 | Enforce server/client separation with a runtime guard and CI static import-graph checker; do not add a dependency solely for a marker import. | Accepted and implemented; alias, relative and transitive checks passed in CI runs #29/#30 |
 | D-117 | JSON body default is 64 KiB; per-route limits may not exceed 1 MiB and must enforce both declared length and streamed bytes. | Accepted under owner delegation |
-| D-118 | Use typed API errors, generic unknown-error responses, server-generated request IDs, `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`. | Accepted under owner delegation; tests pending CI |
+| D-118 | Use typed API errors, generic unknown-error responses, server-generated request IDs, `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`. | Accepted and implemented; server HTTP tests and CI runs #29/#30 passed |
 | D-119 | Define runtime validation through a `safeParse`-compatible schema interface; concrete schemas are added by their owning feature phases. | Accepted under owner delegation |
 | D-120 | Require durable actor/operation-scoped idempotency for non-idempotent commands; define at-least-once, idempotent job semantics without selecting a queue provider. | Accepted under owner delegation; persistence implementation belongs to Phase 6+ |
 | D-121 | Keep Firebase SDK/persistence in Phase 6 and authentication/authorization/CSRF/session enforcement in Phase 7. | Confirmed phase boundary |
@@ -112,7 +112,7 @@ Use these labels consistently:
 | D-204 | Local Firebase CLI initialization selected default database and asia-south1 | Local config and prior user CLI output; not proof of cloud DB |
 | D-205 | Last recorded Firestore database listing returned no databases | Prior CLI output; recheck before provisioning |
 | D-206 | Repository Firestore rules are default-deny | Current tracked rules file inspected |
-| D-207 | Main contains the accepted Phase 4 frontend foundation; PR #8's Firebase/auth/server scaffold remains unmerged and unverified | Main tree, PR #16 merge and PR #8 tree inspected; no Firebase application integration or business backend is merged |
+| D-207 | Main contains the accepted Phase 4 frontend foundation and Phase 5 generic backend/server foundation; PR #8's Firebase/auth/server scaffold remains unmerged and unverified | PR #16 and PR #19 merges; Phase 5 PR-head CI #29 and post-merge main CI #30 passed; no Firebase persistence/authentication or business modules are merged |
 | D-208 | PR #8 is an open draft with 56 changed files and no reported CI checks | PR metadata and head status inspected 9 December 2026 |
 
 ## Blocked owner/accountant/infrastructure decisions

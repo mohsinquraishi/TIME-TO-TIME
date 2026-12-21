@@ -80,8 +80,9 @@
 - [x] Implement common server request context, JSON parsing, error mapping and Route Handler wrapper.
 - [x] Add static client/server import-boundary check and negative/positive tests.
 - [x] Add the server-boundary check to CI without changing dependencies or the lockfile.
-- [ ] Pass final PR-head lint, typecheck, unit tests, production build and Playwright smoke tests.
-- [ ] Merge the accepted Phase 5 PR and verify post-merge main CI.
+- [x] Pass final PR-head lint, typecheck, unit tests, production build and Playwright smoke tests (PR #19 CI run #29).
+- [x] Merge PR #19 to canonical `main` as `f370cada41620cd5328673e1b9bcfc48e0717fdb` and verify post-merge main CI run #30.
+- [x] Record Phase 5 Engineering/Product/Experience acceptance under delegated owner authority; freeze Phase 5 implementation files after merge and CI verification.
 
 ## Phase 6 — Database and persistence architecture
 - [ ] Review and approve Firestore schema and relationship model.

@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–4 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–5 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 5 — backend and server architecture is in progress on `phase-5/backend-server-architecture`. Phases 0–4 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 6 — database and persistence architecture. Phases 0–5 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -12,7 +12,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
 - Phase 0 merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent changes on `main` in this closeout were documentation-only status corrections.
-- Main contains the approved planning/documentation baseline, Firebase local configuration and the accepted Phase 4 frontend source tree. The Phase 5 branch adds a generic server foundation; it is not yet merged. Firebase persistence, authentication and business modules remain unimplemented.
+- Main contains the approved planning/documentation baseline, accepted Phase 4 frontend source tree and accepted Phase 5 generic server foundation. Firebase persistence, authentication and business modules remain unimplemented.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
@@ -72,16 +72,16 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - No Firebase, authentication, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
 - Phase 4 is accepted under delegated owner authority and merged at `d7568eff95429f5b71bd79de55ec47e57313c62e`. Main CI run #19 passed on that merge commit.
 
-## Phase 5 — backend and server architecture (in progress)
+## Phase 5 — backend and server architecture (accepted and merged)
 
-- Working branch: `phase-5/backend-server-architecture`, based on verified main commit `a2220bc3f26417c9d209c97e7680adac79728395`.
-- Added a server runtime guard, bounded streaming JSON parser, safe API error mapping, request context, common Route Handler wrapper and success envelope.
-- Added a static server/client import-boundary checker with negative tests for alias and relative imports.
-- Added the boundary check to the existing CI workflow; no dependency or lockfile change was made.
-- Added the Phase 5 architecture and acceptance specifications, decision proposals/acceptance records and traceability updates on the working branch.
-- Route Handlers are the common mutation/API boundary; service/domain/repository layers are defined without introducing Firestore or Firebase Auth.
+- PR #19 [Phase 5 backend/server architecture](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/19) merged to canonical `main` as `f370cada41620cd5328673e1b9bcfc48e0717fdb`.
+- Implemented the server runtime guard, bounded streaming JSON parser, safe API error mapping, request context, common Route Handler wrapper and success envelope.
+- Added static server/client import-boundary enforcement with alias, relative and transitive negative tests plus a server-component positive test.
+- Added the boundary check to CI; no dependency or lockfile change was made.
+- Defined Route Handler, transport/application/domain/ports/infrastructure, transaction, idempotency and retryable-job contracts without introducing Firestore or Firebase Auth.
 - Default JSON body limit is 64 KiB; the configurable hard cap is 1 MiB.
-- Phase 5 is not accepted yet. Final PR-head CI, review, merge and post-merge CI are required.
+- Final PR-head CI run [#29](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50812136336) passed. Post-merge main push CI run [#30](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50814524851) passed on the merge commit. All 11 workflow steps completed successfully, including clean install, lint, strict TypeScript, boundary check, unit/component tests, production build, Chromium and Playwright smoke tests.
+- Phase 5 accepted under delegated owner authority for the documented scope. No Firebase persistence, authentication, business features, production deployment, WCAG conformance or full security certification is claimed.
 
 ## Current blockers and controls
 
@@ -90,7 +90,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
 - The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
 - Phase 4 frontend clean install, lockfile, lint, type-check, component tests, production build and Playwright smoke tests are verified through PR #16 and main CI run #19. Firebase emulator/integration tests and the separate PR #8 auth/security test suite remain unverified.
-- Frontend CI is configured and passing. Phase 5 now adds bounded request-body handling and server/client import-boundary enforcement on the working branch; these remain unverified until PR CI passes and the branch is merged. Protected admin route enforcement, append-only audit enforcement, admin provisioning/disablement, Firebase Auth production settings and emulator tests remain outstanding for Phases 7–8 and 14.
+- Frontend CI is configured and passing. Phase 5 bounded request-body handling and server/client import-boundary enforcement are merged and verified by PR-head CI run #29 and post-merge main CI run #30. Protected admin route enforcement, append-only audit enforcement, admin provisioning/disablement, Firebase Auth production settings and emulator tests remain outstanding for Phases 7–8 and 14.
 - Local PC synchronization is not verified.
 - Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
@@ -98,7 +98,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Complete Phase 5 implementation review and CI verification, merge only after all acceptance checks pass, then verify post-merge CI on `main`. Phase 6 — database and persistence architecture — must not begin until Phase 5 is accepted. Keep PR #8 open and unmerged; do not merge it wholesale.
+Begin Phase 6 — database and persistence architecture — using the accepted Phase 5 server contracts. Keep PR #8 open and unmerged; do not merge it wholesale.
 
 ## Release discipline
 
