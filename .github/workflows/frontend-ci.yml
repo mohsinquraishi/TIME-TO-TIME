@@ -22,14 +22,15 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
 
       - name: Bootstrap lockfile if not yet committed
         id: lockfile
@@ -42,7 +43,7 @@ jobs:
           fi
 
       - name: Upload generated lockfile for repository bootstrap
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: phase4-package-lock
           path: package-lock.json
