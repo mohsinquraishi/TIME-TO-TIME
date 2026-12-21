@@ -241,4 +241,4 @@ The implementation-level server boundary and HTTP contract are governed by [PHAS
 
 Phase 5 intentionally does not add Firebase SDKs, Firestore repositories, authentication/session enforcement or business services. Persistence adapters belong to Phase 6; administrator authentication and authorization belong to Phase 7. No cloud resource is provisioned by this architecture contract.
 
-The Phase 5 acceptance record is [PHASE_5_BACKEND_ACCEPTANCE.md](PHASE_5_BACKEND_ACCEPTANCE.md). Its implementation is not accepted until the final PR-head and post-merge CI runs pass.
+The Phase 5 acceptance record is [PHASE_5_BACKEND_ACCEPTANCE.md](PHASE_5_BACKEND_ACCEPTANCE.md). Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcfc48e0717fdb`; final PR-head CI run #29 and post-merge main CI run #30 passed. The accepted scope does not include Firebase persistence, authentication/session enforcement, business services or cloud provisioning.
