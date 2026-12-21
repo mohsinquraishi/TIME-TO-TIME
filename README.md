@@ -3,9 +3,16 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phase 0 repository transition and documentation-only changes are complete and merged to `main` in PR #11. Phase 1 system blueprint is in draft on PR #12 for owner review. Main contains the planning baseline; initial application/auth code remains on unmerged draft PR #8 and is not executable-verified.
+**Project status:** Phase 0 is complete. Phase 1 product requirements and system blueprint have been accepted on the owner's explicit delegation and are recorded in PR #12. Phase 2 has not started. Application/auth code remains on unmerged draft PR #8 and is not executable-verified.
 
-## Current planning documents\n\n- [Approved master roadmap](docs/ROADMAP.md)\n- [Repository transition audit](docs/TRANSITION_AUDIT.md)\n- [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)\n- [Phase 1 system blueprint](docs/PHASE_1_SYSTEM_BLUEPRINT.md) — draft, owner review required on the Phase 1 branch\n\n## Confirmed products
+## Current planning documents
+
+- [Approved master roadmap](docs/ROADMAP.md)
+- [Repository transition audit](docs/TRANSITION_AUDIT.md)
+- [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Phase 1 system blueprint](docs/PHASE_1_SYSTEM_BLUEPRINT.md) — accepted planning baseline; implementation remains subject to later phases
+
+## Confirmed products
 
 - **GI-sheet stencils:** 0.5–24 inches; larger sizes may be requested. Available designs are limited.
 - **GI-sheet motor covers:** 0.5, 1, 1.5 and 2 HP.

@@ -1,7 +1,7 @@
 # Time To Time — Phase-Based Backlog
 
 **Status:** Reorganised under the owner-approved roadmap; item-level implementation status remains subject to verification  
-**Last updated:** 13 December 2026  
+**Last updated:** 21 December 2026  
 **Rule:** A backlog item is not complete until its owning phase acceptance evidence is recorded.
 
 ## Phase 0 — Repository transition and audit
@@ -9,7 +9,8 @@
 - [x] Inspect current main tree and relevant draft pull requests.
 - [x] Preserve the earlier static audit and known findings.
 - [x] Establish approved roadmap, file ownership and freeze/hold registers.
-- [x] Reconcile phase references and verify relative links in the nine updated planning/governance documents.\n- [x] Correct the requirements traceability matrix's stale phase assignments to match the approved Phase 0 + 15-phase roadmap.
+- [x] Reconcile phase references and verify relative links in the nine updated planning/governance documents.
+- [x] Correct the requirements traceability matrix's stale phase assignments to match the approved Phase 0 + 15-phase roadmap.
 - [x] Verify relative Markdown links across all current project documents; historical audit documents remain explicitly historical.
 - [x] Map every tracked main file and every changed path in PR #8 and PR #10 to one primary owning phase.
 - [x] Record shared-file dependencies; static audit found no duplicate business feature implementations (no business modules exist yet).
@@ -17,11 +18,16 @@
 - [ ] Confirm local checkout synchronization before any local runtime test work (environment prerequisite for later runtime verification; not a Phase 0 static-audit acceptance item).
 
 ## Phase 1 — Product requirements and system blueprint
-- [ ] Reconcile all confirmed business requirements into one traceable product baseline.
-- [ ] Define actors, permissions, module boundaries and cross-module workflows.
-- [ ] Define domain invariants and acceptance criteria for each module.
-- [ ] Map public, admin and specialist product journeys to the module plan.
-- [x] Record owner/accountant/infrastructure gates and unresolved facts.\n- [ ] Cross-review detailed requirements, architecture, schema, security and UX documents for contradictions.\n- [ ] Owner review and approve the Phase 1 blueprint and traceability before Phase 1 exit.
+- [x] Reconcile all confirmed business requirements into one traceable product baseline.
+- [x] Define actors, permissions, module boundaries and cross-module workflows.
+- [x] Define domain invariants and acceptance criteria for each module.
+- [x] Map public, admin and specialist product journeys to the module plan.
+- [x] Record owner/accountant/infrastructure gates and unresolved facts.
+- [x] Cross-review detailed requirements, architecture, schema, query, security/authentication and deployment research documents for contradictions.
+- [x] Extend requirement-to-acceptance traceability for missing workflow, finance, privacy, media and experience requirements.
+- [x] Correct literal newline formatting defects in the planning documents.
+- [x] Record delegated owner acceptance and Phase 1 Engineering/Product/Experience planning gates.
+- [x] Freeze accepted Phase 1 planning outputs; preserve later-phase documents as proposals until their owning phases.
 
 ## Phase 2 — UI/UX and experience architecture
 - [ ] Review PR #10 UX architecture proposal against Phase 1 requirements.
@@ -50,6 +56,7 @@
 
 ## Phase 5 — Backend and server architecture
 - [ ] Approve server-only service, API and domain boundaries.
+- [ ] Reconcile the duplicate Cloud Firestore bullet in `docs/ARCHITECTURE.md` during its Phase 5 ownership review.
 - [ ] Define request validation, error contracts and body-size limits.
 - [ ] Define logging, request IDs, idempotency and retry strategy.
 - [ ] Define server-authoritative state changes and financial boundaries.

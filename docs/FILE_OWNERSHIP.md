@@ -117,6 +117,7 @@ The following maps each tracked main-branch file and each file changed by the tw
 | `docs/FIREBASE_SETUP.md` (main) | 15 | Firebase environment and provisioning instructions. |
 | `docs/MASTER_PROJECT_PLAN.md` (main) | 1 | Integrated product scope and system blueprint. |
 | `docs/PROJECT_REQUIREMENTS.md` (main) | 1 | Authoritative business requirements. |
+| `docs/PHASE_1_SYSTEM_BLUEPRINT.md` (Phase 1 branch) | 1 | Draft consolidated product requirements and system blueprint; owner approval required. |
 | `docs/PROJECT_STATUS.md` (main) | 0 | Current progress, blockers and next action. |
 | `docs/QUERY_CATALOGUE.md` (main) | 6 | Screen-driven query and index planning. |
 | `docs/REPOSITORY_AUDIT.md` (main) | 0 | Historical repository audit; retained as history. |

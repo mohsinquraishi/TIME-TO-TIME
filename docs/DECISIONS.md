@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 13 December 2026  
+**Last updated:** 21 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -25,6 +25,15 @@ Use these labels consistently:
 | D-009 | Full scope is retained and delivered in controlled phases, with public site/admin/CRM/orders/production/core finance prioritized ahead of DTP/AI/3D | Owner-approved delivery direction |
 | D-010 | Adopt the owner-directed dependency-first transition: audit the repository, map and freeze sound work, reconcile documentation, then execute phases sequentially | Confirmed by owner instruction on 9 December 2026 |
 | D-011 | Adopt Phase 0 transition/audit followed by 15 delivery phases (1–15), governed by Engineering, Product and Experience acceptance and file ownership/freeze controls | Confirmed by owner approval on 13 December 2026 |
+| D-012 | Owner explicitly delegated Phase 1 completion decisions and acceptance to the project assistant on 21 December 2026. Routine product/technical choices may be resolved within confirmed requirements; unverified business facts and accountant/legal, tax, retention, permanent-region and billing decisions remain blocked. | Confirmed by direct owner instruction in the project conversation, 21 December 2026 |
+
+## Phase 1 accepted planning decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-013 | Accept Phase 1 requirements/system blueprint as the planning baseline; do not treat it as implementation, UX, final schema, tax policy, cloud provisioning or release approval. | Accepted under D-012 delegation on 21 December 2026 after cross-document review; PR #12 |
+| D-014 | Keep Asia/Kolkata as the proposed application/reporting timezone pending implementation date-boundary tests; it is not a tax or accounting policy. | Proposed default retained; no change to confirmed business requirements |
+| D-015 | Keep INR as a provisional display/entry proposal only; formal financial documents and tax calculations remain blocked until accountant confirmation. | Proposed only; accountant gate D-307 remains in force |
 
 ## Proposed technical decisions
 
