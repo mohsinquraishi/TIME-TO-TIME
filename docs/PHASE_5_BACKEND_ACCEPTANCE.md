@@ -14,7 +14,7 @@ Phase 5 establishes a reusable server foundation only. It does not implement Fir
 | ID | Criterion | Required evidence | Status |
 |---|---|---|---|
 | BE-ENG-01 | Server-only code has a clear module boundary | `src/server/**`, runtime guard and import-graph checker | Pending CI |
-| BE-ENG-02 | Client Components cannot import server modules | Alias/relative negative tests and CI boundary step | Pending CI |
+| BE-ENG-02 | Client Components cannot import server modules, including transitive imports | Alias/relative/transitive negative tests and CI boundary step | Pending CI |
 | BE-ENG-03 | Request bodies are bounded and validated | Streaming byte limit, media-type, JSON and schema tests | Pending CI |
 | BE-ENG-04 | API errors are stable and do not leak internals | Typed error map and generic unknown-error test | Pending CI |
 | BE-ENG-05 | Request IDs and response safety headers are consistent | Handler tests for request ID, no-store and nosniff | Pending CI |
@@ -50,6 +50,7 @@ Phase 5 establishes a reusable server foundation only. It does not implement Fir
 | D-119 | Define runtime validation through a `safeParse`-compatible schema interface; concrete domain schemas are added by their owning feature phases. | Accepted under owner delegation |
 | D-120 | Require durable actor/operation-scoped idempotency for non-idempotent commands; define at-least-once, idempotent background-job semantics without selecting a queue provider. | Accepted under owner delegation |
 | D-121 | Keep Firebase SDK/persistence in Phase 6 and authentication/authorization/CSRF/session enforcement in Phase 7. | Confirmed phase boundary |
+| D-122 | Any Route Handler using Node APIs explicitly declares the Node.js runtime. | Accepted under owner delegation; checked in route-level review when endpoints are introduced |
 
 ## 6. Security and release gates
 
