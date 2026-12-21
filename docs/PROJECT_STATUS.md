@@ -91,7 +91,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Defined collection ownership, root-collection/subcollection rules, document IDs/business numbers, historical snapshots, immutable event ledgers, rebuildable projections and schema versions.
 - Defined exact integer/scale quantity storage, integer minor-unit money storage with accountant-gated currency/tax semantics, UTC timestamps and date-only fields.
 - Defined transaction read-before-write/retry rules, actor/operation-scoped idempotency, sequential counter contention handling, migrations, archive-first retention, backup/restore and emulator limitations.
-- Added decisions D-123–D-138 and persistence traceability DATA-03–DATA-09; updated ownership/freeze and backlog records.
+- Added decisions D-123–D-138 and persistence traceability DATA-03–DATA-09; recorded D-314 as the owner approval gate for RPO/RTO; updated ownership/freeze and backlog records.
 - Corrected README wording: asia-south1 is only a local candidate value, not an owner-approved permanent Firestore region.
 - No Firebase SDK/dependency, collection, index, rules, backup schedule, TTL policy, cloud resource, production data or application feature was added. Firestore Rules remain default-deny and the composite index manifest remains empty.
 - Phase 6 acceptance is pending PR-head CI, changed-file review, merge and post-merge main CI. This is an architecture baseline, not runtime/emulator or production recovery evidence.
