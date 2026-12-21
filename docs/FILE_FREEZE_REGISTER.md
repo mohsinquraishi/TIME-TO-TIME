@@ -122,13 +122,13 @@ PR #8 (phase-1/engineering-foundation) remains open and unmerged. Do not merge i
 Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The shared `package.json` and `.github/workflows/frontend-ci.yml` were minimally reopened to add the boundary-check script/step; dependencies and lockfile were unchanged, and full CI regression passed. PR #8 remains an unmerged candidate and must not be merged wholesale.
 
 
-## Phase 6 database and persistence architecture — review candidate; freeze after acceptance
+## Phase 6 database and persistence architecture — accepted, merged and frozen
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_6_DATABASE_ARCHITECTURE.md` | Phase 6 logical architecture under PR #21 review; no database provisioned | Not frozen until formal Phase 6 acceptance after PR-head and post-merge CI. Then reopen only for a demonstrated data-integrity, recovery or compatibility defect or approved decision change. |
-| `docs/PHASE_6_DATABASE_ACCEPTANCE.md` | Phase 6 acceptance and evidence record under review | Update to record actual PR/CI evidence; freeze after formal phase acceptance. Never imply deployed persistence. |
-| `docs/DATABASE_SCHEMA.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/QUERY_CATALOGUE.md` | Accepted logical schema, relationship and query contracts under PR #21 review | Freeze after formal Phase 6 acceptance. Feature-specific fields/indexes require owning-phase review, migration analysis and tests. |
+| `docs/PHASE_6_DATABASE_ARCHITECTURE.md` | Accepted Phase 6 logical architecture; PR #21 merged at `fedbb8a24bcc014e2094725af2d212ac81ae8c9d`; no database provisioned | Frozen after PR-head CI #45 and post-merge main CI #46 passed. Reopen only for a demonstrated data-integrity, recovery or compatibility defect or approved decision change. |
+| `docs/PHASE_6_DATABASE_ACCEPTANCE.md` | Accepted Phase 6 acceptance and evidence record | Frozen after PR #21 merge and CI #45/#46. Update only to correct evidence or record an approved scope change; never imply deployed persistence. |
+| `docs/DATABASE_SCHEMA.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/QUERY_CATALOGUE.md` | Accepted logical schema, relationship and query contracts | Frozen as Phase 6 architecture baselines. Feature-specific fields/indexes require owning-phase review, migration analysis and tests. |
 | `firestore.indexes.json` | Intentionally empty composite-index manifest | Add only with a shipped query and validated index definition; emulator alone is not index proof. |
 | `firestore.rules` | Default-deny frozen safe baseline; Phase 7 owner | Phase 6 must not relax rules. All rule changes require Phase 7 emulator tests. |
 | `firebase.json` | Local project/database candidate config; region not approved | Do not treat `asia-south1` as a permanent region choice. No database provisioning before D-310/D-311 approval. |
