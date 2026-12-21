@@ -207,7 +207,7 @@ Phase 3 owns the visual contract. Phase 4 owns token/component implementation fi
 | File / group | Primary owner | Boundary |
 |---|---:|---|
 | package.json, package-lock.json, .nvmrc, tsconfig.json, next-env.d.ts | 4 | Runtime, exact dependency graph and TypeScript configuration |
-| next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.ts | 4 | Frontend framework, lint and test harness |
+| next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mjs | 4 | Frontend framework, lint and test harness |
 | .github/workflows/frontend-ci.yml | 4 | Frontend CI workflow; later shared CI expansion requires regression review |
 | src/app/layout.tsx, globals.css, system-states.css, src/app/(public)/** | 4 | Root document, Phase 3 token integration and temporary public preview route boundary |
 | src/components/ui/primitives.tsx and primitives.module.css | 4 | Generic UI primitive implementation; visual contract remains governed by Phase 3 |

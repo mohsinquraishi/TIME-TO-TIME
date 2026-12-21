@@ -444,6 +444,6 @@ The primary UI green `#176B45` is an accessible interface token, not a verified 
 
 The current Phase 4 implementation branch is phase-4/frontend-foundation. The accepted Phase 2 UX and Phase 3 design system are treated as frozen inputs. Phase 4 establishes Next.js App Router, React/strict TypeScript, Node 24 LTS, CSS Modules and semantic token integration, generic accessible primitives, route/layout boundaries and automated frontend verification.
 
-The Phase 4 architecture and acceptance records are FRONTEND_ARCHITECTURE.md and PHASE_4_FRONTEND_ACCEPTANCE.md. The npm lockfile and successful CI run are mandatory acceptance gates. PR #8 remains an unmerged candidate; only frontend foundation patterns are reused, while authentication, Firebase and server-side utilities stay deferred to their owning phases.
+The Phase 4 architecture and acceptance records are FRONTEND_ARCHITECTURE.md and PHASE_4_FRONTEND_ACCEPTANCE.md. The exact npm lockfile is committed; CI run #14 passed npm ci, ESLint 10.16.0, TypeScript, 5 component tests, production build and 4 Playwright smoke tests. Final read-only CI workflow verification and PR merge remain. PR #8 remains an unmerged candidate; only frontend foundation patterns are reused, while authentication, Firebase and server-side utilities stay deferred to their owning phases.
 
-No Phase 5 work may begin until Phase 4's committed lockfile, clean install, lint, typecheck, component tests, production build, Playwright smoke tests and delegated acceptance are recorded.
+No Phase 5 work may begin until the final PR-head CI run passes, Phase 4 delegated acceptance is recorded, the PR is merged and main is verified.
