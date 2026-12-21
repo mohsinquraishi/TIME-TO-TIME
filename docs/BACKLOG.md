@@ -56,6 +56,7 @@
 
 ## Phase 5 — Backend and server architecture
 - [ ] Approve server-only service, API and domain boundaries.
+- [ ] Reconcile the duplicate Cloud Firestore bullet in `docs/ARCHITECTURE.md` during its Phase 5 ownership review.
 - [ ] Define request validation, error contracts and body-size limits.
 - [ ] Define logging, request IDs, idempotency and retry strategy.
 - [ ] Define server-authoritative state changes and financial boundaries.
