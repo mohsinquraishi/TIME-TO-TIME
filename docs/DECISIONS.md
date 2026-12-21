@@ -47,6 +47,17 @@ Use these labels consistently:
 | D-021 | Media assets default private; publication is an explicit review/approval step. AI 3D assets are presentation-only and cannot be treated as manufacturing CAD. | Accepted UX contract; UX_ARCHITECTURE §15 |
 | D-022 | Responsive layout patterns and accessibility interactions are defined in Phase 2; exact visual tokens, typography, breakpoints and component dimensions remain Phase 3 decisions. | Accepted phase boundary; UX_ARCHITECTURE §9, §16 |
 
+## Phase 3 accepted design-system decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-023 | Adopt `#176B45` as the Phase 3 primary interface green, `#145A3A` hover and `#EAF4EE` tint. This is an accessible UI token, not an assertion of the original logo's exact colour. | Accepted under owner's explicit Phase 3 delegation; DESIGN_SYSTEM §2 |
+| D-024 | Use the native system UI font stack, 4 px spacing base, 6/8/12 px radii and restrained elevation. | Accepted under delegation; DESIGN_SYSTEM §3–5 |
+| D-025 | Adopt mobile-first breakpoints 640/768/1024/1280 px and 44×44 px preferred interactive targets. | Accepted under delegation; DESIGN_SYSTEM §6–8 |
+| D-026 | Use semantic status colours with text/icon reinforcement; never rely on colour alone. | Accepted under delegation; DESIGN_SYSTEM §2, §7–8 |
+| D-027 | Preserve the approved original logo unchanged. Do not invent clear-space, minimum-size or recolouring rules until the source asset is verified. | Confirmed constraint; asset remains blocked under D-304 |
+| D-028 | Phase 3 design-system specification is the visual contract for Phase 4; no component library is selected or installed in Phase 3. | Accepted under delegation; DESIGN_SYSTEM §11 |
+
 ## Proposed technical decisions
 
 | ID | Decision | Rationale / constraint |
