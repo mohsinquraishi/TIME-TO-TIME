@@ -100,6 +100,7 @@ Use these labels consistently:
 | D-119 | Define runtime validation through a `safeParse`-compatible schema interface; concrete schemas are added by their owning feature phases. | Accepted under owner delegation |
 | D-120 | Require durable actor/operation-scoped idempotency for non-idempotent commands; define at-least-once, idempotent job semantics without selecting a queue provider. | Accepted under owner delegation; persistence implementation belongs to Phase 6+ |
 | D-121 | Keep Firebase SDK/persistence in Phase 6 and authentication/authorization/CSRF/session enforcement in Phase 7. | Confirmed phase boundary |
+| D-122 | Any Next.js Route Handler using Node APIs explicitly declares the Node.js runtime. | Accepted under owner delegation; checked in route-level review when endpoints are introduced |
 
 ## Verified repository/environment facts
 
