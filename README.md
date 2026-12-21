@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–3 are accepted. Phase 4 frontend foundation is accepted under delegated owner authority; committed-lockfile npm ci, lint, typecheck, 5 component tests, production build and 4 Playwright smoke tests passed in CI run #17. PR #16 merge and main verification are pending.
+**Project status:** Phases 0–3 are accepted. Phase 4 frontend foundation is accepted under delegated owner authority; committed-lockfile npm ci, lint, typecheck, 5 component tests, production build and 4 Playwright smoke tests passed in CI run #18 on PR head `59ce69f894045e6aa5d22775aac217e6219a4719`. PR #16 merge and main verification are pending.
 
 ## Current planning documents
 
