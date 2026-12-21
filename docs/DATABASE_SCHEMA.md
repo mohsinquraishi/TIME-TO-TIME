@@ -160,7 +160,7 @@ Approval records are append-only from the application perspective. A later appro
 - additional charge lines
 - item and overall discounts
 - tax configuration snapshot only after accountant approval
-- subtotalMinor, totalMinor, currency
+- subtotalMinor, totalMinor, currencyCode
 - `issuedAt`, `validUntil`, `issuedBy`
 - immutable issued content
 
@@ -311,7 +311,7 @@ A receipt evidences a payment; it is not a second payment.
 
 `financialAdjustments/{adjustmentId}`
 - affected invoice/payment references
-- type, amountMinor, reason
+- type, amountMinor, currencyCode, reason
 - approval/actor/timestamp
 - accountant-approved treatment reference
 
@@ -321,10 +321,10 @@ Credit/debit note treatment and tax consequences require accountant verification
 
 `expenses/{expenseId}`
 - `expenseNumber` (proposed TT/EXP/YYYY/NNN)
-- expenseDate, category, amountMinor, currency
+- expenseDate, category, amountMinor, currencyCode
 - supplier reference/name snapshot
 - description
-- paymentStatus, paymentMethod, paidAt/reference, currencyCode
+- paymentStatus, paymentMethod, paidAt/reference
 - receipt asset reference
 - recordedBy and metadata
 
