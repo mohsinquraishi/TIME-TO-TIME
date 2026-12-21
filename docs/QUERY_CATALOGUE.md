@@ -19,9 +19,9 @@
 
 | Screen / use case | Source | Query shape | Notes |
 |---|---|---|---|
-| Product catalogue | products or public product projection | publicationStatus = published, ordered by displayOrder | Never expose draft/private fields |
-| Product detail | Published product by public slug/document ID | Single document lookup plus approved variants/designs | Validate publication state on server |
-| Gallery | publicGallery | publicationStatus = published, ordered by displayOrder/publishedAt | Return only public-safe metadata and approved renditions; never query private mediaAssets from the public browser |
+| Product catalogue | publicProducts | publicationStatus = published, ordered by displayOrder | Never expose draft/private fields |
+| Product detail | publicProducts by published slug/document ID | Single document lookup plus approved public variant/design projection | Validate publication state on server |
+| Gallery | publicGallery | publicationStatus = published, ordered by displayOrder | Return only public-safe metadata and approved renditions; never query private mediaAssets from the public browser |
 | Enquiry submission | Server endpoint → enquiries | Create operation; no public collection query | Rate limit, validate and apply abuse controls; do not reveal customer existence |
 
 Public catalogue/gallery queries should use minimized projections rather than serialize full internal documents.
