@@ -225,8 +225,10 @@ An issued version is never edited in place. A revision creates a new version. Ap
 - order/enquiry/customer references
 - location snapshot
 - scheduled/visited timestamps
-- measurements with explicit units and labelled dimensions
+- bounded measurement entries: label, integer value, decimal scale and unitCode
 - measurement version, recordedBy, notes, evidence
+
+Dimension labels, units and permitted precision are owner-defined; do not invent chimney measurement fields or tolerances.
 
 Do not invent chimney measurement fields or quality criteria. Define them with the owner before implementing production-critical forms.
 
@@ -322,7 +324,7 @@ Credit/debit note treatment and tax consequences require accountant verification
 - expenseDate, category, amountMinor, currency
 - supplier reference/name snapshot
 - description
-- paymentStatus, paymentMethod, paidAt/reference
+- paymentStatus, paymentMethod, paidAt/reference, currencyCode
 - receipt asset reference
 - recordedBy and metadata
 
@@ -332,9 +334,9 @@ Avoid recording the same cash outflow twice as both a supplier payment and an un
 
 `suppliers/{supplierId}`: supplier identity and contact details supplied by the owner.
 
-`purchases/{purchaseId}`: supplier, purchase lines, agreed amounts, status and source document.
+`purchases/{purchaseId}`: supplier, purchase lines with exact quantity representation and currency-coded amounts, status and source document.
 
-`goodsReceipts/{receiptId}`: accepted quantities and inspection outcome linked to purchase lines.
+`goodsReceipts/{receiptId}`: accepted quantityValue, quantityScale and unitCode plus inspection outcome linked to purchase lines.
 
 `stockItems/{stockItemId}`: material/product identity, verified attributes, unit and reorder threshold.
 
