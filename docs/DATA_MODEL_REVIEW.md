@@ -12,7 +12,7 @@ This review establishes a consistent engineering baseline. It does not provision
 
 ## 2. Accepted Phase 6 technical decisions
 
-| Area | Proposed baseline | Reason / constraint |
+| Area | Accepted baseline / open dependency | Reason / constraint |
 |---|---|---|
 | Collection layout | Keep independently queried entities in root collections, linked by Firestore document IDs and explicit reference fields | Supports cross-customer queues and lifecycle queries without unbounded embedded arrays |
 | Technical IDs | Use Firestore-generated IDs; keep human-readable business numbers in separate fields | Business numbers can change format and must never be used as authorization |
