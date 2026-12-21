@@ -134,7 +134,7 @@ Duplicate prevention is a server workflow, not a uniqueness assumption based onl
 - Transaction callbacks are side-effect-free and idempotency, numbering, immutable history and projection reconciliation have defined contracts.
 - Migration procedures are restartable, bounded and recoverable.
 - Archive is the default. Retention periods and TTL remain blocked pending owner/legal/accountant review.
-- Scheduled backup and restore drill are required before real business data. Daily cadence is proposed; activation and retention spend require approval.
+- Scheduled backup and restore drill are required before real business data. Daily cadence is proposed; activation and retention spend require approval. Owner-approved RPO/RTO targets are also required before production use.
 - Emulator tests for persistence, concurrency, migration and synthetic data are required when adapters are implemented in Phase 8/10/11. Auth/Rules tests remain Phase 7.
 - Real non-production Firestore verification is required for composite indexes and service-limit behaviours the emulator does not reproduce.
 
