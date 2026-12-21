@@ -44,7 +44,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 ## Phase 2 — accepted UX and experience architecture
 
 - Reviewed the former PR #10 UX proposal against the accepted Phase 1 requirements and roadmap; its stale Phase 1 labelling and status-file changes were not merged.
-- Adopted the UX architecture as a Phase 2-owned document and completed its customer journeys, two-admin navigation, 38-screen functional inventory, responsive patterns and shared interaction contracts.
+- Adopted the UX architecture as a Phase 2-owned document and completed its customer journeys, two-admin navigation, 46-screen functional inventory (8 public and 38 administrator screens), responsive patterns and shared interaction contracts.
 - Added detailed public enquiry defaults, safe retry/conflict/offline states, explicit media privacy and DTP/media/3D specialist journeys.
 - Added structural low-fidelity wireframes and a task-based usability/accessibility acceptance plan.
 - Recorded delegated decisions while preserving owner, accountant, privacy, content, measurement and security gates.
