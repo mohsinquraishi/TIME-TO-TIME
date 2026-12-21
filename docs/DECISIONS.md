@@ -102,6 +102,29 @@ Use these labels consistently:
 | D-121 | Keep Firebase SDK/persistence in Phase 6 and authentication/authorization/CSRF/session enforcement in Phase 7. | Confirmed phase boundary |
 | D-122 | Any Next.js Route Handler using Node APIs explicitly declares the Node.js runtime. | Accepted under owner delegation; checked in route-level review when endpoints are introduced |
 
+
+## Phase 6 accepted database and persistence decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-123 | Use Cloud Firestore as the only primary operational database. Independently queried/lifecycle-managed entities use root collections and explicit references; do not embed unbounded histories. | Accepted under owner delegation; PHASE_6_DATABASE_ARCHITECTURE §2–4 |
+| D-124 | Use Firestore-generated document IDs as technical identifiers. Human-readable business numbers are separate fields and allocated transactionally; never use them as authorization identifiers. | Accepted under owner delegation; schema and numbering review |
+| D-125 | Preserve historical snapshots and exact-version references. Issued/approved records and event ledgers are corrected through new versions, reversals or adjustments, not silent overwrites. | Accepted under owner delegation; DATA_MODEL_REVIEW §3–6 |
+| D-126 | Store instants as Firestore Timestamp (UTC) and date-only values as ISO YYYY-MM-DD. Asia/Kolkata remains the proposed display/business-day timezone, subject to boundary tests. | Accepted storage convention; timezone proposal D-014 retained |
+| D-127 | Store money as integer minor units plus explicit currency code. Currency exponent, GST and formal finance semantics remain accountant-gated. | Accepted storage convention; D-307 remains blocked |
+| D-128 | Store exact quantities as integer value + decimal scale + explicit unit code; precision is defined by the owning product/workflow and must not be invented. | Accepted under owner delegation; PHASE_6_DATABASE_ARCHITECTURE §4.3 |
+| D-129 | Authoritative source records and append-only events are distinct from rebuildable projections; projections require reconciliation and rebuild procedures. | Accepted under owner delegation; data-model review |
+| D-130 | Use bounded server-side Firestore transactions for read-dependent invariants. All reads precede writes; callbacks are deterministic, side-effect-free and safe to rerun. | Accepted under owner delegation; official Firestore transaction guidance reviewed |
+| D-131 | Durable idempotency is scoped by authenticated actor, operation and caller key. Same key/hash returns original result; same key/different hash conflicts. No TTL until retention is approved. | Accepted under owner delegation; Phase 5 idempotency contract carried forward |
+| D-132 | Composite indexes are query-driven and minimal. Keep the index manifest empty until implemented screen queries require and validate indexes; emulator success is not index proof. | Accepted under owner delegation; official Emulator limitations reviewed |
+| D-133 | Version durable documents and use expand/backfill/validate/contract migrations with dry-run, checkpoints, bounded concurrency and recovery. | Accepted under owner delegation; PHASE_6_DATABASE_ARCHITECTURE §8 |
+| D-134 | Archive business records by default. Do not apply TTL or automatic deletion to customer, order, financial, approval or audit records until retention is approved. | Accepted safe default; D-309 retention approval remains blocked |
+| D-135 | Require scheduled backups and a successful restore drill before real data; daily cadence is the proposed minimum. Retention duration, activation and spend require approval. | Proposed operational target; D-311/D-309 remain blocked |
+| D-136 | The asia-south1 value in local firebase.json is only a candidate config value, not an approved permanent region or proof of a deployed database. Do not provision until D-310/D-311 are resolved. | Accepted status clarification; permanent region/billing remain blocked |
+| D-137 | Separate public catalogue/gallery projections from private source records. Public reads remain disabled until Phase 7 rules and Phase 9 publication tests pass. | Accepted under owner delegation |
+| D-138 | All privileged Firestore access is server-only. Admin SDK bypasses Firestore Rules; protected data access requires Phase 7 authentication/authorization first. | Confirmed phase boundary; official Firebase Admin/Rules guidance reviewed |
+
+
 ## Verified repository/environment facts
 
 | ID | Fact | Evidence / limitation |
