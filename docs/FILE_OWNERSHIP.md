@@ -97,7 +97,7 @@ Final directories, aliases, import restrictions and module contracts are approve
 
 ## Audited path-level assignments (13 December 2026 snapshot)
 
-The following maps each tracked main-branch file and each file changed by the two relevant draft PRs to one primary owning phase. A file may be consumed by other phases, but it has only one primary owner. Shared contract consumers are described above. This is a static ownership proposal pending the relevant architecture/design phase approvals.
+The following maps the tracked main-branch files and the changed paths in PR #8 and the historical PR #10 proposal to one primary owning phase. A file may be consumed by other phases, but it has only one primary owner. Shared contract consumers are described above. This is a static ownership record; future implementation paths are refined by their owning phases.
 
 | Path / ref | Primary owner phase | Notes |
 |---|---:|---|
@@ -189,4 +189,4 @@ The following maps each tracked main-branch file and each file changed by the tw
 | `docs/PHASE_2_UX_ACCEPTANCE.md` | 2 | Phase 2 Engineering/Product/Experience criteria, task scenarios and verification boundaries; frozen after Phase 2 acceptance. |
 | `docs/UX_ARCHITECTURE.md` (PR #10 historical branch) | 2 | Original candidate superseded by the accepted main-branch Phase 2 version; stale PR status updates excluded. |
 
-**Inventory scope:** 23 tracked files on main, 56 changed paths in PR #8 and 4 changed paths in PR #10. Repeated paths across refs are intentionally listed separately because each branch contains a different version of the same path. PR #8 and PR #10 remain unmerged candidates.
+**Inventory scope:** 23 tracked files on main, 56 changed paths in PR #8 and 4 changed paths in PR #10. Repeated paths across refs are intentionally listed separately because each branch contains a different version of the same path. PR #8 remains an unmerged implementation candidate; PR #10 was superseded and closed without merge.
