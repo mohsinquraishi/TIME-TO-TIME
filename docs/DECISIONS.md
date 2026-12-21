@@ -151,7 +151,7 @@ Use these labels consistently:
 | D-307 | Currency, GST registration/status, rates, place of supply, invoice/credit/debit note requirements and retention | Accountant confirmation required |
 | D-308 | Any non-zero opening balances | Owner must explicitly override zero-opening baseline |
 | D-309 | Customer record retention/anonymisation policy | Legal/accounting retention review required |
-| D-310 | Firestore permanent region | Location cannot be changed after provisioning; review cost, latency and dependencies |
+| D-310 | Permanent Firestore region and default Google Cloud resource-location dependency | Verify live Firestore database list, App Engine/default-resource location dependency, latency, availability, Storage/hosting compatibility and regional pricing; database location cannot be changed after provisioning |
 | D-311 | Billing account/Blaze upgrade and spend budget | Cloud Run/App Hosting require billing configuration; no paid resources without approval |
 | D-312 | Storage bucket location and backup/retention | Region dependency, cost and recovery review |
 | D-313 | Final production hosting topology/domain | Latency, cost, IAM, deployment and rollback tests needed |
