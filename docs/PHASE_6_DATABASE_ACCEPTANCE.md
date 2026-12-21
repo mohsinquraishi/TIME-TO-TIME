@@ -1,6 +1,6 @@
 # Time To Time — Phase 6 Database and Persistence Architecture Acceptance
 
-**Status:** Acceptance pending pull-request review and CI verification  
+**Status:** Accepted and closed for the documented architecture scope on 21 December 2026  
 **Phase:** 6 — Database and persistence architecture  
 **Owner authority:** Routine technical decisions delegated by the owner on 21 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
@@ -26,7 +26,7 @@ Cloud database region, billing, retention, owner identities, tax/accounting, RPO
 | DB-ENG-09 | Backup, restore and recovery procedure is defined without unapproved spend | Runbook; schedule/retention approval remains blocked | Verified — runbook defined; cadence/activation and RPO/RTO remain proposed/blocked |
 | DB-ENG-10 | Emulator limitations and production verification boundary are explicit | Emulator strategy and official Firebase references | Verified — official emulator limitation guidance reviewed |
 | DB-ENG-11 | No cloud resource or production data is changed | Changed-file review and environment boundary | Verified — documentation-only; no cloud/data action |
-| DB-ENG-12 | Existing Phase 4/5 application foundation remains stable | CI: npm ci, lint, typecheck, boundary check, unit/component tests, production build and Playwright smoke tests | Pending CI |
+| DB-ENG-12 | Existing Phase 4/5 application foundation remains stable | CI: npm ci, lint, typecheck, boundary check, unit/component tests, production build and Playwright smoke tests | Verified — PR #21 head CI run #45 and post-merge main CI run #46 passed all 11 workflow steps |
 
 ## 3. Product acceptance
 
@@ -62,4 +62,6 @@ Complete this section only after:
 4. Post-merge main CI passes.
 5. Merge SHA and CI evidence are recorded here and in `PROJECT_STATUS.md`.
 
-**Acceptance decision:** Pending. The accepted design remains a logical architecture baseline only; Firestore provisioning and implementation are deliberately deferred to their owning phases and approval gates.
+**Acceptance decision: ACCEPTED.** Phase 6 is accepted under the owner's delegated technical authority for the logical database/persistence architecture scope. PR #21 was merged to canonical main as `fedbb8a24bcc014e2094725af2d212ac81ae8c9d`. Final PR-head CI run [#45](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50821252798) passed; post-merge main push CI run [#46](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50821488106) also passed. Both runs completed clean install, lint, strict TypeScript, server/client boundary enforcement, unit/component tests, production build, Chromium installation and Playwright browser smoke tests.
+
+This acceptance is for architecture and documentation only. It does not claim deployed Firestore collections/indexes, persistence adapters, emulator integration, authentication/authorization, Firestore Rules authorization, production backup/restore execution, production readiness or zero defects. Region, billing, retention, RPO/RTO, accountant and owner approval gates remain open. Firestore provisioning and implementation are deliberately deferred to their owning phases and approval gates.
