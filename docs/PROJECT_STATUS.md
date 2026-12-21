@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15), approved 13 December 2026. **Current state:** Phase 0 static repository audit, documentation reconciliation and documentation-only merge are complete (PR #11; merge commit `ca7f0f17625735e7018a7bc7852813b61b37dec2`). Phase 1 system blueprint is in draft on PR #12. No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0 static repository audit and documentation transition are complete. Phase 1 product requirements and system blueprint have been accepted through the owner's explicit delegation recorded on 21 December 2026; PR #12 is the Phase 1 documentation change set. Phase 2 has not started. No application code is merged to main.
 
-**Last updated:** 13 December 2026  
+**Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 1 — product requirements and system blueprint (draft; owner review and acceptance pending). Phase 0 is closed for the documented static transition scope.
+**Current phase:** Phase 1 — accepted and closed for its documentation/requirements scope. Next sequential phase: Phase 2 — UI/UX and experience architecture. Phase 0 remains closed for the documented static transition scope.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -28,10 +28,20 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - [x] Mapped existing work to the owner-approved Phase 0 + 15 delivery-phase structure.
 - [x] Identified incomplete work, a P0 unit/integration test isolation defect, shared dependencies and freeze decisions.
 - [x] Recorded files to preserve, hold and review.
-- [x] Reconcile roadmap, status, decisions, backlog, ownership/freeze records and requirements traceability against the approved phase sequence.\n- [x] Owner-directed completion and merge of the documentation-only transition PR #11 (merge commit `ca7f0f17625735e7018a7bc7852813b61b37dec2`).
+- [x] Reconcile roadmap, status, decisions, backlog, ownership/freeze records and requirements traceability against the approved phase sequence.
+- [x] Owner-directed completion and merge of the documentation-only transition PR #11 (merge commit `ca7f0f17625735e7018a7bc7852813b61b37dec2`).
 - [x] Owner approved the new Phase 0 + 15 delivery-phase structure on 13 December 2026.
 
-## Phase 1 preparation — draft only\n\n- Added `docs/PHASE_1_SYSTEM_BLUEPRINT.md` on branch `phase-1/system-blueprint` for owner review.\n- Consolidated product scope, actors, module boundaries, workflows, conceptual domain vocabulary, business invariants, technology direction and approval gates.\n- Corrected the requirements traceability phase assignments to the approved Phase 0 + 15-phase roadmap.\n- No application source, Firebase rules, cloud resources, billing or production data were changed.\n- Phase 1 is not accepted: detailed cross-document review, owner approval and Phase 1 exit evidence remain outstanding.\n\n## Implementation state
+## Phase 1 — accepted planning baseline
+
+- Completed cross-review of project requirements, master plan, architecture, proposed Firestore schema/data-model review, query catalogue, security/authentication documents, Firebase setup, region research, roadmap, traceability, ownership and freeze registers.
+- Reconciled business workflows and phase dependencies; preserved all unknown manufacturing, commercial, identity, tax, retention, region and billing facts as explicit gates.
+- Extended requirement-to-acceptance traceability and corrected malformed literal newline sequences in README/status/backlog/ownership planning text.
+- Recorded the owner's 21 December 2026 delegation to complete Phase 1 decisions and acceptance on their behalf, excluding accountant/legal and unverified owner-specific facts.
+- Accepted Phase 1 across Engineering, Product and Experience as a planning baseline only. This is not implementation, runtime, cloud or release acceptance.
+- No application source, Firebase rules, cloud resources, billing or production data were changed.
+
+## Implementation state
 
 ### Authored but not merged or executable-verified
 
@@ -70,7 +80,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Continue Phase 1 document reconciliation in PR #12; obtain owner approval of the consolidated scope, workflows, module map, dependencies and traceability before Phase 1 acceptance. Do not begin Phase 2 or application implementation until the relevant phase exit gates are approved.
+Begin Phase 2 — UI/UX and experience architecture — by reviewing PR #10 against the accepted Phase 1 requirements. Do not merge or implement the UX proposal until its Phase 2 review and acceptance gates pass.
 
 ## Release discipline
 
