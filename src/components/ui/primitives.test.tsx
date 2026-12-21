@@ -20,12 +20,12 @@ describe("shared UI primitives", () => {
 
   it("associates persistent labels, required state, hints and errors", () => {
     render(
-      <TextField id="phone" label="Phone number" required hint="Use a reachable number." error="Enter a valid number." />,
+      <><p id="external-help">Additional context.</p><TextField id="phone" label="Phone number" required hint="Use a reachable number." error="Enter a valid number." aria-describedby="external-help" /></>,
     );
     const input = screen.getByRole("textbox", { name: /Phone number Required/ });
     expect(input).toBeRequired();
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(input).toHaveAccessibleDescription("Use a reachable number. Enter a valid number.");
+    expect(input).toHaveAccessibleDescription("Additional context. Use a reachable number. Enter a valid number.");
   });
 
   it("renders a neutral presentational container", () => {
