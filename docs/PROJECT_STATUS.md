@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1 and Phase 2 planning/documentation scopes are complete. Phase 2 UX architecture and wireframes were accepted under the owner's explicit delegation on 21 December 2026 and merged through PR #13. Phase 3 is next. No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1, Phase 2 and Phase 3 planning/design documentation scopes are complete. Phase 3 design-system specification and acceptance were completed under the owner's explicit delegation on 21 December 2026; merge is pending in PR #14. No application code is merged to main.
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 2 — accepted and closed for its UX/experience architecture scope. Next sequential phase: Phase 3 — design system and visual specification. Phases 0 and 1 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 3 — design-system documentation accepted under delegated owner authority; PR #14 merge is pending. Next sequential phase after merge: Phase 4 — frontend architecture and foundation. Phases 0–2 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -51,6 +51,15 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Accepted Phase 2 across Engineering, Product and Experience as a planning baseline only; no application code, build, browser test, real-user test or accessibility conformance audit is claimed.
 - No Firebase rules, cloud resources, billing or production data were changed.
 
+## Phase 3 — design system and visual specification
+
+- Completed semantic colour, typography, spacing, shape, elevation and responsive tokens in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+- Specified shared component contracts and keyboard, focus, touch, contrast, reflow, zoom and reduced-motion behaviour.
+- Added [Phase 3 design acceptance](PHASE_3_DESIGN_ACCEPTANCE.md), delegated decisions D-023–D-028, traceability DS-01–DS-07 and Phase 3 file ownership/freeze entries.
+- Static contrast calculations and documentation consistency checks are recorded; no application implementation, browser/screen-reader test, real-user usability test or WCAG conformance is claimed.
+- Original logo/native brand colour verification remains blocked under D-304; the chosen green is a UI token only.
+- No application source, Firebase rules, cloud resources, billing or production data changed.
+
 ## Implementation state
 
 ### Authored but not merged or executable-verified
@@ -90,7 +99,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Begin Phase 3 — Design system and visual specification — using the accepted Phase 2 UX architecture and wireframes. Do not begin Phase 4 application implementation until Phase 3 is accepted.
+After PR #14 merges, begin Phase 4 — Frontend architecture and foundation — using the accepted Phase 2 UX architecture and Phase 3 design-system contract. Do not begin Phase 4 implementation before Phase 3 merge/acceptance.
 
 ## Release discipline
 
