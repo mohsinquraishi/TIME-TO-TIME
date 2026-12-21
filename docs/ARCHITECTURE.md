@@ -1,7 +1,7 @@
 # Time To Time — Application Architecture
 
-**Status:** Proposed architecture baseline; not implemented or deployed  
-**Last updated:** 6 December 2026
+**Status:** System architecture baseline; Phase 5 server contracts are specified in `PHASE_5_BACKEND_ARCHITECTURE.md`; implementation acceptance is tracked separately  
+**Last updated:** 21 December 2026
 
 ## 1. Architecture goals
 
@@ -50,7 +50,6 @@ The diagram is logical, not a deployment topology. Final hosting and region choi
 ### Confirmed platform choices
 - Firebase Authentication.
 - Cloud Firestore as the primary database.
-- Cloud Firestore as primary database.
 
 ### Proposed services and deployment candidates
 - Firebase Storage for file objects, subject to bucket-region, rules and pricing review.
@@ -229,3 +228,17 @@ Firestore Mumbai (asia-south1) is the current region candidate, not an approved/
 - Backup retention, recovery objectives and cost.
 - Final query/index list derived from implemented screens.
 - Accountant-approved tax and financial document model.
+
+
+## 15. Phase 5 server architecture contract
+
+The implementation-level server boundary and HTTP contract are governed by [PHASE_5_BACKEND_ARCHITECTURE.md](PHASE_5_BACKEND_ARCHITECTURE.md). That document is authoritative for:
+- Route Handler transport conventions and the decision not to use Server Actions for initial business mutations.
+- Server-only module layout and automated client/server import-boundary enforcement.
+- Bounded JSON parsing, runtime validation, request IDs, response envelopes and safe error mapping.
+- Transport/application/domain/ports/infrastructure layering.
+- Transaction, idempotency, retryable-job and structured logging policies.
+
+Phase 5 intentionally does not add Firebase SDKs, Firestore repositories, authentication/session enforcement or business services. Persistence adapters belong to Phase 6; administrator authentication and authorization belong to Phase 7. No cloud resource is provisioned by this architecture contract.
+
+The Phase 5 acceptance record is [PHASE_5_BACKEND_ACCEPTANCE.md](PHASE_5_BACKEND_ACCEPTANCE.md). Its implementation is not accepted until the final PR-head and post-merge CI runs pass.
