@@ -156,7 +156,7 @@ Approval records are append-only from the application perspective. A later appro
 `quotationVersions/{versionId}`
 - `quotationId`, `versionNumber`
 - customer/billing snapshot
-- item lines: description, product category, quantity, unit, rateMinor, amountMinor
+- item lines: description, product category, quantityValue, quantityScale, unitCode, rateMinor, amountMinor
 - additional charge lines
 - item and overall discounts
 - tax configuration snapshot only after accountant approval
@@ -182,11 +182,11 @@ An issued version is never edited in place. A revision creates a new version. Ap
 - `productCategory`
 - product/variant reference if applicable
 - `description`
-- `quantity`, `unit`
+- `quantityValue`, `quantityScale`, `unitCode`
 - specification snapshot
 - relevant file references
 - `productionStage`
-- completed/cancelled/fulfilled quantity projections
+- completed/cancelled/fulfilled quantity projections using the same unit and decimal scale
 - item status and metadata
 
 `orderStatusEvents/{eventId}`
@@ -203,7 +203,7 @@ An issued version is never edited in place. A revision creates a new version. Ap
 
 `jobCards/{jobCardId}`
 - orderId, orderItemId, productCategory
-- quantity and unit
+- quantityValue, quantityScale, unitCode
 - product-specific currentStage
 - target date if agreed
 - assigned admin
@@ -215,7 +215,7 @@ An issued version is never edited in place. A revision creates a new version. Ap
 - actorUid, occurredAt, notes, evidence references
 
 `qualityChecks/{checkId}`
-- jobCardId, inspected quantity
+- jobCardId, inspected quantityValue, quantityScale, unitCode
 - result (pass/fail/partial)
 - criteria/checklist version
 - notes, evidence, inspectedBy, inspectedAt
@@ -243,7 +243,7 @@ Do not invent chimney measurement fields or quality criteria. Define them with t
 
 `fulfilmentItems/{fulfilmentItemId}`
 - fulfilmentId, orderId, orderItemId
-- quantity and unit
+- quantityValue, quantityScale, unitCode
 - item snapshot
 
 Fulfilment writes must transactionally check remaining active quantity and prevent over-fulfilment.
@@ -270,7 +270,7 @@ Finance model is operational and must be reviewed by the business accountant bef
 - amountMinor, currency
 - receivedAt, method, reference
 - status, recordedBy
-- idempotency key/reference
+- requestId and schemaVersion; idempotency is stored separately in idempotencyRecords and is never duplicated as a raw key on the payment
 
 `paymentAllocations/{allocationId}`
 - paymentId, invoiceId
@@ -389,9 +389,15 @@ Projection collections such as monthlySummaries, customerFinancialSummaries, ord
 - documentType
 - year
 - lastAllocatedSequence
-- updatedAt
+- updatedAt, schemaVersion
 
-Allocate numbers transactionally with the target record and idempotency record where feasible. Ensure concurrent requests cannot receive duplicate numbers. Never reuse an issued number. Proposed formats and numbering scope are specified in PROJECT_REQUIREMENTS.md.
+`idempotencyRecords/{recordDigest}`
+- actorUid, operationName, keyDigest, requestHash
+- state, resultEntityType, resultEntityId
+- createdAt, schemaVersion
+- no automatic expiresAt/TTL until retention is approved
+
+Allocate numbers transactionally with the target record and idempotency record where required. Ensure concurrent requests cannot receive duplicate numbers. Never reuse an issued number. Proposed formats and numbering scope are specified in PROJECT_REQUIREMENTS.md.
 
 ## 10. Candidate indexes
 
@@ -405,7 +411,7 @@ Derive final indexes from implemented query patterns. Initial candidates:
 - jobCards: productCategory + currentStage + targetDate; assignedAdminUid + currentStage + targetDate
 - productionEvents: jobCardId + occurredAt
 - fulfilments: orderId + fulfilledAt
-- invoices: customerId + invoiceDate; status + dueDate
+- invoices: customerId + invoiceDate (ISO date-only); status + dueDate (ISO date-only)
 - payments: customerId + receivedAt
 - expenses: expenseDate + category
 - stockMovements: stockItemId + occurredAt
@@ -443,3 +449,6 @@ These are candidates, not deployed index definitions. Add indexes only after val
 - `admins` is a Phase 7 identity collection; its inclusion in this catalogue does not authorize admin implementation in Phase 6.
 - `firestore.indexes.json` remains empty until an implemented screen query requires a composite index and validation is available.
 - `firestore.rules` remains default-deny until Phase 7.
+
+
+**Quantity storage note:** For every quantity-bearing source record, store `quantityValue` (safe integer), `quantityScale` (non-negative integer) and `unitCode`; do not mix scales/units in arithmetic without explicit normalisation. The owning feature validates precision and physical units.
