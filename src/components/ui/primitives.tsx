@@ -62,10 +62,10 @@ export function TextField({
   );
 }
 
-export type CardProps = HTMLAttributes<HTMLElement> & { children: ReactNode };
+export type CardProps = HTMLAttributes<HTMLDivElement> & { children: ReactNode };
 
 export function Card({ className, children, ...props }: CardProps) {
-  return <article {...props} className={[styles.card, className].filter(Boolean).join(" ")}>{children}</article>;
+  return <div {...props} className={[styles.card, className].filter(Boolean).join(" ")}>{children}</div>;
 }
 
 export type NoticeTone = "info" | "success" | "warning" | "error";
