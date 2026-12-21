@@ -91,4 +91,4 @@ Excluded:
 
 **Owner delegation:** The owner instructed the assistant to complete this phase and make routine decisions on their behalf. Phase 3 acceptance is recorded under that delegation. It is not a claim of owner review of each line, nor approval of blocked owner/accountant facts.
 
-**Phase result:** Complete for design-system documentation and specification. Freeze the Phase 3 design-system contract for Phase 4 consumption. Do not begin Phase 4 until this acceptance record is merged to the canonical main branch.
+**Phase result:** Complete for design-system documentation and specification. PR #14 merged to the canonical `main` branch on 21 December 2026 at merge commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`. The Phase 3 design-system contract is frozen for Phase 4 consumption. Phase 4 may now begin in sequence; its own scope and acceptance gates still apply.
