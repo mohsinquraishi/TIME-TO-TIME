@@ -55,14 +55,19 @@
 
 
 ## Phase 4 — Frontend architecture and foundation
-- [ ] Review PR #8 scaffold and choose reusable parts after Phase 2/3 alignment.
-- [ ] Approve Next.js App Router, route and layout structure.
-- [ ] Approve feature folder boundaries and import rules.
-- [ ] Align runtime selector with package engine requirement.
-- [ ] Generate and verify reproducible lockfile.
-- [ ] Establish lint, formatting, type-check, unit-test and build commands.
-- [ ] Establish CI and frontend foundation checks.
-- [ ] Ensure default unit tests cannot load emulator integration suites.
+- [x] Review PR #8 scaffold against accepted Phase 2/3 contracts; retain it as an unmerged candidate and do not merge as-is.
+- [x] Reuse only the frontend foundation direction; exclude Firebase/auth/session/server and business feature code from Phase 4.
+- [x] Define App Router public route group and reserve the admin route boundary for Phases 7–8.
+- [x] Define feature/component/lib import boundaries and Server Component default.
+- [x] Select Node 24 LTS, Next.js App Router, React 19, strict TypeScript and CSS Modules with Phase 3 tokens.
+- [x] Establish generic Button, TextField, Card and Notice primitives with accessible contracts.
+- [x] Establish Vitest/Testing Library component tests and Playwright production-build smoke tests.
+- [x] Add GitHub Actions frontend CI workflow for install, lint, typecheck, unit, build and browser checks.
+- [ ] Generate and commit package-lock.json; verify npm ci uses the committed lockfile.
+- [ ] Obtain successful CI evidence for lint, typecheck, component tests, production build and Playwright smoke tests.
+- [ ] Review CI findings, fix all reproducible errors and rerun the full suite on the final PR head.
+- [ ] Record Phase 4 Engineering/Product/Experience acceptance and freeze the owned files.
+
 
 ## Phase 5 — Backend and server architecture
 - [ ] Approve server-only service, API and domain boundaries.
