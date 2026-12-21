@@ -447,3 +447,10 @@ The current Phase 4 implementation branch is phase-4/frontend-foundation. The ac
 The Phase 4 architecture and acceptance records are FRONTEND_ARCHITECTURE.md and PHASE_4_FRONTEND_ACCEPTANCE.md. The exact npm lockfile is committed; PR #16 merged at `d7568eff95429f5b71bd79de55ec47e57313c62e`. Final PR-head CI run #18 and main CI run #19 passed: npm ci, ESLint 10.16.0, TypeScript, 5 component tests, production build and 4 Playwright smoke tests. The read-only CI workflow is verified and frozen. PR #8 remains an unmerged candidate; only frontend foundation patterns are reused, while authentication, Firebase and server-side utilities stay deferred to their owning phases.
 
 Phase 5 — backend and server architecture — is next. It must first define server-only boundaries, service contracts, dependencies, file ownership, security controls and tests before implementation. PR #8 remains an unmerged candidate; do not merge it wholesale.
+
+
+## Phase 5 backend/server architecture contract
+
+The Phase 5 server implementation follows [PHASE_5_BACKEND_ARCHITECTURE.md](PHASE_5_BACKEND_ARCHITECTURE.md): Next.js Route Handlers are the common mutation/API boundary; route handlers delegate through application/domain services and repository ports; server-only imports are enforced; request bodies are bounded and validated; errors are mapped to safe typed responses; and request IDs correlate responses/logs.
+
+Durable persistence, Firestore transactions, repository adapters and schema/index work remain Phase 6. Administrator authentication, session/CSRF and authorization guards remain Phase 7. Phase 5 does not implement business features, financial calculations, or cloud resources. The detailed acceptance evidence is [PHASE_5_BACKEND_ACCEPTANCE.md](PHASE_5_BACKEND_ACCEPTANCE.md).
