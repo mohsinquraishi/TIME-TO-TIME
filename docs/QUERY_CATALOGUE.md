@@ -1,26 +1,27 @@
 # Time To Time — Screen and Firestore Query Catalogue
 
-**Status:** Proposed query contract; indexes are candidates until validated in emulator  
-**Date:** 6 December 2026  
+**Status:** Accepted screen-driven query contract; composite indexes remain unimplemented until required by shipped queries  
+**Date:** 21 December 2026  
 **Purpose:** Derive Firestore access patterns from public/admin screens before defining composite indexes.
 
 ## 1. Query conventions
 
 - Private admin data is accessed through authenticated server endpoints/domain services. The browser does not query private collections directly.
 - Public clients may read only approved published catalogue/gallery projections. Public enquiry creation uses a validated, rate-limited server endpoint.
-- Use cursor pagination with stable sorting and bounded page sizes. Do not use unbounded collection reads or offsets for operational lists.
+- Use cursor pagination with stable deterministic sorting and a unique tie-breaker. Use bounded page sizes; do not use unbounded collection reads or offsets for operational lists.
+- Default page-size proposal: 25 records; hard maximum: 100 unless a documented screen-specific exception is accepted.
 - Every list has explicit filters, deterministic ordering and an empty state.
 - Normalize searchable phone/name values server-side. Do not download whole collections to implement search.
-- Create composite indexes only when a real query requires them and emulator/deployment feedback confirms the definition.
+- Create composite indexes only when a real query requires them and an approved non-production Firestore database validates the definition; the emulator does not enforce composite indexes.
 - Exact field names and sort directions are finalized with domain types and screens.
 
 ## 2. Public website
 
 | Screen / use case | Source | Query shape | Notes |
 |---|---|---|---|
-| Product catalogue | products or public product projection | publicationStatus = published, ordered by displayOrder | Never expose draft/private fields |
-| Product detail | Published product by public slug/document ID | Single document lookup plus approved variants/designs | Validate publication state on server |
-| Gallery | mediaAssets or public gallery projection | visibility = public and approvalStatus = approved, ordered by displayOrder/publishedAt | Return only public-safe metadata and approved renditions |
+| Product catalogue | publicProducts | publicationStatus = published, ordered by displayOrder | Never expose draft/private fields |
+| Product detail | publicProducts by published slug/document ID | Single document lookup plus approved public variant/design projection | Validate publication state on server |
+| Gallery | publicGallery | publicationStatus = published, ordered by displayOrder | Return only public-safe metadata and approved renditions; never query private mediaAssets from the public browser |
 | Enquiry submission | Server endpoint → enquiries | Create operation; no public collection query | Rate limit, validate and apply abuse controls; do not reveal customer existence |
 
 Public catalogue/gallery queries should use minimized projections rather than serialize full internal documents.
@@ -92,11 +93,13 @@ Public catalogue/gallery queries should use minimized projections rather than se
 |---|---|---|---|
 | Invoice list | invoices | Optional status/customer filter, order by invoiceDate descending | Issued snapshots immutable |
 | Due/overdue invoices | invoices | Eligible status plus dueDate before/after selected date | Exact status semantics require accountant review |
-| Invoice allocations | paymentAllocations | invoiceId = id, order by allocatedAt | Include allocation reversals |
+| Invoice allocations | paymentAllocations | invoiceId = id, order by allocatedAt | Include linked paymentAllocationReversals |
+| Allocation reversal history | paymentAllocationReversals | allocationId = id, order by reversedAt | Append-only reversal lineage |
 | Customer payments | payments | customerId = id, order by receivedAt descending | Receipt is separate from allocation |
 | Payment allocation history | paymentAllocations | paymentId = id, order by allocatedAt | Never over-allocate |
-| Receipts | receipts | paymentId = id or customer/date range | Receipt does not create payment |
-| Refund history | refunds | paymentId = id, order by recordedAt | Refunds are separate immutable records |
+| Receipts | receipts | paymentId = id or customerId + issuedAt date range | Receipt does not create payment |
+| Refund history | refunds | paymentId = id, order by requestedAt | Refunds are separate immutable records |
+| Refund status timeline | refundEvents | refundId = id, order by occurredAt | Append-only status/reason history |
 | Expenses | expenses | Date range, optional category/payment status, order by expenseDate descending | Avoid supplier-payment double count |
 | Monthly dashboard | monthlySummaries/{YYYY-MM} | Direct document lookup | Separate invoiced sales and cash collections; profit estimate only |
 
@@ -141,7 +144,8 @@ Do not activate invoice issuance, GST calculations, credit/debit note treatment,
 4. Consider index exemptions for large text, notes, snapshots, descriptions and unqueried file metadata to reduce index storage/write amplification.
 5. Review index fan-out for arrays/maps; do not index large arrays unless queried.
 6. Add an index change in the same reviewed change as the feature/query that requires it.
-7. Keep firestore.indexes.json minimal and reproducible; an empty file is correct until concrete composite-index requirements are validated.
+7. Keep `firestore.indexes.json` minimal and reproducible; an empty file is correct until concrete composite-index requirements are validated.
+8. The Firestore Emulator does not enforce composite indexes; successful emulator tests do not prove production index availability. Validate required indexes in an approved non-production Firestore database.
 
 ## 13. Implementation blockers
 
@@ -149,7 +153,7 @@ Do not activate invoice issuance, GST calculations, credit/debit note treatment,
 - Exact production stage names and quality criteria require owner validation where they imply manufacturing standards.
 - Chimney measurement dimensions/units require owner input.
 - Financial query semantics and invoice status/tax rules require accountant approval.
-- Public product/gallery document shape must be separated from private admin fields before public reads are enabled.
+- Public product/gallery document shape is separated into `publicProducts` and `publicGallery` projections; public reads remain blocked until Phase 7 Rules and Phase 9 publication workflows are tested.
 - Hosting, Firestore and Storage region compatibility and cost must be checked before provisioning/deployment.
 
-This catalogue is a proposed query contract, not a claim that indexes or queries have been deployed or tested.
+This catalogue is the accepted Phase 6 screen-driven query contract. It does not claim that query implementations, composite indexes or production database access have been deployed or tested. See [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md).
