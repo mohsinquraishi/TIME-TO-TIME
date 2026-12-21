@@ -225,6 +225,7 @@ Reference: [Firestore TTL policies and behaviour](https://firebase.google.com/do
 - Proposed minimum cadence: daily. Retention duration and cost are owner-approved after accountant/legal retention review.
 - A backup is verified as complete and restorable; backup age and last successful restore drill are monitored.
 - A restore drill is completed in a separate non-production database before real business data is entered.
+- Recovery point objective (RPO) and recovery time objective (RTO) are not assumed; the owner must approve acceptable data-loss and downtime targets before production use.
 - Recovery runbook records incident owner, write-freeze, source backup/time, restore target, validation, reconciliation, cutover decision and communication.
 
 ### Restore procedure
