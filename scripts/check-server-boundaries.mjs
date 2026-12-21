@@ -20,9 +20,9 @@ function collectSourceFiles(directory) {
 function importSpecifiers(source) {
   const found = new Set();
   const patterns = [
-    /\\bfrom\\s*["']([^"']+)["']/g,
-    /\\bimport\\s*["']([^"']+)["']/g,
-    /\\bimport\\s*\\(\\s*["']([^"']+)["']\\s*\\)/g,
+    /\bfrom\s*["']([^"']+)["']/g,
+    /\bimport\s*["']([^"']+)["']/g,
+    /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g,
   ];
   for (const pattern of patterns) {
     for (const match of source.matchAll(pattern)) found.add(match[1]);
@@ -54,10 +54,10 @@ function isWithin(parent, candidate) {
 
 function hasUseClientDirective(source) {
   const withoutLeadingComments = source.replace(
-    /^(?:(?:\\s+)|(?:\\/\\/[^\\n]*\\n)|(?:\\/\\*[\\s\\S]*?\\*\\/))*/,
+    /^(?:(?:\s+)|(?:\/\/[^\n]*\n)|(?:\/\*[\s\S]*?\*\/))*/,
     "",
   );
-  return /^["']use client["']\\s*;?/.test(withoutLeadingComments);
+  return /^["']use client["']\s*;?/.test(withoutLeadingComments);
 }
 
 export function findServerBoundaryViolations(sourceRoot = resolve(process.cwd(), "src")) {
