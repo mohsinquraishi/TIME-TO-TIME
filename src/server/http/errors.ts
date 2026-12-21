@@ -37,10 +37,8 @@ export class ApiError extends Error {
   readonly status: number;
   readonly publicMessage: string;
 
-  constructor(code: ApiErrorCode, publicMessage?: string) {
-    const safeMessage = code === "INTERNAL_ERROR"
-      ? DEFAULT_MESSAGES.INTERNAL_ERROR
-      : publicMessage ?? DEFAULT_MESSAGES[code];
+  constructor(code: ApiErrorCode) {
+    const safeMessage = DEFAULT_MESSAGES[code];
 
     super(safeMessage);
     this.name = "ApiError";
