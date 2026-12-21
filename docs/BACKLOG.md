@@ -155,7 +155,7 @@
 - **P0:** PR #8 default Vitest configuration can include emulator integration tests without the emulator-only guard.
 - **High:** PR #8 has no verified clean install/lockfile, lint, type-check, unit run, production build, emulator run or Playwright evidence.
 - **High:** PR #8 is a draft and currently reported non-mergeable; it must not be merged as-is.
-- **Review:** PR #10 is a draft UX proposal; the roadmap approval does not automatically approve its UX contents.
+- **Resolved:** PR #10's UX proposal was reviewed, superseded by Phase 2 PR #13 and closed without merging stale Phase 1 status changes.
 - **Blocked:** exact admin identities, public contact details, shop address/map pin, product commercial details, chimney measurement/quality standards, GST/tax setup, retention, permanent cloud region and billing budget.
 - **Unverified:** local checkout synchronization and live Firebase Console/cloud resource state.
 
