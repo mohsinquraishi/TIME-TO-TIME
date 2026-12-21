@@ -58,6 +58,17 @@ describe("server HTTP foundation", () => {
     )).rejects.toMatchObject({ code: "PAYLOAD_TOO_LARGE", status: 413 });
   });
 
+  it("enforces the streaming byte limit when Content-Length is absent", async () => {
+    const request = new Request("https://example.test/api/test", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: new Blob(['{"name":"larger than limit"}']),
+    });
+
+    await expect(readJsonBody(request, contactSchema, { maxBytes: 8 }))
+      .rejects.toMatchObject({ code: "PAYLOAD_TOO_LARGE", status: 413 });
+  });
+
   it("rejects a schema-invalid payload without exposing schema internals", async () => {
     await expect(readJsonBody(jsonRequest('{"name":"  "}'), contactSchema))
       .rejects.toMatchObject({ code: "VALIDATION_FAILED", status: 422 });
