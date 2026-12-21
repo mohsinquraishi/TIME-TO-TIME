@@ -2,7 +2,7 @@
 
 **Status:** Phase 6 architecture baseline; accepted design does not mean a database is deployed  
 **Phase owner:** 6 — Database and persistence architecture  
-**Canonical repository:** \`mohsinquraishi/TIME-TO-TIME\`  
+**Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Inputs:** Accepted requirements, UX architecture, Phase 5 server contracts, existing Firestore schema, data-model review and query catalogue  
 **Last reviewed:** 21 December 2026
 
@@ -35,29 +35,29 @@ No real customer, order, payment, expense or production data is imported or seed
 | D-123 | Use Cloud Firestore as the only primary operational database. Keep independently queried/lifecycle-managed entities in root collections; use explicit document references. Do not embed unbounded histories. | Accepted under owner delegation |
 | D-124 | Use Firestore-generated document IDs as technical identifiers. Human-readable business numbers are separate fields, allocated by a server transaction and never used for authorization or document paths. | Accepted under owner delegation |
 | D-125 | Historical orders, visits, issued quotations/invoices and approvals retain immutable snapshots or exact version references. Corrections create a new version, reversal or adjustment. | Accepted under owner delegation |
-| D-126 | Store instants as Firestore Timestamp in UTC. Store business date-only values as ISO \`YYYY-MM-DD\` strings. Use Asia/Kolkata for display/business-day interpretation as a proposed application default; test date boundaries. | Accepted technical convention; D-014 remains a proposed timezone |
+| D-126 | Store instants as Firestore Timestamp in UTC. Store business date-only values as ISO `YYYY-MM-DD` strings. Use Asia/Kolkata for display/business-day interpretation as a proposed application default; test date boundaries. | Accepted technical convention; D-014 remains a proposed timezone |
 | D-127 | Store money as integer minor units with an explicit currency code. Currency, exponent, tax and formal document semantics remain accountant-gated; do not issue financial documents until D-307 is resolved. | Accepted storage convention; accountant decisions blocked |
 | D-128 | Store measured/operational quantities with explicit unit and exact decimal representation (integer value plus decimal scale); validate permitted precision by product/workflow. Do not use binary floating-point for authoritative arithmetic. | Accepted under owner delegation |
 | D-129 | Source records and append-only events are authoritative. Dashboard totals and status summaries are rebuildable projections and must reconcile to source records. | Accepted under owner delegation |
 | D-130 | Use server-side Firestore transactions for read-dependent invariants. Transaction callbacks are deterministic, side-effect-free, bounded and safe to rerun; perform all reads before writes. | Accepted under owner delegation |
 | D-131 | Use durable idempotency scoped by authenticated actor, operation and caller key. Same key + same request hash returns the original result; same key + different hash is a conflict. Do not expire records until retention is approved. | Accepted under owner delegation |
 | D-132 | Keep composite indexes minimal and query-driven. The current index manifest remains empty because no persisted feature query is implemented and validated yet. | Accepted under owner delegation |
-| D-133 | Version durable documents with \`schemaVersion\`. Use expand → backfill → validate → contract migrations, with dry-run, checkpointing, idempotency and a tested recovery plan. | Accepted under owner delegation |
+| D-133 | Version durable documents with `schemaVersion`. Use expand → backfill → validate → contract migrations, with dry-run, checkpointing, idempotency and a tested recovery plan. | Accepted under owner delegation |
 | D-134 | Archive business records by default. No TTL or automatic deletion for customer, order, financial, approval or audit records until owner/legal/accountant retention rules are approved. | Accepted safe default; retention period blocked |
 | D-135 | Require scheduled backups and a successful restore drill before real business data is used. Daily backup is the proposed minimum; retention duration, activation and spend require owner approval. | Proposed operational target; cost/retention approval blocked |
-| D-136 | The \`asia-south1\` value in local \`firebase.json\` is a candidate configuration value only, not an approved permanent region or proof of a deployed database. Do not provision until D-310 and D-311 are resolved. | Confirmed status clarification; region/billing blocked |
+| D-136 | The `asia-south1` value in local `firebase.json` is a candidate configuration value only, not an approved permanent region or proof of a deployed database. Do not provision until D-310 and D-311 are resolved. | Confirmed status clarification; region/billing blocked |
 | D-137 | Keep public catalogue/gallery projections separate from private product, customer and media records. Public reads remain disabled until Phase 7 rules and Phase 9 publication workflows pass tests. | Accepted under owner delegation |
 | D-138 | All privileged Firestore access is server-only. Admin SDK bypasses Firestore Security Rules; no protected data operation may be exposed before Phase 7 authentication and authorization guards are in place. | Confirmed phase boundary |
 
 ## 3. Environment and trust boundaries
 
-- Canonical Firebase project ID recorded in the repository is \`time-to-time-stencil-maker\`. Historical CLI/configuration evidence is not a live cloud audit.
-- The intended database identifier is \`(default)\`; the current repository rules are default-deny.
-- Local \`firebase.json\` contains \`location: asia-south1\`. It is not evidence that a database exists there and is not approval to make an irreversible region choice.
+- Canonical Firebase project ID recorded in the repository is `time-to-time-stencil-maker`. Historical CLI/configuration evidence is not a live cloud audit.
+- The intended database identifier is `(default)`; the current repository rules are default-deny.
+- Local `firebase.json` contains `location: asia-south1`. It is not evidence that a database exists there and is not approval to make an irreversible region choice.
 - No credentials, service-account key, production project access, billing change or database provisioning is part of Phase 6.
 - The future Node server adapter must use Application Default Credentials in supported Google environments where possible. Do not commit service-account keys or place Admin SDK code in browser bundles.
 - Server client libraries bypass Firestore Security Rules and authenticate through Google credentials/IAM. Phase 7 must independently verify the Firebase session and active-admin record before every protected server operation, and define least-privilege IAM.
-- Keep \`firestore.rules\` default-deny. Do not relax rules to make emulator tests pass.
+- Keep `firestore.rules` default-deny. Do not relax rules to make emulator tests pass.
 
 References: [Firebase Admin SDK setup](https://firebase.google.com/docs/admin/setup), [Firestore Security Rules conditions and server-library bypass](https://firebase.google.com/docs/firestore/security/rules-conditions).
 
@@ -69,34 +69,34 @@ The catalogue is a logical plan. A collection is created only when its owning fe
 
 | Collection(s) | Purpose / relationship | Owning phase |
 |---|---|---:|
-| \`numberCounters\`, \`idempotencyRecords\` | Shared transaction primitives; counter per document type/year; idempotency record per actor/operation/key digest | 6 design; 8+ implementation |
-| \`customers\`, \`customerLocations\`, \`customerContacts\`, \`customerMergeEvents\` | Customer master and location/contact history | 8/10 |
-| \`enquiries\`, \`followUps\`, \`communications\` | Enquiry lifecycle, reminder lineage and channel history | 8/10 |
-| \`approvals\` | Immutable approval of an exact subject version | 10 |
-| \`quotations\`, \`quotationVersions\` | Quotation aggregate and immutable issued versions | 10 |
-| \`orders\`, \`orderItems\`, \`orderStatusEvents\`, \`orderChangeRequests\` | Order header, independently progressing items, status history and approved changes | 10 |
-| \`jobCards\`, \`productionEvents\`, \`qualityChecks\`, \`measurementVisits\` | Production, quality/rework and versioned site measurements | 10 |
-| \`fulfilments\`, \`fulfilmentItems\` | Partial collection/delivery by order item and quantity | 10 |
-| \`products\`, \`productVariants\`, \`productDesigns\` | Private catalogue source records | 9/10 |
-| \`publicProducts\`, \`publicGallery\` | Minimised publication projections, never source-of-truth business records | 9/13; access rules 7 |
-| \`invoices\`, \`payments\`, \`paymentAllocations\`, \`paymentAllocationReversals\`, \`receipts\`, \`refunds\`, \`refundEvents\`, \`financialAdjustments\`, \`expenses\` | Financial source records and immutable correction lineage | 11 |
-| \`auditEvents\` | Append-only application audit trail with actor and request correlation | 8; policy 7 |
-| \`admins\`, \`systemSettings\` | Admin allowlist and controlled settings | 7/8 |
-| \`suppliers\`, \`purchases\`, \`goodsReceipts\`, \`stockItems\`, \`stockMovements\`, \`stockReservations\`, \`stockBalances\` | Procurement and inventory ledger/projections | 12 |
-| \`complaints\`, \`complaintEvents\` | After-sales and resolution history | 12 |
-| \`mediaAssets\`, \`mediaProcessingJobs\` | Media metadata, original/enhanced relationships and processing state | 13 |
-| \`designProjects\`, \`designVersions\`, \`designExports\` | DTP source/version/export metadata; binaries live in Storage | 13 |
-| \`backgroundJobs\` | Retryable job state and bounded diagnostics | 8/13 |
-| \`monthlySummaries\`, \`customerFinancialSummaries\`, \`orderSummaries\`, \`jobSummaries\` | Rebuildable reporting/read projections | 8–13 |
+| `numberCounters`, `idempotencyRecords` | Shared transaction primitives; counter per document type/year; idempotency record per actor/operation/key digest | 6 design; 8+ implementation |
+| `customers`, `customerLocations`, `customerContacts`, `customerMergeEvents` | Customer master and location/contact history | 8/10 |
+| `enquiries`, `followUps`, `communications` | Enquiry lifecycle, reminder lineage and channel history | 8/10 |
+| `approvals` | Immutable approval of an exact subject version | 10 |
+| `quotations`, `quotationVersions` | Quotation aggregate and immutable issued versions | 10 |
+| `orders`, `orderItems`, `orderStatusEvents`, `orderChangeRequests` | Order header, independently progressing items, status history and approved changes | 10 |
+| `jobCards`, `productionEvents`, `qualityChecks`, `measurementVisits` | Production, quality/rework and versioned site measurements | 10 |
+| `fulfilments`, `fulfilmentItems` | Partial collection/delivery by order item and quantity | 10 |
+| `products`, `productVariants`, `productDesigns` | Private catalogue source records | 9/10 |
+| `publicProducts`, `publicGallery` | Minimised publication projections, never source-of-truth business records | 9/13; access rules 7 |
+| `invoices`, `payments`, `paymentAllocations`, `paymentAllocationReversals`, `receipts`, `refunds`, `refundEvents`, `financialAdjustments`, `expenses` | Financial source records and immutable correction lineage | 11 |
+| `auditEvents` | Append-only application audit trail with actor and request correlation | 8; policy 7 |
+| `admins`, `systemSettings` | Admin allowlist and controlled settings | 7/8 |
+| `suppliers`, `purchases`, `goodsReceipts`, `stockItems`, `stockMovements`, `stockReservations`, `stockBalances` | Procurement and inventory ledger/projections | 12 |
+| `complaints`, `complaintEvents` | After-sales and resolution history | 12 |
+| `mediaAssets`, `mediaProcessingJobs` | Media metadata, original/enhanced relationships and processing state | 13 |
+| `designProjects`, `designVersions`, `designExports` | DTP source/version/export metadata; binaries live in Storage | 13 |
+| `backgroundJobs` | Retryable job state and bounded diagnostics | 8/13 |
+| `monthlySummaries`, `customerFinancialSummaries`, `orderSummaries`, `jobSummaries` | Rebuildable reporting/read projections | 8–13 |
 
 Use root collections for independently queried entities and cross-parent queues. Keep child IDs and parent IDs explicit. A subcollection is appropriate only where the data is strictly parent-scoped, never queried globally, and its lifecycle/deletion semantics are understood. Do not put an unbounded event history inside a parent document.
 
 ### 4.2 Document identity and common metadata
 
 - Firestore document IDs are opaque technical IDs. Do not expose them as customer-facing references unless the UX explicitly requires it.
-- Business numbers are separate, unique, immutable fields; numbering formats remain subject to the existing owner-approval requirements in \`PROJECT_REQUIREMENTS.md\`.
-- Durable source records include \`schemaVersion\` and applicable \`createdAt\`, \`createdBy\`, \`updatedAt\`, \`updatedBy\`.
-- Event records include \`occurredAt\`, \`recordedAt\`, \`actorUid\`, \`requestId\`, \`schemaVersion\`, and a reason where required.
+- Business numbers are separate, unique, immutable fields; numbering formats remain subject to the existing owner-approval requirements in `PROJECT_REQUIREMENTS.md`.
+- Durable source records include `schemaVersion` and applicable `createdAt`, `createdBy`, `updatedAt`, `updatedBy`.
+- Event records include `occurredAt`, `recordedAt`, `actorUid`, `requestId`, `schemaVersion`, and a reason where required.
 - The server derives actor identity and authoritative timestamps. Never trust caller-supplied actor IDs, roles or timestamps.
 - Use explicit references (document IDs) and preserve snapshots where historical meaning must not change.
 - Keep file bytes outside Firestore. Store only validated metadata, storage path, ownership, visibility and version relationships.
@@ -104,20 +104,20 @@ Use root collections for independently queried entities and cross-parent queues.
 ### 4.3 Exact field representations
 
 **Money**
-- Store \`amountMinor\` as a safe integer and \`currencyCode\` on every monetary source record.
+- Store `amountMinor` as a safe integer and `currencyCode` on every monetary source record.
 - Currency exponent, supported currency, GST, tax rates, place-of-supply and invoice treatment are not inferred here. Accountant confirmation is required before finance issuance.
 - Never calculate authoritative money with JavaScript binary floating-point. Validate integer bounds and use deterministic integer arithmetic.
 - A receipt documents a payment; it must never create a second cash receipt in reporting.
 
 **Quantities and measurements**
-- Store an integer \`quantityValue\`, integer \`quantityScale\` and explicit \`unitCode\`; value = \`quantityValue / 10^quantityScale\`.
+- Store an integer `quantityValue`, integer `quantityScale` and explicit `unitCode`; value = `quantityValue / 10^quantityScale`.
 - Domain validation chooses the allowed precision and unit for each product/workflow. Do not infer manufacturing tolerances, chimney dimensions or product-specific precision.
 - Convert to a common unit/scale before comparisons. Reject unsafe integer overflow and invalid scale.
 - Measurements used for manufacture are versioned and snapshotted by the job/order that consumes them.
 
 **Time**
 - Store instants as Firestore Timestamp (UTC). Convert to Asia/Kolkata for display/business-day filters using an explicit timezone-aware boundary.
-- Store date-only concepts (e.g. an expense date or due date where no time is intended) as \`YYYY-MM-DD\`, not midnight UTC.
+- Store date-only concepts (e.g. an expense date or due date where no time is intended) as `YYYY-MM-DD`, not midnight UTC.
 - Test year-end, local midnight, overdue and report-period boundaries. Do not infer a legal/accounting date policy.
 
 **Large and sensitive values**
@@ -147,11 +147,11 @@ The application cannot claim immutability merely because Firestore Rules deny br
 
 ## 6. Query and index strategy
 
-- Use the accepted screen-driven catalogue in \`QUERY_CATALOGUE.md\` as the source of query intent.
-- Private admin queries are server-side only after Phase 7 authorization. Public reads use minimised \`publicProducts\`/\`publicGallery\` projections only after explicit publication approval and tested rules.
-- Every list has explicit filters, deterministic ordering, stable tie-breaker and bounded cursor pagination. Use \`startAfter\`-style cursors, not unbounded reads or offsets.
+- Use the accepted screen-driven catalogue in `QUERY_CATALOGUE.md` as the source of query intent.
+- Private admin queries are server-side only after Phase 7 authorization. Public reads use minimised `publicProducts`/`publicGallery` projections only after explicit publication approval and tested rules.
+- Every list has explicit filters, deterministic ordering, stable tie-breaker and bounded cursor pagination. Use `startAfter`-style cursors, not unbounded reads or offsets.
 - Customer search uses normalised exact-phone lookup and bounded name-prefix lookup; do not implement substring search by downloading a collection. Shared family/business phone numbers are allowed, so do not impose phone uniqueness.
-- Add a composite index only when a real implemented screen query requires it. Keep \`firestore.indexes.json\` with empty \`indexes\` and \`fieldOverrides\` until then.
+- Add a composite index only when a real implemented screen query requires it. Keep `firestore.indexes.json` with empty `indexes` and `fieldOverrides` until then.
 - Review index fan-out and exempt large/unqueried text, snapshots, notes and maps. Do not index every field by default without review.
 - The Firestore Emulator does not enforce composite indexes; emulator success is not index proof. Validate required indexes against a real non-production Firestore database before deployment, with approved region and spend.
 - Document each index with its consuming screen/query, filters, sort order, rationale and validation evidence.
@@ -178,7 +178,7 @@ Transaction callbacks may execute more than once. They must not send WhatsApp me
 
 ### 7.2 Number allocation
 
-- Use one counter document per document type and business year, e.g. \`numberCounters/{type}_{year}\`.
+- Use one counter document per document type and business year, e.g. `numberCounters/{type}_{year}`.
 - Counter increment and target record creation occur in the same transaction.
 - Determine business year from the approved business timezone and server clock, not a caller-supplied date.
 - Never reuse a number after issuance. Failed transactions do not consume a committed number; committed numbers remain reserved even if a record is later cancelled.
@@ -198,7 +198,7 @@ Firestore transaction callbacks can be retried on concurrent changes; all reads 
 
 ## 8. Schema versioning and migrations
 
-- New durable documents start at \`schemaVersion: 1\`; the exact first production version is set when the first feature is implemented.
+- New durable documents start at `schemaVersion: 1`; the exact first production version is set when the first feature is implemented.
 - Schema changes are additive first. Deploy readers that accept old and new shapes, then run an idempotent backfill, validate counts/invariants, switch writers, and remove old fields only in a later reviewed contract step.
 - Every migration has: owner, scope, preconditions, dry-run mode, bounded page size/concurrency, checkpoint/cursor, progress metrics, error capture, retry strategy, validation query, rollback/forward-fix plan and completion record.
 - Migration commands are server/admin-only, never callable from the public application. They must be restartable and safe after partial completion.
@@ -240,7 +240,7 @@ Reference: [Firestore backup and restore](https://firebase.google.com/docs/fires
 
 ## 11. Emulator and verification strategy
 
-- Use a dedicated demo project ID (e.g. \`demo-time-to-time\`) for emulator tests; never point tests at the production project.
+- Use a dedicated demo project ID (e.g. `demo-time-to-time`) for emulator tests; never point tests at the production project.
 - Emulator startup and test scripts must explicitly set project ID and emulator host. Production mode must reject emulator configuration; emulator mode must not silently fall back to production credentials.
 - Separate pure unit tests, Firestore emulator integration tests and later Auth/Rules tests. The default unit suite must not start or require emulators.
 - Seed only synthetic fixtures. Reset emulator state between tests and verify reset completion.
@@ -252,7 +252,7 @@ Reference: [Firestore backup and restore](https://firebase.google.com/docs/fires
 
 | Gate | Status | Required before |
 |---|---|---|
-| Permanent Firestore region (D-310) | Blocked; \`asia-south1\` is only present in local config | Creating the database; region cannot be casually changed later |
+| Permanent Firestore region (D-310) | Blocked; `asia-south1` is only present in local config | Creating the database; region cannot be casually changed later |
 | Billing and spend budget (D-311) | Blocked | Paid backup/PITR/TTL or paid cloud services |
 | Storage region and retention (D-312) | Blocked | Creating production Storage bucket |
 | Admin identities and authorization (D-301) | Blocked; Phase 7 | Any protected server data operation |
