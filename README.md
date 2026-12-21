@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–5 are accepted and merged. Phase 5 PR #19 merge commit `f370cada41620cd5328673e1b9bcfc48e0717fdb`; final PR-head CI run #29 and post-merge main CI run #30 passed. Current sequential phase: Phase 6 — database and persistence architecture.
+**Project status:** Phases 0–5 are accepted and merged. Phase 5 implementation CI runs #29/#30 and documentation closeout CI run #32 passed. Current sequential phase: Phase 6 — database and persistence architecture.
 
 ## Current planning documents
 
@@ -20,6 +20,8 @@ Business website and operations platform for Time To Time, a GI-sheet manufactur
 - [Phase 4 frontend acceptance and verification](docs/PHASE_4_FRONTEND_ACCEPTANCE.md)
 - [Phase 5 backend/server architecture](docs/PHASE_5_BACKEND_ARCHITECTURE.md)
 - [Phase 5 backend acceptance and verification](docs/PHASE_5_BACKEND_ACCEPTANCE.md)
+- [Phase 6 database and persistence architecture](docs/PHASE_6_DATABASE_ARCHITECTURE.md)
+- [Phase 6 database acceptance criteria](docs/PHASE_6_DATABASE_ACCEPTANCE.md)
 
 ## Confirmed products
 
@@ -46,7 +48,7 @@ The two initial administrators are the owner and the owner's father, with separa
 - Firebase project ID: `time-to-time-stencil-maker`.
 - Firebase CLI project alias: `default`.
 - Intended Firestore database: `(default)`.
-- Selected target region: `asia-south1` (Mumbai); database creation is a separate cloud action and has not been verified.
+- Local region candidate only: `asia-south1` appears in `firebase.json`; it is not an owner-approved permanent region and does not prove a database exists. Do not provision until D-310/D-311 are resolved.
 - Local Firebase configuration is tracked in the repository.
 - Firestore rules are default-deny. Do not deploy permissive test rules.
 - No billing upgrade, database provisioning, hosting deployment or production data migration is authorized by this documentation update.
@@ -124,7 +126,7 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Current project status](docs/PROJECT_STATUS.md)
 - [Repository transition audit](docs/TRANSITION_AUDIT.md)
 
-The master plan, architecture, data-model, authentication and deployment documents are proposed engineering baselines. They are not evidence of deployed collections, indexes, rules, authentication or application code.
+The Phase 6 logical data model and query contract are accepted architecture baselines, not deployed collections, indexes, repositories, security rules, backups or production data. Authentication and deployment documents remain proposals until their owning phases pass acceptance.
 
 ## Owner verification required
 
