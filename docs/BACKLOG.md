@@ -95,7 +95,7 @@
 - [x] Define scheduled-backup target, restore runbook and non-production restore-drill gate; do not activate paid features without approval.
 - [x] Reconcile local asia-south1 config with blocked permanent-region decision; no database, billing, indexes, backups or production data provisioned.
 - [x] Cross-review schema, data-model, query, requirements, traceability, decision, ownership and freeze records.
-- [ ] Pass Phase 6 PR-head CI, changed-file review, merge and post-merge main CI; then record formal acceptance.
+- [x] Pass Phase 6 PR-head CI run #45, complete changed-file review, merge PR #21 and verify post-merge main CI run #46; record formal acceptance.
 
 ## Phase 7 — Authentication, authorization and security
 - [ ] Reconcile security architecture and admin authentication design.
