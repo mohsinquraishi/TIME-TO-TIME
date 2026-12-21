@@ -47,9 +47,9 @@ A file is not marked fully implementation-frozen merely because it exists. Freez
 |---|---:|---|
 | `docs/UX_ARCHITECTURE.md` on PR #10 | 2 | Superseded by the accepted main-branch Phase 2 UX architecture; PR #10 closed without merging its stale status updates |
 | `docs/ARCHITECTURE.md` | 5 (backend/system contracts) | Existing proposal; reconcile with approved frontend/backend boundaries |
-| `docs/DATABASE_SCHEMA.md` | 6 | Logical schema proposal; not deployed schema |
-| `docs/DATA_MODEL_REVIEW.md` | 6 | Preserve integrity review; reconcile with approved data model |
-| `docs/QUERY_CATALOGUE.md` | 6 | Candidate queries; indexes await actual query validation |
+| `docs/DATABASE_SCHEMA.md` | 6 | Accepted Phase 6 logical schema baseline; not deployed. Reopen only for a demonstrated model defect or approved requirement change; feature-specific collections remain with their owning phases. |
+| `docs/DATA_MODEL_REVIEW.md` | 6 | Accepted Phase 6 integrity and lifecycle review; not emulator/runtime evidence. Update only with documented invariant changes or verified corrections. |
+| `docs/QUERY_CATALOGUE.md` | 6 | Accepted screen-driven query contract; composite indexes remain unimplemented until required by shipped queries and validated outside emulator limitations. |
 | `docs/SECURITY.md` | 7 | Security proposal; reconcile with current threat model and implementation |
 | `docs/ADMIN_AUTH_DESIGN.md` | 7 | Detailed auth proposal; production settings/identities remain blocked |
 | `docs/DEPLOYMENT_REGION_RESEARCH.md` | 15 | Research only; no hosting/billing/region provisioning approval |
@@ -120,3 +120,17 @@ PR #8 (phase-1/engineering-foundation) remains open and unmerged. Do not merge i
 | `.github/workflows/frontend-ci.yml` | Phase 4-owned shared CI file, minimally reopened by Phase 5 | Added one server-boundary check step; retain read-only permissions and npm ci. Full frontend CI regression required. |
 
 Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The shared `package.json` and `.github/workflows/frontend-ci.yml` were minimally reopened to add the boundary-check script/step; dependencies and lockfile were unchanged, and full CI regression passed. PR #8 remains an unmerged candidate and must not be merged wholesale.
+
+
+## Phase 6 database and persistence architecture — accepted design baseline
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_6_DATABASE_ARCHITECTURE.md` | Accepted Phase 6 logical architecture; no database provisioned | Frozen after PR/CI acceptance. Reopen only for a demonstrated data-integrity, recovery or compatibility defect or approved decision change. |
+| `docs/PHASE_6_DATABASE_ACCEPTANCE.md` | Phase 6 acceptance and evidence record | Update only to record actual PR/CI evidence or correct a documented acceptance error; never imply deployed persistence. |
+| `docs/DATABASE_SCHEMA.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/QUERY_CATALOGUE.md` | Accepted logical schema, relationship and query contracts | Frozen as architecture baselines. Feature-specific fields/indexes require owning-phase review, migration analysis and tests. |
+| `firestore.indexes.json` | Intentionally empty composite-index manifest | Add only with a shipped query and validated index definition; emulator alone is not index proof. |
+| `firestore.rules` | Default-deny frozen safe baseline; Phase 7 owner | Phase 6 must not relax rules. All rule changes require Phase 7 emulator tests. |
+| `firebase.json` | Local project/database candidate config; region not approved | Do not treat `asia-south1` as a permanent region choice. No database provisioning before D-310/D-311 approval. |
+
+Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
