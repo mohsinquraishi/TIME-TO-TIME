@@ -73,7 +73,7 @@ Use server-side Firestore transactions for atomic operations:
 
 Transaction callbacks may run more than once. Never send WhatsApp messages, call Porter, initiate transfers or invoke other non-transactional services from inside them.
 
-Idempotency records are scoped to the authenticated admin and operation, store a request hash and resulting entity/response reference, and reject reuse of the same key with a different request body. Retention/cleanup must not permit retries to create duplicate financial or business operations.
+Idempotency records are scoped to a server-verified actor context and operation, store a request hash and resulting entity/response reference, and reject reuse of the same key with a different request body. Admin operations use the authenticated admin UID; anonymous public enquiry submissions use a server-issued submission scope, never a caller-supplied actor ID. Retention/cleanup must not permit retries to create duplicate financial or business operations.
 
 Business-number counters are scoped by document type and year. Counter increment and target-record creation occur in one transaction. Numbers are never reused. A retry with the same idempotency key returns its original result rather than allocating another number.
 
