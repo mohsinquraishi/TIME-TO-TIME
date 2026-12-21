@@ -3,7 +3,7 @@
 **Status:** Acceptance pending pull-request review and CI verification  
 **Phase:** 6 — Database and persistence architecture  
 **Owner authority:** Routine technical decisions delegated by the owner on 21 December 2026  
-**Canonical repository:** \`mohsinquraishi/TIME-TO-TIME\`
+**Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
 
 ## 1. Acceptance boundary
 
@@ -46,7 +46,7 @@ Cloud database region, billing, retention, owner identities, tax/accounting and 
 
 ## 5. Required verification
 
-- Cross-review \`DATABASE_SCHEMA.md\`, \`DATA_MODEL_REVIEW.md\`, \`QUERY_CATALOGUE.md\`, \`PROJECT_REQUIREMENTS.md\`, \`REQUIREMENTS_TRACEABILITY.md\`, \`ARCHITECTURE.md\` and the Phase 5 server contract.
+- Cross-review `DATABASE_SCHEMA.md`, `DATA_MODEL_REVIEW.md`, `QUERY_CATALOGUE.md`, `PROJECT_REQUIREMENTS.md`, `REQUIREMENTS_TRACEABILITY.md`, `ARCHITECTURE.md` and the Phase 5 server contract.
 - Validate JSON configuration syntax and preserve default-deny Firestore Rules and empty composite-index manifest.
 - Verify all referenced relative documentation paths.
 - Run the existing full CI workflow on the PR head and after merge to main.
@@ -58,8 +58,8 @@ Cloud database region, billing, retention, owner identities, tax/accounting and 
 Complete this section only after:
 1. Phase 6 documents and decisions are cross-reviewed for internal consistency.
 2. PR-head CI passes and changed-file review confirms the phase boundary.
-3. The documentation/architecture PR is merged to canonical \`main\`.
+3. The documentation/architecture PR is merged to canonical `main`.
 4. Post-merge main CI passes.
-5. Merge SHA and CI evidence are recorded here and in \`PROJECT_STATUS.md\`.
+5. Merge SHA and CI evidence are recorded here and in `PROJECT_STATUS.md`.
 
 **Acceptance decision:** Pending. The accepted design remains a logical architecture baseline only; Firestore provisioning and implementation are deliberately deferred to their owning phases and approval gates.
