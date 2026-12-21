@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–5 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–6 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 6 — database and persistence architecture (PR review/CI pending). Phases 0–5 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 7 — authentication, authorization and security. Phases 0–6 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -84,7 +84,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Phase 5 accepted under delegated owner authority for the documented scope. No Firebase persistence, authentication, business features, production deployment, WCAG conformance or full security certification is claimed.
 
 
-## Phase 6 — database and persistence architecture (in review)
+## Phase 6 — database and persistence architecture (accepted and merged)
 
 - Reconciled the Firestore schema, data-model review and screen-driven query catalogue against the accepted requirements and Phase 5 server contracts.
 - Added [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md) and [Phase 6 Acceptance](PHASE_6_DATABASE_ACCEPTANCE.md).
@@ -94,7 +94,8 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Added decisions D-123–D-138 and persistence traceability DATA-03–DATA-09; recorded D-314 as the owner approval gate for RPO/RTO; updated ownership/freeze and backlog records.
 - Corrected README wording: asia-south1 is only a local candidate value, not an owner-approved permanent Firestore region.
 - No Firebase SDK/dependency, collection, index, rules, backup schedule, TTL policy, cloud resource, production data or application feature was added. Firestore Rules remain default-deny and the composite index manifest remains empty.
-- Phase 6 acceptance is pending PR-head CI, changed-file review, merge and post-merge main CI. This is an architecture baseline, not runtime/emulator or production recovery evidence.
+- PR #21 merged to canonical main as `fedbb8a24bcc014e2094725af2d212ac81ae8c9d`. Final PR-head CI run [#45](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50821252798) and post-merge main CI run [#46](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/50821488106) passed all 11 workflow steps.
+- Phase 6 accepted under delegated owner authority for the documented architecture scope. No Firestore database, index, persistence adapter, emulator test, Auth/Rules enforcement, backup schedule, TTL policy, cloud resource or production data was created. Region, billing, retention, RPO/RTO, accountant and owner gates remain blocked.
 
 
 ## Current blockers and controls
@@ -112,7 +113,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Complete Phase 6 PR review and CI acceptance. Only after Phase 6 is accepted, begin Phase 7 — authentication, authorization and security — while keeping PR #8 open and unmerged; do not merge it wholesale.
+Begin Phase 7 — authentication, authorization and security — using the accepted Phase 5 server contracts and Phase 6 persistence architecture. Keep PR #8 open and unmerged; review/reuse only after fixing its test-isolation defect and verifying each component in its owning phase.
 
 ## Release discipline
 
