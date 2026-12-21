@@ -22,6 +22,7 @@
 .requirement{color:var(--color-text-muted);font-size:12px;font-weight:500}
 .input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--color-border-strong);border-radius:6px;color:var(--color-text-primary);background:var(--color-surface-default)}
 .input::placeholder{color:var(--color-text-muted);opacity:1}
+.input:disabled{cursor:not-allowed;color:var(--color-text-muted);background:var(--color-surface-subtle)}
 .input:focus-visible{border-color:var(--color-focus)}
 .invalid{border-color:var(--color-status-danger)}
 .hint,.fieldError{margin:0;font-size:13px;line-height:1.45}
