@@ -142,6 +142,15 @@ This matrix connects the agreed business scope to its design documents, delivery
 | BE-06 | Non-idempotent commands and background jobs have retry-safe, durable contracts | PHASE_5_BACKEND_ARCHITECTURE §6–7 | Backend reliability | 5, 6, 8, 10, 11, 12 | Phase 5 policy review; durable persistence/concurrency tests in owning phases |
 | BE-07 | Financial/state-changing operations remain server-authoritative | PHASE_5_BACKEND_ARCHITECTURE §5, §9 | Business integrity | 5, 6, 8, 10, 11 | No client-authoritative implementation; owning feature phases test transaction invariants |
 
+
+| DATA-03 | Durable records have schema versions and safe, restartable migrations | PHASE_6_DATABASE_ARCHITECTURE §8 | Persistence | 6 | Dry-run, checkpoint/restart, validation and recovery evidence in isolated environment |
+| DATA-04 | Critical mutations use transactions and actor/operation-scoped idempotency | PHASE_6_DATABASE_ARCHITECTURE §7 | Persistence integrity | 6, 8, 10, 11 | Concurrent retry tests: same key/same hash returns same result; different hash conflicts; no duplicate numbers |
+| DATA-05 | Projections are rebuildable and reconcile to authoritative source records | PHASE_6_DATABASE_ARCHITECTURE §5 | Data integrity/reporting | 6, 8, 10, 11 | Rebuild and reconciliation tests match source records |
+| DATA-06 | Composite indexes are query-driven and validated outside emulator limitations | QUERY_CATALOGUE §12; PHASE_6_DATABASE_ARCHITECTURE §6 | Query performance | 6, 8–13 | Every deployed composite index maps to a shipped query and passes non-production Firestore validation |
+| DATA-07 | Backup and restore are operational prerequisites before real business data | PHASE_6_DATABASE_ARCHITECTURE §10 | Recovery | 6, 14, 15 | Successful isolated restore drill, reconciliation and documented recovery evidence |
+| DATA-08 | Archive is default; deletion/TTL follows approved retention and legal/accounting policy | PHASE_6_DATABASE_ARCHITECTURE §9 | Privacy/data lifecycle | 6, 7, 14 | No unapproved TTL/deletion; retention approval and lifecycle tests |
+| DATA-09 | Public catalogue/gallery projections are isolated from private source records | PHASE_6_DATABASE_ARCHITECTURE §4.1, §6 | Public data boundary | 6, 7, 9, 13 | Projection minimisation and public/private Rules tests |
+
 ## Traceability maintenance
 
 - Add a row when a new requirement is approved.
