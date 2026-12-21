@@ -24,7 +24,7 @@ This review establishes a consistent engineering baseline. It does not provision
 | Durable schema | Include schemaVersion and maintain explicit migration procedures | Supports controlled evolution |
 | Events | Append-only event documents for approvals, status changes, production, fulfilment, allocation reversals and audit | Preserves traceable history |
 | Projections | Keep rebuildable summaries separate; source records remain authoritative | Dashboards must not become the ledger; reconciliation and rebuild path required |
-| File storage | Store bytes in Cloud Storage; metadata and access policy in Firestore | Keeps documents small and private assets controlled |
+| File storage | Proposed object-storage provider (Firebase Storage remains proposed); keep bytes outside Firestore and metadata/access relationships in Firestore | Keeps documents small; provider, bucket region, retention and access rules remain approval-gated and Phase 7/13-owned |
 | Admin access | Verify Firebase session and active admin record on every protected server operation | Admin SDK bypasses Firestore Rules |
 | Public access | Public reads only from deliberately published catalogue/gallery projections; enquiries use a restricted server endpoint | Prevents public access to CRM, order, production and finance records |
 
