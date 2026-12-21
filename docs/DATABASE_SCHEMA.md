@@ -258,19 +258,19 @@ Finance model is operational and must be reviewed by the business accountant bef
 - `invoiceNumber` (proposed TT/INV/YYYY/NNN)
 - order/customer references
 - immutable customer/billing and item snapshots
-- issue/due dates
+- `invoiceDate` and `dueDate` as ISO date-only values; `issuedAt` as Firestore Timestamp
 - tax snapshot only after accountant approval
-- subtotalMinor, totalMinor, currency
-- status and metadata
+- `subtotalMinor`, `totalMinor`, `currencyCode`
+- status and schema metadata
 
 ### 4.2 Payments and allocations
 
 `payments/{paymentId}`
 - customerId
-- amountMinor, currency
-- receivedAt, method, reference
-- status, recordedBy
-- requestId and schemaVersion; idempotency is stored separately in idempotencyRecords and is never duplicated as a raw key on the payment
+- `amountMinor`, `currencyCode`
+- `receivedAt`, method, reference
+- `recordedAt`, `recordedBy`, `requestId`, `schemaVersion`
+- Recorded payment facts are immutable; corrections use linked reversal/refund/adjustment records
 
 `paymentAllocations/{allocationId}`
 - paymentId, invoiceId
@@ -290,9 +290,9 @@ A payment may be allocated across invoices; an invoice may receive multiple paym
 
 `receipts/{receiptId}`
 - `receiptNumber` (proposed TT/REC/YYYY/NNN)
-- paymentId and customer snapshot
-- amount/method/date snapshot
-- issuedBy, issuedAt
+- `paymentId`, `customerId` and customer snapshot
+- amountMinor, currencyCode, method and received-date snapshot
+- `issuedBy`, `issuedAt`, `schemaVersion`
 - document reference
 
 A receipt evidences a payment; it is not a second payment.
@@ -300,7 +300,7 @@ A receipt evidences a payment; it is not a second payment.
 `refunds/{refundId}`
 - original payment and optional invoice references
 - amountMinor, currencyCode, requestedAt, method/reference
-- reason, status, recordedBy, schemaVersion
+- reason, status, recordedAt, recordedBy, schemaVersion
 - external transfer evidence where available
 
 `refundEvents/{eventId}`
@@ -338,9 +338,9 @@ Avoid recording the same cash outflow twice as both a supplier payment and an un
 
 `stockItems/{stockItemId}`: material/product identity, verified attributes, unit and reorder threshold.
 
-`stockMovements/{movementId}`: immutable movement type, quantity/unit, time, actor, reason and related purchase/order/job.
+`stockMovements/{movementId}`: immutable movement type, quantityValue, quantityScale, unitCode, time, actor, reason and related purchase/order/job.
 
-`stockReservations/{reservationId}`: reserved quantity against order/job; release/consume status.
+`stockReservations/{reservationId}`: reserved quantityValue, quantityScale and unitCode against order/job; release/consume status.
 
 `stockBalances/{stockItemId}`: rebuildable physical/reserved projections.
 
@@ -392,7 +392,7 @@ Projection collections such as monthlySummaries, customerFinancialSummaries, ord
 - updatedAt, schemaVersion
 
 `idempotencyRecords/{recordDigest}`
-- actorUid, operationName, keyDigest, requestHash
+- actorScopeType (verified_admin or server_issued_public_scope), optional actorUid, operationName, keyDigest, requestHash
 - state, resultEntityType, resultEntityId
 - createdAt, schemaVersion
 - no automatic expiresAt/TTL until retention is approved
@@ -401,22 +401,32 @@ Allocate numbers transactionally with the target record and idempotency record w
 
 ## 10. Candidate indexes
 
-Derive final indexes from implemented query patterns. Initial candidates:
-- customers: status + displayName; customerType + createdAt
-- enquiries: status + createdAt; assignedAdminUid + status + updatedAt
-- followUps: status + dueAt; assignedAdminUid + status + dueAt
-- quotations: customerId + issuedAt
+Derive final indexes from implemented query patterns. Initial candidates, subject to actual query implementation and index validation:
+- customers: status + normalizedName; customerType + createdAt; normalizedPhone exact lookup
+- customerLocations/customerContacts: customerId + active + createdAt
+- enquiries: status + updatedAt; assignedAdminUid + status + updatedAt; customerId + createdAt
+- followUps: status + dueAt; assignedAdminUid + status + dueAt; enquiryId + dueAt
+- communications: enquiryId + occurredAt
+- quotations: customerId + createdAt; enquiryId + createdAt
+- quotationVersions: quotationId + versionNumber
+- approvals: subjectType + subjectId + approvedAt
 - orders: status + createdAt; customerId + createdAt
 - orderItems: orderId + createdAt
-- jobCards: productCategory + currentStage + targetDate; assignedAdminUid + currentStage + targetDate
+- orderStatusEvents: orderId + occurredAt
+- orderChangeRequests: orderId + createdAt
+- jobCards: currentStage + targetDate; assignedAdminUid + currentStage + targetDate
 - productionEvents: jobCardId + occurredAt
-- fulfilments: orderId + fulfilledAt
-- invoices: customerId + invoiceDate (ISO date-only); status + dueDate (ISO date-only)
-- payments: customerId + receivedAt
+- qualityChecks: jobCardId + inspectedAt
+- measurementVisits: orderId/enquiryId + visitedAt
+- fulfilments: orderId + fulfilledAt; fulfilmentItems: fulfilmentId + createdAt
+- invoices: customerId + invoiceDate; status + dueDate
+- payments: customerId + receivedAt; paymentAllocations: invoiceId/paymentId + allocatedAt
+- receipts: paymentId + issuedAt; refunds: paymentId + requestedAt; refundEvents: refundId + occurredAt
 - expenses: expenseDate + category
 - stockMovements: stockItemId + occurredAt
 - complaints: status + createdAt
-- mediaAssets: visibility + approvalStatus + createdAt
+- mediaAssets: ownerType + ownerId + createdAt; approvalStatus + createdAt
+- publicProducts/publicGallery: publicationStatus + displayOrder
 - auditEvents: entityType + entityId + occurredAt
 
 These are candidates, not deployed index definitions. Add indexes only after validating query shapes. Exempt large fields from indexing where they are not queried.
@@ -452,3 +462,6 @@ These are candidates, not deployed index definitions. Add indexes only after val
 
 
 **Quantity storage note:** For every quantity-bearing source record, store `quantityValue` (safe integer), `quantityScale` (non-negative integer) and `unitCode`; do not mix scales/units in arithmetic without explicit normalisation. The owning feature validates precision and physical units.
+
+
+**Public idempotency:** For administrator commands, actor scope is the Phase 7-verified admin UID. For anonymous public enquiry submissions, actor scope must be a server-issued submission scope bound to the request/session context; never accept a caller-supplied actor UID. Rate limiting and abuse controls remain required.
