@@ -117,6 +117,14 @@ This matrix connects the agreed business scope to its design documents, delivery
 | UXA-11 | 3D workflow records provenance and visibly distinguishes AI presentation-only assets from measured CAD/manual models | PROJECT_REQUIREMENTS §11.1; UX_ARCHITECTURE §15.3 | 3D UX | 2, 13 | Model provenance/label and manufacturing-authority rejection tests |
 | UXA-12 | WCAG 2.2 AA interaction requirements and task-based usability scenarios are defined for later implementation/release verification | PROJECT_REQUIREMENTS §13; PHASE_2_UX_ACCEPTANCE §5–6 | Accessibility/usability | 2, 3, 4, 8–14 | Keyboard, screen reader, contrast, reflow, zoom, touch and manual usability evidence |
 
+| DS-01 | Shared visual tokens are semantic and centralised, with accessible colour pairings and no invented official logo colour | DESIGN_SYSTEM §1–2 | Design system | 3, 4, 9 | Token review; contrast calculations; owner verifies original logo colours before publication |
+| DS-02 | Typography, spacing, sizing, shape, elevation and responsive breakpoints are consistent and documented | DESIGN_SYSTEM §3–6 | Design system | 3, 4 | Token audit and responsive viewport verification |
+| DS-03 | Shared controls specify labels, keyboard/focus, hover, pressed, disabled, pending, validation and error states | DESIGN_SYSTEM §7–8 | Design system | 3, 4, 8–14 | Component tests and keyboard/screen-reader review |
+| DS-04 | Tables, record lists, cards and navigation preserve essential information/actions at narrow widths | DESIGN_SYSTEM §6–7 | Responsive design | 3, 4, 8–14 | Responsive tests at defined viewport widths; no page-level overflow |
+| DS-05 | Status, errors, selection and requiredness are never communicated by colour alone | DESIGN_SYSTEM §2, §7–8 | Accessibility | 3, 4, 8–14 | Contrast and non-colour cue review |
+| DS-06 | Original Time To Time logo is used unchanged; actual asset and native colour values are owner-verified before publication | DESIGN_SYSTEM §1, §9, §12; DECISIONS D-304 | Brand governance | 3, 9 | Owner verifies source asset, aspect ratio, native colours and publication approval |
+| DS-07 | Public/admin UI avoids unverified commercial, tax, contact, address and product claims; gated modules remain unavailable | DESIGN_SYSTEM §7, §10–12; UX_ARCHITECTURE §4–5 | Product experience | 3, 4, 9, 11, 13 | Content and release-gate review |
+
 ## Traceability maintenance
 
 - Add a row when a new requirement is approved.
