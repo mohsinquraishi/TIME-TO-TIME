@@ -21,7 +21,7 @@
 |---|---|---|---|
 | Product catalogue | products or public product projection | publicationStatus = published, ordered by displayOrder | Never expose draft/private fields |
 | Product detail | Published product by public slug/document ID | Single document lookup plus approved variants/designs | Validate publication state on server |
-| Gallery | mediaAssets or public gallery projection | visibility = public and approvalStatus = approved, ordered by displayOrder/publishedAt | Return only public-safe metadata and approved renditions |
+| Gallery | publicGallery | publicationStatus = published, ordered by displayOrder/publishedAt | Return only public-safe metadata and approved renditions; never query private mediaAssets from the public browser |
 | Enquiry submission | Server endpoint → enquiries | Create operation; no public collection query | Rate limit, validate and apply abuse controls; do not reveal customer existence |
 
 Public catalogue/gallery queries should use minimized projections rather than serialize full internal documents.
@@ -93,11 +93,13 @@ Public catalogue/gallery queries should use minimized projections rather than se
 |---|---|---|---|
 | Invoice list | invoices | Optional status/customer filter, order by invoiceDate descending | Issued snapshots immutable |
 | Due/overdue invoices | invoices | Eligible status plus dueDate before/after selected date | Exact status semantics require accountant review |
-| Invoice allocations | paymentAllocations | invoiceId = id, order by allocatedAt | Include allocation reversals |
+| Invoice allocations | paymentAllocations | invoiceId = id, order by allocatedAt | Include linked paymentAllocationReversals |
+| Allocation reversal history | paymentAllocationReversals | allocationId = id, order by reversedAt | Append-only reversal lineage |
 | Customer payments | payments | customerId = id, order by receivedAt descending | Receipt is separate from allocation |
 | Payment allocation history | paymentAllocations | paymentId = id, order by allocatedAt | Never over-allocate |
-| Receipts | receipts | paymentId = id or customer/date range | Receipt does not create payment |
-| Refund history | refunds | paymentId = id, order by recordedAt | Refunds are separate immutable records |
+| Receipts | receipts | paymentId = id or customerId + issuedAt date range | Receipt does not create payment |
+| Refund history | refunds | paymentId = id, order by requestedAt | Refunds are separate immutable records |
+| Refund status timeline | refundEvents | refundId = id, order by occurredAt | Append-only status/reason history |
 | Expenses | expenses | Date range, optional category/payment status, order by expenseDate descending | Avoid supplier-payment double count |
 | Monthly dashboard | monthlySummaries/{YYYY-MM} | Direct document lookup | Separate invoiced sales and cash collections; profit estimate only |
 
