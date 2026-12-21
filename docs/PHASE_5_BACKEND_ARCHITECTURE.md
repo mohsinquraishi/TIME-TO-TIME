@@ -37,6 +37,8 @@ No existing Phase 4 UI component, route or design token is changed.
 - Do not place authoritative business rules in React components or route handlers.
 - Do not use Server Actions for business mutations in the initial architecture. A single explicit HTTP boundary gives later phases one place for request IDs, body limits, authentication, CSRF, rate limits, idempotency and error mapping.
 - Server Components may call server-side query services directly; they must not import browser modules or bypass the same domain/service rules.
+- Route Handlers are public HTTP endpoints. Treat every endpoint as reachable by an untrusted caller; each protected operation must apply the Phase 7 authorization guard before invoking a service.
+- Routes importing Node APIs (including the request-ID generator) must explicitly declare `export const runtime = "nodejs"` so they cannot be moved to an incompatible Edge runtime by configuration.
 - Public and administrator endpoints remain separate route namespaces and data policies. Public callers never receive administrator session privileges.
 
 ### 2.2 Server module ownership and layering
@@ -75,7 +77,7 @@ Phase 5 uses two complementary controls:
 1. `assertServerRuntime()` fails if a guarded server module is evaluated where the browser `window` exists.
 2. `scripts/check-server-boundaries.mjs` scans source files and fails CI if a module marked `"use client"` imports a path under `src/server` through an alias, relative import, re-export or literal dynamic import.
 
-The scanner intentionally checks static string import paths. Do not use computed/dynamic import paths to evade the boundary. The runtime guard is defence in depth, not a substitute for the CI graph check. No new package is required for this foundation.
+The scanner traverses the local source import graph from every Client Component, including re-exports and literal dynamic imports. It intentionally does not attempt to resolve computed import paths; do not use computed/dynamic import paths to evade the boundary. The runtime guard is defence in depth, not a substitute for the CI graph check. Next.js also documents an optional `server-only` marker package; this phase uses the tested static checker and runtime guard without adding another dependency.
 
 ## 3. HTTP contract
 
@@ -230,7 +232,8 @@ Manual WCAG, full security assessment, Firebase emulator, auth lifecycle, backup
 
 ## 11. Official framework references
 
-- Next.js Route Handlers: https://nextjs.org/docs/app/building-your-application/routing/route-handlers
+- Next.js Route Handlers: https://nextjs.org/docs/app/getting-started/route-handlers
+- Next.js Route Handler runtime configuration: https://nextjs.org/docs/app/api-reference/file-conventions/route
 - Next.js Server and Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components
 - Next.js data security guidance: https://nextjs.org/docs/app/guides/data-security
 
