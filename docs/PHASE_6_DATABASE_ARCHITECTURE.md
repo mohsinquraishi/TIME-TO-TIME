@@ -1,6 +1,6 @@
 # Time To Time — Phase 6 Database and Persistence Architecture
 
-**Status:** Phase 6 architecture baseline; accepted design does not mean a database is deployed  
+**Status:** Phase 6 architecture proposal under PR #21 review; not deployed  
 **Phase owner:** 6 — Database and persistence architecture  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Inputs:** Accepted requirements, UX architecture, Phase 5 server contracts, existing Firestore schema, data-model review and query catalogue  
