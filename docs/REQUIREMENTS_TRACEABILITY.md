@@ -141,8 +141,6 @@ This matrix connects the agreed business scope to its design documents, delivery
 | BE-05 | Route handlers remain thin and domain logic is isolated from Next.js and persistence | PHASE_5_BACKEND_ARCHITECTURE §2, §4 | Backend architecture | 5 | Architecture review; no Firebase/business adapter introduced in Phase 5 |
 | BE-06 | Non-idempotent commands and background jobs have retry-safe, durable contracts | PHASE_5_BACKEND_ARCHITECTURE §6–7 | Backend reliability | 5, 6, 8, 10, 11, 12 | Phase 5 policy review; durable persistence/concurrency tests in owning phases |
 | BE-07 | Financial/state-changing operations remain server-authoritative | PHASE_5_BACKEND_ARCHITECTURE §5, §9 | Business integrity | 5, 6, 8, 10, 11 | No client-authoritative implementation; owning feature phases test transaction invariants |
-
-
 | DATA-03 | Durable records have schema versions and safe, restartable migrations | PHASE_6_DATABASE_ARCHITECTURE §8 | Persistence | 6 | Dry-run, checkpoint/restart, validation and recovery evidence in isolated environment |
 | DATA-04 | Critical mutations use transactions and actor/operation-scoped idempotency | PHASE_6_DATABASE_ARCHITECTURE §7 | Persistence integrity | 6, 8, 10, 11 | Concurrent retry tests: same key/same hash returns same result; different hash conflicts; no duplicate numbers |
 | DATA-05 | Projections are rebuildable and reconcile to authoritative source records | PHASE_6_DATABASE_ARCHITECTURE §5 | Data integrity/reporting | 6, 8, 10, 11 | Rebuild and reconciliation tests match source records |
