@@ -1,6 +1,6 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation implementation is complete on branch `phase-4/frontend-foundation`; final read-only CI cleanup and final-head verification are pending before merge. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation implementation and automated verification are complete on branch `phase-4/frontend-foundation`; PR #16 merge and main-branch verification are pending. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
@@ -60,27 +60,17 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Original logo/native brand colour verification remains blocked under D-304; the chosen green is a UI token only.
 - No application source, Firebase rules, cloud resources, billing or production data changed.
 
-## Phase 4 — frontend architecture and foundation (in progress)
+## Phase 4 — frontend architecture and foundation (accepted; merge pending)
 
-- Created a dedicated Phase 4 branch from the verified main commit; no existing main implementation was overwritten.
-- Reviewed PR #8 and selected only the frontend foundation direction. PR #8 remains open/unmerged; its Firebase/auth/session/server/business-adjacent code is excluded and reserved for later owning phases.
-- Added Next.js App Router/React/strict TypeScript configuration, Node 24 runtime pin, public route group, noindex internal preview, global Phase 3 token integration and generic error/loading/not-found states.
-- Added domain-neutral Button, TextField, Card and Notice primitives with component tests.
-- Added Vitest/Testing Library and Playwright production-build smoke harness plus GitHub Actions CI.
-- Added frontend architecture/acceptance documents and Phase 4 decision, traceability, backlog, ownership and freeze entries.
-- The npm lockfile is not yet committed. CI evidence is pending; Phase 4 is not accepted until the clean install, lint, typecheck, component tests, production build and Playwright checks pass.
-- No Firebase, auth, backend, business modules, cloud resources, billing or production data were introduced.
-
-## Phase 4 — frontend architecture and foundation (implementation verified; final run pending)
-
-- Dedicated branch and PR #16 establish the Next.js App Router, React 19, strict TypeScript and Node 24.12.0 baseline.
+- Dedicated branch and PR #16 establish Next.js App Router, React 19, strict TypeScript and Node 24.12.0.
 - Public route-group boundary, noindex internal preview, Phase 3 semantic CSS tokens, generic error/loading/not-found states and responsive styles are implemented.
 - Generic Button, TextField, Card and Notice primitives are implemented with 5 passing component tests.
-- npm exact dependency pins and package-lock.json are committed. Clean npm ci, ESLint 10.16.0, TypeScript, component tests and production build passed in GitHub Actions run #14.
-- Chromium installed and all 4 Playwright smoke tests passed in CI run #14, including keyboard skip link, noindex metadata, security header, 320 px overflow and 404 response.
-- ESLint 10 is supported by Next.js 16.5.3; some bundled plugins still emit declared peer-range warnings. The lint job passes; this compatibility note is recorded in D-035. jsdom 26.1.0 emits a transitive whatwg-encoding deprecation warning; tests pass.
-- The CI workflow is being simplified to least-privilege read-only permissions and npm ci from the committed lockfile. A final CI run on the final PR head is required.
-- No Firebase, auth, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
+- Exact npm dependency pins and package-lock.json are committed. CI run #17 on final PR head passed npm ci, ESLint 10.16.0, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright browser smoke tests.
+- Browser smoke coverage includes the noindex preview, security header, keyboard skip link, 320 px horizontal overflow and 404 response.
+- ESLint 10 is supported by Next.js 16.5.3; bundled plugin peer-range warnings are documented in D-035. jsdom 26.1.0 emits a transitive whatwg-encoding deprecation warning; it does not fail tests.
+- CI now has read-only repository permission and installs only from the committed lockfile.
+- No Firebase, authentication, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
+- Phase 4 is accepted under delegated owner authority; PR #16 merge and main SHA verification remain.
 
 ## Implementation state
 
@@ -121,7 +111,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Complete the final read-only CI run on PR #16's final head, reconcile acceptance/freeze records, merge PR #16 and verify main. Do not merge PR #8 wholesale or begin Phase 5 before Phase 4 acceptance.
+Merge accepted PR #16, verify the canonical main SHA and close the Phase 4 freeze register. Do not merge PR #8 wholesale or begin Phase 5 until Phase 4 merge/acceptance is verified.
 
 ## Release discipline
 

@@ -67,8 +67,8 @@
 - [x] Verify ESLint, TypeScript, five component tests and production build in CI.
 - [x] Verify Chromium and four Playwright browser smoke tests in CI.
 - [x] Review CI findings and resolve the ESLint major-version/peer-range choice; use supported ESLint 10 with the known Next plugin peer metadata warnings documented.
-- [ ] Simplify CI to read-only permissions and npm ci only; run final checks on the final PR head.
-- [ ] Record final Phase 4 Engineering/Product/Experience acceptance, merge the PR and freeze owned files.
+- [x] Simplify CI to read-only permissions and npm ci only; final checks passed on final PR head in CI run #17.
+- [x] Record Phase 4 Engineering/Product/Experience acceptance under delegated owner authority; PR #16 merge and main SHA closeout remain.
 
 
 ## Phase 5 — Backend and server architecture

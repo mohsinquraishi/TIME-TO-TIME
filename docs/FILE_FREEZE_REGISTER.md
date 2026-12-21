@@ -93,16 +93,16 @@ A frozen item may be reopened for a demonstrated defect, security issue, approve
 | Original Time To Time logo/native colour values | Blocked owner asset | Do not redraw, substitute or recolour. Verify the approved source asset before public publication (D-304). |
 
 
-## Phase 4 frontend foundation — implementation verified; final freeze pending merge
+## Phase 4 frontend foundation — accepted and frozen for merge
 
 | File / item | Status | Change rule |
 |---|---|---|
-| package.json, .nvmrc, tsconfig.json, next-env.d.ts | Phase 4 implementation baseline; CI run #14 passed | Lockfile committed; npm ci, typecheck and production build passed in CI run #14. Reopen only for a demonstrated defect or approved dependency change; rerun full CI. |
-| next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.ts | Phase 4 candidate baseline | ESLint, TypeScript, Vitest and Playwright checks passed in CI run #14. Reopen only for a demonstrated defect or approved tooling change; rerun full CI. |
-| src/app/** and src/components/ui/** | Phase 4 candidate implementation | Implementation and automated route/component checks passed in CI run #14; final merge closes the freeze. Phase 3 tokens remain governed by DESIGN_SYSTEM.md. |
-| .github/workflows/frontend-ci.yml | Phase 4 CI candidate | Read-only permissions and npm ci-only workflow committed in Phase 4 closeout; final CI run on final PR head is required before freeze. |
+| package.json, .nvmrc, tsconfig.json, next-env.d.ts | Phase 4 accepted implementation; CI run #17 passed | Lockfile committed; npm ci, typecheck and production build passed in CI run #17. Reopen only for a demonstrated defect or approved dependency change; rerun full CI. |
+| next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mjs | Phase 4 accepted baseline | ESLint, TypeScript, Vitest and Playwright checks passed in CI run #17. Reopen only for a demonstrated defect or approved tooling change; rerun full CI. |
+| src/app/** and src/components/ui/** | Phase 4 accepted implementation | Implementation and automated route/component checks passed in CI run #17; merge closes the freeze. Phase 3 tokens remain governed by DESIGN_SYSTEM.md. |
+| .github/workflows/frontend-ci.yml | Phase 4 CI candidate | Read-only permissions and npm ci-only workflow verified in CI run #17; keep frozen unless a demonstrated CI/security defect requires reopening. |
 | docs/FRONTEND_ARCHITECTURE.md | Phase 4 architecture baseline | Reopen only for demonstrated dependency/route/import/security defect or approved architecture change. |
 | docs/PHASE_4_FRONTEND_ACCEPTANCE.md | Phase 4 evidence record | Update as tests execute; never mark a pending test as passed. |
-| package-lock.json | Required but not yet committed | Generated from exact package pins and committed; npm ci verified in CI run #14. |
+| package-lock.json | Required but not yet committed | Generated from exact package pins and committed; npm ci verified in CI run #17. |
 
 PR #8 (phase-1/engineering-foundation) remains open and unmerged. Do not merge it wholesale. Its Firebase, auth/session, API, audit, rate-limit and idempotency files remain held for their owning phases.
