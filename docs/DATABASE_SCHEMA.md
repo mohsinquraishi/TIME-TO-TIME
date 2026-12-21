@@ -392,7 +392,7 @@ Projection collections such as monthlySummaries, customerFinancialSummaries, ord
 - updatedAt, schemaVersion
 
 `idempotencyRecords/{recordDigest}`
-- actorScopeType (verified_admin or server_issued_public_scope), optional actorUid, operationName, keyDigest, requestHash
+- actorScopeType (verified_admin or server_issued_public_scope), actorScopeDigest, optional actorUid, operationName, keyDigest, requestHash
 - state, resultEntityType, resultEntityId
 - createdAt, schemaVersion
 - no automatic expiresAt/TTL until retention is approved
