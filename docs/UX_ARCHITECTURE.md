@@ -457,21 +457,19 @@ Do not use UX screens as a reason to pre-create database collections or APIs. Fr
 
 ## 13. Open owner decisions and verification gates
 
-These items must remain unresolved until the owner supplies or approves them:
+These owner/professional verification gates remain open:
 
 1. Final logo file and approved public product photographs.
 2. Exact public business description and product copy.
 3. Approved WhatsApp number, phone number, verified shop address and map pin.
 4. Which gallery images may be public and whether downloads are allowed.
-5. Whether public enquiry form should accept attachments in the initial public release; if yes, file types, size limits and privacy/retention copy.
-6. Whether a public enquiry asks for preferred contact method and what minimum fields are required.
-7. Chimney measurement form fields, units, required photographs, visit scheduling rules and any visit charges.
-8. Product-specific manufacturing/quality checklists and permitted stage transitions.
-9. Currency, quote validity, payment/advance rules and tax content before quote/finance document issuance.
-10. Exact admin account identity and account recovery procedure.
-11. Whether customer-facing downloadable quote/receipt links are required; if yes, access and expiry policy.
+5. Chimney measurement form fields, units, required photographs, visit scheduling rules and any visit charges.
+6. Product-specific manufacturing/quality checklists and permitted stage transitions.
+7. Currency, quote validity, payment/advance rules and tax content before quote/finance document issuance.
+8. Exact admin account identity and account recovery procedure.
+9. Whether customer-facing downloadable quote/receipt links are required; if yes, access and expiry policy.
 
-These are not blockers to completing the information architecture. They are blockers to publishing affected content or finalising the affected forms/workflows.
+The initial public enquiry form decisions (required fields, optional contact preference and no public attachment input) are resolved in Section 14.1 and are not open owner decisions. The remaining gates do not block Phase 2 information architecture; they block publication or finalisation of the affected content/forms/workflows.
 
 ## 14. Detailed interaction contracts and delegated UX decisions
 
@@ -516,7 +514,7 @@ The following UX defaults are accepted for this phase. They are experience decis
 - Chimney measurement fields/units, quality checklist and visit policy: owner/manufacturing verification.
 - Tax, currency, quotation terms, payment/advance rules and finance wording: accountant/owner gates.
 - Customer retention/anonymisation and public privacy notice: legal/accounting review.
-- Attachment upload policy, permitted file types/size and retention: Phase 7/8/9 security and platform design.
+- Future admin/customer-specific attachment upload policy, permitted file types/size and retention: Phase 7/8/9 security and platform design. Public enquiry attachments are excluded from the initial form.
 - No customer account, portal or self-service tracking: confirmed non-goal, not an open design option.
 
 ## 15. DTP Studio, media and 3D journeys
