@@ -323,7 +323,7 @@ Paid totals, outstanding balances, order progress, fulfilment totals, stock bala
 ### Application
 - Next.js App Router application with public and protected admin route groups.
 - Server-only domain services for business logic.
-- Thin route handlers/actions: authenticate, validate, invoke service, map result.
+- Thin Route Handlers: authenticate, validate, invoke an application/domain service, and map its typed result to HTTP. Initial business mutations use Route Handlers, not Server Actions, so request validation, correlation, authorization, rate limits and idempotency share one boundary.
 - Shared schemas/types for API boundaries and domain invariants.
 - Firebase Admin SDK initialized only server-side.
 - Client SDK limited to explicitly approved client use cases (e.g. sign-in); private business data uses server endpoints.
