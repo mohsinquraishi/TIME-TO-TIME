@@ -85,12 +85,17 @@
 - [x] Record Phase 5 Engineering/Product/Experience acceptance under delegated owner authority; freeze Phase 5 implementation files after merge and CI verification.
 
 ## Phase 6 — Database and persistence architecture
-- [ ] Review and approve Firestore schema and relationship model.
-- [ ] Review historical snapshots, immutable records and data lifecycle.
-- [ ] Validate query catalogue and only required indexes.
-- [ ] Define transaction/concurrency/idempotency invariants.
-- [ ] Define migrations, retention, backup and restore procedures.
-- [ ] Keep cloud database provisioning blocked pending region/cost/owner approval.
+- [x] Review and accept Firestore logical schema, collection ownership and relationship model; keep deployed schema status explicitly separate.
+- [x] Define historical snapshots, immutable/versioned records, append-only events and rebuildable projections.
+- [x] Define money, exact quantity, timestamp and date-only field representations without inventing currency/tax/manufacturing precision.
+- [x] Review the screen-driven query catalogue, bounded cursor pagination and index governance; retain an empty composite-index manifest until implemented queries require indexes.
+- [x] Define transaction read/write order, retry-safe callbacks, sequential counters, actor/operation-scoped idempotency and concurrency handling.
+- [x] Define schemaVersion and restartable expand/backfill/validate/contract migrations.
+- [x] Define archive-first retention and keep TTL/deletion blocked pending legal/accountant/owner approval.
+- [x] Define scheduled-backup target, restore runbook and non-production restore-drill gate; do not activate paid features without approval.
+- [x] Reconcile local asia-south1 config with blocked permanent-region decision; no database, billing, indexes, backups or production data provisioned.
+- [x] Cross-review schema, data-model, query, requirements, traceability, decision, ownership and freeze records.
+- [ ] Pass Phase 6 PR-head CI, changed-file review, merge and post-merge main CI; then record formal acceptance.
 
 ## Phase 7 — Authentication, authorization and security
 - [ ] Reconcile security architecture and admin authentication design.
