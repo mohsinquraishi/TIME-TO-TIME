@@ -76,7 +76,7 @@ The owner-approved roadmap contains **15 delivery phases (1–15), preceded by P
 
 Phase-owned files are frozen only after verification and acceptance. Shared/frozen files can be changed for justified defects or approved requirements, with documented impact analysis and regression testing. See [approved roadmap](docs/ROADMAP.md), [file ownership](docs/FILE_OWNERSHIP.md), and [file freeze register](docs/FILE_FREEZE_REGISTER.md).
 
-The earlier UX proposal in [PR #10](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10) was reviewed and superseded by the accepted Phase 2 documentation in [PR #13](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/13); its stale Phase 1 status files were not merged. [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) remains an unmerged implementation candidate and must pass Phases 3–7 and executable verification before reuse.
+The earlier UX proposal in [PR #10](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10) was reviewed and superseded by the accepted Phase 2 documentation in [PR #13](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/13); its stale Phase 1 status files were not merged. [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) remains an unmerged implementation candidate; review and selectively reuse its server/auth work only in Phases 5–7 after fixing its test-isolation defect and passing executable verification. Never merge it wholesale.
 
 ## Important business workflows
 
