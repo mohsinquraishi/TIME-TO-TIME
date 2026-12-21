@@ -72,4 +72,4 @@ PR CI run #18 completed successfully on final PR head 59ce69f894045e6aa5d22775aa
 
 ## 8. Phase 4 disposition
 
-Phase 4 frontend foundation is accepted under the owner's explicit delegation. PR CI run #18 passed on the final PR head. The acceptance covers the frontend foundation scope only; it does not certify WCAG 2.2 AA or replace Phase 14 manual accessibility/security/release verification. PR #16 merged to main as `d7568eff95429f5b71bd79de55ec47e57313c62e` on 21 December 2026. Post-merge CI run #19 is being checked separately; Phase 4 acceptance is based on the successful final PR-head run #18.
+Phase 4 frontend foundation is accepted under the owner's explicit delegation. PR CI run #18 passed on the final PR head. The acceptance covers the frontend foundation scope only; it does not certify WCAG 2.2 AA or replace Phase 14 manual accessibility/security/release verification. PR #16 merged to main as `d7568eff95429f5b71bd79de55ec47e57313c62e` on 21 December 2026. Post-merge CI run #19 passed all frontend checks; Phase 4 acceptance is based on the successful final PR-head run #18.
