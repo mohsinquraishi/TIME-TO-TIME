@@ -12,7 +12,7 @@
 - Default page-size proposal: 25 records; hard maximum: 100 unless a documented screen-specific exception is accepted.
 - Every list has explicit filters, deterministic ordering and an empty state.
 - Normalize searchable phone/name values server-side. Do not download whole collections to implement search.
-- Create composite indexes only when a real query requires them and emulator/deployment feedback confirms the definition.
+- Create composite indexes only when a real query requires them and an approved non-production Firestore database validates the definition; the emulator does not enforce composite indexes.
 - Exact field names and sort directions are finalized with domain types and screens.
 
 ## 2. Public website
