@@ -231,4 +231,4 @@ PR #8 remains an unmerged candidate. Phase 4 reimplements only the frontend foun
 | `.github/workflows/frontend-ci.yml` boundary-check step | 5 (shared CI change) | Minimal Phase 5 check added to Phase 4 CI; full existing suite remains required |
 | `README.md`, `docs/PROJECT_STATUS.md`, governance registers | 0 | Status/ownership/freeze/decision records only |
 
-Phase 5 deliberately does not own or create Firebase adapters, Auth/session code, business services, Firestore schemas, feature routes or financial operations. Phase 6 owns persistence adapters; Phase 7 owns identity and security enforcement; feature phases own their domain services.
+Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcfc48e0717fdb`; its implementation files are frozen under `docs/FILE_FREEZE_REGISTER.md`. Phase 5 deliberately does not own or create Firebase adapters, Auth/session code, business services, Firestore schemas, feature routes or financial operations. Phase 6 owns persistence adapters; Phase 7 owns identity and security enforcement; feature phases own their domain services.
