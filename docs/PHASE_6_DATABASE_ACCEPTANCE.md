@@ -9,7 +9,7 @@
 
 Phase 6 accepts the logical data model and persistence architecture only. It does not claim that Firestore is provisioned, that repositories or business features are implemented, that security rules authorize any access, or that a production backup/restore drill has run.
 
-Cloud database region, billing, retention, owner identities, tax/accounting and production data remain gated.
+Cloud database region, billing, retention, owner identities, tax/accounting, RPO/RTO and production data remain gated.
 
 ## 2. Engineering acceptance
 
@@ -23,7 +23,7 @@ Cloud database region, billing, retention, owner identities, tax/accounting and 
 | DB-ENG-06 | Transactions, counters, concurrency and idempotency have safe retry contracts | Transaction design and Firebase documentation review | Verified — official transaction/serializability guidance reviewed |
 | DB-ENG-07 | Schema versioning and restartable migrations are specified | Migration runbook and failure/recovery cases | Verified — migration and recovery design reviewed |
 | DB-ENG-08 | Retention avoids unsafe automatic deletion | Explicit archive default; TTL/legal gates | Verified — archive default; TTL/retention remain blocked |
-| DB-ENG-09 | Backup, restore and recovery procedure is defined without unapproved spend | Runbook; schedule/retention approval remains blocked | Verified — runbook defined; cadence/activation remains proposed/blocked |
+| DB-ENG-09 | Backup, restore and recovery procedure is defined without unapproved spend | Runbook; schedule/retention approval remains blocked | Verified — runbook defined; cadence/activation and RPO/RTO remain proposed/blocked |
 | DB-ENG-10 | Emulator limitations and production verification boundary are explicit | Emulator strategy and official Firebase references | Verified — official emulator limitation guidance reviewed |
 | DB-ENG-11 | No cloud resource or production data is changed | Changed-file review and environment boundary | Verified — documentation-only; no cloud/data action |
 | DB-ENG-12 | Existing Phase 4/5 application foundation remains stable | CI: npm ci, lint, typecheck, boundary check, unit/component tests, production build and Playwright smoke tests | Pending CI |
