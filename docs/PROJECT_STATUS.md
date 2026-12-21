@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation implementation and automated verification are complete on branch `phase-4/frontend-foundation`; PR #16 merge and main-branch verification are pending. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation is accepted and merged to `main` through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`). PR-head CI run #18 passed; post-merge CI run #19 is undergoing final verification. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 4 — frontend architecture and foundation, in progress. Phases 0–3 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 4 — frontend architecture and foundation, accepted and merged. Phases 0–3 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -60,58 +60,33 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Original logo/native brand colour verification remains blocked under D-304; the chosen green is a UI token only.
 - No application source, Firebase rules, cloud resources, billing or production data changed.
 
-## Phase 4 — frontend architecture and foundation (accepted; merge pending)
+## Phase 4 — frontend architecture and foundation (accepted and merged)
 
 - Dedicated branch and PR #16 establish Next.js App Router, React 19, strict TypeScript and Node 24.12.0.
 - Public route-group boundary, noindex internal preview, Phase 3 semantic CSS tokens, generic error/loading/not-found states and responsive styles are implemented.
 - Generic Button, TextField, Card and Notice primitives are implemented with 5 passing component tests.
-- Exact npm dependency pins and package-lock.json are committed. CI run #17 on final PR head passed npm ci, ESLint 10.16.0, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright browser smoke tests.
+- Exact npm dependency pins and package-lock.json are committed. PR CI run #18 on final PR head passed npm ci, ESLint 10.16.0, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright browser smoke tests.
 - Browser smoke coverage includes the noindex preview, security header, keyboard skip link, 320 px horizontal overflow and 404 response.
 - ESLint 10 is supported by Next.js 16.5.3; bundled plugin peer-range warnings are documented in D-035. jsdom 26.1.0 emits a transitive whatwg-encoding deprecation warning; it does not fail tests.
 - CI now has read-only repository permission and installs only from the committed lockfile.
 - No Firebase, authentication, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
-- Phase 4 is accepted under delegated owner authority; PR #16 merge and main SHA verification remain.
+- Phase 4 is accepted under delegated owner authority; PR #16 merged to `main` as `d7568eff95429f5b71bd79de55ec47e57313c62e`. Post-merge CI run #19 is being checked separately.
 
-## Implementation state
+## Phase 4 disposition
 
-### Authored but not merged or executable-verified
+- PR #16 is merged to `main` as `d7568eff95429f5b71bd79de55ec47e57313c62e`.
+- PR-head CI run #18 passed committed-lockfile npm ci, ESLint, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright smoke tests.
+- Phase 4 is accepted under delegated owner authority for its defined frontend-foundation scope.
+- PR #8 remains open and unmerged; its Firebase/auth/server code remains held for its owning phases and must not be merged wholesale.
+- No Firebase provisioning, cloud resources, production records, finance, DTP or later-phase features were introduced.
 
-- Next.js App Router / TypeScript scaffold.
-- Firebase client/server initialization.
-- Initial administrator sign-in and server session boundary.
-- CSRF/origin checks, active-admin allowlist and protected placeholder admin page.
-- Request IDs, audit event writer, rate-limit and idempotency utilities.
-- Unit, emulator integration, rules and Playwright test sources.
+## Remaining roadmap gates
 
-### Not implemented or not verified
-
-- Approved Phase 2 UX architecture and structural wireframes are documented; Phase 3 visual design system is not yet approved.
-- Approved application architecture, final data contracts and final security specification under the new sequence.
-- Clean dependency install and `package-lock.json`.
-- Lint, formatting, type-check, unit tests, production build and Playwright execution.
-- Emulator test execution and correction of the P0 test isolation defect.
-- CI, dependency/secret scanning and protected admin parent layout.
-- Admin provisioning/disablement and verified Firebase Auth settings.
-- Public website, CRM, quotations, orders, production, finance and reporting.
-- Inventory, media, DTP Studio and 3D.
-- Firestore database provisioning, Storage bucket, hosting, custom domain, backups, restore drill and production monitoring.
-
-## Current blockers and controls
-
-- Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are merged to `main` through documentation-only PR #11. No application code or cloud resources were changed.
-- PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
-- PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
-- The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
-- Clean dependency install, lockfile, lint, type-check, unit tests, production build, emulator tests and Playwright execution remain unverified.
-- CI, protected admin parent layout, request-body bounds, append-only audit enforcement, admin provisioning/disablement and production Auth settings remain outstanding.
-- Local PC synchronization is not verified.
-- Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
-- GST/tax and formal finance issuance remain accountant-gated.
-- The 1 January 2027 launch date is a target, not permission to bypass quality gates.
+Phase 5 backend/server architecture is next. Later phases still own database/persistence, authentication/security, shared business platform, public website, CRM/orders, accountant-gated finance, operations, DTP/media/3D, integrated QA and deployment. Phase 4 acceptance does not certify WCAG 2.2 AA or production readiness.
 
 ## Next sequential action
 
-Merge accepted PR #16, verify the canonical main SHA and close the Phase 4 freeze register. Do not merge PR #8 wholesale or begin Phase 5 until Phase 4 merge/acceptance is verified.
+Verify post-merge CI run #19 and then begin Phase 5 in the approved sequence.
 
 ## Release discipline
 
