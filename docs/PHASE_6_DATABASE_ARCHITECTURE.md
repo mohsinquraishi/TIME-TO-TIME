@@ -53,7 +53,9 @@ No real customer, order, payment, expense or production data is imported or seed
 
 - Canonical Firebase project ID recorded in the repository is `time-to-time-stencil-maker`. Historical CLI/configuration evidence is not a live cloud audit.
 - The intended database identifier is `(default)`; the current repository rules are default-deny.
-- Local `firebase.json` contains `location: asia-south1`. It is not evidence that a database exists there and is not approval to make an irreversible region choice.
+- Local `firebase.json` contains `location: asia-south1` (Mumbai). It is not evidence that a database exists there and is not approval to make an irreversible region choice.
+- Before provisioning the default database, verify the live Firestore database list AND the project's default Google Cloud resource-location dependency. A database may inherit a location previously set by App Engine or another resource even when no Firestore database currently appears in the listing.
+- Firestore database location cannot be changed after provisioning. Compare latency to Hyderabad, regional/multi-region availability, hosting/Storage compatibility and current pricing before owner approval.
 - No credentials, service-account key, production project access, billing change or database provisioning is part of Phase 6.
 - The future Node server adapter must use Application Default Credentials in supported Google environments where possible. Do not commit service-account keys or place Admin SDK code in browser bundles.
 - Server client libraries bypass Firestore Security Rules and authenticate through Google credentials/IAM. Phase 7 must independently verify the Firebase session and active-admin record before every protected server operation, and define least-privilege IAM.
@@ -235,9 +237,9 @@ Reference: [Firestore TTL policies and behaviour](https://firebase.google.com/do
 7. Obtain release-owner approval before switching application configuration to the restored database.
 8. Preserve the original database and incident evidence until the recovery review is complete.
 
-Firestore scheduled backups reside in the same location as the source database and restore to a new database. They do not include TTL policies. Backup/PITR/restore features have separate billing implications; confirm current pricing before activation. A same-region backup is not a substitute for a cross-region disaster-recovery plan.
+Firestore scheduled backups reside in the same location as the source database and restore to a new database. They do not include TTL policies. Current Firestore pricing documentation states that TTL deletes, PITR data, backup data and restore operations are not included in free usage and require billing to be enabled; confirm current pricing and spend before activation. A same-region backup is not a substitute for a cross-region disaster-recovery plan.
 
-Reference: [Firestore backup and restore](https://firebase.google.com/docs/firestore/backups), [Firestore pricing/usage limits](https://firebase.google.com/docs/firestore/quotas).
+Reference: [Firestore backup and restore](https://firebase.google.com/docs/firestore/backups), [Firestore pricing/usage limits](https://firebase.google.com/docs/firestore/quotas), [Firestore pricing](https://firebase.google.com/docs/firestore/pricing).
 
 ## 11. Emulator and verification strategy
 
