@@ -1,6 +1,6 @@
 # Time To Time — Phase 4 Frontend Foundation Acceptance
 
-**Status:** Automated verification passed on the final PR head; delegated Phase 4 acceptance is recorded, with merge and main-branch verification as the final closeout  
+**Status:** Accepted under delegated owner authority; PR #16 merged and main-branch verification passed  
 **Phase:** 4 — Frontend architecture and foundation  
 **Owner authority:** Routine technical decisions delegated by the owner on 21 December 2026  
 **Canonical repository:** mohsinquraishi/TIME-TO-TIME
@@ -15,7 +15,7 @@ It does not implement authentication, server/data services, public product/enqui
 
 | ID | Criterion | Evidence required | Status |
 |---|---|---|---|
-| FE-ENG-01 | Next.js App Router, React and strict TypeScript foundation | Package/config and CI typecheck/build | Verified — CI run #17 |
+| FE-ENG-01 | Next.js App Router, React and strict TypeScript foundation | Package/config and CI typecheck/build | Verified — CI run #18 |
 | FE-ENG-02 | Public/admin route ownership boundaries documented | Architecture document and route tree | Verified — static review and production build |
 | FE-ENG-03 | Dependencies exact-pinned and reproducible | Committed package-lock.json and successful npm ci | Verified — lockfile committed; npm ci passed in CI run #17 |
 | FE-ENG-04 | Shared files have explicit owners and import direction | Ownership register and architecture document | Verified — governance review |
@@ -72,4 +72,4 @@ CI run #17 completed successfully on final PR head d9b877e089c81f798817f683ceb62
 
 ## 8. Phase 4 disposition
 
-Phase 4 frontend foundation is accepted under the owner's explicit delegation. CI run #17 passed on the final PR head. The acceptance covers the frontend foundation scope only; it does not certify WCAG 2.2 AA or replace Phase 14 manual accessibility/security/release verification. Merge and main-branch SHA verification remain the final repository closeout.
+Phase 4 frontend foundation is accepted under the owner's explicit delegation. CI run #17 passed on the final PR head. The acceptance covers the frontend foundation scope only; it does not certify WCAG 2.2 AA or replace Phase 14 manual accessibility/security/release verification. PR #16 merged to canonical main at `d7568eff95429f5b71bd79de55ec47e57313c62e`; main CI run #19 passed. Phase 4 is closed for its documented foundation scope.

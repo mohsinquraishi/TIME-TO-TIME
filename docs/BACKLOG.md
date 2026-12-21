@@ -68,7 +68,7 @@
 - [x] Verify Chromium and four Playwright browser smoke tests in CI.
 - [x] Review CI findings and resolve the ESLint major-version/peer-range choice; use supported ESLint 10 with the known Next plugin peer metadata warnings documented.
 - [x] Simplify CI to read-only permissions and npm ci only; final checks passed on final PR head in CI run #17.
-- [x] Record Phase 4 Engineering/Product/Experience acceptance under delegated owner authority; PR #16 merge and main SHA closeout remain.
+- [x] Record Phase 4 Engineering/Product/Experience acceptance under delegated owner authority; merge PR #16 and verify main SHA `d7568eff95429f5b71bd79de55ec47e57313c62e` with passing main CI run #19.
 
 
 ## Phase 5 — Backend and server architecture

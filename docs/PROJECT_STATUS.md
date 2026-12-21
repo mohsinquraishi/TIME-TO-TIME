@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design scopes are complete. Phase 4 frontend foundation implementation and automated verification are complete on branch `phase-4/frontend-foundation`; PR #16 merge and main-branch verification are pending. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–4 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 4 — frontend architecture and foundation, in progress. Phases 0–3 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 5 — backend and server architecture is next in sequence. Phases 0–4 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -12,7 +12,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
 - Phase 0 merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent changes on `main` in this closeout were documentation-only status corrections.
-- Main contains the approved planning/documentation baseline and Firebase local configuration; it has no application source tree.
+- Main contains the approved planning/documentation baseline, Firebase local configuration and the Phase 4 frontend source tree. Backend/server services, Firebase application integration, authentication and business modules are not yet implemented.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
@@ -60,17 +60,17 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Original logo/native brand colour verification remains blocked under D-304; the chosen green is a UI token only.
 - No application source, Firebase rules, cloud resources, billing or production data changed.
 
-## Phase 4 — frontend architecture and foundation (accepted; merge pending)
+## Phase 4 — frontend architecture and foundation (accepted and merged)
 
 - Dedicated branch and PR #16 establish Next.js App Router, React 19, strict TypeScript and Node 24.12.0.
 - Public route-group boundary, noindex internal preview, Phase 3 semantic CSS tokens, generic error/loading/not-found states and responsive styles are implemented.
 - Generic Button, TextField, Card and Notice primitives are implemented with 5 passing component tests.
-- Exact npm dependency pins and package-lock.json are committed. CI run #17 on final PR head passed npm ci, ESLint 10.16.0, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright browser smoke tests.
+- Exact npm dependency pins and package-lock.json are committed. Final PR-head CI run #18 and post-merge main CI run #19 passed npm ci, ESLint 10.16.0, strict TypeScript, 5 component tests, production build, Chromium installation and 4 Playwright browser smoke tests.
 - Browser smoke coverage includes the noindex preview, security header, keyboard skip link, 320 px horizontal overflow and 404 response.
 - ESLint 10 is supported by Next.js 16.5.3; bundled plugin peer-range warnings are documented in D-035. jsdom 26.1.0 emits a transitive whatwg-encoding deprecation warning; it does not fail tests.
 - CI now has read-only repository permission and installs only from the committed lockfile.
 - No Firebase, authentication, backend, business modules, finance, DTP, cloud resources, billing or production data were introduced.
-- Phase 4 is accepted under delegated owner authority; PR #16 merge and main SHA verification remain.
+- Phase 4 is accepted under delegated owner authority and merged at `d7568eff95429f5b71bd79de55ec47e57313c62e`. Main CI run #19 passed on that merge commit.
 
 ## Implementation state
 
@@ -102,8 +102,8 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
 - PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
 - The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
-- Clean dependency install, lockfile, lint, type-check, unit tests, production build, emulator tests and Playwright execution remain unverified.
-- CI, protected admin parent layout, request-body bounds, append-only audit enforcement, admin provisioning/disablement and production Auth settings remain outstanding.
+- Phase 4 frontend clean install, lockfile, lint, type-check, component tests, production build and Playwright smoke tests are verified through PR #16 and main CI run #19. Firebase emulator/integration tests and the separate PR #8 auth/security test suite remain unverified.
+- Frontend CI is configured and passing. Protected admin route enforcement, request-body bounds, append-only audit enforcement, admin provisioning/disablement, Firebase Auth production settings and emulator tests remain outstanding for their owning phases.
 - Local PC synchronization is not verified.
 - Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
@@ -111,7 +111,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Merge accepted PR #16, verify the canonical main SHA and close the Phase 4 freeze register. Do not merge PR #8 wholesale or begin Phase 5 until Phase 4 merge/acceptance is verified.
+Begin Phase 5 — backend and server architecture — by defining its scope, server-only boundaries, dependencies, data ownership, file ownership, acceptance criteria and tests before implementation. Keep PR #8 unmerged and review its deferred auth/server work against the Phase 5–8 contracts.
 
 ## Release discipline
 

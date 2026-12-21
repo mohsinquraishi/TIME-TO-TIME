@@ -7,7 +7,7 @@
 **Engineering candidate:** PR #8, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`  
 **UX candidate:** PR #10, head `3dc6a0e831a8a17bacc4f59f5e682dc6293ce743`
 
-This is a static repository and pull-request audit. It does not establish a successful local build, runtime behaviour, security certification, accessibility conformance, Firebase Console state, cloud IAM, billing or deployed resources.
+This is a historical static repository and pull-request audit of the main ref recorded above on 13 December 2026. At that time main had no application source tree. Subsequent update: Phase 4 frontend foundation was merged to main through PR #16 on 21 December 2026 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); see PROJECT_STATUS.md for the current inventory. This audit does not establish security certification, accessibility conformance, Firebase Console state, cloud IAM, billing or deployed resources.
 
 ## 1. Executive result
 
