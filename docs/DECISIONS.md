@@ -156,6 +156,8 @@ Use these labels consistently:
 | D-312 | Storage bucket location and backup/retention | Region dependency, cost and recovery review |
 | D-313 | Final production hosting topology/domain | Latency, cost, IAM, deployment and rollback tests needed |
 
+| D-314 | Recovery point objective (RPO) and recovery time objective (RTO) | Owner must approve acceptable data-loss and downtime targets before production use; do not infer from a proposed daily backup schedule |
+
 ## Change control
 
 - Do not silently turn a Proposed decision into Confirmed.
