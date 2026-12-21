@@ -112,7 +112,7 @@ Use these labels consistently:
 | D-204 | Local Firebase CLI initialization selected default database and asia-south1 | Local config and prior user CLI output; not proof of cloud DB |
 | D-205 | Last recorded Firestore database listing returned no databases | Prior CLI output; recheck before provisioning |
 | D-206 | Repository Firestore rules are default-deny | Current tracked rules file inspected |
-| D-207 | Main has no application source; initial scaffold/auth/test source exists only on draft PR #8 | Main and PR #8 trees inspected; code is unmerged and not executable-verified |
+| D-207 | Main contains the accepted Phase 4 frontend foundation; PR #8's Firebase/auth/server scaffold remains unmerged and unverified | Main tree, PR #16 merge and PR #8 tree inspected; no Firebase application integration or business backend is merged |
 | D-208 | PR #8 is an open draft with 56 changed files and no reported CI checks | PR metadata and head status inspected 9 December 2026 |
 
 ## Blocked owner/accountant/infrastructure decisions
