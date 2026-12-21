@@ -42,11 +42,17 @@
 - [x] Record Phase 2 decisions, file ownership/freeze and delegated Engineering/Product/Experience acceptance.
 
 ## Phase 3 — Design system and visual specification
-- [ ] Preserve and inspect the existing logo and green brand identity assets.
-- [ ] Approve colour, typography, spacing, sizing and layout tokens.
-- [ ] Specify reusable components and their APIs/states.
-- [ ] Specify focus, keyboard, touch, contrast and error-state behaviour.
-- [ ] Freeze approved design tokens and component contracts after verification.
+- [x] Review Phase 2 UX architecture, wireframes and acceptance criteria as design inputs.
+- [x] Inspect canonical repository for the approved Time To Time logo; preserve D-304 as blocked because no approved source asset/native colour reference is present.
+- [x] Define semantic green/neutral/status colour tokens and calculate key contrast ratios.
+- [x] Define typography, spacing, sizing, layout, shape, elevation and responsive breakpoint tokens.
+- [x] Specify public/admin buttons, inputs, forms, cards, tables, navigation, dialogs/drawers, status, notifications and feedback states.
+- [x] Specify keyboard/focus, touch targets, contrast, zoom/reflow, reduced motion and non-colour status cues.
+- [x] Define implementation handoff and Phase 3 file ownership/freeze boundaries.
+- [x] Record delegated decisions D-023–D-028 and Phase 3 Engineering/Product/Experience acceptance.
+- [x] Complete static documentation/consistency review; no application code or runtime conformance is claimed.
+- [ ] Verify original logo/native brand colours with owner before public brand asset publication (D-304; blocked owner input, not a Phase 3 specification blocker).
+
 
 ## Phase 4 — Frontend architecture and foundation
 - [ ] Review PR #8 scaffold and choose reusable parts after Phase 2/3 alignment.
