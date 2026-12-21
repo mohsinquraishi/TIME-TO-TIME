@@ -165,7 +165,7 @@ References: [Firestore Emulator limitations](https://firebase.google.com/docs/em
 
 For a non-idempotent state-changing command:
 
-1. Authenticate and authorize the actor first (Phase 7 prerequisite).
+1. For administrator commands, authenticate and authorize through Phase 7 first. For anonymous public enquiry submissions, validate a server-issued submission scope and apply Phase 9 rate-limit/abuse controls.
 2. Validate the request and calculate a canonical request hash.
 3. Begin a Firestore transaction.
 4. Read the idempotency record, counter and all source documents needed for invariant checks.
