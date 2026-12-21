@@ -1,14 +1,15 @@
 # Time To Time — Screen and Firestore Query Catalogue
 
-**Status:** Proposed query contract; indexes are candidates until validated in emulator  
-**Date:** 6 December 2026  
+**Status:** Accepted screen-driven query contract; composite indexes remain unimplemented until required by shipped queries  
+**Date:** 21 December 2026  
 **Purpose:** Derive Firestore access patterns from public/admin screens before defining composite indexes.
 
 ## 1. Query conventions
 
 - Private admin data is accessed through authenticated server endpoints/domain services. The browser does not query private collections directly.
 - Public clients may read only approved published catalogue/gallery projections. Public enquiry creation uses a validated, rate-limited server endpoint.
-- Use cursor pagination with stable sorting and bounded page sizes. Do not use unbounded collection reads or offsets for operational lists.
+- Use cursor pagination with stable deterministic sorting and a unique tie-breaker. Use bounded page sizes; do not use unbounded collection reads or offsets for operational lists.
+- Default page-size proposal: 25 records; hard maximum: 100 unless a documented screen-specific exception is accepted.
 - Every list has explicit filters, deterministic ordering and an empty state.
 - Normalize searchable phone/name values server-side. Do not download whole collections to implement search.
 - Create composite indexes only when a real query requires them and emulator/deployment feedback confirms the definition.
@@ -141,7 +142,8 @@ Do not activate invoice issuance, GST calculations, credit/debit note treatment,
 4. Consider index exemptions for large text, notes, snapshots, descriptions and unqueried file metadata to reduce index storage/write amplification.
 5. Review index fan-out for arrays/maps; do not index large arrays unless queried.
 6. Add an index change in the same reviewed change as the feature/query that requires it.
-7. Keep firestore.indexes.json minimal and reproducible; an empty file is correct until concrete composite-index requirements are validated.
+7. Keep `firestore.indexes.json` minimal and reproducible; an empty file is correct until concrete composite-index requirements are validated.
+8. The Firestore Emulator does not enforce composite indexes; successful emulator tests do not prove production index availability. Validate required indexes in an approved non-production Firestore database.
 
 ## 13. Implementation blockers
 
@@ -149,7 +151,7 @@ Do not activate invoice issuance, GST calculations, credit/debit note treatment,
 - Exact production stage names and quality criteria require owner validation where they imply manufacturing standards.
 - Chimney measurement dimensions/units require owner input.
 - Financial query semantics and invoice status/tax rules require accountant approval.
-- Public product/gallery document shape must be separated from private admin fields before public reads are enabled.
+- Public product/gallery document shape is separated into `publicProducts` and `publicGallery` projections; public reads remain blocked until Phase 7 Rules and Phase 9 publication workflows are tested.
 - Hosting, Firestore and Storage region compatibility and cost must be checked before provisioning/deployment.
 
-This catalogue is a proposed query contract, not a claim that indexes or queries have been deployed or tested.
+This catalogue is the accepted Phase 6 screen-driven query contract. It does not claim that query implementations, composite indexes or production database access have been deployed or tested. See [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md).
