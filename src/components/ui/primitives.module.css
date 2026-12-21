@@ -24,7 +24,7 @@
 .input::placeholder{color:var(--color-text-muted);opacity:1}
 .input:focus-visible{border-color:var(--color-focus)}
 .invalid{border-color:var(--color-status-danger)}
-.hint,.error{margin:0;font-size:13px;line-height:1.45}
+.hint,.fieldError{margin:0;font-size:13px;line-height:1.45}
 .hint{color:var(--color-text-secondary)}
 .fieldError{color:var(--color-status-danger)}
 .card{min-width:0;padding:20px;border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-surface-default);box-shadow:0 1px 2px rgb(15 23 42 / 6%)}
