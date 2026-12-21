@@ -134,6 +134,14 @@ This matrix connects the agreed business scope to its design documents, delivery
 | FE-07 | Frontend CI runs unit/component tests, production build and browser smoke tests | FRONTEND_ARCHITECTURE §9 | Quality automation | 4, 14 | Successful GitHub Actions run on merged commit |
 | FE-08 | Frontend baseline supports keyboard access, reduced motion and narrow-screen reflow | FRONTEND_ARCHITECTURE §5, §7, §9 | Accessibility foundation | 4, 14 | Keyboard/viewport Playwright tests; full WCAG verification in Phase 14 |
 
+| BE-01 | Client Components cannot import server-only modules | PHASE_5_BACKEND_ARCHITECTURE §2.3 | Server boundary | 5 | Runtime guard plus static checker; alias/relative negative tests and CI pass |
+| BE-02 | API requests receive server-generated request IDs and safe response headers | PHASE_5_BACKEND_ARCHITECTURE §3.2–3.3 | Server HTTP | 5 | Success/error wrapper tests for request ID, no-store and nosniff |
+| BE-03 | JSON request bodies have bounded streamed size and runtime schema validation | PHASE_5_BACKEND_ARCHITECTURE §3.1 | Server HTTP | 5 | Content type, Content-Length, streamed byte cap, malformed JSON and schema rejection tests |
+| BE-04 | API errors use stable status/code/message envelopes and do not leak internals | PHASE_5_BACKEND_ARCHITECTURE §3.3 | Server HTTP | 5 | Known/unknown error mapping tests; no stack or exception detail in response |
+| BE-05 | Route handlers remain thin and domain logic is isolated from Next.js and persistence | PHASE_5_BACKEND_ARCHITECTURE §2, §4 | Backend architecture | 5 | Architecture review; no Firebase/business adapter introduced in Phase 5 |
+| BE-06 | Non-idempotent commands and background jobs have retry-safe, durable contracts | PHASE_5_BACKEND_ARCHITECTURE §6–7 | Backend reliability | 5, 6, 8, 10, 11, 12 | Phase 5 policy review; durable persistence/concurrency tests in owning phases |
+| BE-07 | Financial/state-changing operations remain server-authoritative | PHASE_5_BACKEND_ARCHITECTURE §5, §9 | Business integrity | 5, 6, 8, 10, 11 | No client-authoritative implementation; owning feature phases test transaction invariants |
+
 ## Traceability maintenance
 
 - Add a row when a new requirement is approved.

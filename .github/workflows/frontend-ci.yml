@@ -41,6 +41,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Enforce server/client import boundaries
+        run: npm run check:server-boundaries
+
       - name: Unit and component tests
         run: npm run test:unit
 
