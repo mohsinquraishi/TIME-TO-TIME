@@ -429,3 +429,12 @@ A feature is complete only when its requirement and user journey are documented;
 - Routine implementation choices may use the proposed defaults. Pause for irreversible infrastructure, billing, legal/tax/financial, security-sensitive or owner-specific decisions.
 - Never invent business details or fabricate test results.
 - Do not mark planned work as implemented.
+
+
+## Phase 3 design-system baseline — accepted 21 December 2026
+
+Phase 3 design-system specification and delegated acceptance are recorded in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [PHASE_3_DESIGN_ACCEPTANCE.md](PHASE_3_DESIGN_ACCEPTANCE.md). The accepted baseline defines semantic colour, typography, spacing, shape, elevation, responsive breakpoints, component contracts and accessibility behaviour for Phase 4.
+
+The primary UI green `#176B45` is an accessible interface token, not a verified sampling of the original logo. The logo must be used unchanged; its approved source asset and native colour values remain blocked pending owner verification (D-304). Phase 3 does not select a component library, create application code or certify WCAG conformance.
+
+**Phase 4 handoff:** implement the centralised tokens and shared component contracts without changing accepted Phase 2 journeys. Verify component behaviour, keyboard/focus, responsive layouts and contrast in the actual application. Do not begin Phase 4 until the Phase 3 acceptance record is merged to `main`.

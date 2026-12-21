@@ -190,3 +190,13 @@ The following maps the tracked main-branch files and the changed paths in PR #8 
 | `docs/UX_ARCHITECTURE.md` (PR #10 historical branch) | 2 | Original candidate superseded by the accepted main-branch Phase 2 version; stale PR status updates excluded. |
 
 **Inventory scope:** The 23-file main-branch count is the Phase 0 audit snapshot, before Phase 1/2 planning documents were added. PR #8 had 56 changed paths and PR #10 had 4 changed paths at the time of the static audit. Repeated paths across refs are intentionally listed separately because each branch contains a different version of the same path. PR #8 remains an unmerged implementation candidate; PR #10 was superseded and closed without merge.
+
+
+## Phase 3 owned design-system documents
+
+| File | Primary owner | Consumers / boundary |
+|---|---:|---|
+| `docs/DESIGN_SYSTEM.md` | 3 | Phase 4 frontend foundation and all later UI phases; visual tokens/component contracts only, no implementation |
+| `docs/PHASE_3_DESIGN_ACCEPTANCE.md` | 3 | Phase 4 handoff and Phase 14 verification planning; records evidence boundary and delegated acceptance |
+
+Phase 3 owns the visual contract. Phase 4 owns token/component implementation files. Phase 2 UX architecture and wireframes remain frozen inputs; Phase 3 does not rewrite their journeys or screen inventory. The approved original logo remains an owner-supplied asset gate (D-304).
