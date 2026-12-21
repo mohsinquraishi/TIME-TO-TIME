@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1, Phase 2 and Phase 3 planning/design documentation scopes are complete. Phase 3 design-system specification and acceptance were completed under the owner's explicit delegation on 21 December 2026 and merged through PR #14 (merge commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`). No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–3 planning/design documentation scopes are complete. Phase 4 frontend foundation is in progress on branch `phase-4/frontend-foundation`; its application code is not merged. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 3 — accepted and merged for its design-system documentation scope. Next sequential phase: Phase 4 — frontend architecture and foundation. Phases 0–2 remain closed for their documented acceptance scopes.
+**Current phase:** Phase 4 — frontend architecture and foundation, in progress. Phases 0–3 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -60,6 +60,17 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Original logo/native brand colour verification remains blocked under D-304; the chosen green is a UI token only.
 - No application source, Firebase rules, cloud resources, billing or production data changed.
 
+## Phase 4 — frontend architecture and foundation (in progress)
+
+- Created a dedicated Phase 4 branch from the verified main commit; no existing main implementation was overwritten.
+- Reviewed PR #8 and selected only the frontend foundation direction. PR #8 remains open/unmerged; its Firebase/auth/session/server/business-adjacent code is excluded and reserved for later owning phases.
+- Added Next.js App Router/React/strict TypeScript configuration, Node 24 runtime pin, public route group, noindex internal preview, global Phase 3 token integration and generic error/loading/not-found states.
+- Added domain-neutral Button, TextField, Card and Notice primitives with component tests.
+- Added Vitest/Testing Library and Playwright production-build smoke harness plus GitHub Actions CI.
+- Added frontend architecture/acceptance documents and Phase 4 decision, traceability, backlog, ownership and freeze entries.
+- The npm lockfile is not yet committed. CI evidence is pending; Phase 4 is not accepted until the clean install, lint, typecheck, component tests, production build and Playwright checks pass.
+- No Firebase, auth, backend, business modules, cloud resources, billing or production data were introduced.
+
 ## Implementation state
 
 ### Authored but not merged or executable-verified
@@ -99,7 +110,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Begin Phase 4 — Frontend architecture and foundation — using the accepted Phase 2 UX architecture and merged Phase 3 design-system contract. Phase 4 must first define its implementation scope, dependencies, file ownership, acceptance criteria and tests; do not merge or reuse PR #8 implementation without review.
+Complete Phase 4 by committing the generated lockfile, obtaining green CI evidence, fixing any reproducible defects, reconciling governance records and merging the verified foundation. Do not merge PR #8 wholesale or begin Phase 5 before Phase 4 acceptance.
 
 ## Release discipline
 
