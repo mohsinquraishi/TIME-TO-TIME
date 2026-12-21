@@ -2,7 +2,7 @@
 
 **Status:** Initial register; static GitHub evidence only  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
-**Last reviewed:** 13 December 2026
+**Last reviewed:** 21 December 2026
 
 ## Meaning of statuses
 
@@ -25,6 +25,13 @@ A file is not marked fully implementation-frozen merely because it exists. Freez
 | Existing logo and green identity | Frozen brand constraint | Preserve existing brand; visual treatment may be refined without replacing identity |
 | Firebase Authentication selection | Frozen technology decision | Selected identity provider; detailed implementation remains Phase 7 |
 | Cloud Firestore selection | Frozen technology decision | Primary database; cloud provisioning is a separate approval gate |
+
+## Accepted Phase 1 planning outputs
+
+| File | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_1_SYSTEM_BLUEPRINT.md` (Phase 1 branch / PR #12) | Frozen Phase 1 planning baseline | Reopen only for a demonstrated defect or approved requirement/decision change; document impact and regression review. |
+| `docs/REQUIREMENTS_TRACEABILITY.md` (Phase 1 branch / PR #12) | Frozen Phase 1 traceability baseline | Add/change rows only when a requirement or acceptance contract changes; preserve IDs and phase ownership. |
 
 ## Hold for designated architecture/design review
 
