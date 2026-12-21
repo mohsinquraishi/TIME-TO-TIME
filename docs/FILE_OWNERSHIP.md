@@ -215,3 +215,20 @@ Phase 3 owns the visual contract. Phase 4 owns token/component implementation fi
 | docs/FRONTEND_ARCHITECTURE.md, docs/PHASE_4_FRONTEND_ACCEPTANCE.md | 4 | Frontend architecture and phase acceptance evidence |
 
 PR #8 remains an unmerged candidate. Phase 4 reimplements only the frontend foundation subset; its auth/session, Firebase, audit, idempotency and server utilities remain held for their owning Phases 5–8. Do not copy them into Phase 4.
+
+
+## Phase 5 backend/server implementation ownership
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `src/server/runtime.ts` | 5 | Runtime guard for server-only modules; no browser API or UI dependency |
+| `src/server/http/**` | 5 | Request context, bounded JSON parsing, typed API errors and transport wrapper; no business or persistence logic |
+| `src/server/architecture.test.ts`, `src/server/http/http.test.ts` | 5 | Server foundation and import-boundary tests; Node test environment |
+| `scripts/check-server-boundaries.mjs` | 5 | Static client/server import graph check |
+| `docs/PHASE_5_BACKEND_ARCHITECTURE.md`, `docs/PHASE_5_BACKEND_ACCEPTANCE.md` | 5 | Phase 5 server contract and evidence |
+| `docs/ARCHITECTURE.md` | 5 | System/backend architecture contract; frontend contracts remain Phase 4-owned |
+| `package.json` server-boundary script entry | 5 (shared file change) | Adds a script only; no dependency graph or lockfile change |
+| `.github/workflows/frontend-ci.yml` boundary-check step | 5 (shared CI change) | Minimal Phase 5 check added to Phase 4 CI; full existing suite remains required |
+| `README.md`, `docs/PROJECT_STATUS.md`, governance registers | 0 | Status/ownership/freeze/decision records only |
+
+Phase 5 deliberately does not own or create Firebase adapters, Auth/session code, business services, Firestore schemas, feature routes or financial operations. Phase 6 owns persistence adapters; Phase 7 owns identity and security enforcement; feature phases own their domain services.
