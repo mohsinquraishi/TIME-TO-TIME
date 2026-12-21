@@ -1,17 +1,19 @@
 # Time To Time — Firestore Data Model
 
-**Status:** Proposed logical schema; not deployed  
+**Status:** Accepted Phase 6 logical schema baseline; not deployed  
 **Database:** Cloud Firestore (confirmed)  
-**Last updated:** 6 December 2026
+**Last updated:** 21 December 2026
 
-This is a domain model and starting contract, not a final Firestore export or deployed schema. Final fields, indexes, rules and query shapes must be validated against actual screens and Firestore limits.
+This is the accepted logical model for subsequent implementation phases, not a deployed schema or Firestore export. Collection creation, rules, indexes and data access are introduced only by their owning phases. See [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md) and [Phase 6 Acceptance](PHASE_6_DATABASE_ACCEPTANCE.md).
 
 ## 1. Conventions
 
 - Firestore document IDs are technical identifiers; business numbers are separate.
 - Persist timestamps as Firestore Timestamp. API payloads use ISO 8601.
 - Money is stored as integer minor units with an explicit currency code. INR is the proposed default; confirm currency with the owner/accountant before issuing financial documents.
-- Quantities carry explicit units; fractional quantities require domain validation.
+- Quantities use an integer value plus decimal scale and explicit unit code; product/workflow validation defines permitted precision.
+- Date-only business values use ISO `YYYY-MM-DD`; instants use Firestore Timestamp (UTC).
+- Public product/gallery data is published through minimised projections, separate from private source records.
 - Server derives actor UID and authoritative timestamps.
 - Durable records include `schemaVersion`.
 - Common metadata where appropriate: `createdAt`, `createdBy`, `updatedAt`, `updatedBy`.
@@ -24,6 +26,7 @@ This is a domain model and starting contract, not a final Firestore export or de
 |---|---|
 | Access/config | `admins`, `systemSettings` |
 | Numbering/retries | `numberCounters`, `idempotencyRecords` |
+| Public projections | `publicProducts`, `publicGallery` |
 | Customers | `customers`, `customerLocations`, `customerContacts`, `customerMergeEvents` |
 | Enquiries | `enquiries`, `followUps`, `communications` |
 | Approvals | `approvals` |
@@ -32,7 +35,7 @@ This is a domain model and starting contract, not a final Firestore export or de
 | Fulfilment | `fulfilments`, `fulfilmentItems` |
 | Catalogue | `products`, `productVariants`, `productDesigns` |
 | Quotations | `quotations`, `quotationVersions` |
-| Finance | `invoices`, `payments`, `paymentAllocations`, `receipts`, `refunds`, `financialAdjustments` |
+| Finance | `invoices`, `payments`, `paymentAllocations`, `paymentAllocationReversals`, `receipts`, `refunds`, `refundEvents`, `financialAdjustments` |
 | Expenses/purchasing | `expenses`, `suppliers`, `purchases`, `goodsReceipts` |
 | Inventory | `stockItems`, `stockMovements`, `stockReservations`, `stockBalances` |
 | After-sales | `complaints`, `complaintEvents` |
@@ -271,9 +274,15 @@ Finance model is operational and must be reviewed by the business accountant bef
 
 `paymentAllocations/{allocationId}`
 - paymentId, invoiceId
-- amountMinor
-- allocatedAt, allocatedBy
-- reversal/status reference where applicable
+- amountMinor, currencyCode
+- allocatedAt, allocatedBy, schemaVersion
+
+`paymentAllocationReversals/{reversalId}`
+- original allocationId, paymentId, invoiceId
+- amountMinor, currencyCode, reason
+- reversedAt, reversedBy, requestId, schemaVersion
+
+An allocation is not edited or deleted to reverse it. The reversal is a separate immutable event.
 
 A payment may be allocated across invoices; an invoice may receive multiple payments. Available payment amount and invoice outstanding must be computed and validated server-side.
 
@@ -290,9 +299,13 @@ A receipt evidences a payment; it is not a second payment.
 
 `refunds/{refundId}`
 - original payment and optional invoice references
-- amountMinor, date, method/reference
-- reason, status, recordedBy
+- amountMinor, currencyCode, requestedAt, method/reference
+- reason, status, recordedBy, schemaVersion
 - external transfer evidence where available
+
+`refundEvents/{eventId}`
+- refundId, fromStatus, toStatus, reason
+- occurredAt, actorUid, requestId, schemaVersion
 
 `financialAdjustments/{adjustmentId}`
 - affected invoice/payment references
@@ -418,3 +431,15 @@ These are candidates, not deployed index definitions. Add indexes only after val
 - Stock reservations do not change physical quantity.
 - Public reads return only approved published content.
 - Projections can be rebuilt from source records.
+
+
+## 12. Phase 6 persistence contract
+
+- The collection catalogue is logical. Create a collection only when its owning feature is implemented and its query, access policy, indexes and tests are ready.
+- Use root collections for independently queried entities and cross-parent queues; use subcollections only for strictly parent-scoped records with understood lifecycle semantics.
+- Durable records carry `schemaVersion`. Immutable records, append-only events and rebuildable projections follow [Phase 6 Database Architecture](PHASE_6_DATABASE_ARCHITECTURE.md).
+- Idempotency keys are actor/operation scoped and stored as digests; raw keys are not stored. Retention/TTL is not configured until approved.
+- Transaction callbacks must be side-effect-free and safe to retry. Number counter, target record, event/audit and idempotency result commit atomically where required.
+- `admins` is a Phase 7 identity collection; its inclusion in this catalogue does not authorize admin implementation in Phase 6.
+- `firestore.indexes.json` remains empty until an implemented screen query requires a composite index and validation is available.
+- `firestore.rules` remains default-deny until Phase 7.
