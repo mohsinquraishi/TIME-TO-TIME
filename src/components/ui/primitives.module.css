@@ -26,7 +26,7 @@
 .invalid{border-color:var(--color-status-danger)}
 .hint,.error{margin:0;font-size:13px;line-height:1.45}
 .hint{color:var(--color-text-secondary)}
-.error{color:var(--color-status-danger)}
+.fieldError{color:var(--color-status-danger)}
 .card{min-width:0;padding:20px;border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-surface-default);box-shadow:0 1px 2px rgb(15 23 42 / 6%)}
 .notice{padding:12px 16px;border:1px solid transparent;border-left-width:4px;border-radius:6px;font-size:14px;line-height:1.5}
 .info{border-color:#BFDBFE;border-left-color:var(--color-status-info);color:var(--color-status-info);background:#DBEAFE}
