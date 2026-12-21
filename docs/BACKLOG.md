@@ -63,10 +63,12 @@
 - [x] Establish generic Button, TextField, Card and Notice primitives with accessible contracts.
 - [x] Establish Vitest/Testing Library component tests and Playwright production-build smoke tests.
 - [x] Add GitHub Actions frontend CI workflow for install, lint, typecheck, unit, build and browser checks.
-- [ ] Generate and commit package-lock.json; verify npm ci uses the committed lockfile.
-- [ ] Obtain successful CI evidence for lint, typecheck, component tests, production build and Playwright smoke tests.
-- [ ] Review CI findings, fix all reproducible errors and rerun the full suite on the final PR head.
-- [ ] Record Phase 4 Engineering/Product/Experience acceptance and freeze the owned files.
+- [x] Generate and commit exact dependency lockfile; clean npm ci verified.
+- [x] Verify ESLint, TypeScript, five component tests and production build in CI.
+- [x] Verify Chromium and four Playwright browser smoke tests in CI.
+- [x] Review CI findings and resolve the ESLint major-version/peer-range choice; use supported ESLint 10 with the known Next plugin peer metadata warnings documented.
+- [ ] Simplify CI to read-only permissions and npm ci only; run final checks on the final PR head.
+- [ ] Record final Phase 4 Engineering/Product/Experience acceptance, merge the PR and freeze owned files.
 
 
 ## Phase 5 — Backend and server architecture

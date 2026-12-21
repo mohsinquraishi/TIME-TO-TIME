@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: frontend-ci-${{ github.ref }}
@@ -32,38 +32,7 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
-      - name: Bootstrap lockfile if not yet committed
-        id: lockfile
-        run: |
-          if [ -f package-lock.json ]; then
-            echo "created=false" >> "$GITHUB_OUTPUT"
-          else
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-            echo "created=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload generated lockfile for repository bootstrap
-        uses: actions/upload-artifact@v6
-        with:
-          name: phase4-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 3
-
-      - name: Commit generated lockfile to same-repository pull request
-        if: ${{ steps.lockfile.outputs.created == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git fetch origin "$GITHUB_HEAD_REF"
-          git checkout -B "$GITHUB_HEAD_REF" "origin/$GITHUB_HEAD_REF"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          git commit -m "chore: add reproducible npm lockfile"
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin "$GITHUB_HEAD_REF"
-
-      - name: Install dependency graph
+      - name: Install exact dependency graph from committed lockfile
         run: npm ci --no-audit --no-fund
 
       - name: Lint

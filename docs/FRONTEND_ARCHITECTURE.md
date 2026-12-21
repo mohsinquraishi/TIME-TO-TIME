@@ -120,4 +120,5 @@ Phase 14 adds full keyboard/screen-reader/manual accessibility, multi-browser, r
 - Node.js release schedule: https://github.com/nodejs/Release — Node 24 is in LTS maintenance on the reviewed schedule.
 - Next.js version 16 guide: https://nextjs.org/docs/app/guides/upgrading/version-16.
 - Next.js React support: https://nextjs.org/docs/messages/react-version — React 19 is recommended for Next.js 16.
+- Next.js ESLint configuration: https://nextjs.org/docs/app/api-reference/config/eslint — Next.js 16.4+ supports ESLint 10; bundled plugin peer metadata may still generate npm warnings.
 - Tailwind theme documentation reviewed; CSS Modules selected instead: https://tailwindcss.com/docs/theme.
