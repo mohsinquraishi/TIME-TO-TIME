@@ -40,7 +40,7 @@ No real customer, order, payment, expense or production data is imported or seed
 | D-128 | Store measured/operational quantities with explicit unit and exact decimal representation (integer value plus decimal scale); validate permitted precision by product/workflow. Do not use binary floating-point for authoritative arithmetic. | Accepted under owner delegation |
 | D-129 | Source records and append-only events are authoritative. Dashboard totals and status summaries are rebuildable projections and must reconcile to source records. | Accepted under owner delegation |
 | D-130 | Use server-side Firestore transactions for read-dependent invariants. Transaction callbacks are deterministic, side-effect-free, bounded and safe to rerun; perform all reads before writes. | Accepted under owner delegation |
-| D-131 | Use durable idempotency scoped by authenticated actor, operation and caller key. Same key + same request hash returns the original result; same key + different hash is a conflict. Do not expire records until retention is approved. | Accepted under owner delegation |
+| D-131 | Use durable idempotency scoped by a server-verified actor context, operation and caller key. Admin commands use the authenticated admin UID; anonymous public submissions use a server-issued submission scope. Same key + same request hash returns the original result; same key + different hash is a conflict. Do not expire records until retention is approved. | Accepted under owner delegation |
 | D-132 | Keep composite indexes minimal and query-driven. The current index manifest remains empty because no persisted feature query is implemented and validated yet. | Accepted under owner delegation |
 | D-133 | Version durable documents with `schemaVersion`. Use expand → backfill → validate → contract migrations, with dry-run, checkpointing, idempotency and a tested recovery plan. | Accepted under owner delegation |
 | D-134 | Archive business records by default. No TTL or automatic deletion for customer, order, financial, approval or audit records until owner/legal/accountant retention rules are approved. | Accepted safe default; retention period blocked |
@@ -122,6 +122,7 @@ Use root collections for independently queried entities and cross-parent queues.
 
 **Large and sensitive values**
 - Keep notes, long descriptions, snapshots, raw files and large arrays out of query/index paths unless required.
+- Firestore documents are limited to 1 MiB; keep transaction request sizes below the documented 10 MiB limit and monitor index-entry fan-out (40,000 entries per document maximum). These are hard service ceilings, not targets; leave substantial headroom and recheck current limits before implementation.
 - Keep personal phone/address data private and out of logs. Exact phone lookup is a bounded server query; phone numbers are not unique customer identifiers.
 - Avoid arrays for event histories, contacts, order items or other unbounded relationships.
 
@@ -187,8 +188,8 @@ Transaction callbacks may execute more than once. They must not send WhatsApp me
 
 ### 7.3 Idempotency
 
-- Scope by authenticated actor UID + operation name + idempotency key; store a digest of the key in the document ID to avoid exposing raw keys.
-- Store canonical request hash, status, result entity reference, created timestamp and schema version.
+- Scope by server-verified actor context + operation name + idempotency key; store a digest of the key in the document ID to avoid exposing raw keys. For admin operations, actor context is the Phase 7-verified UID. For anonymous public enquiry submissions, use a server-issued submission scope bound to the request/session context; never trust a caller-supplied actor UID.
+- Store canonical request hash, status, result entity reference, created timestamp and schema version. Public idempotency remains subject to Phase 9 rate limits and abuse controls.
 - Same scope/key and same hash returns the original result. Same scope/key and different hash is a conflict.
 - Persist the result in the same transaction as the business mutation.
 - Do not delete or TTL idempotency records until the retry horizon and retention policy are approved. Financial/business retries must never become duplicate operations.
