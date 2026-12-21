@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0 static repository audit and documentation transition are complete. Phase 1 product requirements and system blueprint have been accepted through the owner's explicit delegation recorded on 21 December 2026; PR #12 is the Phase 1 documentation change set. Phase 2 has not started. No application code is merged to main.
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phase 0, Phase 1 and Phase 2 planning/documentation scopes are complete. Phase 2 UX architecture and wireframes were accepted under the owner's explicit delegation on 21 December 2026 and merged through PR #13. Phase 3 is next. No application code is merged to main.
 
 **Last updated:** 21 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 1 — accepted and closed for its documentation/requirements scope. Next sequential phase: Phase 2 — UI/UX and experience architecture. Phase 0 remains closed for the documented static transition scope.
+**Current phase:** Phase 2 — accepted and closed for its UX/experience architecture scope. Next sequential phase: Phase 3 — design system and visual specification. Phases 0 and 1 remain closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
@@ -41,6 +41,16 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Accepted Phase 1 across Engineering, Product and Experience as a planning baseline only. This is not implementation, runtime, cloud or release acceptance.
 - No application source, Firebase rules, cloud resources, billing or production data were changed.
 
+## Phase 2 — accepted UX and experience architecture
+
+- Reviewed the former PR #10 UX proposal against the accepted Phase 1 requirements and roadmap; its stale Phase 1 labelling and status-file changes were not merged.
+- Adopted the UX architecture as a Phase 2-owned document and completed its customer journeys, two-admin navigation, 46-screen functional inventory (8 public and 38 administrator screens), responsive patterns and shared interaction contracts.
+- Added detailed public enquiry defaults, safe retry/conflict/offline states, explicit media privacy and DTP/media/3D specialist journeys.
+- Added structural low-fidelity wireframes and a task-based usability/accessibility acceptance plan.
+- Recorded delegated decisions while preserving owner, accountant, privacy, content, measurement and security gates.
+- Accepted Phase 2 across Engineering, Product and Experience as a planning baseline only; no application code, build, browser test, real-user test or accessibility conformance audit is claimed.
+- No Firebase rules, cloud resources, billing or production data were changed.
+
 ## Implementation state
 
 ### Authored but not merged or executable-verified
@@ -54,7 +64,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ### Not implemented or not verified
 
-- Product UX/screen specifications and approved UI design system.
+- Approved Phase 2 UX architecture and structural wireframes are documented; Phase 3 visual design system is not yet approved.
 - Approved application architecture, final data contracts and final security specification under the new sequence.
 - Clean dependency install and `package-lock.json`.
 - Lint, formatting, type-check, unit tests, production build and Playwright execution.
@@ -69,7 +79,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 - Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are merged to `main` through documentation-only PR #11. No application code or cloud resources were changed.
 - PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
-- PR #10 remains an open draft containing a proposed UX architecture; owner approval of the roadmap does not automatically approve that UX document.
+- PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
 - The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
 - Clean dependency install, lockfile, lint, type-check, unit tests, production build, emulator tests and Playwright execution remain unverified.
 - CI, protected admin parent layout, request-body bounds, append-only audit enforcement, admin provisioning/disablement and production Auth settings remain outstanding.
@@ -80,7 +90,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Begin Phase 2 — UI/UX and experience architecture — by reviewing PR #10 against the accepted Phase 1 requirements. Do not merge or implement the UX proposal until its Phase 2 review and acceptance gates pass.
+Begin Phase 3 — Design system and visual specification — using the accepted Phase 2 UX architecture and wireframes. Do not begin Phase 4 application implementation until Phase 3 is accepted.
 
 ## Release discipline
 

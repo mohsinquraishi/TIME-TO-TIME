@@ -35,6 +35,18 @@ Use these labels consistently:
 | D-014 | Keep Asia/Kolkata as the proposed application/reporting timezone pending implementation date-boundary tests; it is not a tax or accounting policy. | Proposed default retained; no change to confirmed business requirements |
 | D-015 | Keep INR as a provisional display/entry proposal only; formal financial documents and tax calculations remain blocked until accountant confirmation. | Proposed only; accountant gate D-307 remains in force |
 
+## Phase 2 accepted UX decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-016 | Public navigation is Home, Products, Gallery and Contact/Enquiry; public visitors have no account, cart, checkout or order tracking. | Accepted under delegated owner instruction, 21 December 2026; UX_ARCHITECTURE §4–5 |
+| D-017 | Initial public enquiry form uses name, reachable phone/contact number, product category and request description; preferred call/WhatsApp is optional; chimney enquiries include Hyderabad locality/area. No public attachments or exact street address at first contact. | Accepted UX default under delegated authority; UX_ARCHITECTURE §14.1. Uploads remain gated by later security/platform phases. |
+| D-018 | Public form success requires server confirmation; reference numbers are server-generated; recoverable errors preserve safe form values and retries must not duplicate records. | Accepted UX contract; UX_ARCHITECTURE §14.1, §14.3 |
+| D-019 | Admin navigation uses grouped sidebar on desktop, collapsible sidebar on tablet and accessible drawer on mobile; future modules are hidden until enabled. | Accepted UX default; UX_ARCHITECTURE §14.2 |
+| D-020 | Admin dashboard prioritises follow-ups, enquiries, quote decisions, production/quality and fulfilment exceptions; finance KPIs stay hidden until Phase 11 release gates pass. | Accepted UX default; UX_ARCHITECTURE §14.2 |
+| D-021 | Media assets default private; publication is an explicit review/approval step. AI 3D assets are presentation-only and cannot be treated as manufacturing CAD. | Accepted UX contract; UX_ARCHITECTURE §15 |
+| D-022 | Responsive layout patterns and accessibility interactions are defined in Phase 2; exact visual tokens, typography, breakpoints and component dimensions remain Phase 3 decisions. | Accepted phase boundary; UX_ARCHITECTURE §9, §16 |
+
 ## Proposed technical decisions
 
 | ID | Decision | Rationale / constraint |

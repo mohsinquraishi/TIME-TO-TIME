@@ -30,12 +30,16 @@
 - [x] Freeze accepted Phase 1 planning outputs; preserve later-phase documents as proposals until their owning phases.
 
 ## Phase 2 — UI/UX and experience architecture
-- [ ] Review PR #10 UX architecture proposal against Phase 1 requirements.
-- [ ] Approve public sitemap and product enquiry journeys.
-- [ ] Approve two-admin navigation, screen inventory and daily workflows.
-- [ ] Specify DTP Studio, media and 3D interaction journeys.
-- [ ] Specify responsive states and WCAG 2.2 AA interaction requirements.
-- [ ] Approve wireframes and usability acceptance criteria.
+- [x] Review PR #10 UX architecture proposal against accepted Phase 1 requirements; exclude its stale Phase 1 status/roadmap updates.
+- [x] Adopt the UX architecture under Phase 2 ownership and correct its phase/status metadata.
+- [x] Define public sitemap, product enquiry journeys and minimal public enquiry-form behaviour.
+- [x] Define two-admin navigation, functional screen inventory, daily workflows and exception paths.
+- [x] Specify DTP Studio, media and 3D high-level interaction journeys without implementing them early.
+- [x] Specify loading, empty, validation, error, success, offline, conflict and confirmation states.
+- [x] Specify responsive navigation/layout behaviour and WCAG 2.2 AA interaction requirements.
+- [x] Create structural low-fidelity wireframes for public, admin and specialist screens.
+- [x] Define task-based usability scenarios and later accessibility verification criteria.
+- [x] Record Phase 2 decisions, file ownership/freeze and delegated Engineering/Product/Experience acceptance.
 
 ## Phase 3 — Design system and visual specification
 - [ ] Preserve and inspect the existing logo and green brand identity assets.
@@ -151,7 +155,7 @@
 - **P0:** PR #8 default Vitest configuration can include emulator integration tests without the emulator-only guard.
 - **High:** PR #8 has no verified clean install/lockfile, lint, type-check, unit run, production build, emulator run or Playwright evidence.
 - **High:** PR #8 is a draft and currently reported non-mergeable; it must not be merged as-is.
-- **Review:** PR #10 is a draft UX proposal; the roadmap approval does not automatically approve its UX contents.
+- **Resolved:** PR #10's UX proposal was reviewed, superseded by Phase 2 PR #13 and closed without merging stale Phase 1 status changes.
 - **Blocked:** exact admin identities, public contact details, shop address/map pin, product commercial details, chimney measurement/quality standards, GST/tax setup, retention, permanent cloud region and billing budget.
 - **Unverified:** local checkout synchronization and live Firebase Console/cloud resource state.
 

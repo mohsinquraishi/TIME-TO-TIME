@@ -33,11 +33,19 @@ A file is not marked fully implementation-frozen merely because it exists. Freez
 | `docs/PHASE_1_SYSTEM_BLUEPRINT.md` (Phase 1 branch / PR #12) | Frozen Phase 1 planning baseline | Reopen only for a demonstrated defect or approved requirement/decision change; document impact and regression review. |
 | `docs/REQUIREMENTS_TRACEABILITY.md` (Phase 1 branch / PR #12) | Frozen Phase 1 traceability baseline | Add/change rows only when a requirement or acceptance contract changes; preserve IDs and phase ownership. |
 
+## Accepted Phase 2 planning outputs
+
+| File | Status | Change rule |
+|---|---|---|
+| `docs/UX_ARCHITECTURE.md` | Frozen Phase 2 UX architecture baseline | Reopen only for demonstrated defect or approved requirement change; record impact and regression review. |
+| `docs/PHASE_2_UX_WIREFRAMES.md` | Frozen Phase 2 structural wireframe baseline | Reopen only for traceable UX defect or approved requirement change; preserve Phase 3 visual-token ownership. |
+| `docs/PHASE_2_UX_ACCEPTANCE.md` | Frozen Phase 2 acceptance and verification plan | Update only when acceptance criteria or evidence status changes; never mark unexecuted tests as passed. |
+
 ## Hold for designated architecture/design review
 
 | File / group | Owning phase | Current disposition |
 |---|---:|---|
-| `docs/UX_ARCHITECTURE.md` on PR #10 | 2 | Proposed UX baseline; not yet owner-approved |
+| `docs/UX_ARCHITECTURE.md` on PR #10 | 2 | Superseded by the accepted main-branch Phase 2 UX architecture; PR #10 closed without merging its stale status updates |
 | `docs/ARCHITECTURE.md` | 5 (backend/system contracts) | Existing proposal; reconcile with approved frontend/backend boundaries |
 | `docs/DATABASE_SCHEMA.md` | 6 | Logical schema proposal; not deployed schema |
 | `docs/DATA_MODEL_REVIEW.md` | 6 | Preserve integrity review; reconcile with approved data model |
@@ -52,7 +60,7 @@ A file is not marked fully implementation-frozen merely because it exists. Freez
 | Source | Status | Required handling |
 |---|---|---|
 | PR #8 — `phase-1/engineering-foundation` | Open draft; 56 changed files; not merged | Preserve. Map scaffold to Phase 4, backend/security utilities to Phases 5/7/8, tests to Phases 4/14. Do not merge as-is. |
-| PR #10 — `phase-1/ux-architecture` | Open draft; 4 changed files; not merged | Preserve. Candidate Phase 2 UX deliverable; review against the approved master roadmap before acceptance. |
+| PR #10 — `phase-1/ux-architecture` | Superseded and closed without merge | UX architecture transferred and completed under Phase 2 PR #13; branch retained as historical proposal only. |
 | `src/app/page.tsx` on PR #8 | Placeholder candidate | Not a completed public website |
 | `src/app/admin/**` on PR #8 | Admin-shell/auth candidate | Requires Phase 2/3 UX/UI alignment and Phase 7 security verification |
 | `src/app/api/admin/**` on PR #8 | Server-route candidate | Requires Phase 5/7 review, body-size and shared-boundary checks |

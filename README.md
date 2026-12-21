@@ -3,14 +3,17 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phase 0 is complete. Phase 1 product requirements and system blueprint have been accepted on the owner's explicit delegation and are recorded in PR #12. Phase 2 has not started. Application/auth code remains on unmerged draft PR #8 and is not executable-verified.
+**Project status:** Phase 0 and Phase 1 are complete. Phase 2 UX/experience architecture and low-fidelity wireframes are accepted on the owner's explicit delegation and recorded in PR #13. Phase 3 design system is next. Application/auth code remains unmerged and is not executable-verified.
 
 ## Current planning documents
 
 - [Approved master roadmap](docs/ROADMAP.md)
 - [Repository transition audit](docs/TRANSITION_AUDIT.md)
 - [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
-- [Phase 1 system blueprint](docs/PHASE_1_SYSTEM_BLUEPRINT.md) — accepted planning baseline; implementation remains subject to later phases
+- [Phase 1 system blueprint](docs/PHASE_1_SYSTEM_BLUEPRINT.md) — accepted planning baseline
+- [UX and experience architecture](docs/UX_ARCHITECTURE.md) — accepted Phase 2 baseline
+- [Phase 2 low-fidelity wireframes](docs/PHASE_2_UX_WIREFRAMES.md)
+- [Phase 2 UX acceptance and verification plan](docs/PHASE_2_UX_ACCEPTANCE.md)
 
 ## Confirmed products
 
@@ -67,7 +70,7 @@ The owner-approved roadmap contains **15 delivery phases (1–15), preceded by P
 
 Phase-owned files are frozen only after verification and acceptance. Shared/frozen files can be changed for justified defects or approved requirements, with documented impact analysis and regression testing. See [approved roadmap](docs/ROADMAP.md), [file ownership](docs/FILE_OWNERSHIP.md), and [file freeze register](docs/FILE_FREEZE_REGISTER.md).
 
-Existing draft PRs are preserved as candidates, not accepted implementation: [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) and [PR #10 UX architecture](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10). Their work is mapped to the new phases and must pass the appropriate review gates before merge.
+The earlier UX proposal in [PR #10](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10) was reviewed and superseded by the accepted Phase 2 documentation in [PR #13](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/13); its stale Phase 1 status files were not merged. [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) remains an unmerged implementation candidate and must pass Phases 3–7 and executable verification before reuse.
 
 ## Important business workflows
 
