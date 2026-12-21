@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–5 are accepted and merged. Phase 5 implementation CI runs #29/#30 and documentation closeout CI run #32 passed. Current sequential phase: Phase 6 — database and persistence architecture.
+**Project status:** Phases 0–6 are accepted and merged. Phase 6 PR #21 merge commit `fedbb8a24bcc014e2094725af2d212ac81ae8c9d`; PR-head CI run #45 and post-merge main CI run #46 passed. Current sequential phase: Phase 7 — authentication, authorization and security.
 
 ## Current planning documents
 
@@ -126,7 +126,7 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Current project status](docs/PROJECT_STATUS.md)
 - [Repository transition audit](docs/TRANSITION_AUDIT.md)
 
-The Phase 6 logical data model and query contract are under Phase 6 review; they are not deployed collections, indexes, repositories, security rules, backups or production data. Authentication and deployment documents remain proposals until their owning phases pass acceptance.
+The Phase 6 logical data model and query contract are accepted architecture baselines, not deployed collections, indexes, repositories, security rules, backups or production data. Authentication and deployment documents remain proposals until their owning phases pass acceptance.
 
 ## Owner verification required
 
