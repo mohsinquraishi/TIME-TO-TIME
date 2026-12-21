@@ -30,12 +30,16 @@
 - [x] Freeze accepted Phase 1 planning outputs; preserve later-phase documents as proposals until their owning phases.
 
 ## Phase 2 — UI/UX and experience architecture
-- [ ] Review PR #10 UX architecture proposal against Phase 1 requirements.
-- [ ] Approve public sitemap and product enquiry journeys.
-- [ ] Approve two-admin navigation, screen inventory and daily workflows.
-- [ ] Specify DTP Studio, media and 3D interaction journeys.
-- [ ] Specify responsive states and WCAG 2.2 AA interaction requirements.
-- [ ] Approve wireframes and usability acceptance criteria.
+- [x] Review PR #10 UX architecture proposal against accepted Phase 1 requirements; exclude its stale Phase 1 status/roadmap updates.
+- [x] Adopt the UX architecture under Phase 2 ownership and correct its phase/status metadata.
+- [x] Define public sitemap, product enquiry journeys and minimal public enquiry-form behaviour.
+- [x] Define two-admin navigation, functional screen inventory, daily workflows and exception paths.
+- [x] Specify DTP Studio, media and 3D high-level interaction journeys without implementing them early.
+- [x] Specify loading, empty, validation, error, success, offline, conflict and confirmation states.
+- [x] Specify responsive navigation/layout behaviour and WCAG 2.2 AA interaction requirements.
+- [x] Create structural low-fidelity wireframes for public, admin and specialist screens.
+- [x] Define task-based usability scenarios and later accessibility verification criteria.
+- [x] Record Phase 2 decisions, file ownership/freeze and delegated Engineering/Product/Experience acceptance.
 
 ## Phase 3 — Design system and visual specification
 - [ ] Preserve and inspect the existing logo and green brand identity assets.
