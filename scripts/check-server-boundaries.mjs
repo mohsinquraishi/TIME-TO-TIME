@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SOURCE_EXTENSIONS = new Set([".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"]);
+const SOURCE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"];
 
 function collectSourceFiles(directory) {
   const files = [];
@@ -10,7 +10,7 @@ function collectSourceFiles(directory) {
     const fullPath = join(directory, entry.name);
     if (entry.isDirectory()) {
       files.push(...collectSourceFiles(fullPath));
-    } else if (entry.isFile() && SOURCE_EXTENSIONS.has(extname(entry.name))) {
+    } else if (entry.isFile() && SOURCE_EXTENSIONS.includes(extname(entry.name))) {
       files.push(fullPath);
     }
   }
@@ -20,9 +20,9 @@ function collectSourceFiles(directory) {
 function importSpecifiers(source) {
   const found = new Set();
   const patterns = [
-    /\bfrom\s*["']([^"']+)["']/g,
-    /\bimport\s*["']([^"']+)["']/g,
-    /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g,
+    /\\bfrom\\s*["']([^"']+)["']/g,
+    /\\bimport\\s*["']([^"']+)["']/g,
+    /\\bimport\\s*\\(\\s*["']([^"']+)["']\\s*\\)/g,
   ];
   for (const pattern of patterns) {
     for (const match of source.matchAll(pattern)) found.add(match[1]);
@@ -30,36 +30,78 @@ function importSpecifiers(source) {
   return found;
 }
 
+function resolveSourceModule(sourceRoot, importer, specifier) {
+  let base;
+  if (specifier.startsWith("@/")) {
+    base = resolve(sourceRoot, specifier.slice(2));
+  } else if (specifier.startsWith(".")) {
+    base = resolve(dirname(importer), specifier);
+  } else {
+    return null;
+  }
+
+  const candidates = [base];
+  for (const extension of SOURCE_EXTENSIONS) candidates.push(base + extension);
+  for (const extension of SOURCE_EXTENSIONS) candidates.push(join(base, "index" + extension));
+
+  return candidates.find((candidate) => existsSync(candidate) && !extname(candidate).startsWith(".map")) ?? null;
+}
+
+function isWithin(parent, candidate) {
+  const pathFromParent = relative(parent, candidate);
+  return pathFromParent === "" || (!pathFromParent.startsWith("..") && !pathFromParent.startsWith(sep));
+}
+
+function hasUseClientDirective(source) {
+  const withoutLeadingComments = source.replace(
+    /^(?:(?:\\s+)|(?:\\/\\/[^^\\n]*\\n)|(?:\\/\\*[\\s\\S]*?\\*\\/))*/,
+    "",
+  );
+  return /^["']use client["']\\s*;?/.test(withoutLeadingComments);
+}
+
 export function findServerBoundaryViolations(sourceRoot = resolve(process.cwd(), "src")) {
   const serverRoot = resolve(sourceRoot, "server");
   if (!existsSync(sourceRoot) || !existsSync(serverRoot)) return [];
 
-  const violations = [];
-  for (const file of collectSourceFiles(sourceRoot)) {
-    const source = readFileSync(file, "utf8");
-    const isClientModule = /^\s*["']use client["']\s*;?/.test(source);
-    if (!isClientModule) continue;
+  const violations = new Set();
+  const allFiles = collectSourceFiles(sourceRoot);
 
-    for (const specifier of importSpecifiers(source)) {
-      let target;
-      if (specifier.startsWith("@/")) {
-        target = resolve(sourceRoot, specifier.slice(2));
-      } else if (specifier.startsWith(".")) {
-        target = resolve(dirname(file), specifier);
-      } else {
-        continue;
-      }
+  for (const clientFile of allFiles) {
+    const clientSource = readFileSync(clientFile, "utf8");
+    if (!hasUseClientDirective(clientSource)) continue;
 
-      const relativeTarget = relative(serverRoot, target);
-      if (relativeTarget === "" || (!relativeTarget.startsWith("..") && !relativeTarget.startsWith(sep))) {
-        violations.push(
-          `${relative(sourceRoot, file)} imports server-only module "${specifier}"`,
-        );
+    const visited = new Set();
+    const pending = [clientFile];
+
+    while (pending.length > 0) {
+      const currentFile = pending.pop();
+      if (!currentFile || visited.has(currentFile)) continue;
+      visited.add(currentFile);
+
+      const currentSource = readFileSync(currentFile, "utf8");
+      for (const specifier of importSpecifiers(currentSource)) {
+        const resolved = resolveSourceModule(sourceRoot, currentFile, specifier);
+        const unresolvedAliasTarget = specifier.startsWith("@/")
+          ? resolve(sourceRoot, specifier.slice(2))
+          : specifier.startsWith(".")
+            ? resolve(dirname(currentFile), specifier)
+            : null;
+        const target = resolved ?? unresolvedAliasTarget;
+
+        if (target && isWithin(serverRoot, target)) {
+          violations.add(
+            `${relative(sourceRoot, clientFile)} reaches server-only module "${specifier}" from ${relative(sourceRoot, currentFile)}`,
+          );
+          continue;
+        }
+
+        if (resolved && isWithin(sourceRoot, resolved)) pending.push(resolved);
       }
     }
   }
 
-  return violations;
+  return [...violations].sort();
 }
 
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : "";
