@@ -34,6 +34,23 @@ describe("server environment validation", () => {
     expect(parseServerEnv({ ...nonEmulator, FIREBASE_ALLOW_NON_EMULATOR_DEV: "true" }).usingEmulators).toBe(false);
   });
 
+
+  it("rejects demo project IDs and client emulator flags in production", () => {
+    expect(() => parseServerEnv({
+      ...emulatorEnv,
+      NODE_ENV: "production",
+      APP_ORIGIN: "https://admin.example.test",
+      FIREBASE_AUTH_EMULATOR_HOST: undefined,
+      FIRESTORE_EMULATOR_HOST: undefined,
+    })).toThrow();
+    expect(() => parseServerEnv({
+      NODE_ENV: "production",
+      FIREBASE_PROJECT_ID: "time-to-time-stencil-maker",
+      APP_ORIGIN: "https://admin.example.test",
+      NEXT_PUBLIC_USE_FIREBASE_EMULATORS: "true",
+    })).toThrow();
+  });
+
   it("rejects origins containing paths or trailing slashes", () => {
     expect(() => parseServerEnv({ ...emulatorEnv, APP_ORIGIN: "http://localhost:3000/admin" })).toThrow();
     expect(() => parseServerEnv({ ...emulatorEnv, APP_ORIGIN: "http://localhost:3000/" })).toThrow();
