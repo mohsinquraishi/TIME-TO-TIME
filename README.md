@@ -22,6 +22,8 @@ Business website and operations platform for Time To Time, a GI-sheet manufactur
 - [Phase 5 backend acceptance and verification](docs/PHASE_5_BACKEND_ACCEPTANCE.md)
 - [Phase 6 database and persistence architecture](docs/PHASE_6_DATABASE_ARCHITECTURE.md)
 - [Phase 6 database acceptance criteria](docs/PHASE_6_DATABASE_ACCEPTANCE.md)
+- [Phase 8 shared business platform architecture](docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md)
+- [Phase 8 acceptance criteria](docs/PHASE_8_ACCEPTANCE.md)
 
 ## Confirmed products
 
