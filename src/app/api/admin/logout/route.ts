@@ -4,6 +4,7 @@ import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { canAccessAdmin } from "@/lib/auth/admin-access";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getExpiredCsrfCookieOptions, getExpiredSessionCookieOptions } from "@/lib/auth/cookie-options";
+import { revokeAdminSessionRecord } from "@/lib/auth/session-record";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
@@ -31,6 +32,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
     if (decoded) {
       try {
+        await revokeAdminSessionRecord(decoded.uid, session);
         const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
         if (snapshot.exists && canAccessAdmin(snapshot.data(), decoded.email, decoded.email_verified)) {
           await appendAuditEvent({
