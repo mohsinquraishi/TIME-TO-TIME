@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–6 are accepted and merged. Phase 6 PR #21 merge commit `fedbb8a24bcc014e2094725af2d212ac81ae8c9d`; PR-head CI run #45 and post-merge main CI run #46 passed. Current sequential phase: Phase 7 — authentication, authorization and security.
+**Project status:** Phases 0–6 are accepted and merged. Phase 7 authentication/authorization/security implementation is verified on PR #23; merge and post-merge closeout are pending. Production Firebase project identity, region and billing remain owner-approval gates.
 
 ## Current planning documents
 
@@ -44,20 +44,19 @@ The two initial administrators are the owner and the owner's father, with separa
 
 **Confirmed:** Firebase Authentication and Cloud Firestore as the primary database.
 
-**Proposed:** Firebase Storage; Firebase Hosting for public/static delivery with a Next.js server on Cloud Run in Mumbai as the current regional deployment preference. Firebase App Hosting in Singapore remains an alternative. TypeScript, React, Next.js App Router, Tailwind CSS, Zod, Vitest and Playwright remain proposed libraries/frameworks pending implementation compatibility review.
+**Proposed:** Firebase Storage and the hosting/deployment product. No production hosting architecture or region is selected. TypeScript, React, Next.js App Router, Tailwind CSS, Zod, Vitest and Playwright remain subject to phase-specific implementation and release verification.
 
 ## Firebase environment status
 
-- Firebase project ID: `time-to-time-stencil-maker`.
-- Firebase CLI project alias: `default`.
-- Intended Firestore database: `(default)`.
-- Local region candidate only: `asia-south1` appears in `firebase.json`; it is not an owner-approved permanent region and does not prove a database exists. Do not provision until D-310/D-311 are resolved.
-- Local Firebase configuration is tracked in the repository.
-- Firestore rules are default-deny. Do not deploy permissive test rules.
-- No billing upgrade, database provisioning, hosting deployment or production data migration is authorized by this documentation update.
+- Firebase project ID: **not supplied or approved**. The repository contains no default project alias; .env.example uses a placeholder.
+- Firestore database ID: (default) is the intended identifier only; no database is verified or provisioned.
+- Firestore region: **not selected**. A previous local configuration contained asia-south1, but it was not owner-approved and has been removed from firebase.json to prevent an accidental irreversible choice.
+- firebase.json contains local Firestore/Auth emulator configuration and the default-deny Rules/index file paths only.
+- Local emulator tests use the explicit demo project ID demo-time-to-time; it is not a real Firebase project.
+- Cloud commands must use an explicitly owner-approved project ID. Do not run cloud provisioning or deployment commands without approval.
+- No billing upgrade, database provisioning, Auth user creation, IAM change, hosting deployment or production data migration is authorized by this repository work.
 
 See [Firebase setup and environment status](docs/FIREBASE_SETUP.md).
-
 ## Delivery approach
 
 The owner-approved roadmap contains **15 delivery phases (1–15), preceded by Phase 0 transition and audit**. Every phase must pass Engineering, Product and Experience acceptance gates. The sequence is:
