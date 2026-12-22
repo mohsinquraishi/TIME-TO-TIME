@@ -41,9 +41,14 @@ function validateEnvironment() {
 
 async function main() {
   const { projectId, ownerEmail, fatherEmail } = validateEnvironment();
-  const apply = process.argv.includes("--apply");
-  if (apply && process.env.OWNER_APPROVED_ADMIN_PROVISIONING !== "true") {
+  const provision = process.argv.includes("--apply");
+  const activate = process.argv.includes("--activate");
+  if (provision && activate) throw new Error("Choose either --apply or --activate, not both.");
+  if (provision && process.env.OWNER_APPROVED_ADMIN_PROVISIONING !== "true") {
     throw new Error("Set OWNER_APPROVED_ADMIN_PROVISIONING=true only after explicit owner approval.");
+  }
+  if (activate && process.env.OWNER_APPROVED_ADMIN_ACTIVATION !== "true") {
+    throw new Error("Set OWNER_APPROVED_ADMIN_ACTIVATION=true only after explicit owner approval.");
   }
 
   const app = initializeApp({ projectId, credential: applicationDefault() });
@@ -68,20 +73,81 @@ async function main() {
     throw new Error("The two approved administrator identities are not both present.");
   }
 
-  const existingAdmins = await db.collection("admins").get();
-  if (!existingAdmins.empty) {
-    throw new Error("Admin allowlist is not empty; refusing to overwrite or add administrator records.");
-  }
-
   const orderedUsers = [...users].sort((a, b) => normalizeEmail(a.email).localeCompare(normalizeEmail(b.email)));
-  const adminRefs = orderedUsers.map((user) => db.collection("admins").doc(user.uid));
+  const adminCollection = db.collection("admins");
+  const existingAdmins = await adminCollection.get();
+  const adminRefs = orderedUsers.map((user) => adminCollection.doc(user.uid));
   const auditRefs = orderedUsers.map(() => db.collection("auditEvents").doc());
   const requestIds = orderedUsers.map(() => randomUUID());
 
-  if (!apply) {
+  if (activate) {
+    if (existingAdmins.size !== 2 || existingAdmins.docs.some((doc) => !expected.has(normalizeEmail(doc.get("email"))))) {
+      throw new Error("Activation requires exactly the two previously provisioned administrator records.");
+    }
+    const ownerUser = orderedUsers.find((user) => normalizeEmail(user.email) === ownerEmail);
+    if (!ownerUser) throw new Error("The owner administrator identity is not present.");
+
+    if (!provision && !activate) {
+      console.log("DRY RUN: no Firestore records were changed.");
+      return;
+    }
+
+    await db.runTransaction(async (transaction) => {
+      const snapshots = [];
+      for (const ref of adminRefs) snapshots.push(await transaction.get(ref));
+      if (snapshots.some((snapshot) => !snapshot.exists)) {
+        throw new Error("Both administrator allowlist records must exist before activation.");
+      }
+
+      for (let index = 0; index < orderedUsers.length; index += 1) {
+        const user = orderedUsers[index];
+        const snapshot = snapshots[index];
+        const auditRef = auditRefs[index];
+        const requestId = requestIds[index];
+        if (!user || !snapshot || !auditRef || !requestId) {
+          throw new Error("Administrator activation plan is incomplete.");
+        }
+        const email = normalizeEmail(user.email);
+        if (snapshot.get("active") !== false || snapshot.get("role") !== "admin"
+          || normalizeEmail(snapshot.get("email")) !== email) {
+          throw new Error("An administrator record is not in the expected inactive state.");
+        }
+        const sessionVersion = snapshot.get("sessionVersion");
+        if (sessionVersion !== 0) {
+          throw new Error("Newly provisioned administrators must have sessionVersion zero before activation.");
+        }
+
+        transaction.update(adminRefs[index], {
+          active: true,
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        transaction.create(auditRef, {
+          entityType: "admin",
+          entityId: user.uid,
+          action: "admin.activated",
+          actorUid: ownerUser.uid,
+          occurredAt: FieldValue.serverTimestamp(),
+          requestId,
+          reason: "Owner-approved activation of the two initial administrator accounts.",
+          schemaVersion: 1,
+        });
+      }
+    });
+    console.log("Activated exactly two owner-approved administrator records and recorded audit events.");
+    return;
+  }
+
+  if (!provision) {
+    if (!existingAdmins.empty) {
+      throw new Error("Admin allowlist is not empty; refusing to overwrite or add administrator records.");
+    }
     console.log("DRY RUN: verified exactly two approved Auth users. No Firestore records were changed.");
     console.log("Re-run with --apply and explicit owner approval to create two inactive allowlist records and audit events.");
     return;
+  }
+
+  if (!existingAdmins.empty) {
+    throw new Error("Admin allowlist is not empty; refusing to overwrite or add administrator records.");
   }
 
   await db.runTransaction(async (transaction) => {
@@ -124,7 +190,7 @@ async function main() {
   });
 
   console.log("Provisioned exactly two inactive administrator allowlist records with audit events.");
-  console.log("No passwords were created, stored or printed. Owner activation remains a separate approval step.");
+  console.log("No passwords were created, stored or printed. Activation remains a separate owner-approved step.");
 }
 
 main().catch((error) => {
