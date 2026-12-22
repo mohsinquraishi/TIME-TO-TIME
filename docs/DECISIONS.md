@@ -155,6 +155,9 @@ Use these labels consistently:
 | D-156 | Shared list APIs use default page size 25, maximum 100, stable cursor pagination and normalized exact-phone/name-prefix search; never use offsets or unbounded collection reads. | Accepted under owner delegation; verify cursor and query tests. |
 | D-157 | Contacts and locations are separate customer-owned documents. Server transactions enforce at most one active primary contact and one active default location; no automatic customer deduplication/merge in Phase 8. | Accepted under owner delegation; full duplicate review/merge remains Phase 10. |
 | D-158 | Extend the shared API wrapper to forward optional Next.js dynamic route context to guarded handlers. Keep authentication, CSRF, request IDs and safe errors unchanged; add regression coverage. | Accepted under owner delegation; Phase 5/7 shared-file reopening recorded and tested. |
+| D-159 | Follow-up due instants are stored as UTC Firestore Timestamps and displayed in the business timezone `Asia/Kolkata`; browser date-time inputs are interpreted with the fixed India offset. | Accepted under owner delegation; business operates in Hyderabad; boundary test required. |
+| D-160 | Rescheduling a follow-up is append-only: mark the prior record `rescheduled`, link `rescheduledToId`, and create a new scheduled record with `rescheduledFromId`; never overwrite dueAt or erase history. | Accepted under owner delegation; transaction and lineage tests required. |
+| D-161 | Follow-up reminders are in-app dashboard/detail queue items only in Phase 8; do not send automatic WhatsApp, SMS, email or external notifications. | Accepted; external messaging remains out of scope and requires later explicit approval. |
 
 ## Verified repository/environment facts
 
