@@ -137,6 +137,7 @@ Use these labels consistently:
 | D-144 | Emulator integration/rules tests never run in default unit suite; explicit demo-project Auth/Firestore emulator config with fail-closed guard only. | Accepted under owner delegation; PR #8 P0 isolation defect pending fix. |
 | D-145 | Do not create real admin identities, change live Firebase settings, provision cloud resources or enable billing as part of delegated code work. | Confirmed owner-controlled boundary. |
 | D-146 | Keep 10 session exchanges per admin UID per 15 minutes only as secondary session endpoint control, not password brute-force protection. | Accepted under owner delegation; concurrency tests pending. |
+| D-147 | Pin Firebase CLI 15.39.0 for emulator tooling and use JDK 25 or newer for Firestore emulator execution. | Verified against Firebase CLI 15.39.0 release notes and current Local Emulator Suite documentation, 22 December 2026. |
 
 ## Verified repository/environment facts
 
