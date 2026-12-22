@@ -12,9 +12,9 @@ const suffix = randomUUID();
 const password = "Emulator-Only-Password-2026!";
 const createdUserIds: string[] = [];
 
-async function createUser(label: string) {
+async function createUser(label: string, emailVerified = true) {
   const email = `${label}-${suffix}@example.test`;
-  const user = await getAdminAuth().createUser({ email, password, emailVerified: true, disabled: false });
+  const user = await getAdminAuth().createUser({ email, password, emailVerified, disabled: false });
   createdUserIds.push(user.uid);
   const host = process.env.FIREBASE_AUTH_EMULATOR_HOST;
   if (!host) throw new Error("Auth emulator host is not configured.");
@@ -97,11 +97,12 @@ describe("administrator authentication against Firebase emulators", () => {
     });
     expect((await createSession(inactive.idToken)).response.status).toBe(401);
 
-    const unverified = await createUser("unverified-admin");
-    await getAdminAuth().updateUser(unverified.uid, { emailVerified: false });
-    const unverifiedToken = await getAdminAuth().createCustomToken(unverified.uid);
+    const unverified = await createUser("unverified-admin", false);
+    await getAdminDb().collection("admins").doc(unverified.uid).set({
+      email: unverified.email, role: "admin", active: true,
+    });
+    expect((await createSession(unverified.idToken)).response.status).toBe(401);
     expect(authorizeAdminRecord({ email: unverified.email, role: "admin", active: true }, unverified.email, false)).toBe(false);
-    expect(unverifiedToken).toBeTruthy();
 
     const mismatch = await createUser("mismatch-admin");
     await getAdminDb().collection("admins").doc(mismatch.uid).set({
