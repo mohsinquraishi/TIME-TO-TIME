@@ -80,7 +80,7 @@ describe("administrator authentication against Firebase emulators", () => {
     expect(requestId).toBeTruthy();
     const audit = await getAdminDb().collection("auditEvents").where("requestId", "==", requestId).get();
     expect(audit.size).toBe(1);
-    expect(audit.docs[0].get("actorUid")).toBe(user.uid);
+    expect(audit.docs[0]?.get("actorUid")).toBe(user.uid);
   });
 
   it("rejects an authenticated identity absent from the admin allowlist", async () => {
