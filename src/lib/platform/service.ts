@@ -257,14 +257,18 @@ export async function createContact(input: {
   return { ...result.value, replayed: result.replayed };
 }
 
-export async function listContacts(customerId: string) {
+export async function listContacts(customerId: string, params: { pageSize: string | null; cursor: string | null }) {
   assertRecordId(customerId);
   const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
-  const snapshot = await db.collection("customerContacts").where("customerId", "==", customerId)
-    .orderBy("createdAt", "desc").limit(100).get();
-  return snapshot.docs.map(toPlain);
+  const pageSize = parsePageSize(params.pageSize);
+  let query: Query<DocumentData> = db.collection("customerContacts")
+    .where("customerId", "==", customerId).where("active", "==", true)
+    .orderBy("createdAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  query = applyCursor(query, decodeCursor(params.cursor, "createdAt"), "createdAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  return pageResult(snapshot.docs, pageSize, "createdAt");
 }
 
 export async function createLocation(input: {
@@ -370,11 +374,11 @@ export async function listEnquiries(params: { pageSize: string | null; cursor: s
     }
     query = query.where("status", "==", params.status);
   }
-  query = query.orderBy("createdAt", "desc").orderBy(FieldPath.documentId(), "desc");
-  const cursor = decodeCursor(params.cursor, "createdAt");
-  query = applyCursor(query, cursor, "createdAt");
+  query = query.orderBy("updatedAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  const cursor = decodeCursor(params.cursor, "updatedAt");
+  query = applyCursor(query, cursor, "updatedAt");
   const snapshot = await query.limit(pageSize + 1).get();
-  return pageResult(snapshot.docs, pageSize, "createdAt");
+  return pageResult(snapshot.docs, pageSize, "updatedAt");
 }
 
 export async function createCommunication(input: {
@@ -414,21 +418,27 @@ export async function createCommunication(input: {
   return { ...result.value, replayed: result.replayed };
 }
 
-export async function listCommunications(enquiryId: string) {
+export async function listCommunications(enquiryId: string, params: { pageSize: string | null; cursor: string | null }) {
   assertRecordId(enquiryId);
   const db = getAdminDb();
   const enquiry = await db.collection("enquiries").doc(enquiryId).get();
   if (!enquiry.exists) throw new ApiError("NOT_FOUND");
-  const snapshot = await db.collection("communications").where("enquiryId", "==", enquiryId)
-    .orderBy("occurredAt", "desc").limit(100).get();
-  return snapshot.docs.map(toPlain);
+  const pageSize = parsePageSize(params.pageSize);
+  let query: Query<DocumentData> = db.collection("communications").where("enquiryId", "==", enquiryId)
+    .orderBy("occurredAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  query = applyCursor(query, decodeCursor(params.cursor, "occurredAt"), "occurredAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  return pageResult(snapshot.docs, pageSize, "occurredAt");
 }
 
-export async function listActivity(entityType: string, entityId: string) {
+export async function listActivity(entityType: string, entityId: string, params: { pageSize: string | null; cursor: string | null }) {
   assertRecordId(entityId);
-  const snapshot = await getAdminDb().collection("activityEvents").where("entityType", "==", entityType)
-    .where("entityId", "==", entityId).orderBy("occurredAt", "desc").limit(100).get();
-  return snapshot.docs.map(toPlain);
+  const pageSize = parsePageSize(params.pageSize);
+  let query: Query<DocumentData> = getAdminDb().collection("activityEvents").where("entityType", "==", entityType)
+    .where("entityId", "==", entityId).orderBy("occurredAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  query = applyCursor(query, decodeCursor(params.cursor, "occurredAt"), "occurredAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  return pageResult(snapshot.docs, pageSize, "occurredAt");
 }
 
 export async function getCustomer(customerId: string): Promise<Record<string, unknown> & { id: string }> {
@@ -493,12 +503,15 @@ export async function createCustomerCommunication(input: {
   return { ...result.value, replayed: result.replayed };
 }
 
-export async function listCustomerCommunications(customerId: string) {
+export async function listCustomerCommunications(customerId: string, params: { pageSize: string | null; cursor: string | null }) {
   assertRecordId(customerId);
   const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
-  const snapshot = await db.collection("communications").where("customerId", "==", customerId)
-    .orderBy("occurredAt", "desc").limit(100).get();
-  return snapshot.docs.map(toPlain);
+  const pageSize = parsePageSize(params.pageSize);
+  let query: Query<DocumentData> = db.collection("communications").where("customerId", "==", customerId)
+    .orderBy("occurredAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  query = applyCursor(query, decodeCursor(params.cursor, "occurredAt"), "occurredAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  return pageResult(snapshot.docs, pageSize, "occurredAt");
 }
