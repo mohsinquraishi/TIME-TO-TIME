@@ -13,6 +13,8 @@ export const GET = withAdminApi(async (request, context) => {
   const parsed = ownerTypeSchema.safeParse(url.searchParams.get("ownerType"));
   const ownerId = url.searchParams.get("ownerId") ?? "";
   if (!parsed.success || !/^[A-Za-z0-9_-]{1,128}$/.test(ownerId)) throw new ApiError("INVALID_REQUEST");
-  const items = await listPrivateAttachmentMetadata(parsed.data, ownerId);
-  return jsonSuccess({ items }, context);
+  const items = await listPrivateAttachmentMetadata(parsed.data, ownerId, {
+    pageSize: url.searchParams.get("pageSize"), cursor: url.searchParams.get("cursor"),
+  });
+  return jsonSuccess(items, context);
 });
