@@ -20,8 +20,6 @@ import type {
   LocationCreateInput,
 } from "./schemas";
 
-const db = getAdminDb();
-
 export function normalizeName(value: string): string {
   return value.trim().normalize("NFKC").replace(/\s+/g, " ").toLowerCase();
 }
@@ -40,7 +38,7 @@ function appendActivity(transaction: import("firebase-admin/firestore").Transact
   actorUid: string;
   requestId: string;
 }) {
-  const ref = db.collection("activityEvents").doc();
+  const ref = getAdminDb().collection("activityEvents").doc();
   transaction.create(ref, {
     ...input,
     occurredAt: FieldValue.serverTimestamp(),
@@ -96,10 +94,11 @@ function applyCursor(query: Query<DocumentData>, cursor: Cursor | null, sort: Cu
 export async function createCustomer(input: {
   data: CustomerCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  const db = getAdminDb();
   const ref = db.collection("customers").doc();
   const payload = input.data;
   const result = await runIdempotentTransaction({
-    db, actorUid: input.actorUid, operation: "customer.create", idempotencyKey: input.idempotencyKey,
+    db: getAdminDb(), actorUid: input.actorUid, operation: "customer.create", idempotencyKey: input.idempotencyKey,
     requestId: input.requestId, payload,
     execute: async (transaction) => {
       transaction.create(ref, {
@@ -129,6 +128,7 @@ export async function createCustomer(input: {
 export async function updateCustomer(input: {
   customerId: string; data: CustomerUpdateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  const db = getAdminDb();
   const ref = db.collection("customers").doc(input.customerId);
   const result = await runIdempotentTransaction({
     db, actorUid: input.actorUid, operation: `customer.update:${input.customerId}`,
@@ -170,7 +170,7 @@ export async function listCustomers(params: {
   pageSize: string | null; cursor: string | null; q: string | null; status: string | null;
 }) {
   const pageSize = parsePageSize(params.pageSize);
-  let query: Query<DocumentData> = db.collection("customers");
+  let query: Query<DocumentData> = getAdminDb().collection("customers");
   const rawSearch = params.q?.trim() ?? "";
   if (rawSearch.length > 80) throw new ApiError("INVALID_REQUEST");
   const search = rawSearch;
@@ -199,6 +199,7 @@ export async function listCustomers(params: {
 export async function createContact(input: {
   customerId: string; data: ContactCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  const db = getAdminDb();
   const customerRef = db.collection("customers").doc(input.customerId);
   const contactRef = db.collection("customerContacts").doc();
   const result = await runIdempotentTransaction({
@@ -245,6 +246,7 @@ export async function createContact(input: {
 }
 
 export async function listContacts(customerId: string) {
+  const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
   const snapshot = await db.collection("customerContacts").where("customerId", "==", customerId)
@@ -296,6 +298,7 @@ export async function listLocations(customerId: string) {
 export async function createEnquiry(input: {
   data: EnquiryCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  const db = getAdminDb();
   const ref = db.collection("enquiries").doc();
   const result = await runIdempotentTransaction({
     db, actorUid: input.actorUid, operation: "enquiry.create", idempotencyKey: input.idempotencyKey,
@@ -336,7 +339,7 @@ export async function createEnquiry(input: {
 
 export async function listEnquiries(params: { pageSize: string | null; cursor: string | null; status: string | null }) {
   const pageSize = parsePageSize(params.pageSize);
-  let query: Query<DocumentData> = db.collection("enquiries");
+  let query: Query<DocumentData> = getAdminDb().collection("enquiries");
   if (params.status) {
     if (!["new", "in_progress", "waiting_for_customer", "closed", "not_proceeding"].includes(params.status)) {
       throw new ApiError("INVALID_REQUEST");
@@ -353,6 +356,7 @@ export async function listEnquiries(params: { pageSize: string | null; cursor: s
 export async function createCommunication(input: {
   enquiryId: string; data: CommunicationCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  const db = getAdminDb();
   const enquiryRef = db.collection("enquiries").doc(input.enquiryId);
   const communicationRef = db.collection("communications").doc();
   const result = await runIdempotentTransaction({
@@ -386,6 +390,7 @@ export async function createCommunication(input: {
 }
 
 export async function listCommunications(enquiryId: string) {
+  const db = getAdminDb();
   const enquiry = await db.collection("enquiries").doc(enquiryId).get();
   if (!enquiry.exists) throw new ApiError("NOT_FOUND");
   const snapshot = await db.collection("communications").where("enquiryId", "==", enquiryId)
@@ -394,13 +399,13 @@ export async function listCommunications(enquiryId: string) {
 }
 
 export async function listActivity(entityType: string, entityId: string) {
-  const snapshot = await db.collection("activityEvents").where("entityType", "==", entityType)
+  const snapshot = await getAdminDb().collection("activityEvents").where("entityType", "==", entityType)
     .where("entityId", "==", entityId).orderBy("occurredAt", "desc").limit(100).get();
   return snapshot.docs.map(toPlain);
 }
 
 export async function getCustomer(customerId: string) {
-  const snapshot = await db.collection("customers").doc(customerId).get();
+  const snapshot = await getAdminDb().collection("customers").doc(customerId).get();
   if (!snapshot.exists) throw new ApiError("NOT_FOUND");
   const data = snapshot.data() ?? {};
   return {
@@ -412,7 +417,7 @@ export async function getCustomer(customerId: string) {
 }
 
 export async function getEnquiry(enquiryId: string) {
-  const snapshot = await db.collection("enquiries").doc(enquiryId).get();
+  const snapshot = await getAdminDb().collection("enquiries").doc(enquiryId).get();
   if (!snapshot.exists) throw new ApiError("NOT_FOUND");
   const data = snapshot.data() ?? {};
   return {
