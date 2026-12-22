@@ -180,7 +180,7 @@ Use these labels consistently:
 | D-147 | Do not provision Storage, deploy rules, change IAM, enable billing or create cloud resources as part of repository implementation. | Confirmed phase boundary and owner approval gate |
 
 | D-148 | Pin Firebase Web SDK 13.5.1 and Firebase Admin Node SDK 14.7.0; use exact lockfile dependencies. | Verified against official Firebase release notes dated 14–15 Dec 2026; CI compatibility still pending |
-| D-149 | Use Firebase CLI 16.0.0 and Java 25 for Auth/Firestore emulator CI. | Verified against official Firebase CLI 16.0.0 release notes (16 Dec 2026); CI execution pending |
+| D-149 | Use Firebase CLI 16.0.1 and Java 25 for Auth/Firestore emulator CI. | Verified against official Firebase CLI 16.0.1 release (17 Dec 2026); emulator CI passed on the pinned toolchain |
 | D-150 | Use Zod 4.6.7 and Firebase Rules Unit Testing 6.0.0 for request validation and emulator rules tests. | Accepted implementation dependency choice; exact versions pinned in package.json/package-lock.json |
 
 | D-151 | Add `admins.sessionVersion`, hashed per-session records under `admins/{uid}/sessions`, and session-exchange rate-limit state under `admins/{uid}/securityRateLimits`. Logout revokes one session; disablement increments the version to invalidate all sessions. | Accepted Phase 7 security design; minimal controlled reopen of Phase 6 `DATABASE_SCHEMA.md`; emulator verification pending |
@@ -188,4 +188,6 @@ Use these labels consistently:
 | D-152 | Both administrator accounts retain equal full-admin roles; no permanent role hierarchy is introduced. Disabling either account requires explicit owner approval and the other active admin as actor. | Confirmed by preserving the two-equal-admin project requirement; operator workflow is implemented but not executed |
 | D-153 | Bootstrap, activation and disablement operator scripts are dry-run/approval-gated, use ADC, refuse demo/emulator projects and never create passwords or public routes. | Accepted security implementation; actual execution remains owner-blocked |
 
-| D-154 | Gate CI on `npm audit --audit-level=high` after clean lockfile installation. | Accepted Phase 7 security hardening; audit result pending |
+| D-154 | Gate CI on `npm audit --audit-level=moderate` after clean lockfile installation. | Accepted Phase 7 security hardening; full audit verification pending |
+
+| D-155 | Override only `archiver-utils.glob` and `exegesis.glob` to patched `glob` 14.0.6; retain Archiver 7 and the Firebase CLI API surface. | Accepted scoped dependency remediation based on upstream compatibility evidence; lockfile and emulator verification pending |
