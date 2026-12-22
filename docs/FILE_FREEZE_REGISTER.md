@@ -176,3 +176,12 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 - `firebase.json` was reopened only to add the Firebase Authentication emulator endpoint used by the isolated Auth/Firestore test command.
 - No project alias, credentials, deployed rules, database, Storage bucket, hosting or cloud resource was added or changed.
 - Re-freeze after Phase 7 acceptance and emulator CI verification.
+
+
+### Controlled Phase 6 infrastructure-fact correction — Phase 7 safety dependency
+
+- Deleted `.firebaserc` because it pointed to an unsupported/unapproved Firebase project ID.
+- Removed the unapproved `location` field from `firebase.json`; the file now contains local emulator settings and Rules/index paths only.
+- Corrected README, Firebase setup, project status, decisions and Phase 6 architecture documents. Earlier claims of verified CLI project identity/database listing are invalidated or marked unverified; no real project ID or permanent region is selected.
+- Rationale: prevent accidental cloud deployment and an irreversible Firestore region choice based on unsupported repository assertions.
+- No cloud project was queried, created, changed or deployed. Re-freeze after Phase 7 closeout.
