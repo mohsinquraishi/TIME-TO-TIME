@@ -263,3 +263,10 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `.github/workflows/frontend-ci.yml` | 4 (shared-file change requested by 7) | Bounded emulator job only with regression verification |
 
 Phase 7 design files are on `phase-7/authentication-security`. No auth source is merged or accepted yet. PR #8 remains candidate code only; reuse individual files after review and test-isolation fixes.
+
+
+### Phase 7 shared-file reopening record
+
+- `next.config.ts` is Phase 4-owned. Phase 7 reopened it minimally to add production-only HSTS (`max-age=31536000`) because this is a baseline transport-security control. The existing security headers were preserved; Playwright now asserts HSTS and the prior smoke suite passed on the preceding code snapshot. Re-run full browser regression on the final Phase 7 head.
+- `.gitignore` is Phase 0/4 shared hygiene; Phase 7 added only the explicit `.env.emulator.example` exception so the safe demo-only template can be committed. No secret or local env file is tracked.
+- `package.json`/lock and `.github/workflows/frontend-ci.yml` were minimally reopened for exact Firebase dependencies, reproducible lock and read-only emulator CI job. Preserve Phase 4 lint/type/build/browser checks and read-only permissions.
