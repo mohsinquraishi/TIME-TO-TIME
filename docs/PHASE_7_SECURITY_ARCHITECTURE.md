@@ -99,16 +99,15 @@ Provisioning is a controlled owner-only operation, not a public route:
 2. Owner confirms Firebase project and approved environment.
 3. Authorized operator enables Email/Password and verifies self-service account creation/deletion is disabled and email enumeration protection is enabled.
 4. Create exactly two Firebase Auth users through Console or a controlled Admin SDK process; set verified email only after identity verification and the appropriate verification procedure.
-5. Create matching inactive allowlist records; verify UID/email mapping; activate only after owner confirmation.
-6. Record actor, timestamp and reason in an append-only audit event.
+5. Use `scripts/provision-admins.mjs` in dry-run mode, then with `--apply` and `OWNER_APPROVED_ADMIN_PROVISIONING=true` to create exactly two inactive allowlist records and `admin.provisioned` audit events. The script verifies exactly two Auth users and never creates users or passwords.
+6. After separate owner approval, use the same script with `--activate` and `OWNER_APPROVED_ADMIN_ACTIVATION=true` to activate both records transactionally and record `admin.activated` events.
 7. Verify both accounts can sign in and a third account cannot.
 
 Disablement/compromise procedure:
-1. Set `admins/{uid}.active=false` first so application access fails closed.
-2. Disable the Firebase Auth user.
-3. Revoke refresh tokens to invalidate existing sessions.
-4. Append an audit event with actor, target, reason and request ID.
-5. Verify protected routes reject the account.
+1. For the owner's controlled disablement of the other administrator, use `scripts/disable-admin.mjs` in dry-run mode, then `--apply` with `OWNER_APPROVED_ADMIN_DISABLEMENT=true`.
+2. The script verifies the two known identities, transactionally sets `admins/{uid}.active=false` and increments `sessionVersion`, then disables the Firebase Auth user and revokes refresh tokens.
+3. Append-only audit events record the allowlist and completed/partial disablement.
+4. Verify protected routes reject the account and old session records no longer match the session version.
 6. Reactivation requires owner approval and identity re-verification.
 
 No admin identity, password, service-account key or production secret is stored in the repository.
