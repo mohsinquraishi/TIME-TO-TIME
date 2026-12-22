@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { DecodedIdToken } from "firebase-admin/auth";
 import { z } from "zod";
 import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
@@ -26,7 +27,7 @@ export const POST = withApiHandler(async (request, context) => {
   }
 
   const body = await readJsonBody(request, bodySchema, { maxBytes: 16 * 1024 });
-  let decoded;
+  let decoded: DecodedIdToken;
   try {
     decoded = await getAdminAuth().verifyIdToken(body.idToken, true);
   } catch {
