@@ -3,6 +3,7 @@ import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
+import { getAdminSessionVersion } from "./session-record";
 
 export class AdminDisablementError extends Error {
   constructor(message: string) {
@@ -29,10 +30,20 @@ export async function disableAdminAccount(
     throw new TypeError("Self-disablement is not permitted through this operation.");
   }
 
-  const adminRef = getAdminDb().collection("admins").doc(targetUid);
-  await adminRef.update({
-    active: false,
-    updatedAt: FieldValue.serverTimestamp(),
+  const db = getAdminDb();
+  const adminRef = db.collection("admins").doc(targetUid);
+  await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(adminRef);
+    if (!snapshot.exists) throw new AdminDisablementError("Administrator allowlist record does not exist.");
+    const currentVersion = getAdminSessionVersion(snapshot.data());
+    if (currentVersion === undefined || currentVersion >= Number.MAX_SAFE_INTEGER) {
+      throw new AdminDisablementError("Administrator session version is invalid.");
+    }
+    transaction.update(adminRef, {
+      active: false,
+      sessionVersion: currentVersion + 1,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
   });
 
   try {
