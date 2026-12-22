@@ -22,6 +22,10 @@ export function hashRequest(value: unknown): string {
   return createHash("sha256").update(serialized).digest("hex");
 }
 
+export function assertRecordId(value: string): void {
+  if (!/^[A-Za-z0-9._:-]{1,128}$/.test(value)) throw new ApiError("INVALID_REQUEST");
+}
+
 export function readIdempotencyKey(request: Request): string {
   const key = request.headers.get("idempotency-key")?.trim() ?? "";
   if (!/^[A-Za-z0-9._:-]{16,128}$/.test(key)) throw new ApiError("INVALID_REQUEST");
