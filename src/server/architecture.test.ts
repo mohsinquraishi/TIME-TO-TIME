@@ -55,6 +55,18 @@ describe("server/client import boundary", () => {
     expect(result.stderr).toContain("reaches server-only module");
   });
 
+
+  it("rejects client imports of modules explicitly marked server-only", () => {
+    const root = createFixture(
+      '"use client";\\nimport { helper } from "@/lib/helper";\\nvoid helper;\\n',
+      'import "server-only";\\nexport const helper = true;\\n',
+    );
+    const result = spawnSync(process.execPath, [checkerPath], { cwd: root, encoding: "utf8" });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("reaches server-only module");
+  });
+
   it("allows server components to import server modules", () => {
     const root = createFixture('import { secret } from "../server/secret";\nvoid secret;\n');
     const result = spawnSync(process.execPath, [checkerPath], { cwd: root, encoding: "utf8" });
