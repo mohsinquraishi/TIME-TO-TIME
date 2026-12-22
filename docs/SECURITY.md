@@ -25,7 +25,7 @@ This document is a baseline, not a security certification or completed audit.
 
 Both initial admins have full administrator permissions. Future role granularity requires an explicit scope/security decision.
 
-The detailed baseline is documented in ADMIN_AUTH_DESIGN.md. The active-admin record is checked even when the Firebase session is valid; a Firebase sign-in alone does not grant application access.
+The active implementation contract is PHASE_7_SECURITY_ARCHITECTURE.md. The detailed original proposal in ADMIN_AUTH_DESIGN.md is superseded by the Phase 7 contract. The active-admin record is checked even when the Firebase session is valid; a Firebase sign-in alone does not grant application access.
 
 ## 3. Server-side trust boundary
 
@@ -162,7 +162,8 @@ Do not make legal notification promises without verifying applicable obligations
 
 ## Phase 7 implementation baseline
 
-The active implementation contract is [PHASE_7_SECURITY_ARCHITECTURE.md](PHASE_7_SECURITY_ARCHITECTURE.md), with progress and evidence in [PHASE_7_SECURITY_ACCEPTANCE.md](PHASE_7_SECURITY_ACCEPTANCE.md). Phase 7 keeps Firestore client rules default-deny, centralizes session/allowlist authorization, requires exact Origin and synchronizer-token CSRF checks, and separates unit tests from demo-project emulator suites. No Auth provider settings, real admin accounts, IAM, billing or cloud resources are changed by repository work. Do not treat this baseline as an implementation or certification until the acceptance matrix is complete.
+The active implementation contract is [PHASE_7_SECURITY_ARCHITECTURE.md](PHASE_7_SECURITY_ARCHITECTURE.md), and the implementation evidence/limitations are recorded in [PHASE_7_SECURITY_ACCEPTANCE.md](PHASE_7_SECURITY_ACCEPTANCE.md). Implemented controls include server-only Firebase Admin access, verified ID-token/session-cookie handling, active-admin allowlisting, per-session revocation/versioning, CSRF and exact-origin checks, transactional session-exchange rate limiting, append-only audit events, default-deny client Firestore Rules and owner-gated operator scripts.
 
+The latest PR-head CI run passed clean install, npm audit (zero vulnerabilities at moderate severity), lint, strict TypeScript, server/client boundary checks, 43 unit tests, 11 Auth/Firestore emulator tests, production build and 8 Playwright tests. The rate-limit transaction has sequential emulator coverage; a concurrent staging test against a non-production Firestore database remains a production gate because emulator contention is not production evidence.
 
-Phase 7 implementation is being developed on the dedicated security branch. The default-deny rules baseline remains unchanged; emulator tests are being added before any rule change. See the [two-admin provisioning runbook](ADMIN_PROVISIONING_RUNBOOK.md). No Auth settings or real accounts are activated by source changes.
+No Auth provider settings, real admin accounts, IAM roles, production Firestore database, Storage bucket, billing or cloud resources are changed by repository work. The two-admin provisioning/activation and disablement scripts are not executed until owner approval and approved project identities are supplied. This is not a security certification or production-readiness claim. See the [two-admin provisioning runbook](ADMIN_PROVISIONING_RUNBOOK.md).
