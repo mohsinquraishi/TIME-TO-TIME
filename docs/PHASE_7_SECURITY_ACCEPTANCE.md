@@ -1,71 +1,58 @@
-# Time To Time — Phase 7 Acceptance and Verification Record
+# Phase 7 — Authentication, Authorization and Security Acceptance
 
-**Status:** In progress — architecture baseline authored; implementation and verification pending  
-**Phase:** 7 — Authentication, authorization and security  
-**Owner authority:** Routine technical decisions delegated by the owner; owner identity, production activation, billing and cloud approvals remain reserved  
-**Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
+**Status:** Implementation verified on the Phase 7 pull-request head. Merge, post-merge CI and documentation closeout are still pending. This is not production deployment or production security certification.
 
-## Scope baseline
+## Accepted implementation scope
 
-See [Phase 7 Security Architecture](PHASE_7_SECURITY_ARCHITECTURE.md). Phase 7 is limited to authentication, authorization and security foundations. It does not implement customer/business modules or provision production resources.
+| ID | Acceptance requirement | Evidence / status |
+|---|---|---|
+| SEC-ENG-01 | Exact dependency graph, server-only boundary and dependency advisory gate | **Verified.** Clean npm ci; npm audit at moderate severity reported 0 vulnerabilities; pinned versions and scoped overrides are committed. |
+| SEC-ENG-02 | No Firebase Admin or privileged server module enters the browser bundle | **Verified.** Server-only markers, transitive static import-graph enforcement and negative boundary tests pass. |
+| SEC-ENG-03 | Firebase ID-token verification, recent authentication and verified email | **Verified.** Auth emulator tests cover valid and rejected identities; recent-auth window is five minutes. |
+| SEC-ENG-04 | Only the two explicitly allowlisted administrators can establish a session | **Verified in code/emulator.** Role, active state, verified email and email-to-record match are checked server-side; caller-supplied UID/role/actor fields are rejected. |
+| SEC-ENG-05 | Protected requests revalidate session, allowlist and session record | **Verified.** Firebase session-cookie revocation check, active admin record, hashed session record, expiry and sessionVersion must all match. |
+| SEC-ENG-06 | CSRF and trusted-origin enforcement on mutations | **Verified.** Exact configured Origin, double-submit CSRF cookie/header and constant-time comparison are covered by emulator integration tests. |
+| SEC-ENG-07 | Secure, host-only cookie lifecycle | **Verified by unit tests.** HttpOnly, SameSite Strict, Path, production Secure and no Domain; logout clears cookies. |
+| SEC-ENG-08 | Session-exchange rate limiting | **Verified for sequential state and boundaries.** The Firestore transaction stores the count on the existing admin document; 10 exchanges are allowed per 15-minute window and later attempts are denied. **Production gate:** emulator parallel contention did not provide reliable serialization evidence. A 25+ request concurrent test against a non-production provisioned Firestore database is mandatory before production activation. |
+| SEC-ENG-09 | Append-only server-authored security audit events | **Verified in emulator tests.** Session creation, logout and administrator disablement events are asserted; raw cookies/tokens are not persisted. |
+| SEC-ENG-10 | Default-deny client Firestore access | **Verified.** Three Rules emulator tests cover unauthenticated, ordinary authenticated and claim-spoofed clients, including admin session subcollections. |
+| SEC-ENG-11 | Test isolation and emulator safety | **Verified.** 43 unit/component tests across 9 files; 11 Auth/Firestore emulator tests across 2 files; explicit emulator guards keep integration tests out of the default unit suite. |
+| SEC-ENG-12 | No secrets, caller identity trust or public registration | **Verified by code review and tests.** ADC is used server-side; no service-account key, public registration, customer account, or client-supplied actor identity is introduced. |
+| SEC-PROD-01 | Exactly two separate full administrator accounts; no customer accounts | **Implemented; owner blocked.** Bootstrap script refuses projects with other than exactly two Auth users and creates no users or passwords. Actual emails and UIDs have not been supplied or provisioned. |
+| SEC-PROD-02 | Controlled provisioning and activation | **Implemented; owner blocked.** Dry-run, owner-approved provisioning and activation scripts; scripts have not been run against a real Firebase project. |
+| SEC-PROD-03 | Administrator disablement and session invalidation | **Verified in emulator for the server operation.** Allowlist is disabled first, sessionVersion increments, Auth is disabled and refresh tokens are revoked. Operator script remains unexecuted pending owner approval. |
+| SEC-PROD-04 | No account enumeration through password recovery | **Verified at UI level.** Generic confirmation is tested. Firebase Auth account-creation and email-enumeration settings remain owner-configuration gates. |
+| SEC-EXP-01 | Responsive, keyboard-operable administrator login | **Automated verification passed.** 8 Playwright browser tests include 320px layout and login keyboard order. |
+| SEC-EXP-02 | Accessible labels, status/error feedback and noindex admin surface | **Automated checks passed.** Manual screen-reader and WCAG 2.2 AA assessment remains in Phase 14. |
+| SEC-EXP-03 | Safe, non-enumerating authentication responses | **Verified.** Invalid token and non-allowlisted identity responses are compared; reset confirmation is generic. |
 
-## Acceptance matrix
+## Verification evidence
 
-| ID | Dimension | Acceptance requirement | Evidence required | Status |
-|---|---|---|---|---|
-| SEC-ENG-01 | Engineering | Firebase SDK versions are pinned and lockfile is reproducible | Clean `npm ci`, package manifest/lock review | Pending |
-| SEC-ENG-02 | Engineering | Firebase Admin SDK is server-only and cannot enter client import graph | Boundary checker negative tests + CI | Pending |
-| SEC-ENG-03 | Engineering | Admin session exchange verifies ID token, revocation, recent auth and verified email | Emulator integration tests | Pending |
-| SEC-ENG-04 | Engineering | Protected requests verify session revocation and active allowlist record | Emulator integration tests | Pending |
-| SEC-ENG-05 | Engineering | Only active `role=admin` records with matching verified email are authorized | Unit + emulator tests | Pending |
-| SEC-ENG-06 | Engineering | CSRF and exact Origin checks protect session exchange, logout and future mutation boundary | Positive/negative route tests | Pending |
-| SEC-ENG-07 | Engineering | Session cookies use HttpOnly, Secure production, SameSite=Strict, Path=/, no Domain, bounded expiry | Cookie assertions + production configuration tests | Pending |
-| SEC-ENG-08 | Engineering | Login/session abuse controls are server-side, concurrency-safe and fail closed | Emulator concurrency/fault tests | Pending |
-| SEC-ENG-09 | Engineering | Security lifecycle audit events are server-authored and append-only | Emulator audit assertions | Pending |
-| SEC-ENG-10 | Engineering | Firestore client access remains default-deny and is emulator-tested | Rules test matrix | Pending |
-| SEC-ENG-11 | Engineering | Unit test command cannot execute emulator integration tests; emulator guard rejects non-demo or partial configuration | Config test + command inspection + CI | Pending |
-| SEC-ENG-12 | Engineering | No secret, account, cloud resource, billing or production data is created/changed | Changed-file review and explicit environment boundary | Pending |
-| SEC-PROD-01 | Product | No customer accounts, public registration or extra admin accounts exist | Route/API inventory and tests | Pending |
-| SEC-PROD-02 | Product | Exactly two separately provisioned full admins are supported | Provisioning runbook; real identity mapping remains owner-blocked | Pending |
-| SEC-PROD-03 | Product | Owner-controlled disablement denies next request and revokes sessions | Emulator integration test + runbook | Pending |
-| SEC-PROD-04 | Product | Password reset is generic and does not disclose account existence | UI and endpoint tests; Firebase setting separately verified | Pending |
-| SEC-EXP-01 | Experience | Login/recovery/error/loading states are responsive and keyboard accessible | Playwright smoke tests | Pending |
-| SEC-EXP-02 | Experience | Form labels, focus, status/error announcements and noindex/private route behavior are verified | Automated browser tests + manual review boundary | Pending |
-| SEC-EXP-03 | Experience | Authentication responses do not leak account existence or sensitive internals | Negative response tests | Pending |
+Latest complete PR-head CI run:
 
-## Required verification commands
+- [GitHub Actions run #51038313126](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51038313126) — all 14 workflow steps succeeded.
+- npm ci — clean install from committed package-lock.json.
+- npm audit --audit-level=moderate — **0 vulnerabilities reported**.
+- ESLint, strict TypeScript and server/client boundary check — passed.
+- Vitest — **43 passed / 9 files**.
+- Firebase Auth and Firestore emulator suites — **11 passed / 2 files**.
+- Next.js production build — passed.
+- Playwright Chromium — **8 passed**.
 
-The final implementation must provide separate commands and CI jobs for:
-1. Standard unit/component tests — no emulator dependency and no emulator integration files included.
-2. Firestore Rules emulator tests.
-3. Auth + Firestore emulator integration tests guarded by a `demo-*` project and both emulator host variables.
-4. Lint, strict TypeScript, server/client boundary check, production build and Playwright Chromium smoke tests.
+Non-fatal tooling warnings remain: ESLint 10 peer-range warnings inherited from the existing lint stack and transitive deprecation notices (including json-ptr and node-domexception). They did not fail the run; review these dependencies during future upgrades.
 
-No CI success is claimed until the final PR head and the post-merge main commit both pass.
+## Production blockers and explicit non-claims
 
-## Existing candidate branch review
+The following remain **Blocked** until the owner supplies/approves the required project and operational details:
 
-PR #8 (`phase-1/engineering-foundation`) is an unmerged historical candidate, not an approved implementation. Its initial auth/session/rate-limit/audit/rules work may be selectively reused only after independent review and repair. The review identified a critical test-isolation defect: its default `vitest.config.ts` included integration tests under `src/**/*.test.ts`, so the emulator-only guard did not protect the default test command. Its direct session request parsing also relied on optional Content-Length plus `request.json()`, rather than the Phase 5 bounded streaming JSON parser. The branch must not be merged wholesale.
+1. The two administrator email addresses and Firebase UIDs.
+2. The actual Firebase project ID and production Authentication provider, account-creation, email-enumeration and authorized-domain settings.
+3. Least-privilege IAM assignments for runtime and operator ADC identities.
+4. Firestore production database location, billing and backup/restore configuration. Location is immutable after provisioning.
+5. Controlled execution of the provisioning and activation scripts.
+6. The required concurrent session-rate-limit staging test and disablement-race test.
+7. Production smoke tests, recovery drill and manual WCAG 2.2 AA/screen-reader assessment.
 
-## Current progress
+No Firebase Auth users/settings, Firestore database, indexes, deployed Rules, Storage bucket, IAM roles, billing, cloud resources or production data were created or changed in this phase. No credentials or service-account keys were added. The Firestore Rules file remains default-deny; emulator tests do not prove production IAM or deployed Rules.
 
-- [x] Confirm current sequential phase is Phase 7 and branch from canonical `main`.
-- [x] Define Phase 7 scope, dependencies, ownership boundaries, threat model and approval gates.
-- [ ] Review and implement the authentication/session foundation on top of the accepted Phase 4/5 architecture.
-- [ ] Implement central protected-page/API authorization and fail-closed admin allowlist.
-- [ ] Implement CSRF, secure cookie lifecycle, logout and disable/revocation procedure.
-- [ ] Add server-only Firebase Admin initialization and environment validation.
-- [ ] Keep Firestore default-deny; add comprehensive emulator tests.
-- [ ] Fix unit/emulator test isolation and verify concurrency/failure cases.
-- [ ] Complete browser, keyboard and responsive smoke tests.
-- [ ] Complete documentation, decisions, traceability, backlog and file ownership/freeze updates.
-- [ ] Pass PR-head CI, review changed files, merge and pass post-merge main CI.
-- [ ] Record final acceptance and freeze Phase 7 files before Phase 8.
-
-## Explicit non-claims
-
-Until acceptance is recorded:
-- Firebase Authentication is not configured or enabled by this repository branch.
-- The two real administrator accounts and allowlist records do not exist by virtue of this work.
-- No Firebase settings, IAM roles, deployed rules, Storage bucket, billing, hosting or cloud resources are changed.
-- No WCAG 2.2 AA certification, penetration test, independent security audit or production readiness is claimed.
+This acceptance does not claim the system is bug-free, production-ready, WCAG-conformant or security-certified. It accepts the Phase 7 source, architecture and automated verification scope only. Post-merge CI and the final freeze/closeout record are still required before Phase 8 begins.
