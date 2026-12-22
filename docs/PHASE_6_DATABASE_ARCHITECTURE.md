@@ -51,9 +51,9 @@ No real customer, order, payment, expense or production data is imported or seed
 
 ## 3. Environment and trust boundaries
 
-- Canonical Firebase project ID recorded in the repository is `time-to-time-stencil-maker`. Historical CLI/configuration evidence is not a live cloud audit.
-- The intended database identifier is `(default)`; the current repository rules are default-deny.
-- Local `firebase.json` contains `location: asia-south1` (Mumbai). It is not evidence that a database exists there and is not approval to make an irreversible region choice.
+- No Firebase project ID or default project alias has been supplied/approved. The previously tracked identifier was unsupported and has been removed from `.firebaserc`.
+- The intended database identifier is `(default)`; no database is verified or provisioned, and current repository Rules are default-deny.
+- The previous `asia-south1` local candidate was not owner-approved and has been removed from `firebase.json`. No permanent Firestore region is selected.
 - Before provisioning the default database, verify the live Firestore database list AND the project's default Google Cloud resource-location dependency. A database may inherit a location previously set by App Engine or another resource even when no Firestore database currently appears in the listing.
 - Firestore database location cannot be changed after provisioning. Compare latency to Hyderabad, regional/multi-region availability, hosting/Storage compatibility and current pricing before owner approval.
 - No credentials, service-account key, production project access, billing change or database provisioning is part of Phase 6.
@@ -256,7 +256,7 @@ Reference: [Firestore backup and restore](https://firebase.google.com/docs/fires
 
 | Gate | Status | Required before |
 |---|---|---|
-| Permanent Firestore region (D-310) | Blocked; `asia-south1` is only present in local config | Creating the database; region cannot be casually changed later |
+| Permanent Firestore region (D-310) | Blocked; no region selected; prior unapproved local candidate removed | Creating the database; region cannot be casually changed later |
 | Billing and spend budget (D-311) | Blocked | Paid backup/PITR/TTL or paid cloud services |
 | Storage region and retention (D-312) | Blocked | Creating production Storage bucket |
 | Admin identities and authorization (D-301) | Blocked; Phase 7 | Any protected server data operation |
