@@ -10,15 +10,15 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Phase 7 — authentication, authorization and security (in progress)
 
-- Started Phase 7 on 22 December 2026 on dedicated branch `phase-7/authentication-security`, based on main commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`. Main is unchanged by this phase branch.
+- Started Phase 7 on 22 December 2026 on dedicated branch `phase-7/auth-security-implementation`, based on main commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`. Main is unchanged by this phase branch.
 - Prepared Phase 7 security architecture and acceptance criteria; updated the administrator authentication design against current Firebase session-cookie, self-service-account, email-enumeration, emulator and Next.js authorization guidance.
 - Recorded delegated routine defaults D-139–D-146: two-admin-only Email/Password identity, 12-hour maximum session, five-minute recent-auth window, strict host-only cookies, CSRF/Origin, centralized server authorization, default-deny Firestore client access and isolated emulator testing.
 - Reviewed PR #8 (56 changed files): remains open/draft/unmerged/non-mergeable with no reported CI runs and no committed lockfile. Its default Vitest config risks running emulator suites without the guard (P0); its session route needs Phase 5 bounded parsing and protected API guard coverage. Do not merge wholesale.
 - Added exact Firebase client/Admin, Zod, rules-testing and Firebase CLI dependencies with committed package lock. Clean `npm ci`, lint, strict typecheck, server/client boundary checks, unit/component tests, production build and Playwright smoke tests passed in PR-head workflow run #216 on the pre-provisioning-test snapshot (commit `a326583f9f6b735d57f5d54b4fec7c7f27911166`). Later provisioning/disablement test additions and emulator CI job still require a fresh run.
 - Implemented server-only Firebase Admin initialization with strict demo-project pairing, session exchange using the Phase 5 bounded parser, active-admin guard, CSRF/Origin checks, secure cookies, rate limiting, audit, controlled two-admin provisioning and fail-closed disablement services. New emulator tests cover these paths; their execution is pending.
-- Firebase CLI is pinned to 15.39.0. Current Firebase documentation requires JDK 25+ for the Firestore emulator; the new emulator CI job uses JDK 25.
+- Firebase CLI 16.0.1 is pinned in package.json/package-lock.json; the emulator CI job uses JDK 25. Runtime compatibility remains pending final emulator execution.
 - GitHub CI remains the runtime verification route; no local repository clone was available in this execution environment.
-- No Auth/Firestore emulator execution has yet been verified on the latest branch head. No live Firebase Console changes, real admin provisioning, production resources, Storage bucket or billing changes have occurred. Phase 7 is not accepted or closed.
+- Latest observed PR-head workflows were marked `action_required` with no jobs started, so final-head CI evidence is blocked on repository workflow approval. No Auth/Firestore emulator execution has been verified on the latest head. No live Firebase Console changes, real admin provisioning, production resources, Storage bucket or billing changes have occurred. Phase 7 is not accepted or closed.
 
 ## Verified repository state
 
