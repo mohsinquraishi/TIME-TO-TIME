@@ -134,3 +134,28 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 | `firebase.json` | Local project/database candidate config; region not approved | Do not treat `asia-south1` as a permanent region choice. No database provisioning before D-310/D-311 approval. |
 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
+
+
+## Phase 7 authentication and security — in progress
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/ADMIN_AUTH_DESIGN.md`, `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | Phase 7 implementation and PR-head verification recorded; merge/post-merge main CI pending | Freeze after PR #25 merge, passing main CI and formal acceptance record. |
+| `firestore.rules` | Existing default-deny safe baseline retained | Do not relax client access; rule changes require emulator tests. |
+| Firebase/Auth/session/CSRF/provisioning modules | Implemented and verified on PR #25 head `cb3dafd13874b0eb674cff7a7ffe80a6f79047a9`; not merged to main | PR-head CI run #51054460649 passed; merge/post-merge main CI and phase acceptance remain pending. PR #8 is historical; do not merge wholesale. |
+| Auth/Firestore emulator config/tests | Implemented and passed 12 tests on PR-head run #51054460649 | Must fail closed outside explicit demo project and stay excluded from default unit suite; keep emulator job read-only. |
+| `package.json`, `package-lock.json`, `.github/workflows/frontend-ci.yml` | Phase 4-owned frozen shared files | Reopen minimally for exact Firebase dependencies and emulator CI; preserve read-only permissions, npm ci and full regression. |
+
+Phase 7 is not accepted. No real admin identities, Firebase Console settings, cloud resources, Storage bucket or billing changes are authorized by this branch.
+
+
+### Phase 7 shared-file reopening record
+
+| File | Reopening | Evidence / rule |
+|---|---|---|
+| `next.config.ts` | Phase 7 added production-only HSTS without removing existing headers | Playwright assertion added; rerun full browser suite on final head before freeze. |
+| `.gitignore` | Added explicit `!.env.emulator.example` exception only | Required to commit non-secret demo emulator template; all other `.env.*` remain ignored. |
+| `package.json` / `package-lock.json` | Added exact Firebase/Auth/Zod/rules-test/CLI dependencies and regenerated lock | Lock refresh workflow completed and `npm audit --audit-level=high` passed; clean npm ci and full CI on final head remain pending. |
+| `.github/workflows/frontend-ci.yml` | Added a separate read-only Auth/Firestore emulator job using JDK 25, tracked-file credential-pattern scan, and production dependency audit | Final PR-head run #51054460649 passed both jobs; preserve contents:read permissions and rerun after any workflow change. |
+| `src/components/ui/primitives.tsx` | Phase 7 reopened the Phase 4-owned shared TextField label to add a literal accessible-name separator between label and Required/Optional status | CI exposed a failing existing accessibility query because adjacent spans collapsed into `Phone numberRequired`. Minimal whitespace-only correction; rerun full component and browser regression before re-freeze. |
+| `e2e/smoke.spec.ts` | Phase 7 reopened the Phase 4-owned browser smoke test to remove stale assumptions that the public homepage contains admin login fields | CI showed the root route is the internal public preview and admin sign-in is a separate `/admin/login` route. Dedicated skip-link and login-route tests remain; rerun all Playwright checks. |

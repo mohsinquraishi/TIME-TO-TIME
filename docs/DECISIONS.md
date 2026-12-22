@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 21 December 2026  
+**Last updated:** 22 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -124,6 +124,21 @@ Use these labels consistently:
 | D-137 | Separate public catalogue/gallery projections from private source records. Public reads remain disabled until Phase 7 rules and Phase 9 publication tests pass. | Accepted under owner delegation |
 | D-138 | All privileged Firestore access is server-only. Admin SDK bypasses Firestore Rules; protected data access requires Phase 7 authentication/authorization first. | Confirmed phase boundary; official Firebase Admin/Rules guidance reviewed |
 
+
+## Phase 7 delegated security decisions
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-139 | Use Firebase Email/Password for exactly two pre-provisioned admins; disable end-user self-service account creation/deletion and enable email enumeration protection. No public registration or customer accounts. | Accepted under owner delegation, 22 December 2026; live settings must be verified before production login. |
+| D-140 | `admins/{uid}` is the authoritative allowlist; require active=true, role=admin, verified token email matching stored email, and server-side checks on every protected request. | Accepted under owner delegation; implementation and current-route emulator verification passed in PR-head run #51054460649. |
+| D-141 | Session-cookie maximum 12 hours; five-minute recent-auth window; production HttpOnly/Secure/SameSite=Strict/Path=/ host-only `__Host-` cookie; exact Origin and double-submit CSRF on state-changing auth routes. | Accepted under owner delegation; implementation and emulator/browser checks passed in PR-head run #51054460649. |
+| D-142 | Ordinary logout clears current browser cookie without revoking all devices. Disablement deactivates allowlist, disables Auth user and revokes refresh tokens; each request checks revocation and active status. | Accepted under owner delegation; logout, revocation and fail-closed disablement tests passed in PR-head run #51054460649. |
+| D-143 | Keep direct Firestore client reads/writes default-deny throughout Phase 7; public catalogue reads require a separate Phase 9 decision and tests. | Accepted under owner delegation; all three default-deny rules tests passed in PR-head run #51054460649. |
+| D-144 | Emulator integration/rules tests never run in default unit suite; explicit demo-project Auth/Firestore emulator config with fail-closed guard only. | Accepted under owner delegation; default-suite isolation and 12 emulator tests passed in PR-head run #51054460649. |
+| D-145 | Do not create real admin identities, change live Firebase settings, provision cloud resources or enable billing as part of delegated code work. | Confirmed owner-controlled boundary. |
+| D-146 | Keep 10 session exchanges per admin UID per 15 minutes only as secondary session endpoint control, not password brute-force protection. | Accepted under owner delegation; durable concurrent rate-limit test passed in PR-head run #51054460649. |
+| D-147 | Pin Firebase CLI 16.0.1 for emulator tooling and use JDK 25 or newer for Firestore emulator execution. | Repository dependency pin is 16.0.1; JDK 25 and Auth/Firestore emulator execution verified in PR-head run #51054460649. |
+| D-148 | Retain Firebase CLI 16.0.1 rather than applying an unverified `npm audit fix --force` downgrade. The full dependency graph has seven moderate findings in development-only Firebase CLI transitive dependencies; production dependencies pass the moderate-or-higher audit. Reassess when a compatible patched CLI release is available. | Accepted under owner delegation, 22 December 2026; PR-head CI run #51054460649 verified the production dependency audit and high/critical full-tree gate. No production dependency vulnerability was reported by the separate production audit. |
 
 ## Verified repository/environment facts
 

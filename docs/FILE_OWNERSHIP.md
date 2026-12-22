@@ -246,3 +246,30 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `firestore.indexes.json` | 6 (manifest contract) | Keep empty until an implemented query requires a validated composite index |
 | `firebase.json` Firestore config | 6/15 shared boundary | Local emulator/database config only; permanent region remains blocked pending owner approval |
 | `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
+
+
+## Phase 7 authentication and security ownership
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `docs/ADMIN_AUTH_DESIGN.md`, `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | 7 | Identity/session design, threat boundaries and phase evidence; no production configuration claim |
+| Firebase client/Admin initialization | 7 | Auth client and server-only Admin SDK; emulator/production separation |
+| Admin login, session, CSRF, logout, protected route/API | 7 | Session lifecycle and centralized authorization; consume Phase 5 bounded parser |
+| Admin allowlist/provision/disable/revoke and security audit | 7 | Exactly two owner-provisioned admins; server-authoritative identity and audit |
+| `firestore.rules`, future `storage.rules` | 7 | Default-deny/narrow tested policy; no public expansion before feature phase |
+| Auth/Firestore emulator tests/config | 7 | Explicit demo-project execution; excluded from default unit suite |
+| Phase 7 CI steps/scripts | 7 (shared CI) | Minimal emulator job; preserve read-only permissions and npm ci |
+| `package.json`, `package-lock.json` | 4 (shared-file change requested by 7) | Exact dependency pins and reproducible lock; full CI required |
+| `.github/workflows/frontend-ci.yml` | 4 (shared-file change requested by 7) | Bounded emulator job only with regression verification |
+
+Phase 7 design files are on `phase-7/authentication-security`. No auth source is merged or accepted yet. PR #8 remains candidate code only; reuse individual files after review and test-isolation fixes.
+
+
+### Phase 7 shared-file reopening record
+
+- `next.config.ts` is Phase 4-owned. Phase 7 reopened it minimally to add production-only HSTS (`max-age=31536000`) because this is a baseline transport-security control. The existing security headers were preserved; Playwright now asserts HSTS and the prior smoke suite passed on the preceding code snapshot. Re-run full browser regression on the final Phase 7 head.
+- `.gitignore` is Phase 0/4 shared hygiene; Phase 7 added only the explicit `.env.emulator.example` exception so the safe demo-only template can be committed. No secret or local env file is tracked.
+- `package.json`/lock and `.github/workflows/frontend-ci.yml` were minimally reopened for exact Firebase dependencies, reproducible lock and read-only emulator CI job. Preserve Phase 4 lint/type/build/browser checks and read-only permissions.
+- `src/components/ui/primitives.tsx` was minimally reopened to fix an accessible-name separator regression exposed by Phase 7 CI (`Phone numberRequired` → `Phone number Required`). This is a whitespace-only correction to the Phase 4-owned shared TextField; full component/browser regression is required before re-freeze.
+- `e2e/smoke.spec.ts` was minimally reopened after Phase 7 Playwright CI showed its homepage test was still looking for administrator login fields on the public root route. Those stale focus assertions were removed; dedicated skip-link and `/admin/login` tests remain. Full Playwright regression is required before re-freeze.
+- `.github/workflows/frontend-ci.yml` was minimally reopened again to add a tracked-file credential-pattern scan to the validate job. It complements manual changed-file review and does not replace GitHub Secret Protection or a full history-aware secret scanner.

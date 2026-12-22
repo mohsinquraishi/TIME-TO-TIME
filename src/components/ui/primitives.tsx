@@ -47,7 +47,7 @@ export function TextField({
     <div className={styles.field}>
       <label className={styles.label} htmlFor={id}>
         <span>{label}</span>
-        <span className={styles.requirement}>{required ? "Required" : "Optional"}</span>
+        {" "}<span className={styles.requirement}>{required ? "Required" : "Optional"}</span>
       </label>
       <input
         {...inputProps}
