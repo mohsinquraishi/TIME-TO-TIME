@@ -35,16 +35,11 @@ Do not enable anonymous, phone, Google, social or other sign-in providers for th
 1. In Firebase Authentication, create exactly the two owner-supplied users. Do not set a shared/default password.
 2. Verify each email address through the approved email verification process. Never set emailVerified=true merely to bypass verification.
 3. Record each generated Firebase UID and canonical email.
-4. Create the matching Firestore admins/{uid} allowlist record with:
-   - uid: exact Firebase UID;
-   - email: verified email;
-   - role: admin;
-   - active: false initially;
-   - sessionVersion: 0;
-   - createdAt, updatedAt: server timestamps;
-   - provisionedBy: owner/operator identity or a documented bootstrap actor.
-5. Check that exactly two allowlist records exist and both map to the two verified Firebase users.
-6. Have each user set their own password through Firebase's password-reset flow. Do not communicate passwords or reset links through shared channels.
+4. Have each user set their own password through Firebase's password-reset flow. Do not communicate passwords or reset links through shared channels.
+5. On the approved operator workstation, configure FIREBASE_PROJECT_ID, ADMIN_OWNER_EMAIL and ADMIN_FATHER_EMAIL as uncommitted environment variables and authenticate with Application Default Credentials (ADC).
+6. Run npm run provision:admins for a dry run. The script refuses demo/emulator projects, checks that exactly two Firebase Auth users exist, verifies both emails and confirms the allowlist is empty. It does not create Auth users or passwords.
+7. After reviewing the dry-run result, set OWNER_APPROVED_ADMIN_PROVISIONING=true and run npm run provision:admins -- --apply. The script transactionally creates exactly two inactive admins/{uid} records with role=admin, sessionVersion=0, server timestamps and provisionedBy=system:bootstrap, plus append-only admin.provisioned audit events.
+8. Check that exactly two allowlist records exist and both map to the two verified Firebase users.
 
 The application must reject both accounts until their allowlist record is active. A Firebase Authentication user existing by itself does not grant application access.
 
@@ -52,11 +47,12 @@ The application must reject both accounts until their allowlist record is active
 
 Only after the owner confirms the two UID/email mappings and each user has completed the required email/password setup:
 
-1. Set each of the two admins/{uid}.active values to true through the approved owner-controlled administrative process.
-2. Verify each account can sign in and reach /admin.
-3. Verify an authenticated Firebase user with no allowlist record is rejected.
-4. Verify an inactive admin, unverified email and mismatched email are rejected.
-5. Confirm there are exactly two active admin records; no third user is created.
+1. Confirm the two Auth identities and inactive allowlist records match the owner-approved emails.
+2. Set OWNER_APPROVED_ADMIN_ACTIVATION=true and run npm run provision:admins -- --activate. The script verifies exactly two inactive records, activates both in one Firestore transaction and records admin.activated events with the owner UID as actor.
+3. Verify each account can sign in and reach /admin.
+4. Verify an authenticated Firebase user with no allowlist record is rejected.
+5. Verify an inactive admin, unverified email and mismatched email are rejected.
+6. Confirm there are exactly two active admin records; no third user is created.
 
 Activation is an owner decision. This repository change does not activate accounts or modify Firebase Console settings.
 
@@ -71,7 +67,7 @@ For an administrator account that must be disabled:
 5. Verify the disabled user cannot establish a new application session and any previous session fails revocation/allowlist checks.
 6. Preserve evidence and follow the incident procedure in SECURITY.md if compromise is suspected.
 
-The internal server-only disableAdminAccount operation performs the allowlist-first disablement, Auth disablement and refresh-token revocation. It is not exposed as a public route. If an Auth operation fails after the allowlist is disabled, do not reactivate the record; complete the remaining operator steps and record the partial failure.
+The internal server-only disableAdminAccount operation transactionally sets active=false and increments sessionVersion first, then disables the Auth identity and revokes refresh tokens. It is not exposed as a public route. Invoke it only from a future owner-authorized server operation or a controlled operator tool; do not add a public endpoint. If an Auth operation fails after the allowlist is disabled, do not reactivate the record; complete the remaining operator steps and record the partial failure.
 
 ## 6. Re-enable
 
