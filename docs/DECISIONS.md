@@ -187,3 +187,5 @@ Use these labels consistently:
 
 | D-152 | Both administrator accounts retain equal full-admin roles; no permanent role hierarchy is introduced. Disabling either account requires explicit owner approval and the other active admin as actor. | Confirmed by preserving the two-equal-admin project requirement; operator workflow is implemented but not executed |
 | D-153 | Bootstrap, activation and disablement operator scripts are dry-run/approval-gated, use ADC, refuse demo/emulator projects and never create passwords or public routes. | Accepted security implementation; actual execution remains owner-blocked |
+
+| D-154 | Gate CI on `npm audit --audit-level=high` after clean lockfile installation. | Accepted Phase 7 security hardening; audit result pending |
