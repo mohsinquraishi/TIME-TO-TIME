@@ -134,3 +134,16 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 | `firebase.json` | Local project/database candidate config; region not approved | Do not treat `asia-south1` as a permanent region choice. No database provisioning before D-310/D-311 approval. |
 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
+
+
+## Phase 7 authentication and security — in progress
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/ADMIN_AUTH_DESIGN.md`, `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | Design baseline prepared on `phase-7/authentication-security`; not accepted | Update during implementation; freeze only after acceptance and CI/emulator evidence. |
+| `firestore.rules` | Existing default-deny safe baseline retained | Do not relax client access; rule changes require emulator tests. |
+| Firebase/Auth/session/CSRF/provisioning modules | Not implemented on main; PR #8 candidate held | Reuse only after review, lockfile verification, test isolation and Phase 7 tests. Do not merge PR #8 wholesale. |
+| Auth/Firestore emulator config/tests | PR #8 candidate unverified; default-suite isolation defect identified | Must fail closed outside explicit demo project and stay excluded from default unit suite. |
+| `package.json`, `package-lock.json`, `.github/workflows/frontend-ci.yml` | Phase 4-owned frozen shared files | Reopen minimally for exact Firebase dependencies and emulator CI; preserve read-only permissions, npm ci and full regression. |
+
+Phase 7 is not accepted. No real admin identities, Firebase Console settings, cloud resources, Storage bucket or billing changes are authorized by this branch.
