@@ -1,12 +1,13 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
-import { provisionAdminAccount, AdminProvisioningError } from "@/lib/auth/provision-admin";
-import { disableAdminAccount } from "@/lib/auth/disable-admin";
+import { AdminDisableError, disableAdminAccount } from "@/lib/auth/disable-admin";
 import { withAdminApi } from "@/lib/auth/with-admin-api";
 import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
 import { POST as createAdminSession } from "@/app/api/admin/session/route";
 import { POST as logoutAdmin } from "@/app/api/admin/logout/route";
+import { POST as provisionAdminRoute } from "@/app/api/admin/admins/provision/route";
+import { POST as disableAdminRoute } from "@/app/api/admin/admins/disable/route";
 import { requireActiveAdmin, AdminAuthenticationError } from "@/lib/auth/admin-session";
 import { CSRF_COOKIE_NAME } from "@/lib/auth/csrf-core";
 import { getSessionCookieName } from "@/lib/auth/cookie-names";
@@ -47,6 +48,25 @@ async function postSession(idToken: string, csrfToken = randomBytes(32).toString
   }));
 }
 
+async function postAdminMutation(
+  route: (request: Request) => Promise<Response>,
+  sessionCookie: string,
+  path: string,
+  body: unknown,
+) {
+  const csrfToken = randomBytes(32).toString("base64url");
+  return route(new Request(`http://localhost:3000${path}`, {
+    method: "POST",
+    headers: {
+      origin: "http://localhost:3000",
+      "content-type": "application/json",
+      cookie: `${getSessionCookieName()}=${sessionCookie}; ${CSRF_COOKIE_NAME}=${csrfToken}`,
+      "x-csrf-token": csrfToken,
+    },
+    body: JSON.stringify(body),
+  }));
+}
+
 afterAll(async () => {
   await Promise.all(createdUserIds.map(async (uid) => {
     await Promise.all([
@@ -62,24 +82,51 @@ afterAll(async () => {
 });
 
 describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
-  it("provisions no more than two active administrator allowlist records", async () => {
-    const users = await Promise.all([
-      createUser(`provision-one-${suffix}@example.test`, true),
-      createUser(`provision-two-${suffix}@example.test`, true),
-      createUser(`provision-three-${suffix}@example.test`, true),
-    ]);
-    for (const user of users.slice(0, 2)) {
-      const requestId = randomUUID();
-      auditRequestIds.push(requestId);
-      await provisionAdminAccount({ uid: user.uid, email: (await auth.getUser(user.uid)).email!, actorUid: user.uid, requestId });
-    }
-    const third = users[2];
-    await expect(provisionAdminAccount({
-      uid: third.uid,
-      email: (await auth.getUser(third.uid)).email!,
-      actorUid: users[0].uid,
+  it("provisions at most two admins and prevents self/last-admin lockout", async () => {
+    const actor = await createUser(`provision-actor-${suffix}@example.test`, true);
+    const actorEmail = (await auth.getUser(actor.uid)).email!;
+    await db.collection("admins").doc(actor.uid).set({ email: actorEmail, role: "admin", active: true });
+    const actorSession = await postSession(actor.idToken);
+    expect(actorSession.status).toBe(200);
+    const actorSessionCookie = (actorSession.headers.get("set-cookie") ?? "").match(new RegExp(`${getSessionCookieName()}=([^;]+)`))?.[1];
+    expect(actorSessionCookie).toBeTruthy();
+    auditRequestIds.push(((await actorSession.json()) as { requestId: string }).requestId);
+
+    const first = await createUser(`provision-first-${suffix}@example.test`, true);
+    const second = await createUser(`provision-second-${suffix}@example.test`, true);
+    const firstResponse = await postAdminMutation(provisionAdminRoute, actorSessionCookie!, "/api/admin/admins/provision", {
+      uid: first.uid,
+      email: (await auth.getUser(first.uid)).email,
+    });
+    expect(firstResponse.status).toBe(201);
+    auditRequestIds.push(((await firstResponse.json()) as { requestId: string }).requestId);
+
+    const secondResponse = await postAdminMutation(provisionAdminRoute, actorSessionCookie!, "/api/admin/admins/provision", {
+      uid: second.uid,
+      email: (await auth.getUser(second.uid)).email,
+    });
+    expect(secondResponse.status).toBe(409);
+
+    const disableResponse = await postAdminMutation(disableAdminRoute, actorSessionCookie!, "/api/admin/admins/disable", {
+      uid: first.uid,
+      reason: "emulator verification",
+    });
+    expect(disableResponse.status).toBe(200);
+    auditRequestIds.push(((await disableResponse.json()) as { requestId: string }).requestId);
+    expect((await auth.getUser(first.uid)).disabled).toBe(true);
+
+    const selfDisable = await postAdminMutation(disableAdminRoute, actorSessionCookie!, "/api/admin/admins/disable", {
+      uid: actor.uid,
+      reason: "self disable must be rejected",
+    });
+    expect(selfDisable.status).toBe(409);
+
+    await expect(disableAdminAccount({
+      uid: actor.uid,
+      actorUid: actor.uid,
       requestId: randomUUID(),
-    })).rejects.toBeInstanceOf(AdminProvisioningError);
+      reason: "last administrator protection",
+    })).rejects.toBeInstanceOf(AdminDisableError);
   });
 
   it("creates a session only for an active admin with a verified matching email", async () => {
