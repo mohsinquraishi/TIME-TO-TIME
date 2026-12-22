@@ -4,9 +4,17 @@
 
 **Last updated:** 22 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 8 — shared business platform. Phases 0–7 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 8 — shared business platform (architecture and acceptance criteria defined; implementation in progress). Phases 0–7 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes merged source, authored tests and verified execution.
+
+## Phase 8 — shared business platform (in progress)
+
+- Phase 8 branch: `phase-8/shared-business-platform`, created from canonical main `ef970daad02128d6766b159a0d81015b953a7991`.
+- Audited Phase 1 requirements, Phase 2 admin UX, Phase 5 HTTP/server contracts, Phase 6 Firestore schema/query/invariants and Phase 7 auth/security implementation before starting feature work.
+- Added `PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md` and `PHASE_8_ACCEPTANCE.md`; recorded D-149–D-157 and Phase 8 file ownership/freeze boundaries.
+- Implementation and CI evidence are pending. Do not mark Phase 8 accepted until all repository-scope criteria pass, the PR is merged and post-merge main CI passes.
+- Production region, billing, Storage, retention and real customer data remain outside this phase's authority.
 
 ## Phase 7 — authentication, authorization and security (accepted and merged)
 
