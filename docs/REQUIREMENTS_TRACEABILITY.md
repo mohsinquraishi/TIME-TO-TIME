@@ -161,19 +161,22 @@ This matrix connects the agreed business scope to its design documents, delivery
 
 | ID | Requirement | Source | Owner phase | Acceptance evidence |
 |---|---|---|---|---|
-| SEC-01 | Exactly two separate full admin accounts; no customer login or public registration | PROJECT_REQUIREMENTS; D-004 | 7 | Route/API inventory, provisioning runbook, third-user denial |
-| SEC-02 | Firebase ID token exchanged for server-managed HttpOnly session | ADMIN_AUTH_DESIGN; Phase 7 security architecture | 7 | Auth emulator session exchange tests and cookie assertions |
-| SEC-03 | Every protected request checks revocation and active admin allowlist | SECURITY; Phase 7 security architecture | 7 | Expired/revoked/missing/inactive/mismatched email integration tests |
-| SEC-04 | Actor UID and role are derived only from verified server identity | SECURITY section 3 | 7, 8–13 | Payload spoofing tests and server service tests |
-| SEC-05 | CSRF and exact Origin protections cover session exchange, logout and mutations | ADMIN_AUTH_DESIGN; Phase 7 security architecture | 7 | Missing/mismatched token and untrusted-origin tests |
-| SEC-06 | Session lifecycle uses secure cookie attributes and bounded duration | ADMIN_AUTH_DESIGN; D-143 | 7 | Development/production cookie configuration tests |
-| SEC-07 | Admin disablement blocks active sessions and revokes refresh tokens | ADMIN_AUTH_DESIGN | 7 | Auth/Firestore emulator disablement integration test and runbook |
-| SEC-08 | Firestore direct client access remains default-deny until explicit, tested publication rules exist | SECURITY section 4; Phase 6 baseline | 7, 9, 13 | Firestore Rules emulator matrix |
-| SEC-09 | Admin SDK imports are server-only and all privileged entry points authorize | Phase 5 backend architecture; SECURITY section 3 | 5, 7, 8–13 | Static boundary check and protected route/service tests |
-| SEC-10 | Emulator integration tests cannot run from default unit command or against real Firebase | Phase 7 security architecture | 7 | Test command/config audit and guard negative tests |
-| SEC-11 | Security audit records are server-authored, append-only and exclude credentials/tokens | DATABASE_SCHEMA; SECURITY section 10 | 6–8 | Emulator event assertions and redaction tests |
-| SEC-12 | Login and password recovery responses do not disclose account existence | ADMIN_AUTH_DESIGN | 7 | UI/API response equality tests; Firebase setting verification |
-| SEC-13 | Runtime credentials use ADC and least-privilege IAM; no service-account keys in source | SECURITY sections 3 and 9 | 7, 15 | Source/secret scan and deployment IAM review |
-| SEC-14 | Authentication failure, rate-limit and dependency outages fail closed | Phase 5 backend architecture; Phase 7 threat model | 7 | Fault-injection and concurrency tests |
+| SEC-01 | Exactly two separate full admin accounts; no customer login or public registration | PROJECT_REQUIREMENTS; D-004 | 7 | Provisioning script checks exactly two pre-created verified Auth users and two allowlist records; actual identities remain owner-blocked |
+| SEC-02 | Firebase ID token exchanged for server-managed HttpOnly session | Phase 7 security architecture | 7 | Auth emulator session exchange, recent-auth and verified-email tests; cookie assertions |
+| SEC-03 | Every protected request checks revocation and active admin allowlist | SECURITY; Phase 7 security architecture | 7 | Revoked, missing, inactive, unverified and mismatched identity integration tests |
+| SEC-04 | Actor UID and role are derived only from verified server identity | SECURITY section 3 | 7, 8–13 | Strict request schema rejects caller-supplied actorUid, uid and role fields (422); server uses verified UID |
+| SEC-05 | CSRF and exact Origin protections cover session exchange, logout and mutations | Phase 7 security architecture | 7 | Missing/mismatched token and untrusted-origin Auth emulator tests |
+| SEC-06 | Session lifecycle uses secure cookie attributes and bounded duration | Phase 7 security architecture; D-143 | 7 | Development/production cookie option tests, HttpOnly/SameSite/Path/Secure/no-Domain assertions |
+| SEC-07 | Admin disablement blocks active sessions and revokes refresh tokens | Phase 7 security architecture | 7 | Auth/Firestore emulator disablement test, monotonic sessionVersion and operator runbook; actual script execution owner-blocked |
+| SEC-08 | Firestore direct client access remains default-deny until explicit, tested publication rules exist | SECURITY section 4; Phase 6 baseline | 7, 9, 13 | Three Firestore Rules emulator tests cover unauthenticated, ordinary authenticated and claim-spoofed clients |
+| SEC-09 | Admin SDK imports are server-only and all privileged entry points authorize | Phase 5 backend architecture; SECURITY section 3 | 5, 7, 8–13 | Explicit server-only marker, transitive static boundary check and protected route/service tests |
+| SEC-10 | Emulator integration tests cannot run from default unit command or against real Firebase | Phase 7 security architecture | 7 | Separate unit/emulator configs, explicit demo project guard and negative environment tests |
+| SEC-11 | Security audit records are server-authored, append-only and exclude credentials/tokens | DATABASE_SCHEMA; SECURITY section 10 | 6–8 | Emulator asserts session-created, session-ended and admin-disabled events; only cookie hashes are stored |
+| SEC-12 | Login and password recovery responses do not disclose account existence | Phase 7 security architecture | 7 | Invalid-token/non-allowlisted response equality and generic reset confirmation; Firebase settings remain owner gate |
+| SEC-13 | Runtime credentials use ADC and least-privilege IAM; no service-account keys in source | SECURITY sections 3 and 9 | 7, 15 | Server uses ADC and repository contains no service-account key; production IAM review remains owner-blocked |
+| SEC-14 | Authentication failure, rate-limit and dependency outages fail closed | Phase 5 backend architecture; Phase 7 threat model | 7 | Invalid identity, inactive admin, malformed rate-limit state and 10/15-minute sequential boundary tests; concurrent staging test remains a production gate; npm audit reports zero vulnerabilities |
 
-| SEC-15 | Logout revokes only the current hashed session record; disablement increments a monotonic admin session version so all prior sessions remain invalid after reactivation. | Phase 7 security architecture; D-151 | 7 | Auth/Firestore emulator tests for logout, disablement and reactivation/version mismatch |
+| SEC-15 | Logout revokes only the current hashed session record; disablement increments a monotonic admin session version so all prior sessions remain invalid after reactivation. | Phase 7 security architecture; D-151 | 7 | Auth/Firestore emulator tests for logout, disablement, reactivation and old-session/version mismatch |
+
+| SEC-16 | Firebase project identity, Firestore region and billing are explicit owner-approved inputs; no default cloud project alias is committed. | PROJECT_REQUIREMENTS; D-158 | 7, 15 | Unapproved .firebaserc alias and region removed; cloud operations require explicit approved project ID |
+| SEC-17 | Two-admin provisioning, activation and disablement are operator-controlled, auditable and never create passwords or public routes. | Phase 7 security architecture; ADMIN_PROVISIONING_RUNBOOK | 7 | Dry-run/owner-approval scripts, strict exact-two Auth identity checks and audit event implementation; real execution owner-blocked |
