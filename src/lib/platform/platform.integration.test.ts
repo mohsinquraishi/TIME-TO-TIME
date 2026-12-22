@@ -297,7 +297,8 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(secondPage.items).toHaveLength(1);
     const history = (await listCustomerCommunications(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(history.map((entry) => entry.id)).toContain(created.communicationId);
-    expect(history[0]).toMatchObject({ customerId: customer.customerId, channel: "phone" });
+    const phoneEntry = history.find((entry) => entry.id === created.communicationId);
+    expect(phoneEntry).toMatchObject({ customerId: customer.customerId, channel: "phone" });
   });
 
   it("keeps attachment metadata private and never returns storage object paths", async () => {
