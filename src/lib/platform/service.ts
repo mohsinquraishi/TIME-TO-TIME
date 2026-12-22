@@ -5,6 +5,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
 import {
+  assertRecordId,
   decodeCursor,
   encodeCursor,
   parsePageSize,
@@ -128,6 +129,7 @@ export async function createCustomer(input: {
 export async function updateCustomer(input: {
   customerId: string; data: CustomerUpdateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  assertRecordId(input.customerId);
   const db = getAdminDb();
   const ref = db.collection("customers").doc(input.customerId);
   const result = await runIdempotentTransaction({
@@ -202,6 +204,8 @@ export async function listCustomers(params: {
 export async function createContact(input: {
   customerId: string; data: ContactCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  assertRecordId(input.customerId);
+  if (input.data.locationId) assertRecordId(input.data.locationId);
   const db = getAdminDb();
   const customerRef = db.collection("customers").doc(input.customerId);
   const contactRef = db.collection("customerContacts").doc();
@@ -254,6 +258,7 @@ export async function createContact(input: {
 }
 
 export async function listContacts(customerId: string) {
+  assertRecordId(customerId);
   const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
@@ -265,6 +270,7 @@ export async function listContacts(customerId: string) {
 export async function createLocation(input: {
   customerId: string; data: LocationCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  assertRecordId(input.customerId);
   const db = getAdminDb();
   const customerRef = db.collection("customers").doc(input.customerId);
   const locationRef = db.collection("customerLocations").doc();
@@ -302,6 +308,7 @@ export async function createLocation(input: {
 }
 
 export async function listLocations(customerId: string) {
+  assertRecordId(customerId);
   const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
@@ -319,6 +326,8 @@ export async function createEnquiry(input: {
     db, actorUid: input.actorUid, operation: "enquiry.create", idempotencyKey: input.idempotencyKey,
     requestId: input.requestId, payload: input.data,
     execute: async (transaction) => {
+      if (input.data.customerId) assertRecordId(input.data.customerId);
+      if (input.data.assignedAdminUid) assertRecordId(input.data.assignedAdminUid);
       const customer = input.data.customerId
         ? await transaction.get(db.collection("customers").doc(input.data.customerId))
         : null;
@@ -371,6 +380,7 @@ export async function listEnquiries(params: { pageSize: string | null; cursor: s
 export async function createCommunication(input: {
   enquiryId: string; data: CommunicationCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  assertRecordId(input.enquiryId);
   const db = getAdminDb();
   const enquiryRef = db.collection("enquiries").doc(input.enquiryId);
   const communicationRef = db.collection("communications").doc();
@@ -405,6 +415,7 @@ export async function createCommunication(input: {
 }
 
 export async function listCommunications(enquiryId: string) {
+  assertRecordId(enquiryId);
   const db = getAdminDb();
   const enquiry = await db.collection("enquiries").doc(enquiryId).get();
   if (!enquiry.exists) throw new ApiError("NOT_FOUND");
@@ -414,12 +425,14 @@ export async function listCommunications(enquiryId: string) {
 }
 
 export async function listActivity(entityType: string, entityId: string) {
+  assertRecordId(entityId);
   const snapshot = await getAdminDb().collection("activityEvents").where("entityType", "==", entityType)
     .where("entityId", "==", entityId).orderBy("occurredAt", "desc").limit(100).get();
   return snapshot.docs.map(toPlain);
 }
 
 export async function getCustomer(customerId: string): Promise<Record<string, unknown> & { id: string }> {
+  assertRecordId(customerId);
   const snapshot = await getAdminDb().collection("customers").doc(customerId).get();
   if (!snapshot.exists) throw new ApiError("NOT_FOUND");
   const data = snapshot.data() ?? {};
@@ -432,6 +445,7 @@ export async function getCustomer(customerId: string): Promise<Record<string, un
 }
 
 export async function getEnquiry(enquiryId: string): Promise<Record<string, unknown> & { id: string }> {
+  assertRecordId(enquiryId);
   const snapshot = await getAdminDb().collection("enquiries").doc(enquiryId).get();
   if (!snapshot.exists) throw new ApiError("NOT_FOUND");
   const data = snapshot.data() ?? {};
@@ -446,6 +460,7 @@ export async function getEnquiry(enquiryId: string): Promise<Record<string, unkn
 export async function createCustomerCommunication(input: {
   customerId: string; data: CommunicationCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  assertRecordId(input.customerId);
   const db = getAdminDb();
   const customerRef = db.collection("customers").doc(input.customerId);
   const communicationRef = db.collection("communications").doc();
@@ -479,6 +494,7 @@ export async function createCustomerCommunication(input: {
 }
 
 export async function listCustomerCommunications(customerId: string) {
+  assertRecordId(customerId);
   const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
