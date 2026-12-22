@@ -266,3 +266,6 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 
 | `docs/ADMIN_PROVISIONING_RUNBOOK.md` | Phase 7 | Owner-controlled manual setup/disablement; identities and execution remain blocked |
 | `src/lib/auth/cookie-options.ts` and tests | Phase 7 | Shared strict cookie policy and production/development assertions |
+
+
+**Controlled Phase 6 schema reopen (Phase 7 security dependency):** `docs/DATABASE_SCHEMA.md` was minimally extended with `admins.sessionVersion`, `admins/{uid}/sessions/{sha256(cookie)}` and the nested session-exchange rate-limit state. This is required to revoke one session on logout and invalidate all older sessions on admin disablement without adding new root collections. No business entities, financial fields, indexes or query catalogue entries were changed. Re-freeze after Phase 7 acceptance.
