@@ -206,6 +206,7 @@ describe("administrator authentication against Firebase emulators", () => {
 
   it("enforces the per-admin session limit under concurrent requests", async () => {
     const uid = `rate-test-${suffix}`;
+    createdUserIds.push(uid);
     const decisions = await Promise.all(Array.from({ length: 12 }, () => consumeAdminSessionRateLimit(uid)));
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
     expect(decisions.filter((decision) => !decision.allowed)).toHaveLength(2);
