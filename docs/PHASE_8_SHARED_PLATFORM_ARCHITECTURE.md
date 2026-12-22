@@ -1,6 +1,6 @@
 # Time To Time — Phase 8 Shared Business Platform Architecture
 
-**Status:** Proposed Phase 8 implementation baseline; acceptance pending implementation and CI evidence  
+**Status:** Implementation and PR-head CI verified; merge and post-merge main CI pending  
 **Phase:** 8 — Shared business platform  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Base:** `main` at `ef970daad02128d6766b159a0d81015b953a7991`  
@@ -20,6 +20,7 @@ Included:
 - Generic server-controlled, transaction-safe reference counter primitive; no owner-unapproved document-number format is enabled by default.
 - Durable actor/operation/key idempotency for create commands.
 - Shared bounded cursor pagination, safe validation/error contracts and in-app status feedback.
+- Enquiry follow-up scheduling, due/overdue queue, completion outcomes and append-only reschedule lineage; reminders are in-app only.
 - Emulator integration tests for persistence, transactions, authorization boundaries, idempotency, audit and reference counters.
 
 Excluded:
@@ -82,9 +83,13 @@ Protected routes:
 - `GET/POST /api/admin/enquiries`
 - `GET/POST /api/admin/enquiries/[enquiryId]/communications`
 - `GET /api/admin/enquiries/[enquiryId]/activity`
+- `GET/POST /api/admin/enquiries/[enquiryId]/follow-ups`
+- `GET /api/admin/follow-ups`
+- `POST /api/admin/follow-ups/[followUpId]/complete`
+- `POST /api/admin/follow-ups/[followUpId]/reschedule`
 - `GET /api/admin/attachments?ownerType=customer|enquiry&ownerId=...`
 
-Mutations require exact trusted Origin, CSRF double-submit and active-admin session through `withAdminApi`; POST/PATCH additionally require Idempotency-Key. JSON is bounded by the Phase 5 parser. All responses use the common no-store/request-ID/error contract. List APIs accept pageSize (1–100), opaque cursor, status and bounded q filters. API responses never expose raw Firestore documents or storage paths.
+Mutations require exact trusted Origin, CSRF double-submit and active-admin session through `withAdminApi`; POST/PATCH additionally require Idempotency-Key. JSON is bounded by the Phase 5 parser. All responses use the common no-store/request-ID/error contract. All list APIs accept pageSize (1–100) and an opaque cursor. Customer lists additionally accept bounded normalized name-prefix or exact-phone q and optional status; enquiry lists accept optional status; follow-up queue accepts a bounded 1–30 day window. Nested contact/location/history/metadata lists are cursor-paginated. API responses never expose raw Firestore documents or storage paths.
 
 ## 6. Attachment and activity policy
 
@@ -92,7 +97,7 @@ Phase 8 stores metadata/associations only. Upload bytes, file scanning, MIME sni
 
 ## 7. Admin experience
 
-The protected shell provides a consistent header, workspace navigation, current administrator context and logout. Dashboard includes a paginated upcoming/overdue follow-up queue. Enquiry detail includes follow-up scheduling, completion, rescheduling and immutable history. Enabled navigation is limited to Dashboard, Customers and Enquiries. Finance, Products, Orders, DTP, Media and Inventory must not appear as active modules before their owning phases. Lists show loading/empty/error states, search and pagination affordances, and responsive mobile navigation. Create forms validate before submission and retain user input after recoverable failures. All controls have labels, visible focus and keyboard operation.
+The protected shell provides a consistent header, workspace navigation, current administrator context and logout. Dashboard includes a paginated upcoming/overdue follow-up queue. Enquiry detail includes follow-up scheduling, completion, rescheduling and immutable history. Enabled navigation is limited to Dashboard, Customers and Enquiries. Finance, Products, Orders, DTP, Media and Inventory must not appear as active modules before their owning phases. Lists show empty/error states, search and pagination affordances, and responsive mobile navigation. Create forms validate before submission and retain user input after recoverable failures. All controls have labels, visible focus and keyboard operation.
 
 ## 8. Security, privacy and operations
 
@@ -110,12 +115,12 @@ The protected shell provides a consistent header, workspace navigation, current 
 Engineering:
 - TypeScript/lint/build/server-boundary CI.
 - Unit tests for normalization, cursor encoding/decoding, request hashing and reference formatting.
-- Auth + Firestore emulator integration tests for protected access, customer/contact/location invariants, enquiry/communication linking, audit/activity atomicity, idempotent replay/conflict and concurrent counters.
+- Auth + Firestore emulator integration tests for protected access, customer/contact/location invariants, enquiry/communication linking, audit/activity atomicity, idempotent replay/conflict, concurrent counters, follow-up due windows, completion/reschedule lineage and timezone boundaries.
 - Firestore Rules remain default-deny and existing Phase 7 tests continue to pass.
 - Test cleanup removes synthetic records and test users.
 
 Product:
-- Admin can record an unknown-customer enquiry, later link it to an existing customer without losing original contact snapshot, and record communications.
+- Admin can record an unknown-customer enquiry, later link it to an existing customer without losing original contact snapshot, and record communications. Follow-ups appear in the in-app due/overdue queue, can be completed with an outcome and rescheduled without erasing prior records; no external messages are sent.
 - Customer contact/location records remain correctly related; primary/default invariants hold.
 - No quote/order/payment/production/checkout/public enquiry workflows are introduced.
 
