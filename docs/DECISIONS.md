@@ -183,7 +183,7 @@ Use these labels consistently:
 | D-149 | Use Firebase CLI 16.0.1 and Java 25 for Auth/Firestore emulator CI. | Verified against official Firebase CLI 16.0.1 release (17 Dec 2026); emulator CI passed on the pinned toolchain |
 | D-150 | Use Zod 4.6.7 and Firebase Rules Unit Testing 6.0.0 for request validation and emulator rules tests. | Accepted implementation dependency choice; exact versions pinned in package.json/package-lock.json |
 
-| D-151 | Add `admins.sessionVersion`, hashed per-session records under `admins/{uid}/sessions`, and session-exchange rate-limit state under `admins/{uid}/securityRateLimits`. Logout revokes one session; disablement increments the version to invalidate all sessions. | Accepted Phase 7 security design; minimal controlled reopen of Phase 6 `DATABASE_SCHEMA.md`; emulator verification pending |
+| D-151 | Add `admins.sessionVersion`, hashed per-session records under `admins/{uid}/sessions`, and transactional session-exchange rate-limit fields on the existing admin document. Logout revokes one session; disablement increments the version to invalidate all sessions. | Accepted Phase 7 security design; minimal controlled reopen of Phase 6 `DATABASE_SCHEMA.md`; emulator verification passed |
 
 | D-152 | Both administrator accounts retain equal full-admin roles; no permanent role hierarchy is introduced. Disabling either account requires explicit owner approval and the other active admin as actor. | Confirmed by preserving the two-equal-admin project requirement; operator workflow is implemented but not executed |
 | D-153 | Bootstrap, activation and disablement operator scripts are dry-run/approval-gated, use ADC, refuse demo/emulator projects and never create passwords or public routes. | Accepted security implementation; actual execution remains owner-blocked |
@@ -193,3 +193,5 @@ Use these labels consistently:
 | D-155 | Override only `archiver-utils.glob` and `exegesis.glob` to patched `glob` 14.0.6; retain Archiver 7 and the Firebase CLI API surface. | Accepted scoped dependency remediation based on upstream compatibility evidence; lockfile and emulator verification pending |
 
 | D-156 | Keep the rate limiter as a Firestore transaction on the existing admin document; verify sequential boundaries in the emulator and require a 25+ request concurrent staging test before production. | Accepted because emulator contention differs from production; staging evidence remains blocked |
+
+| D-157 | Extend the Phase 5 static boundary checker to recognize explicit `server-only` module markers and test transitive client imports. | Accepted minimal Phase 5 file reopen; CI boundary regression passed |
