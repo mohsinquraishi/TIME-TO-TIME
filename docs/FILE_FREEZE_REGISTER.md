@@ -136,18 +136,31 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
 
 
-## Phase 8 shared business platform — in progress
+## Phase 8 shared business platform — implementation verified on PR head; merge pending
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Phase 8 scope and acceptance criteria defined; implementation pending | Update only with evidence-backed corrections; freeze after acceptance. |
-| `src/components/admin/**` | Phase 8-owned new admin shell | Keep server-only session enforcement on pages; browser components must not import server modules. |
-| `src/lib/platform/**` | Phase 8-owned platform services | All writes transactional/idempotent; preserve schemaVersion, actor attribution, no unbounded reads. |
-| `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**` | Phase 8-owned guarded routes | Must use Phase 7 `withAdminApi`, Phase 5 bounded JSON and Node runtime. |
-| `src/app/admin/**` Phase 8 pages/forms | Phase 8-owned pages; login route preserved | Each protected page must verify active admin; only enabled modules shown. |
-| `firestore.rules` | Phase 7 frozen default-deny | No client read/write grants; all private data through guarded server routes. |
-| `firestore.indexes.json` | Phase 6 contract; currently empty | Add only exact composite indexes needed by shipped queries; production index validation remains separate. |
-| `package.json`, lock and CI | Phase 4 shared foundation | No change unless justified; full regression and lockfile/audit checks required. |
+| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Scope, architecture and acceptance evidence updated; PR-head CI run #51087478589 passed | Freeze after merge, post-merge main CI and formal Phase 8 acceptance. |
+| `src/components/admin/admin-shell.tsx`, `admin-forms.tsx`, `admin-form-utils.ts`, `forms.module.css` | Phase 8-owned protected shell/forms; stable retry idempotency keys and inline feedback | Freeze after acceptance; no Firebase Admin imports or unguarded mutations in client components. |
+| `src/app/admin/page.tsx`, `src/app/admin/customers/**`, `src/app/admin/enquiries/**`, `workspace.module.css` | Dashboard, customer/enquiry detail and paginated history screens implemented | Every page keeps independent active-admin guard; only Phase 8 modules enabled. |
+| `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**`, `src/app/api/admin/follow-ups/**`, `src/app/api/admin/attachments/route.ts` | Guarded Node.js APIs implemented; PR-head CI passed | All private routes use `withAdminApi`; POST/PATCH use bounded JSON, CSRF/Origin and idempotency. |
+| `src/lib/platform/**` | Server-only customer, contact, location, enquiry, communication, follow-up, attachment metadata, audit/activity, idempotency and counter services; emulator tests pass | Freeze after acceptance; mutations remain transactional, actor-attributed and bounded. |
+| `firestore.rules` | Phase 7 frozen default-deny; unchanged | No client read/write grants; all private data remains behind guarded server routes. |
+| `firestore.indexes.json` | Phase 6-owned manifest reopened for exact Phase 8 shipped-query indexes | Do not deploy/claim production index readiness until Phase 15 deployment verification; update only with query-backed indexes. |
+| `src/lib/audit/audit-event.ts` | Phase 7-owned audit contract minimally reopened for transaction-aware append helper | Preserve existing event schema and secret exclusions; regression verified in emulator suite. |
+| `src/server/http/handler.ts`, `src/lib/auth/with-admin-api.ts` | Phase 5/7 wrappers minimally reopened to forward dynamic route context | Preserve request ID, no-store, safe errors, CSRF/Origin and active-admin checks; HTTP regression test passed. |
+| `vitest.emulator.config.mts` | Phase 7-owned emulator harness includes Phase 8 suite | Preserve demo-only guard and default test isolation. |
+| `e2e/smoke.spec.ts` | Phase 4-owned browser smoke tests include protected Phase 8 page redirects | Preserve existing smoke coverage; 7 Playwright tests passed on PR-head. |
+| `package.json`, `package-lock.json`, Firebase project config, Storage Rules | Unchanged by Phase 8 | Remain frozen; no new dependencies, live project changes or storage provisioning. |
+
+### Phase 8 shared-file reopening record
+
+- `src/server/http/handler.ts` (Phase 5) and `src/lib/auth/with-admin-api.ts` (Phase 7): forwarded optional Next.js route context to dynamic guarded routes. Existing auth/CSRF/Origin/request-ID/no-store/error behavior preserved; HTTP context regression test passed.
+- `src/lib/audit/audit-event.ts` (Phase 7): added transaction-aware append helper so business mutation, activity event and audit event commit atomically; emulator coverage passed.
+- `firestore.indexes.json` (Phase 6): added query-backed indexes for customers, contacts, locations, enquiries, communications, activity, follow-ups and private attachment metadata. Emulator tests do not verify production index deployment.
+- `vitest.emulator.config.mts` (Phase 7): added Phase 8 integration suite without changing the demo-project guard or default unit suite.
+- `e2e/smoke.spec.ts` (Phase 4): added anonymous redirect checks for protected customer/enquiry pages.
+- No Phase 8 change to Firestore Rules, Storage Rules, package manifests, lockfile, Firebase project configuration, production credentials, region, billing or live data.
 
 ## Phase 7 authentication and security — accepted, merged and frozen
 
