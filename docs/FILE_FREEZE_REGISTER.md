@@ -162,3 +162,17 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 - Rationale: Phase 7 adds Firebase Admin/Auth and emulator tooling; the existing CI verified build/tests but did not gate on published dependency advisories.
 - Scope: one read-only audit step; no deployment, cloud permissions, secrets or workflow write access.
 - Re-run full CI and re-freeze after Phase 7 acceptance.
+
+
+### Controlled Phase 5 server-boundary checker reopen — Phase 7 dependency
+
+- `scripts/check-server-boundaries.mjs` and `src/server/architecture.test.ts` were reopened to recognize explicit `import "server-only"` markers and test client-to-server-only transitive import rejection.
+- Rationale: Firebase Admin initialization, session verification, audit and rate-limit modules must be excluded from the client import graph.
+- Scope: additive static detection and regression fixtures; existing Phase 5 Route Handler/body contracts are unchanged.
+- Re-freeze both files after Phase 7 acceptance and full Phase 5/7 CI regression.
+
+### Controlled Phase 6 local Firebase config reopen — Phase 7 emulator dependency
+
+- `firebase.json` was reopened only to add the Firebase Authentication emulator endpoint used by the isolated Auth/Firestore test command.
+- No project alias, credentials, deployed rules, database, Storage bucket, hosting or cloud resource was added or changed.
+- Re-freeze after Phase 7 acceptance and emulator CI verification.
