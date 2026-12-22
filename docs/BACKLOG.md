@@ -103,12 +103,12 @@
 - [x] Define threat boundaries, allowlist checks, session/CSRF/Origin, logout/revocation, provisioning and Storage security boundaries.
 - [x] Record delegated technical defaults D-139–D-146 and retain owner-controlled identity/live-cloud gates.
 - [x] Define Engineering/Product/Experience acceptance and emulator isolation requirements.
-- [ ] Fix PR #8 emulator test isolation; default suite must never load emulator tests.
-- [ ] Generate exact Firebase dependency lockfile and prove clean npm ci.
-- [ ] Implement server-only Firebase Auth/Admin initialization and bounded session exchange.
-- [ ] Implement shared active-admin guard and enforce it on every protected page/API.
-- [ ] Implement CSRF/Origin, secure cookies, logout, revocation and fail-closed disablement.
-- [ ] Add isolated Auth/Firestore emulator tests; execute concurrency and failure-path cases.
+- [x] Fix emulator test isolation in the Phase 7 implementation: default suite excludes integration/rules tests; explicit suite has a fail-closed demo-project guard.
+- [x] Pin Firebase CLI 15.39.0 and Firebase/Auth dependencies; generate and commit exact package lock; clean npm ci passed in PR-head run #216 (rerun required after subsequent changes).
+- [x] Implement lazy server-only Firebase Auth/Admin initialization and bounded session exchange; latest code still requires emulator verification.
+- [x] Implement shared active-admin guard, protected admin page and reusable protected API wrapper with mutation CSRF/Origin checks.
+- [x] Implement CSRF/Origin, secure cookies, logout, recent-auth/revocation checks, admin disablement and audit.
+- [x] Author isolated Auth/Firestore emulator tests for rules, provisioning cap, session lifecycle, protected API, concurrent rate limit and disablement. Execution remains pending.
 - [ ] Add bounded emulator CI job and pass all existing frontend/server regression checks.
 - [ ] Review, merge verified PR, pass post-merge CI and record formal acceptance evidence.
 - [ ] Verify live Firebase Auth settings and provision the two real identities under owner control before production login.
