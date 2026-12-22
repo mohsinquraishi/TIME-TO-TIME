@@ -145,3 +145,12 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 | `src/app/api/admin/**`, `src/app/admin/**` | Phase 7 authentication and protected-shell surface | No business endpoints or admin modules before their owning phases |
 | `firestore.rules`, optional `storage.rules` | Default-deny security rules | Never deploy from this phase; any rule relaxation requires emulator proof and later release approval |
 | `package.json`, `package-lock.json`, `vitest.config.ts`, `.github/workflows/frontend-ci.yml` | Shared files reopened minimally for Phase 7 dependencies/test isolation/CI | Exact lockfile; full Phase 4/5 regression; document dependency and workflow impacts |
+
+
+### Controlled Phase 6 schema reopen — Phase 7 security dependency
+
+- `docs/DATABASE_SCHEMA.md` was reopened only to add the administrator session-version field and two operational subcollections beneath `admins/{uid}`.
+- Rationale: a Firebase cookie alone cannot be individually revoked without revoking every device; the hashed session record supports one-session logout, and monotonic `sessionVersion` invalidates all sessions after disablement even if the account is later reactivated.
+- Dependencies: Phase 7 session verifier, logout route, disable operation, emulator tests and the accepted Phase 6 append-only audit contract.
+- Risk control: raw cookies are never persisted; Firestore client Rules remain default-deny; no new root collections, business queries, indexes or finance models are introduced.
+- Re-freeze `docs/DATABASE_SCHEMA.md` after Phase 7 acceptance and post-merge regression verification.
