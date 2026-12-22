@@ -47,9 +47,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
   }
 
-  const response = auditFailed
-    ? NextResponse.json({ error: "Session cleared, but the security event could not be recorded." }, { status: 503 })
-    : NextResponse.json({ data: { ok: true } });
+  const response = NextResponse.json(
+    {
+      data: { ok: true },
+      ...(auditFailed ? { warning: "Sign-out completed, but the security event could not be recorded." } : {}),
+    },
+    { status: auditFailed ? 202 : 200 },
+  );
   response.headers.set("Cache-Control", "no-store");
   response.cookies.set(getSessionCookieName(), "", getExpiredSessionCookieOptions());
   response.cookies.set(getCsrfCookieName(), "", getExpiredCsrfCookieOptions());
