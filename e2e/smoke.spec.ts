@@ -4,6 +4,7 @@ test("development foundation renders without unapproved business claims", async 
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(response?.headers()["strict-transport-security"]).toBe("max-age=31536000");
   await expect(page.getByRole("heading", { level: 1, name: "Time To Time" })).toBeVisible();
   await expect(page.getByText(/internal development preview/i)).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
@@ -31,4 +32,22 @@ test("unknown routes return a not-found response", async ({ page }) => {
   const response = await page.goto("/route-that-does-not-exist");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+});
+
+
+test("administrator login is private, accessible and has no public registration", async ({ page }) => {
+  const response = await page.goto("/admin/login");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "Administrator sign in" })).toBeVisible();
+  await expect(page.getByLabel("Email")).toBeVisible();
+  await expect(page.getByLabel("Password")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /register|create account/i })).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("anonymous users are redirected before the administrator workspace renders", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Administrator sign in" })).toBeVisible();
 });
