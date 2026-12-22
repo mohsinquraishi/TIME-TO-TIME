@@ -274,3 +274,6 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `scripts/disable-admin.mjs` | Phase 7 | Owner-gated disablement of the non-owner admin; no public route; ADC only |
 
 | `scripts/disable-admin.mjs` | Phase 7 | Owner-approved disablement of either admin by the other; dry-run default; ADC; no public route |
+
+
+**Controlled Phase 4 CI workflow reopen (Phase 7 security dependency):** `.github/workflows/frontend-ci.yml` was minimally extended with a full dependency audit gate (`npm audit --audit-level=high`) immediately after clean lockfile installation. This is required to detect high/critical vulnerabilities across production and development dependency trees before merge. The workflow remains read-only; no secrets, cloud permissions or deployment steps were added. Re-freeze after Phase 7 acceptance.
