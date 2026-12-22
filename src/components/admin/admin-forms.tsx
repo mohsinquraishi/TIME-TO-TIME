@@ -231,3 +231,86 @@ export function CommunicationCreateForm({ enquiryId, customerId }: Communication
     <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Record communication"}</Button>
   </form>;
 }
+
+function toBusinessIso(value: string): string {
+  const parsed = new Date(`${value}:00+05:30`);
+  if (!Number.isFinite(parsed.getTime())) throw new Error("Choose a valid follow-up date and time.");
+  return parsed.toISOString();
+}
+
+export function FollowUpCreateForm({ enquiryId }: { enquiryId: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
+    const form = event.currentTarget; const values = new FormData(form);
+    try {
+      await submitAdminMutation(`/api/admin/enquiries/${encodeURIComponent(enquiryId)}/follow-ups`, "POST", {
+        dueAt: toBusinessIso(String(values.get("dueAt") ?? "")),
+        timeZone: "Asia/Kolkata",
+        ...(values.get("notes") ? { notes: String(values.get("notes")) } : {}),
+      });
+      form.reset(); setSuccess("Follow-up scheduled."); router.refresh();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Follow-up could not be scheduled."); }
+    finally { setBusy(false); }
+  }
+  return <form className={styles.form} onSubmit={submit}>
+    <label className={styles.field}>Due date and time (India)
+      <input type="datetime-local" name="dueAt" required />
+    </label>
+    <label className={styles.field}>Follow-up notes<textarea name="notes" rows={2} maxLength={1000} /></label>
+    <FormFeedback error={error} success={success} />
+    <Button type="submit" disabled={busy}>{busy ? "Scheduling…" : "Schedule follow-up"}</Button>
+  </form>;
+}
+
+export function FollowUpCompleteForm({ followUpId }: { followUpId: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
+    const values = new FormData(event.currentTarget);
+    try {
+      await submitAdminMutation(`/api/admin/follow-ups/${encodeURIComponent(followUpId)}/complete`, "POST", {
+        ...(values.get("outcomeNotes") ? { outcomeNotes: String(values.get("outcomeNotes")) } : {}),
+      });
+      setSuccess("Follow-up completed."); router.refresh();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Follow-up could not be completed."); }
+    finally { setBusy(false); }
+  }
+  return <form className={styles.inlineForm} onSubmit={submit}>
+    <label className={styles.field}>Outcome notes<input name="outcomeNotes" maxLength={1000} /></label>
+    <FormFeedback error={error} success={success} />
+    <Button type="submit" size="sm" disabled={busy}>{busy ? "Saving…" : "Complete"}</Button>
+  </form>;
+}
+
+export function FollowUpRescheduleForm({ followUpId }: { followUpId: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
+    const form = event.currentTarget; const values = new FormData(form);
+    try {
+      await submitAdminMutation(`/api/admin/follow-ups/${encodeURIComponent(followUpId)}/reschedule`, "POST", {
+        dueAt: toBusinessIso(String(values.get("dueAt") ?? "")),
+        timeZone: "Asia/Kolkata",
+        ...(values.get("notes") ? { notes: String(values.get("notes")) } : {}),
+      });
+      form.reset(); setSuccess("Follow-up rescheduled. The previous record is retained."); router.refresh();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Follow-up could not be rescheduled."); }
+    finally { setBusy(false); }
+  }
+  return <form className={styles.inlineForm} onSubmit={submit}>
+    <label className={styles.field}>New due date/time (India)<input type="datetime-local" name="dueAt" required /></label>
+    <label className={styles.field}>Updated notes<input name="notes" maxLength={1000} /></label>
+    <FormFeedback error={error} success={success} />
+    <Button type="submit" size="sm" variant="secondary" disabled={busy}>{busy ? "Rescheduling…" : "Reschedule"}</Button>
+  </form>;
+}
