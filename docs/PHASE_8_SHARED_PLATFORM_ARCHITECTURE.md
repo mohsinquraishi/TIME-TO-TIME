@@ -1,6 +1,6 @@
 # Time To Time — Phase 8 Shared Business Platform Architecture
 
-**Status:** Implementation and PR-head CI verified; merge and post-merge main CI pending  
+**Status:** Accepted and merged — PR #26 squash merge `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef`; post-merge main CI #51089968164 passed  
 **Phase:** 8 — Shared business platform  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Base:** `main` at `ef970daad02128d6766b159a0d81015b953a7991`  
