@@ -30,7 +30,7 @@
 
 Latest complete PR-head CI run:
 
-- [GitHub Actions run #51040222612](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51040222612) — all 14 workflow steps succeeded.
+- [GitHub Actions run #51040805276](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51040805276) — all 14 workflow steps succeeded.
 - npm ci — clean install from committed package-lock.json.
 - npm audit --audit-level=moderate — **0 vulnerabilities reported**.
 - ESLint, strict TypeScript and server/client boundary check — passed.
