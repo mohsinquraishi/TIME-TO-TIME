@@ -34,7 +34,8 @@ export function parseServerEnv(source: NodeJS.ProcessEnv = process.env): ServerE
 
   const usingEmulators = Boolean(authEmulator && firestoreEmulator);
   if (source.NODE_ENV === "production") {
-    if (usingEmulators || origin.protocol !== "https:") {
+    if (usingEmulators || parsed.data.FIREBASE_PROJECT_ID.startsWith("demo-")
+      || source.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true" || origin.protocol !== "https:") {
       throw new Error("Production requires HTTPS and must not use Firebase emulators.");
     }
   } else if (usingEmulators) {
