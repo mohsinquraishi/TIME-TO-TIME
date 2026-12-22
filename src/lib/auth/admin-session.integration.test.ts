@@ -1,6 +1,10 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
+import { provisionAdminAccount, AdminProvisioningError } from "@/lib/auth/provision-admin";
+import { disableAdminAccount } from "@/lib/auth/disable-admin";
+import { withAdminApi } from "@/lib/auth/with-admin-api";
+import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
 import { POST as createAdminSession } from "@/app/api/admin/session/route";
 import { POST as logoutAdmin } from "@/app/api/admin/logout/route";
 import { requireActiveAdmin, AdminAuthenticationError } from "@/lib/auth/admin-session";
@@ -58,6 +62,26 @@ afterAll(async () => {
 });
 
 describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
+  it("provisions no more than two active administrator allowlist records", async () => {
+    const users = await Promise.all([
+      createUser(`provision-one-${suffix}@example.test`, true),
+      createUser(`provision-two-${suffix}@example.test`, true),
+      createUser(`provision-three-${suffix}@example.test`, true),
+    ]);
+    for (const user of users.slice(0, 2)) {
+      const requestId = randomUUID();
+      auditRequestIds.push(requestId);
+      await provisionAdminAccount({ uid: user.uid, email: (await auth.getUser(user.uid)).email!, actorUid: user.uid, requestId });
+    }
+    const third = users[2];
+    await expect(provisionAdminAccount({
+      uid: third.uid,
+      email: (await auth.getUser(third.uid)).email!,
+      actorUid: users[0].uid,
+      requestId: randomUUID(),
+    })).rejects.toBeInstanceOf(AdminProvisioningError);
+  });
+
   it("creates a session only for an active admin with a verified matching email", async () => {
     const email = `admin-${suffix}@example.test`;
     const user = await createUser(email, true);
@@ -74,6 +98,13 @@ describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
     const cookieMatch = setCookie.match(new RegExp(`${getSessionCookieName()}=([^;]+)`));
     expect(cookieMatch?.[1]).toBeTruthy();
     await expect(requireActiveAdmin(cookieMatch?.[1])).resolves.toEqual({ uid: user.uid });
+
+    const protectedApi = withAdminApi(async (_request, _context, admin) => Response.json({ uid: admin.uid }));
+    const protectedResponse = await protectedApi(new Request("http://localhost:3000/api/admin/protected", {
+      headers: { cookie: `${getSessionCookieName()}=${cookieMatch?.[1]}` },
+    }));
+    expect(protectedResponse.status).toBe(200);
+    await expect(protectedResponse.json()).resolves.toEqual({ uid: user.uid });
   });
 
   it("rejects users absent from the allowlist, inactive admins and mismatched emails", async () => {
@@ -98,6 +129,36 @@ describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
     await db.collection("admins").doc(revoked.uid).set({ email: `revoked-${suffix}@example.test`, role: "admin", active: true });
     await auth.revokeRefreshTokens(revoked.uid);
     expect((await postSession(revoked.idToken)).status).toBe(401);
+  });
+
+  it("rejects unauthenticated API access and CSRF-less protected mutations", async () => {
+    let handlerCalled = false;
+    const protectedApi = withAdminApi(async () => {
+      handlerCalled = true;
+      return Response.json({ ok: true });
+    });
+    const unauthenticated = await protectedApi(new Request("http://localhost:3000/api/admin/private"));
+    expect(unauthenticated.status).toBe(401);
+
+    const csrfMissing = await protectedApi(new Request("http://localhost:3000/api/admin/private", {
+      method: "POST",
+      headers: { origin: "http://localhost:3000" },
+    }));
+    expect(csrfMissing.status).toBe(403);
+    expect(handlerCalled).toBe(false);
+  });
+
+  it("enforces the durable session exchange limit under concurrent requests", async () => {
+    const user = await createUser(`rate-limit-${suffix}@example.test`, true);
+    const decisions = [];
+    for (let round = 0; round < 5; round += 1) {
+      decisions.push(...await Promise.all([
+        consumeAdminSessionRateLimit(user.uid),
+        consumeAdminSessionRateLimit(user.uid),
+      ]));
+    }
+    expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
+    expect((await consumeAdminSessionRateLimit(user.uid)).allowed).toBe(false);
   });
 
   it("rejects CSRF, untrusted Origin and oversized bodies before token processing", async () => {
@@ -130,14 +191,19 @@ describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
     expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
   });
 
-  it("blocks an admin immediately after the allowlist is disabled", async () => {
+  it("disables the Auth identity and blocks its existing session", async () => {
     const email = `disabled-${suffix}@example.test`;
     const user = await createUser(email, true);
     await db.collection("admins").doc(user.uid).set({ email, role: "admin", active: true });
     const sessionResponse = await postSession(user.idToken);
     const cookie = (sessionResponse.headers.get("set-cookie") ?? "").match(new RegExp(`${getSessionCookieName()}=([^;]+)`))?.[1];
     expect(cookie).toBeTruthy();
-    await db.collection("admins").doc(user.uid).update({ active: false });
+    const requestId = randomUUID();
+    auditRequestIds.push(requestId);
+    await disableAdminAccount({ uid: user.uid, actorUid: user.uid, requestId, reason: "emulator verification" });
+    expect((await auth.getUser(user.uid)).disabled).toBe(true);
     await expect(requireActiveAdmin(cookie)).rejects.toBeInstanceOf(AdminAuthenticationError);
+    const events = await db.collection("auditEvents").where("requestId", "==", requestId).get();
+    expect(events.docs.map((event) => event.get("action"))).toEqual(expect.arrayContaining(["admin.disable.started", "admin.disabled"]));
   });
 });
