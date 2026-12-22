@@ -62,7 +62,7 @@ function toSerializable(value: unknown): unknown {
   return value;
 }
 
-function toPlain(doc: QueryDocumentSnapshot<DocumentData>) {
+function toPlain(doc: QueryDocumentSnapshot<DocumentData>): Record<string, unknown> & { id: string } {
   const data = toSerializable(doc.data()) as Record<string, unknown>;
   return { id: doc.id, ...data };
 }
@@ -419,7 +419,7 @@ export async function listActivity(entityType: string, entityId: string) {
   return snapshot.docs.map(toPlain);
 }
 
-export async function getCustomer(customerId: string) {
+export async function getCustomer(customerId: string): Promise<Record<string, unknown> & { id: string }> {
   const snapshot = await getAdminDb().collection("customers").doc(customerId).get();
   if (!snapshot.exists) throw new ApiError("NOT_FOUND");
   const data = snapshot.data() ?? {};
@@ -431,7 +431,7 @@ export async function getCustomer(customerId: string) {
   };
 }
 
-export async function getEnquiry(enquiryId: string) {
+export async function getEnquiry(enquiryId: string): Promise<Record<string, unknown> & { id: string }> {
   const snapshot = await getAdminDb().collection("enquiries").doc(enquiryId).get();
   if (!snapshot.exists) throw new ApiError("NOT_FOUND");
   const data = snapshot.data() ?? {};
