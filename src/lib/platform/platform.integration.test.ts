@@ -130,7 +130,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { name: "Primary Two", phone: "+91 90000 00003", isPrimary: true },
       actorUid, requestId: randomUUID(), idempotencyKey: `contact-${randomUUID()}`,
     });
-    const contacts = await listContacts(customer.customerId);
+    const contacts = (await listContacts(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(contacts.find((item) => item.id === firstContact.contactId)?.isPrimary).toBe(false);
     expect(contacts.find((item) => item.id === secondContact.contactId)?.isPrimary).toBe(true);
     expect((await db.collection("customers").doc(customer.customerId).get()).get("primaryContactId")).toBe(secondContact.contactId);
@@ -145,7 +145,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { label: "Second site", locationType: "site", area: "Test Area", isDefault: true },
       actorUid, requestId: randomUUID(), idempotencyKey: `location-${randomUUID()}`,
     });
-    const locations = await listLocations(customer.customerId);
+    const locations = (await listLocations(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(locations.find((item) => item.id === firstLocation.locationId)?.isDefault).toBe(false);
     expect(locations.find((item) => item.id === secondLocation.locationId)?.isDefault).toBe(true);
     expect((await db.collection("customers").doc(customer.customerId).get()).get("primaryLocationId")).toBe(secondLocation.locationId);
@@ -166,9 +166,9 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { channel: "phone", summary: "Discussed test requirements." },
       actorUid, requestId: randomUUID(), idempotencyKey: `communication-${randomUUID()}`,
     });
-    const history = await listCommunications(enquiry.enquiryId);
+    const history = (await listCommunications(enquiry.enquiryId, { pageSize: "100", cursor: null })).items;
     expect(history.map((entry) => entry.id)).toContain(communication.communicationId);
-    const activity = await listActivity("enquiry", enquiry.enquiryId);
+    const activity = (await listActivity("enquiry", enquiry.enquiryId, { pageSize: "100", cursor: null })).items;
     expect(activity.length).toBeGreaterThanOrEqual(2);
     const audit = await db.collection("auditEvents").where("entityId", "==", enquiry.enquiryId).get();
     expect(audit.size).toBeGreaterThanOrEqual(2);
@@ -186,7 +186,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { channel: "phone", summary: "Customer called with a general question." },
       actorUid, requestId: randomUUID(), idempotencyKey: `customer-communication-${randomUUID()}`,
     });
-    const history = await listCustomerCommunications(customer.customerId);
+    const history = (await listCustomerCommunications(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(history.map((entry) => entry.id)).toContain(created.communicationId);
     expect(history[0]).toMatchObject({ customerId: customer.customerId, channel: "phone" });
   });
@@ -209,7 +209,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
         storageObjectPath,
       }, actorUid, randomUUID());
     });
-    const metadata = await listPrivateAttachmentMetadata("customer", customer.customerId);
+    const metadata = await listPrivateAttachmentMetadata("customer", customer.customerId, { pageSize: "25", cursor: null });
     expect(metadata).toHaveLength(1);
     expect(metadata[0]).not.toHaveProperty("storageObjectPath");
     expect(metadata[0]).toMatchObject({ originalName: "reference.pdf", access: "admin_only", status: "private" });
@@ -229,7 +229,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { customerType: "individual", displayName: "Audit Test" },
       actorUid, requestId: randomUUID(), idempotencyKey: `audit-${randomUUID()}`,
     });
-    const activity = await listActivity("customer", created.customerId);
+    const activity = (await listActivity("customer", created.customerId, { pageSize: "25", cursor: null })).items;
     expect(activity.some((event) => event.action === "customer.created" && event.actorUid === actorUid)).toBe(true);
     const audit = await db.collection("auditEvents").where("entityId", "==", created.customerId).get();
     expect(audit.docs.some((event) => event.get("action") === "customer.created" && event.get("actorUid") === actorUid)).toBe(true);
