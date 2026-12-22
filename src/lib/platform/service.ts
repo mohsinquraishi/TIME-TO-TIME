@@ -65,7 +65,8 @@ function toSerializable(value: unknown): unknown {
 }
 
 function toPlain(doc: QueryDocumentSnapshot<DocumentData>) {
-  return { id: doc.id, ...toSerializable(doc.data()) as Record<string, unknown> };
+  const data = toSerializable(doc.data()) as Record<string, unknown>;
+  return { id: doc.id, ...data };
 }
 
 function pageResult(
