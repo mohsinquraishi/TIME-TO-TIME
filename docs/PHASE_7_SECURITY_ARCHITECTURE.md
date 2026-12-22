@@ -76,7 +76,7 @@ Firebase session-cookie duration is supported from five minutes to two weeks. Re
 - Reject unexpected content types and enforce the Phase 5 bounded streaming request-body contract. Never rely solely on Content-Length.
 - Use generic authentication responses; do not reveal whether an email or admin UID exists.
 - Responses carrying authentication or private data use `Cache-Control: no-store`.
-- Rate limiting is server-enforced and transaction-safe. Firebase Auth abuse controls protect password attempts; application rate limits protect session exchange and later sensitive endpoints. Thresholds remain Proposed until measured and owner-approved.
+- Rate limiting is server-enforced and transaction-safe. Firebase Auth abuse controls protect password attempts; the initial session-exchange counter is stored under `admins/{uid}/securityRateLimits/sessionExchange` so no new root collection is introduced. The implementation default is 10 session exchanges per 15 minutes per UID; this threshold remains Proposed until measured and owner-approved.
 - Do not log passwords, ID/session/CSRF tokens, full request bodies, customer contact details or financial payloads.
 
 ## 5. Cookies and headers
@@ -122,18 +122,18 @@ No admin identity, password, service-account key or production secret is stored 
 
 ## 8. Audit requirements
 
-Security audit events are append-only and server-authored. Record only:
-- event ID, schema version, event type, target UID where applicable;
-- actor UID derived from verified session, or an explicit system actor;
-- server timestamp, request ID and bounded reason;
-- outcome and safe metadata.
+Security audit events are append-only and server-authored, following the accepted Phase 6 `auditEvents` shape. Record only:
+- event ID, schema version, `entityType`, `entityId` and `action`;
+- actor UID derived from verified session, or an explicit documented system actor;
+- server `occurredAt`, request ID and bounded reason where required;
+- selective before/after summary only when a later business operation requires it.
 
 Required events include session created, logout, admin provisioned, activated, disabled, reactivated, password-reset initiation where available, authorization denial and security configuration verification. Never store credentials, raw tokens or unnecessary personal data. Audit write failure on session creation must fail closed; a security event must not be silently discarded.
 
 ## 9. Environment and secret controls
 
 - Separate emulator/development and production Firebase project IDs.
-- Emulator tests require a `demo-*` project ID and both Auth and Firestore emulator hosts; unit tests must not load integration suites.
+- Emulator tests require a `demo-*` project ID and both Auth and Firestore emulator hosts bound to loopback addresses; unit tests must not load integration suites.
 - Refuse to initialize production Firebase Admin SDK when emulator variables are partially set or point to a non-demo project.
 - Public Firebase web configuration may be exposed only as documented non-secret identifiers; privileged credentials remain server-only.
 - Use hosting runtime ADC in deployment. Validate required env variables at startup and reject insecure production origins/cookie settings.
