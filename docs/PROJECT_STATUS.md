@@ -12,8 +12,10 @@ This document distinguishes merged source, authored tests and verified execution
 
 - Phase 8 branch: `phase-8/shared-business-platform`, created from canonical main `ef970daad02128d6766b159a0d81015b953a7991`.
 - Audited Phase 1 requirements, Phase 2 admin UX, Phase 5 HTTP/server contracts, Phase 6 Firestore schema/query/invariants and Phase 7 auth/security implementation before starting feature work.
-- Added `PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md` and `PHASE_8_ACCEPTANCE.md`; recorded D-149–D-158 and Phase 8 file ownership/freeze boundaries.
-- Initial implementation now includes the protected admin shell, customer/contact/location services and screens, internal enquiry/communication APIs and screens, append-only activity/audit events, durable idempotency, generic reference counters, private attachment metadata-only service, cursor pagination, search and query indexes. Runtime verification and fixes are pending; do not mark accepted until all criteria pass, PR merge and post-merge main CI.
+- Added `PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md` and `PHASE_8_ACCEPTANCE.md`; recorded D-149–D-161 and Phase 8 file ownership/freeze boundaries.
+- Implementation includes the protected admin shell, customer/contact/location services and screens, internal enquiry/customer/enquiry communication APIs and screens, append-only activity/audit events, durable retry-stable idempotency, generic reference counters, private attachment metadata-only service, bounded cursor pagination, normalized search, query indexes and in-app follow-up scheduling/due queue/completion/reschedule lineage with Asia/Kolkata time handling.
+- Draft PR #26: `phase-8/shared-business-platform`; verified head `52f49c80d05888d94023ce37d73182d7f498cc00`. PR-head CI run #51087478589 passed both frontend/security and Auth/Firestore emulator jobs: 37 unit/component, 7 Playwright and 26 emulator tests; lint, strict typecheck, build, audits, credential scan and boundary checks passed.
+- Remaining: finish file ownership/freeze evidence, mark PR ready, merge to canonical main, and pass post-merge main CI before Phase 8 acceptance. No Phase 9 work has started.
 - Production region, billing, Storage, retention and real customer data remain outside this phase's authority.
 
 ## Phase 7 — authentication, authorization and security (accepted and merged)
