@@ -20,6 +20,7 @@ describe("administrator session record integrity", () => {
     expect(getAdminSessionVersion({ sessionVersion: 2 })).toBe(2);
     expect(getAdminSessionVersion({ sessionVersion: -1 })).toBeUndefined();
     expect(getAdminSessionVersion({ sessionVersion: "2" })).toBeUndefined();
+    expect(getAdminSessionVersion({ sessionVersion: null })).toBeUndefined();
   });
 
   it("requires an active, unexpired record at the current session version", () => {
