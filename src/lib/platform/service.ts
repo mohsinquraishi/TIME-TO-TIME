@@ -140,7 +140,10 @@ export async function updateCustomer(input: {
         updatedAt: FieldValue.serverTimestamp(),
         updatedBy: input.actorUid,
       };
-      if (input.data.customerType !== undefined) patch.customerType = input.data.customerType;
+      if (input.data.customerType !== undefined) {
+        patch.customerType = input.data.customerType;
+        if (input.data.customerType === "individual" && input.data.businessName === undefined) patch.businessName = FieldValue.delete();
+      }
       if (input.data.displayName !== undefined) {
         patch.displayName = input.data.displayName;
         patch.normalizedName = normalizeName(input.data.displayName);
