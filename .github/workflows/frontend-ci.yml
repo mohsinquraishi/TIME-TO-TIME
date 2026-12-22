@@ -38,6 +38,9 @@ jobs:
       - name: Audit pinned dependency graph for high and critical vulnerabilities
         run: npm audit --audit-level=high
 
+      - name: Audit production dependencies for moderate or higher vulnerabilities
+        run: npm audit --omit=dev --audit-level=moderate
+
       - name: Scan tracked files for common credential patterns
         shell: bash
         run: |
