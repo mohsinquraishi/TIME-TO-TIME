@@ -8,6 +8,13 @@ import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
  * active-admin guard. Deactivation is committed before external Auth changes,
  * so partial failure always leaves application access denied.
  */
+export class AdminDisableError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AdminDisableError";
+  }
+}
+
 export async function disableAdminAccount(input: {
   uid: string;
   actorUid: string;
@@ -26,24 +33,44 @@ export async function disableAdminAccount(input: {
 
   await db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(adminRef);
-    if (!snapshot.exists) throw new Error("Administrator record does not exist.");
+    if (!snapshot.exists) throw new AdminDisableError("Administrator record does not exist.");
+
     const timestamp = FieldValue.serverTimestamp();
-    transaction.update(adminRef, {
-      active: false,
-      updatedAt: timestamp,
-      updatedBy: actorUid,
-    });
-    transaction.create(startedRef, {
-      entityType: "admin",
-      entityId: uid,
-      action: "admin.disable.started",
-      actorUid,
-      requestId,
-      reason: safeReason,
-      occurredAt: timestamp,
-      recordedAt: timestamp,
-      schemaVersion: 1,
-    });
+    if (snapshot.get("active") === true) {
+      const activeAdmins = await transaction.get(db.collection("admins").where("active", "==", true).limit(2));
+      if (activeAdmins.size <= 1) {
+        throw new AdminDisableError("The last active administrator cannot be disabled.");
+      }
+      transaction.update(adminRef, {
+        active: false,
+        updatedAt: timestamp,
+        updatedBy: actorUid,
+      });
+      transaction.create(startedRef, {
+        entityType: "admin",
+        entityId: uid,
+        action: "admin.disable.started",
+        actorUid,
+        requestId,
+        reason: safeReason,
+        occurredAt: timestamp,
+        recordedAt: timestamp,
+        schemaVersion: 1,
+      });
+    } else {
+      // Resume a previously started, fail-closed disablement after partial failure.
+      transaction.create(startedRef, {
+        entityType: "admin",
+        entityId: uid,
+        action: "admin.disable.retry",
+        actorUid,
+        requestId,
+        reason: safeReason,
+        occurredAt: timestamp,
+        recordedAt: timestamp,
+        schemaVersion: 1,
+      });
+    }
   });
 
   // Retry-safe. If either operation fails, active=false still denies access.
