@@ -313,3 +313,5 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 - `vitest.emulator.config.mts` (Phase 7) was reopened only to include the Phase 8 integration suite; explicit demo-project/Auth/Firestore-host checks and separation from default unit tests remain.
 - `e2e/smoke.spec.ts` (Phase 4) was reopened only to assert anonymous redirects for the new protected Phase 8 pages.
 - No dependency manifests, lockfile, Firebase project configuration, Firestore Rules, Storage Rules, live Firebase settings or production resources were changed by Phase 8.
+
+**Phase 8 ownership status:** Accepted and frozen after PR #26 merge `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef` and post-merge main CI #51089968164. Shared-file reopenings are closed with regression evidence. Reopen only for a demonstrated defect or approved requirement/architecture change.
