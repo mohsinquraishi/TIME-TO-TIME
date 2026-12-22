@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { canAccessAdmin } from "./admin-access";
 import { getSessionCookieName } from "./cookie-names";
 
@@ -26,14 +26,14 @@ export async function requireActiveAdmin(): Promise<{ uid: string; email: string
   const sessionCookie = cookieStore.get(getSessionCookieName())?.value;
   if (!sessionCookie) throw new AdminAuthenticationError();
 
-  let decoded: Awaited<ReturnType<typeof adminAuth.verifySessionCookie>>;
+  let decoded: Awaited<ReturnType<typeof getAdminAuth().verifySessionCookie>>;
   try {
     decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
   } catch {
     throw new AdminAuthenticationError();
   }
 
-  const snapshot = await adminDb.collection("admins").doc(decoded.uid).get();
+  const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
   const record = snapshot.data();
   if (!snapshot.exists || !authorizeAdminRecord(record, decoded.email, decoded.email_verified)) {
     throw new AdminAuthenticationError();
