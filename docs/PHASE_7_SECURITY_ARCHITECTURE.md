@@ -48,11 +48,12 @@ No public endpoint may accept an administrator UID, role, permissions or actor i
 - `displayName` only when owner supplied;
 - `role: "admin"`;
 - `active: boolean`;
+- `sessionVersion: non-negative integer` (defaults to `0`, increments to invalidate all existing sessions);
 - server timestamps and provisioning actor metadata.
 
 Access is granted only when the session token is valid and not revoked, token email is verified, email matches the allowlist record case-insensitively, the record is active and the role is exactly `admin`. A missing, malformed or unavailable allowlist record fails closed. No role is inferred from a client claim or UI state.
 
-The two user identities and email addresses remain **Blocked** until supplied and verified by the owner. The code must not assume a fixed UID, email or display name.
+The two user identities and email addresses remain **Blocked** until supplied and verified by the owner. The code must not assume a fixed UID, email or display name. Session records store only a SHA-256 digest of the Firebase session cookie as their document ID; raw session cookies are never persisted.
 
 ## 3. Authentication and session lifecycle
 
@@ -62,8 +63,8 @@ The two user identities and email addresses remain **Blocked** until supplied an
 4. A same-origin POST exchanges the ID token for a server-created Firebase session cookie. The server verifies the ID token with revocation checking, enforces recent authentication, checks the active allowlist and writes a security audit event before returning the cookie.
 5. Session cookie is `HttpOnly`, `Secure` in production, `SameSite=Strict`, `Path=/`, no `Domain`, and uses a `__Host-` prefix in production.
 6. The selected application session maximum is 12 hours; recent-authentication window is five minutes. These are **Proposed** application defaults, not Firebase requirements; owner approval is required before production activation.
-7. Protected requests verify the session cookie with revocation checking and re-read the active allowlist record. A disabled/missing admin is denied even if a cookie has not expired.
-8. Logout is POST-only, CSRF-protected and clears both session and CSRF cookies. Ordinary logout does not revoke all devices; a separate disable/compromise procedure revokes refresh tokens.
+7. Protected requests verify the session cookie with revocation checking, re-read the active allowlist record, and verify a matching active, unexpired `admins/{uid}/sessions/{sha256(cookie)}` record whose `sessionVersion` matches the admin record. A disabled/missing admin or revoked/missing session is denied even if a cookie has not expired.
+8. Logout is POST-only, CSRF-protected, marks only the current hashed session record inactive, and clears both browser cookies. Admin disablement increments `sessionVersion` and revokes refresh tokens, invalidating all prior sessions even after a later reactivation.
 9. Password reset uses Firebase's enumeration-protected flow; UI response is generic. No account creation UI or API exists.
 
 Firebase session-cookie duration is supported from five minutes to two weeks. Revocation checking adds an additional network request and is retained for this sensitive two-admin application. See official Firebase session-cookie guidance.
@@ -76,7 +77,7 @@ Firebase session-cookie duration is supported from five minutes to two weeks. Re
 - Reject unexpected content types and enforce the Phase 5 bounded streaming request-body contract. Never rely solely on Content-Length.
 - Use generic authentication responses; do not reveal whether an email or admin UID exists.
 - Responses carrying authentication or private data use `Cache-Control: no-store`.
-- Rate limiting is server-enforced and transaction-safe. Firebase Auth abuse controls protect password attempts; the initial session-exchange counter is stored under `admins/{uid}/securityRateLimits/sessionExchange` so no new root collection is introduced. The implementation default is 10 session exchanges per 15 minutes per UID; this threshold remains Proposed until measured and owner-approved.
+- Rate limiting is server-enforced and transaction-safe. Firebase Auth abuse controls protect password attempts; the initial session-exchange counter is stored under `admins/{uid}/securityRateLimits/sessionExchange` so no new root collection is introduced. The implementation default is 10 session exchanges per 15 minutes per UID, stored at `admins/{uid}/securityRateLimits/sessionExchange`; this threshold remains Proposed until measured and owner-approved.
 - Do not log passwords, ID/session/CSRF tokens, full request bodies, customer contact details or financial payloads.
 
 ## 5. Cookies and headers
