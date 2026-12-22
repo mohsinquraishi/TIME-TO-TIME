@@ -326,8 +326,8 @@ export async function createEnquiry(input: {
           throw new ApiError("VALIDATION_FAILED");
         }
       }
-      const snapshotName = input.data.contactName ?? customer?.get("displayName") ?? null;
-      const snapshotPhone = input.data.contactPhone ?? customer?.get("primaryPhone") ?? null;
+      const snapshotName = input.data.contactName?.trim() || customer?.get("displayName") || null;
+      const snapshotPhone = input.data.contactPhone?.trim() || customer?.get("primaryPhone") || null;
       transaction.create(ref, {
         customerId: input.data.customerId ?? null,
         contactSnapshot: { name: snapshotName, phone: snapshotPhone },
@@ -451,7 +451,7 @@ export async function createCustomerCommunication(input: {
     idempotencyKey: input.idempotencyKey, requestId: input.requestId, payload: input.data,
     execute: async (transaction) => {
       const customer = await transaction.get(customerRef);
-      if (!customer.exists) throw new ApiError("NOT_FOUND");
+      if (!customer.exists || customer.get("status") !== "active") throw new ApiError("NOT_FOUND");
       const occurredAt = input.data.occurredAt
         ? Timestamp.fromDate(new Date(input.data.occurredAt))
         : Timestamp.now();
