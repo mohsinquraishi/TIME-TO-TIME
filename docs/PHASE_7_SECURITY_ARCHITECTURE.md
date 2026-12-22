@@ -155,6 +155,11 @@ The Phase 7 branch pins the following exact versions after checking official rel
 
 The committed `package-lock.json` is generated from the exact package manifest and CI installs with `npm ci`. Scoped npm overrides pin `archiver-utils` and `exegesis` to patched `glob` 14.0.6 without forcing an unrelated Archiver major. The resolved tree uses `minimatch` 11.0.20 and `parse5` 8.1.1. CI runs `npm audit --audit-level=moderate`. Re-review current security advisories and release notes before each production release.
 
+
+### Emulator limitation and production concurrency gate
+
+The emulator suite verifies the session-exchange counter's persisted state and boundary (10 allowed, the next 2 denied) through successive requests. The Firebase Emulator Suite is not a production concurrency oracle; its transaction contention/serialization behavior can differ from a provisioned Firestore database. Before production activation, run a controlled staging test against a non-production Firestore database with at least 25 simultaneous session exchanges for one active admin. Acceptance: exactly 10 requests are allowed in the window, all remaining requests are rate-limited, no transaction silently loses increments, and a concurrent disablement prevents session issuance. This test is a hard production release gate; do not run it against production customer data.
+
 ## 11. Threat model and required controls
 
 | Threat | Required control | Verification |
