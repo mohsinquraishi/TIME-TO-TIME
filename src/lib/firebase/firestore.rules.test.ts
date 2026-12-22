@@ -37,6 +37,7 @@ describe("default-deny Firestore rules", () => {
     }
     await assertFails(getDocs(collection(db, "customers")));
     await assertFails(getDoc(doc(db, "admins", "ordinary-user", "securityRateLimits", "sessionExchange")));
+    await assertFails(getDoc(doc(db, "admins", "ordinary-user", "sessions", "session-hash")));
   });
 
   it("denies client access even when token claims look privileged", async () => {
@@ -46,5 +47,6 @@ describe("default-deny Firestore rules", () => {
       await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
     }
     await assertFails(getDoc(doc(db, "admins", "claimed-admin", "securityRateLimits", "sessionExchange")));
+    await assertFails(getDoc(doc(db, "admins", "claimed-admin", "sessions", "session-hash")));
   });
 });
