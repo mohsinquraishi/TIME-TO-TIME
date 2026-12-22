@@ -147,12 +147,13 @@ The Phase 7 branch pins the following exact versions after checking official rel
 |---|---:|---|
 | `firebase` | `13.5.1` | Browser Email/Password Auth SDK; latest JS release shown in Firebase release notes on 14 Dec 2026 |
 | `firebase-admin` | `14.7.0` | Server token/session verification and Firestore access; latest Admin Node release shown on 15 Dec 2026 |
-| `firebase-tools` | `16.0.0` | Auth/Firestore emulator orchestration; emulator CI uses Java 25 per current CLI release requirements |
+| `firebase-tools` | `16.0.1` | Auth/Firestore emulator orchestration; emulator CI uses Java 25 per current CLI release requirements |
+| `jsdom` | `28.1.0` | DOM test environment with patched `parse5` 8.1.1; compatible with the pinned Node 24.12.0 runtime |
 | `@firebase/rules-unit-testing` | `6.0.0` | Firestore Rules emulator tests |
 | `zod` | `4.6.7` | Runtime validation for session exchange |
 | `server-only` | `0.0.1` | Explicit Next.js server-module import guard, backed by the Phase 5 static import-graph check |
 
-The committed `package-lock.json` is generated from the exact package manifest and CI installs with `npm ci`. No floating dependency ranges are used for direct dependencies. Re-review current security advisories and release notes before each production release.
+The committed `package-lock.json` is generated from the exact package manifest and CI installs with `npm ci`. Scoped npm overrides pin `archiver-utils` and `exegesis` to patched `glob` 14.0.6 without forcing an unrelated Archiver major. The resolved tree uses `minimatch` 11.0.20 and `parse5` 8.1.1. CI runs `npm audit --audit-level=moderate`. Re-review current security advisories and release notes before each production release.
 
 ## 11. Threat model and required controls
 
