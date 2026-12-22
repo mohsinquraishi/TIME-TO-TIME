@@ -104,7 +104,7 @@ Provisioning is a controlled owner-only operation, not a public route:
 7. Verify both accounts can sign in and a third account cannot.
 
 Disablement/compromise procedure:
-1. For the owner's controlled disablement of the other administrator, use `scripts/disable-admin.mjs` in dry-run mode, then `--apply` with `OWNER_APPROVED_ADMIN_DISABLEMENT=true`.
+1. For an owner-approved disablement of either administrator, use `scripts/disable-admin.mjs` in dry-run mode, then `--apply` with `OWNER_APPROVED_ADMIN_DISABLEMENT=true`. Both admins remain full administrators; there is no permanent role hierarchy.
 2. The script verifies the two known identities, transactionally sets `admins/{uid}.active=false` and increments `sessionVersion`, then disables the Firebase Auth user and revokes refresh tokens.
 3. Append-only audit events record the allowlist and completed/partial disablement.
 4. Verify protected routes reject the account and old session records no longer match the session version.
