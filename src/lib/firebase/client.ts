@@ -11,10 +11,11 @@ const firebaseConfig = {
 };
 
 export function getClientAuth() {
-  if (!firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.projectId || !firebaseConfig.appId) {
+  const { apiKey, authDomain, projectId, appId } = firebaseConfig;
+  if (!apiKey || !authDomain || !projectId || !appId) {
     throw new Error("Firebase web configuration is incomplete. Set the NEXT_PUBLIC_FIREBASE_* values.");
   }
-  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const app = getApps().length ? getApp() : initializeApp({ apiKey, authDomain, projectId, appId });
   const auth = getAuth(app);
   if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true" && !auth.emulatorConfig) {
     connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
