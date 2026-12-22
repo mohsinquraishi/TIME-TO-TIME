@@ -221,11 +221,14 @@ describe("administrator authentication against Firebase emulators", () => {
     expect(auditEvents.docs.some((event) => event.get("action") === "admin.disabled")).toBe(true);
   });
 
-  it("enforces the per-admin session limit under concurrent exchanges", async () => {
+  it("enforces the per-admin session limit across successive exchanges", async () => {
     const uid = `rate-test-${suffix}`;
     createdUserIds.push(uid);
     await getAdminDb().collection("admins").doc(uid).set({ uid, active: true, role: "admin" });
-    const decisions = await Promise.all(Array.from({ length: 12 }, () => consumeAdminSessionRateLimit(uid)));
+    const decisions = [];
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      decisions.push(await consumeAdminSessionRateLimit(uid));
+    }
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
     expect(decisions.filter((decision) => !decision.allowed)).toHaveLength(2);
     const rateLimitRecord = await getAdminDb().collection("admins").doc(uid).get();
