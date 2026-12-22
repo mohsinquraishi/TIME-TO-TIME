@@ -55,3 +55,39 @@ jobs:
 
       - name: Browser smoke tests
         run: npm run test:e2e
+
+
+  security-emulator:
+    name: Auth and Firestore emulator security tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      FIREBASE_PROJECT_ID: demo-time-to-time
+      APP_ORIGIN: http://localhost:3000
+      NEXT_PUBLIC_FIREBASE_API_KEY: demo-key
+      FIREBASE_SESSION_MAX_AGE_SECONDS: "43200"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Set up Java 25 for the Firestore emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Install exact dependency graph from committed lockfile
+        run: npm ci --no-audit --no-fund
+
+      - name: Run isolated Auth and Firestore emulator tests
+        run: npm run test:emulated
