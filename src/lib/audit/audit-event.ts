@@ -24,7 +24,6 @@ export async function appendAuditEvent(input: AuditEventInput): Promise<string> 
   await eventRef.create({
     ...input,
     occurredAt: FieldValue.serverTimestamp(),
-    recordedAt: FieldValue.serverTimestamp(),
     schemaVersion: 1,
   });
   return eventRef.id;
