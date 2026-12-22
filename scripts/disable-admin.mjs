@@ -41,7 +41,9 @@ async function main() {
   const apply = process.argv.includes("--apply");
 
   if (!projectId || projectId.startsWith("demo-")
-    || process.env.FIREBASE_AUTH_EMULATOR_HOST || process.env.FIRESTORE_EMULATOR_HOST) {
+    || process.env.FIREBASE_AUTH_EMULATOR_HOST || process.env.FIRESTORE_EMULATOR_HOST
+    || (process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
+      && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== projectId)) {
     throw new Error("Disablement requires an approved non-demo Firebase project and no emulator configuration.");
   }
   if (!ownerEmail || !fatherEmail || ownerEmail === fatherEmail
