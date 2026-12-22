@@ -8,10 +8,10 @@ import { CSRF_COOKIE_NAME, hasTrustedOrigin, hasValidCsrfToken, readCookie } fro
 import { getSessionCookieName } from "./cookie-names";
 import { AdminAuthenticationError, requireActiveAdmin } from "./admin-session";
 
-type AdminApiHandler = (request: Request, context: RequestContext, admin: { uid: string }) => Promise<Response>;
+type AdminApiHandler = (request: Request, context: RequestContext, admin: { uid: string }, routeContext?: unknown) => Promise<Response>;
 
 export function withAdminApi(handler: AdminApiHandler) {
-  return withApiHandler(async (request, context) => {
+  return withApiHandler(async (request, context, routeContext) => {
     const cookieHeader = request.headers.get("cookie");
     const isMutation = !["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase());
     if (isMutation) {
@@ -25,7 +25,7 @@ export function withAdminApi(handler: AdminApiHandler) {
     const sessionCookie = readCookie(cookieHeader, getSessionCookieName());
     try {
       const admin = await requireActiveAdmin(sessionCookie);
-      return handler(request, context, admin);
+      return handler(request, context, admin, routeContext);
     } catch (error) {
       if (error instanceof AdminAuthenticationError) throw new ApiError("UNAUTHENTICATED");
       throw error;
