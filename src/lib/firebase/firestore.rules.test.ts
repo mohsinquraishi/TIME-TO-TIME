@@ -1,9 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { assertFails, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 
 const projectId = "demo-time-to-time";
+const privateCollections = [
+  "admins", "customers", "customerLocations", "enquiries", "orders", "quotes",
+  "invoices", "payments", "refunds", "expenses", "auditEvents", "securityRateLimits",
+  "numberCounters", "idempotencyRecords", "products", "mediaAssets",
+];
 let testEnv: RulesTestEnvironment | undefined;
 
 beforeAll(async () => {
@@ -16,21 +21,28 @@ afterAll(async () => {
 });
 
 describe("default-deny Firestore rules", () => {
-  it("denies unauthenticated reads and writes", async () => {
+  it("denies unauthenticated reads and writes across private collections", async () => {
     const db = testEnv!.unauthenticatedContext().firestore();
-    await assertFails(getDoc(doc(db, "customers", "sample")));
-    await assertFails(setDoc(doc(db, "customers", "sample"), { name: "Not allowed" }));
+    for (const name of privateCollections) {
+      await assertFails(getDoc(doc(db, name, "sample")));
+      await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
+    }
   });
 
-  it("denies authenticated non-admin reads and writes", async () => {
+  it("denies authenticated non-admin reads, writes and queries", async () => {
     const db = testEnv!.authenticatedContext("ordinary-user").firestore();
-    await assertFails(getDoc(doc(db, "orders", "sample")));
-    await assertFails(setDoc(doc(db, "orders", "sample"), { status: "not-allowed" }));
+    for (const name of privateCollections) {
+      await assertFails(getDoc(doc(db, name, "sample")));
+      await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
+    }
+    await assertFails(getDocs(collection(db, "customers")));
   });
 
   it("denies client access even when token claims look privileged", async () => {
     const db = testEnv!.authenticatedContext("claimed-admin", { admin: true, role: "admin" }).firestore();
-    await assertFails(getDoc(doc(db, "admins", "claimed-admin")));
-    await assertFails(setDoc(doc(db, "payments", "sample"), { amountMinor: 1 }));
+    for (const name of privateCollections) {
+      await assertFails(getDoc(doc(db, name, "sample")));
+      await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
+    }
   });
 });
