@@ -5,7 +5,7 @@ import { canAccessAdmin } from "@/lib/auth/admin-access";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { readJsonBody } from "@/server/http/json";
 import { withApiHandler } from "@/server/http/handler";
 import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
@@ -38,7 +38,7 @@ export const POST = withApiHandler(async (request, context) => {
   const body = await readJsonBody(request, sessionBodySchema, { maxBytes: 16 * 1024 });
   let decoded;
   try {
-    decoded = await adminAuth.verifyIdToken(body.idToken, true);
+    decoded = await getAdminAuth().verifyIdToken(body.idToken, true);
   } catch {
     return denied();
   }
@@ -52,7 +52,7 @@ export const POST = withApiHandler(async (request, context) => {
 
   let adminRecord: FirebaseFirestore.DocumentData | undefined;
   try {
-    const snapshot = await adminDb.collection("admins").doc(decoded.uid).get();
+    const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
     adminRecord = snapshot.exists ? snapshot.data() : undefined;
   } catch {
     return unavailable();
@@ -75,7 +75,7 @@ export const POST = withApiHandler(async (request, context) => {
 
   let sessionCookie: string;
   try {
-    sessionCookie = await adminAuth.createSessionCookie(body.idToken, {
+    sessionCookie = await getAdminAuth().createSessionCookie(body.idToken, {
       expiresIn: env.FIREBASE_SESSION_MAX_AGE_SECONDS * 1000,
     });
   } catch {
