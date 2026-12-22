@@ -276,3 +276,6 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 
 
 **Controlled Phase 4 CI workflow reopen (Phase 7 security dependency):** `.github/workflows/frontend-ci.yml` was minimally extended with a full dependency audit gate (`npm audit --audit-level=moderate`) immediately after clean lockfile installation. This is required to detect high/critical vulnerabilities across production and development dependency trees before merge. The workflow remains read-only; no secrets, cloud permissions or deployment steps were added. Re-freeze after Phase 7 acceptance.
+
+| `scripts/check-server-boundaries.mjs`, `src/server/architecture.test.ts` | Phase 5 owner; controlled Phase 7 reopen | Detect explicit `server-only` markers and add transitive import-boundary regression fixtures |
+| `firebase.json` | Phase 6 local Firebase config; controlled Phase 7 reopen | Adds Auth emulator endpoint for isolated tests; no real project, rules or cloud resources |
