@@ -35,6 +35,9 @@ jobs:
       - name: Install exact dependency graph from committed lockfile
         run: npm ci --no-audit --no-fund
 
+      - name: Audit pinned dependency graph for high and critical vulnerabilities
+        run: npm audit --audit-level=high
+
       - name: Lint
         run: npm run lint
 
@@ -81,13 +84,16 @@ jobs:
           package-manager-cache: false
 
       - name: Set up Java 25 for the Firestore emulator
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
 
       - name: Install exact dependency graph from committed lockfile
         run: npm ci --no-audit --no-fund
+
+      - name: Audit pinned dependency graph for high and critical vulnerabilities
+        run: npm audit --audit-level=high
 
       - name: Run isolated Auth and Firestore emulator tests
         run: npm run test:emulated
