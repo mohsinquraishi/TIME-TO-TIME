@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const optionalText = (max: number) => z.string().trim().max(max).optional();
-const phoneSchema = z.string().trim().min(3).max(32).regex(/^[+()\d\s.-]+$/);
+const phoneSchema = z.string().trim().min(3).max(32).regex(/^[+()\d\s.-]+$/).refine((value) => value.replace(/\D/g, "").length >= 3);
 
 export const customerCreateSchema = z.object({
   customerType: z.enum(["individual", "business"]),
