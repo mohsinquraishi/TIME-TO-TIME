@@ -77,7 +77,7 @@ Firebase session-cookie duration is supported from five minutes to two weeks. Re
 - Reject unexpected content types and enforce the Phase 5 bounded streaming request-body contract. Never rely solely on Content-Length.
 - Use generic authentication responses; do not reveal whether an email or admin UID exists.
 - Responses carrying authentication or private data use `Cache-Control: no-store`.
-- Rate limiting is server-enforced and transaction-safe. Firebase Auth abuse controls protect password attempts; the initial session-exchange counter is stored under `admins/{uid}/securityRateLimits/sessionExchange` so no new root collection is introduced. The implementation default is 10 session exchanges per 15 minutes per UID, stored at `admins/{uid}/securityRateLimits/sessionExchange`; this threshold remains Proposed until measured and owner-approved.
+- Rate limiting is server-enforced and transaction-safe. Firebase Auth abuse controls protect password attempts; the initial session-exchange counter is stored under `admins/{uid}/securityRateLimits/sessionExchange` so no new root collection is introduced. The implementation default is 10 session exchanges per 15 minutes per UID, stored on the existing `admins/{uid}` document in a transaction; this threshold remains Proposed until measured and owner-approved.
 - Do not log passwords, ID/session/CSRF tokens, full request bodies, customer contact details or financial payloads.
 
 ## 5. Cookies and headers
