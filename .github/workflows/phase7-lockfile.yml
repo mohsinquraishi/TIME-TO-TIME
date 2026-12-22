@@ -1,0 +1,32 @@
+name: Phase 7 temporary lockfile generation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - ".github/workflows/phase7-lockfile.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Resolve exact lockfile without running package lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase7-generated-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 1
