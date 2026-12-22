@@ -248,6 +248,21 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
 
 
+## Phase 8 shared business platform ownership
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | 8 | Shared platform architecture, acceptance and verification evidence |
+| `src/components/admin/**` | 8 | Protected admin shell and shared navigation; no domain data rules |
+| `src/lib/platform/**` | 8 | Platform schemas, normalization, pagination, idempotency, counters, customer/enquiry services and activity events |
+| `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**` | 8 | Thin Node.js Route Handlers guarded by Phase 7; no business logic in handlers |
+| `src/app/admin/**` Phase 8 pages/forms | 8 | Customers/enquiries screens; preserve /admin/login and Phase 7 auth lifecycle |
+| `src/lib/audit/**` | 8 (policy consumer; Phase 7 security contract) | Append-only audit writes; any reopening must preserve existing Phase 7 event shape and tests |
+| `firestore.indexes.json` | 6 (manifest contract; Phase 8 query-driven changes) | Add only exact indexes required by implemented Phase 8 queries; emulator is not index validation |
+| `firestore.rules` | 7 | Remains default-deny; Phase 8 must not grant browser access |
+| `vitest.emulator.config.mts`, emulator integration suite and CI job | 7 (shared security CI; Phase 8 adds scoped tests) | Keep demo-project guard, read-only workflow permissions and default unit isolation |
+| `package.json`, `package-lock.json`, frontend CI | 4 (shared foundation) | Reopen only if a justified dependency/CI change is necessary; preserve exact lock, audits and all existing checks |
+
 ## Phase 7 authentication and security ownership
 
 | File / group | Primary owner | Boundary |
