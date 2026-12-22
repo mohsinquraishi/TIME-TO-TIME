@@ -20,7 +20,7 @@ async function listAllUsers(auth) {
 
 function validateEnvironment() {
   const projectId = process.env.FIREBASE_PROJECT_ID?.trim();
-  if (!projectId || projectId.startsWith("demo-")) {
+  if (!projectId || projectId === "replace-with-approved-project-id" || projectId.startsWith("demo-")) {
     throw new Error("Set the owner-approved non-demo FIREBASE_PROJECT_ID before provisioning.");
   }
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST || process.env.FIRESTORE_EMULATOR_HOST) {
