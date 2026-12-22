@@ -87,11 +87,6 @@ async function main() {
     const ownerUser = orderedUsers.find((user) => normalizeEmail(user.email) === ownerEmail);
     if (!ownerUser) throw new Error("The owner administrator identity is not present.");
 
-    if (!provision && !activate) {
-      console.log("DRY RUN: no Firestore records were changed.");
-      return;
-    }
-
     await db.runTransaction(async (transaction) => {
       const snapshots = [];
       for (const ref of adminRefs) snapshots.push(await transaction.get(ref));
@@ -108,7 +103,7 @@ async function main() {
           throw new Error("Administrator activation plan is incomplete.");
         }
         const email = normalizeEmail(user.email);
-        if (snapshot.get("active") !== false || snapshot.get("role") !== "admin"
+        if (snapshot.get("uid") !== user.uid || snapshot.get("active") !== false || snapshot.get("role") !== "admin"
           || normalizeEmail(snapshot.get("email")) !== email) {
           throw new Error("An administrator record is not in the expected inactive state.");
         }
