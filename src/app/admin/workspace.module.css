@@ -14,3 +14,9 @@
 .meta { color:var(--color-text-muted); font-size:.88rem; }
 .empty { padding:1.5rem; border:1px dashed var(--color-border-strong); border-radius:var(--radius-card); color:var(--color-text-secondary); }
 @media(max-width:640px) { .cards { grid-template-columns:minmax(0,1fr); } .listItem { flex-direction:column; } .sectionHeading { align-items:flex-start; flex-direction:column; } }
+
+.filters { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; margin-block:1rem; }
+.filters label { display:grid; gap:.3rem; color:var(--color-text-secondary); font-size:.88rem; font-weight:600; }
+.filters input,.filters select { min-height:2.6rem; min-width:12rem; padding:.55rem .65rem; border:1px solid var(--color-border-default); border-radius:var(--radius-control); background:var(--color-surface-default); color:var(--color-text-primary); }
+.filters button { min-height:2.6rem; padding:.55rem .9rem; border:1px solid var(--color-border-strong); border-radius:var(--radius-control); background:var(--color-surface-default); color:var(--color-text-primary); font-weight:650; cursor:pointer; }
+.filters button:hover { background:var(--color-surface-subtle); }
