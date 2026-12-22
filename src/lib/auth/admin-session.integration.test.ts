@@ -91,7 +91,7 @@ describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
     const setCookie = response.headers.get("set-cookie") ?? "";
     expect(setCookie).toContain(`${getSessionCookieName()}=`);
     expect(setCookie).toContain("HttpOnly");
-    expect(setCookie).toContain("SameSite=Strict");
+    expect(setCookie.toLowerCase()).toContain("samesite=strict");
     expect(response.headers.get("cache-control")).toBe("no-store");
     const body = await response.json() as { requestId: string };
     auditRequestIds.push(body.requestId);
@@ -127,6 +127,8 @@ describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
 
     const revoked = await createUser(`revoked-${suffix}@example.test`, true);
     await db.collection("admins").doc(revoked.uid).set({ email: `revoked-${suffix}@example.test`, role: "admin", active: true });
+    // Firebase Auth records revocation timestamps in whole seconds; wait past the token issue second.
+    await new Promise((resolve) => setTimeout(resolve, 1_500));
     await auth.revokeRefreshTokens(revoked.uid);
     expect((await postSession(revoked.idToken)).status).toBe(401);
   });
