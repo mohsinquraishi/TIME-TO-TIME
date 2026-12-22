@@ -262,3 +262,7 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `src/app/admin/login/**`, `src/app/admin/**` | Phase 7 foundation | Login and protected shell only; business modules remain later-phase owned |
 | `firestore.rules`, `storage.rules` (if introduced) | Phase 7 | Default-deny rules and emulator test coverage; do not provision/deploy here |
 | `vitest.config.ts`, emulator test configs, `package.json`, `package-lock.json`, CI workflow | Shared / Phase 7 change owner | Reopen minimally with clean-install and full regression evidence; preserve Phase 4/5 contracts |
+
+
+| `docs/ADMIN_PROVISIONING_RUNBOOK.md` | Phase 7 | Owner-controlled manual setup/disablement; identities and execution remain blocked |
+| `src/lib/auth/cookie-options.ts` and tests | Phase 7 | Shared strict cookie policy and production/development assertions |
