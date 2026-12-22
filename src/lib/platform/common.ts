@@ -95,7 +95,7 @@ export async function allocateReferenceInTransaction(
   return `TT/${prefix}/${year}/${String(next).padStart(3, "0")}`;
 }
 
-export type Cursor = Readonly<{ sort: "createdAt" | "normalizedName"; value: string | number; id: string }>;
+export type Cursor = Readonly<{ sort: "createdAt" | "updatedAt" | "occurredAt" | "normalizedName"; value: string | number; id: string }>;
 
 export function encodeCursor(cursor: Cursor): string {
   return Buffer.from(JSON.stringify(cursor), "utf8").toString("base64url");
@@ -109,7 +109,7 @@ export function decodeCursor(value: string | null, expectedSort: Cursor["sort"])
     if (decoded.sort !== expectedSort || typeof decoded.id !== "string" || decoded.id.length < 1 || decoded.id.length > 128) {
       throw new Error("Invalid cursor.");
     }
-    if (expectedSort === "createdAt" && (typeof decoded.value !== "number" || !Number.isFinite(decoded.value))) {
+    if (expectedSort !== "normalizedName" && (typeof decoded.value !== "number" || !Number.isFinite(decoded.value))) {
       throw new Error("Invalid cursor.");
     }
     if (expectedSort === "normalizedName" && (typeof decoded.value !== "string" || decoded.value.length > 120)) {
