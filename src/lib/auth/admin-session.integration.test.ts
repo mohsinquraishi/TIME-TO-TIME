@@ -3,9 +3,10 @@ import { afterAll, describe, expect, it } from "vitest";
 import { POST as createAdminSession } from "@/app/api/admin/session/route";
 import { POST as logoutAdmin } from "@/app/api/admin/logout/route";
 import { disableAdminAccount } from "@/lib/auth/disable-admin";
-import { authorizeAdminRecord } from "@/lib/auth/admin-session";
+import { authorizeAdminRecord, verifyActiveAdminSession } from "@/lib/auth/admin-session";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
+import { hashSessionCookie, isActiveAdminSessionRecord } from "@/lib/auth/session-record";
 import { consumeAdminSessionRateLimit } from "@/lib/security/admin-session-rate-limit";
 
 const suffix = randomUUID();
@@ -46,9 +47,11 @@ async function createSession(idToken: string, csrf = randomBytes(32).toString("b
 afterAll(async () => {
   const db = getAdminDb();
   for (const uid of createdUserIds) {
+    const sessions = await db.collection("admins").doc(uid).collection("sessions").get();
     await Promise.all([
-      db.collection("admins").doc(uid).delete().catch(() => undefined),
+      ...sessions.docs.map((session) => session.ref.delete()),
       db.collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange").delete().catch(() => undefined),
+      db.collection("admins").doc(uid).delete().catch(() => undefined),
       getAdminAuth().deleteUser(uid).catch(() => undefined),
     ]);
     const events = await db.collection("auditEvents").where("entityId", "==", uid).get();
@@ -76,6 +79,10 @@ describe("administrator authentication against Firebase emulators", () => {
     expect(sessionValue).toBeTruthy();
     const decoded = await getAdminAuth().verifySessionCookie(sessionValue!, true);
     expect(decoded.uid).toBe(user.uid);
+    await expect(verifyActiveAdminSession(sessionValue!)).resolves.toMatchObject({ uid: user.uid, email: user.email });
+    const sessionRecord = await getAdminDb().collection("admins").doc(user.uid)
+      .collection("sessions").doc(hashSessionCookie(sessionValue!)).get();
+    expect(isActiveAdminSessionRecord(sessionRecord.data(), 0)).toBe(true);
     const requestId = response.headers.get("X-Request-ID");
     expect(requestId).toBeTruthy();
     const audit = await getAdminDb().collection("auditEvents").where("requestId", "==", requestId).get();
@@ -157,6 +164,10 @@ describe("administrator authentication against Firebase emulators", () => {
     const cleared = response.headers.get("set-cookie") ?? "";
     expect(cleared).toContain("Max-Age=0");
     expect(cleared).toContain(getSessionCookieName());
+    const sessionRecord = await getAdminDb().collection("admins").doc(user.uid)
+      .collection("sessions").doc(hashSessionCookie(cookie!)).get();
+    expect(sessionRecord.get("active")).toBe(false);
+    await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
   });
 
 
@@ -187,8 +198,10 @@ describe("administrator authentication against Firebase emulators", () => {
     await disableAdminAccount(target.uid, { uid: actor.uid }, "Test disablement", randomUUID());
     const record = await getAdminDb().collection("admins").doc(target.uid).get();
     expect(record.get("active")).toBe(false);
+    expect(record.get("sessionVersion")).toBe(1);
     expect((await getAdminAuth().getUser(target.uid)).disabled).toBe(true);
     await expect(getAdminAuth().verifySessionCookie(cookie!, true)).rejects.toThrow();
+    await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
   });
 
   it("enforces the per-admin session limit under concurrent requests", async () => {
