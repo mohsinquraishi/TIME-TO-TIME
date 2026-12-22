@@ -6,7 +6,7 @@ import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 const projectId = "demo-time-to-time";
 const privateCollections = [
   "admins", "customers", "customerLocations", "enquiries", "orders", "quotes",
-  "invoices", "payments", "refunds", "expenses", "auditEvents", "securityRateLimits",
+  "invoices", "payments", "refunds", "expenses", "auditEvents",
   "numberCounters", "idempotencyRecords", "products", "mediaAssets",
 ];
 let testEnv: RulesTestEnvironment | undefined;
@@ -36,6 +36,7 @@ describe("default-deny Firestore rules", () => {
       await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
     }
     await assertFails(getDocs(collection(db, "customers")));
+    await assertFails(getDoc(doc(db, "admins", "ordinary-user", "securityRateLimits", "sessionExchange")));
   });
 
   it("denies client access even when token claims look privileged", async () => {
@@ -44,5 +45,6 @@ describe("default-deny Firestore rules", () => {
       await assertFails(getDoc(doc(db, name, "sample")));
       await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
     }
+    await assertFails(getDoc(doc(db, "admins", "claimed-admin", "securityRateLimits", "sessionExchange")));
   });
 });
