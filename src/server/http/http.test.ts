@@ -109,6 +109,20 @@ describe("server HTTP foundation", () => {
     expect(body.data.ok).toBe(true);
   });
 
+
+  it("forwards Next.js dynamic route context without trusting request fields", async () => {
+    const handler = withApiHandler(async (_request, _context, routeContext) => {
+      const params = await (routeContext as { params: Promise<{ customerId: string }> }).params;
+      return Response.json({ customerId: params.customerId });
+    });
+    const response = await handler(
+      new Request("https://example.test/api/admin/customers/customer-123"),
+      { params: Promise.resolve({ customerId: "customer-123" }) },
+    );
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ customerId: "customer-123" });
+  });
+
   it("maps known API errors through the common handler", async () => {
     const handler = withApiHandler(async () => {
       throw new ApiError("CONFLICT");
