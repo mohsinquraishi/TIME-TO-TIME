@@ -11,3 +11,5 @@ process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ??= "demo-time-to-time.firebaseapp.
 process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ??= projectId;
 process.env.NEXT_PUBLIC_FIREBASE_APP_ID ??= "demo-app";
 process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS = "true";
+
+export {};
