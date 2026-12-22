@@ -248,6 +248,21 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
 
 
+## Phase 8 shared business platform ownership
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | 8 | Shared platform architecture, acceptance and verification evidence |
+| `src/components/admin/**` | 8 | Protected admin shell and shared navigation; no domain data rules |
+| `src/lib/platform/**` | 8 | Platform schemas, normalization, pagination, idempotency, counters, customer/enquiry services and activity events |
+| `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**` | 8 | Thin Node.js Route Handlers guarded by Phase 7; no business logic in handlers |
+| `src/app/admin/**` Phase 8 pages/forms | 8 | Customers/enquiries screens; preserve /admin/login and Phase 7 auth lifecycle |
+| `src/lib/audit/**` | 8 (policy consumer; Phase 7 security contract) | Append-only audit writes; any reopening must preserve existing Phase 7 event shape and tests |
+| `firestore.indexes.json` | 6 (manifest contract; Phase 8 query-driven changes) | Add only exact indexes required by implemented Phase 8 queries; emulator is not index validation |
+| `firestore.rules` | 7 | Remains default-deny; Phase 8 must not grant browser access |
+| `vitest.emulator.config.mts`, emulator integration suite and CI job | 7 (shared security CI; Phase 8 adds scoped tests) | Keep demo-project guard, read-only workflow permissions and default unit isolation |
+| `package.json`, `package-lock.json`, frontend CI | 4 (shared foundation) | Reopen only if a justified dependency/CI change is necessary; preserve exact lock, audits and all existing checks |
+
 ## Phase 7 authentication and security ownership
 
 | File / group | Primary owner | Boundary |
@@ -273,3 +288,28 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 - `src/components/ui/primitives.tsx` was minimally reopened to fix an accessible-name separator regression exposed by Phase 7 CI (`Phone numberRequired` → `Phone number Required`). This is a whitespace-only correction to the Phase 4-owned shared TextField; 36 unit/component tests and all 6 Playwright tests passed on PR-head and post-merge main CI; file re-frozen.
 - `e2e/smoke.spec.ts` was minimally reopened after Phase 7 Playwright CI showed its homepage test was still looking for administrator login fields on the public root route. Those stale focus assertions were removed; dedicated skip-link and `/admin/login` tests remain. All 6 Playwright tests passed on PR-head and post-merge main CI; file re-frozen.
 - `.github/workflows/frontend-ci.yml` was minimally reopened again to add a tracked-file credential-pattern scan to the validate job. It passed on PR-head and post-merge main CI. It complements targeted changed-file review and does not replace GitHub Secret Protection or a full history-aware secret scanner.
+
+
+## Phase 8 path-level ownership and shared-file reopening record
+
+| Path / group | Primary owner | Boundary / evidence |
+|---|---:|---|
+| `src/components/admin/admin-shell.tsx`, `admin-forms.tsx`, `admin-form-utils.ts`, `forms.module.css` | 8 | Protected admin composition and forms only; client components use guarded APIs, never Firebase Admin. Mutation forms reuse an idempotency key for same-payload retries. |
+| `src/app/admin/page.tsx`, `src/app/admin/customers/**`, `src/app/admin/enquiries/**`, `workspace.module.css` | 8 | Dashboard, customer and enquiry screens; each page calls the Phase 7 server page guard. |
+| `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**`, `src/app/api/admin/follow-ups/**`, `src/app/api/admin/attachments/route.ts` | 8 | Guarded Node.js APIs; use Phase 7 `withAdminApi`, Phase 5 bounded JSON and idempotency for mutations. |
+| `src/lib/platform/**` | 8 | Server-only platform schemas, services, cursor/idempotency/reference primitives, private attachment metadata and emulator tests. |
+| `firestore.indexes.json` | 6 (Phase 8 query-driven reopening) | Exact indexes for customer/enquiry lists, contacts/locations, communications, activity, follow-ups and attachment metadata; production index readiness remains separately verified. |
+| `src/lib/audit/audit-event.ts` | 7 (Phase 8 transaction helper reopening) | Added transaction-aware append helper; existing audit schema/security boundary retained. |
+| `src/server/http/handler.ts`, `src/lib/auth/with-admin-api.ts` | 5 / 7 respectively (Phase 8 route-context reopening) | Forward optional Next.js dynamic route context without changing request IDs, no-store, CSRF, Origin, active-admin or safe-error behavior; covered by HTTP regression test. |
+| `vitest.emulator.config.mts` | 7 (Phase 8 suite addition) | Adds Phase 8 platform integration suite while preserving explicit demo-project guard and default unit-suite isolation. |
+| `e2e/smoke.spec.ts` | 4 (Phase 8 regression addition) | Adds anonymous redirect checks for protected customer/enquiry pages; existing public and login smoke coverage retained. |
+| `docs/PHASE_8_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `README.md` | 8 (README owner 0) | Scope, evidence and current phase status; update after merge and post-merge CI. |
+
+### Shared-file reopening details
+
+- `src/server/http/handler.ts` (Phase 5) and `src/lib/auth/with-admin-api.ts` (Phase 7) were reopened minimally to forward Next.js dynamic route context to guarded handlers. The authorization sequence and HTTP response contract remain unchanged; `src/server/http/http.test.ts` verifies context forwarding.
+- `src/lib/audit/audit-event.ts` (Phase 7) was reopened to add `appendAuditEventInTransaction`, so Phase 8 business mutations commit audit and activity records atomically. The existing audit event fields and secret-exclusion policy are preserved.
+- `firestore.indexes.json` (Phase 6) was reopened only for composite indexes required by the implemented bounded queries. Emulator tests verify query behaviour but do not establish production index deployment/readiness.
+- `vitest.emulator.config.mts` (Phase 7) was reopened only to include the Phase 8 integration suite; explicit demo-project/Auth/Firestore-host checks and separation from default unit tests remain.
+- `e2e/smoke.spec.ts` (Phase 4) was reopened only to assert anonymous redirects for the new protected Phase 8 pages.
+- No dependency manifests, lockfile, Firebase project configuration, Firestore Rules, Storage Rules, live Firebase settings or production resources were changed by Phase 8.
