@@ -53,7 +53,7 @@ function isWithin(parent, candidate) {
 }
 
 function isMarkedServerOnly(source) {
-  return /^\\s*import\\s+["']server-only["']\\s*;?/m.test(source);
+  return /^\s*import\s+["']server-only["']\s*;?/m.test(source);
 }
 
 function hasUseClientDirective(source) {
