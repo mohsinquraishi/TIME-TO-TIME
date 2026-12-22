@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { allocateReferenceInTransaction, decodeCursor, encodeCursor, hashRequest, parsePageSize, readIdempotencyKey } from "@/lib/platform/common";
+import { allocateReferenceInTransaction, assertRecordId, decodeCursor, encodeCursor, hashRequest, parsePageSize, readIdempotencyKey } from "@/lib/platform/common";
 import {
   createCommunication, createCustomerCommunication, createContact, createCustomer, createEnquiry, createLocation,
   listActivity, listCommunications, listCustomerCommunications, listContacts, listCustomers, listLocations,
@@ -65,6 +65,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(parsePageSize(null)).toBe(25);
     expect(parsePageSize("100")).toBe(100);
     expect(() => parsePageSize("101")).toThrow();
+    expect(() => assertRecordId("invalid/id")).toThrow();
     const cursor = { sort: "createdAt" as const, value: 1_800_000_000_000, id: "document-1" };
     expect(decodeCursor(encodeCursor(cursor), "createdAt")).toEqual(cursor);
     expect(() => decodeCursor(encodeCursor(cursor), "normalizedName")).toThrow();
