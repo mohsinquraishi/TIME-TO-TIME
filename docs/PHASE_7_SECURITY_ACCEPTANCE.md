@@ -1,6 +1,6 @@
 # Time To Time — Phase 7 Security Acceptance
 
-**Status:** In progress — design baseline prepared; implementation and emulator evidence not accepted  
+**Status:** PR-head implementation and verification passed; merge and post-merge main CI remain pending  
 **Phase:** 7 — Authentication, authorization and security  
 **Owner authority:** Routine technical defaults delegated 22 December 2026; identities and production infrastructure remain owner-controlled
 
@@ -12,16 +12,16 @@ Phase 7 is complete only when server-side authentication and authorization are i
 
 | ID | Criterion | Evidence required | Status |
 |---|---|---|---|
-| SEC-ENG-01 | Exact Firebase Auth/Admin dependencies and committed lock | Clean npm ci and dependency review | Exact pins and regenerated lock are committed; final-head clean install is not yet verified |
-| SEC-ENG-02 | Server-only Firebase initialization and emulator/production separation | Import-boundary and initialization tests | Implementation authored; boundary check passed on run #216; rerun pending |
-| SEC-ENG-03 | Session exchange validates bounded body, Origin, CSRF, token revocation, recent auth, verified email, allowlist and rate limit | Route and emulator tests | Implementation authored; emulator execution pending |
-| SEC-ENG-04 | Shared active-admin guard protects every page/API before privileged access | Negative route/API tests | Guard and protected API wrapper implemented; emulator tests pending |
-| SEC-ENG-05 | Cookie attributes, expiry, logout and disablement/revocation are correct | Cookie lifecycle tests | Design defined; execution pending |
-| SEC-ENG-06 | Firestore client access stays default-deny | Rules compile + emulator tests | Rules verified statically; emulator pending |
-| SEC-ENG-07 | Default unit tests exclude emulator suites; explicit demo-only suite fails closed | Test discovery + missing-env negative tests | Implemented; guard unit tests passed on run #216; emulator suite pending |
-| SEC-ENG-08 | Auth/session/rules/CSRF/concurrency/audit/cleanup cases pass emulators | CI emulator evidence | Tests and read-only JDK 25 CI job authored; execution pending |
-| SEC-ENG-09 | No secrets, real identities or production data committed | Secret scan + changed-file review | Pending |
-| SEC-ENG-10 | Existing frontend/server regression remains green | npm ci, lint, typecheck, unit, build, Playwright, emulator CI | Blocked |
+| SEC-ENG-01 | Exact Firebase Auth/Admin dependencies and committed lock | Clean npm ci and dependency review | Verified on PR-head run #51053733030; direct dependency pins match the lockfile. High/critical audit and production dependency audit at moderate severity passed. Seven moderate advisories remain in the development-only Firebase CLI transitive tree; no forced breaking downgrade applied. |
+| SEC-ENG-02 | Server-only Firebase initialization and emulator/production separation | Import-boundary and initialization tests | Verified on PR-head run #51053733030; strict server/client boundary check passed. |
+| SEC-ENG-03 | Session exchange validates bounded body, Origin, CSRF, token revocation, recent auth, verified email, allowlist and rate limit | Route and emulator tests | Verified: Auth/Firestore emulator suite passed 12 tests on PR-head run #51053733030. |
+| SEC-ENG-04 | Shared active-admin guard protects every page/API before privileged access | Negative route/API tests | Verified for all current protected admin routes/APIs; shared guard and negative tests passed in run #51053733030. New admin endpoints must continue using the wrapper. |
+| SEC-ENG-05 | Cookie attributes, expiry, logout and disablement/revocation are correct | Cookie lifecycle tests | Verified by session lifecycle emulator tests, including cookie flags, logout, token revocation, disablement retry and last-admin protection. |
+| SEC-ENG-06 | Firestore client access stays default-deny | Rules compile + emulator tests | Verified: all 3 default-deny Firestore rules tests passed in run #51053733030. |
+| SEC-ENG-07 | Default unit tests exclude emulator suites; explicit demo-only suite fails closed | Test discovery + missing-env negative tests | Verified on run #51053733030: 36 unit/component tests passed; emulator suite ran only with `demo-time-to-time` and both emulator hosts. |
+| SEC-ENG-08 | Auth/session/rules/CSRF/concurrency/audit/cleanup cases pass emulators | CI emulator evidence | Verified: 12 emulator tests across 2 files passed using JDK 25 on run #51053733030. |
+| SEC-ENG-09 | No secrets, real identities or production data committed | Credential-pattern scan + changed-file review | Verified on run #51053733030: tracked-file credential-pattern scan passed; example env files contain placeholders/demo-only values; targeted changed-file review found no credentials or production data. This pattern scan complements but does not replace full history-aware secret scanning. |
+| SEC-ENG-10 | Existing frontend/server regression remains green | npm ci, lint, typecheck, unit, build, Playwright, emulator CI | Verified on run #51053733030: clean install, audits, lint, typecheck, boundary check, 36 unit/component tests, production build, 6 Playwright tests and 12 emulator tests all passed. |
 
 ## 3. Product acceptance
 
@@ -32,7 +32,7 @@ Phase 7 is complete only when server-side authentication and authorization are i
 - Provisioning/disablement are controlled, documented and auditable.
 - No business module or production data is introduced.
 
-**Status:** Requirements and control design reconciled; provisioning and disablement services authored; emulator verification pending.
+**Status:** Exactly-two-admin provisioning and fail-closed disablement are implemented and emulator-tested. No real owner/father identities have been provisioned; those remain owner-controlled production setup.
 
 ## 4. Experience acceptance
 
@@ -41,32 +41,34 @@ Phase 7 is complete only when server-side authentication and authorization are i
 - Private content is not rendered before server authorization.
 - Errors do not reveal whether an email is an administrator account.
 
-**Status:** Login/noindex/protected redirect browser smoke tests passed on run #216 before latest backend-only additions; full final-head regression pending. This is not a WCAG conformance claim.
+**Status:** Login privacy/no-registration, protected redirect, skip-link keyboard access and 320px reflow browser tests passed (6 Playwright tests) on run #51053733030. This is not a WCAG conformance claim.
 
 ## 5. Repository evidence and blockers
 
 - Phase-start main commit: `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`.
-- Active implementation: PR #25, branch `phase-7/auth-security-implementation`; it is open and unmerged.
-- Latest observed PR head before this documentation update: `7f1d13857a8edbbd6b894d4ab678ba19fcc51ea7`. The lockfile refresh workflow committed a regenerated lockfile and exact direct pins; the package script `test:rules` was corrected to reference `vitest.emulator.config.mts`.
-- Latest observed Frontend foundation CI and temporary lockfile workflow runs were both `action_required` and returned no jobs. GitHub has not started execution pending workflow approval; therefore no final-head test result is available.
-- Default Vitest configuration excludes emulator integration/rules suites. The explicit emulator config includes the fail-closed demo-project guard.
+- Active implementation: PR #25, branch `phase-7/auth-security-implementation`; it remains open, draft and unmerged pending final acceptance.
+- Verified PR head: `752c8d076394343f9430338086b11291aa3aae11`. Final observed PR-head CI run #51053733030 passed both jobs: frontend/security and Auth/Firestore emulator.
+- The lockfile is committed and exact direct dependency pins match. The temporary write-enabled lockfile bootstrap workflow has been removed. `test:rules` points to `vitest.emulator.config.mts`.
+- Default Vitest configuration excludes emulator integration/rules suites. The explicit emulator config includes the fail-closed demo-project guard. Emulator evidence: 12 tests passed.
 - Phase 5 bounded request parsing and server-only import checks are reused by the session route and CI.
-- Firebase CLI 16.0.1 is pinned; the emulator CI uses JDK 25. Emulator execution remains unverified on the latest head.
+- Firebase CLI 16.0.1 is pinned; the emulator CI uses JDK 25. Clean npm ci, lint, strict typecheck, boundary checks, 36 unit/component tests, production build and 6 Playwright tests passed.
+- High/critical full-tree audit passed; production dependencies passed a separate moderate-or-higher audit. Seven moderate advisories remain in the development-only Firebase CLI transitive graph; the automated audit suggests a breaking downgrade, which was not applied without compatibility verification.
+- A tracked-file credential-pattern scan passed. It is not a full history-aware secret scanner.
 - PR #8 is a historical candidate, not the active Phase 7 branch; do not merge it wholesale.
 
 ## 6. Required verification before acceptance
 
-1. Fix test isolation; prove default tests cannot initialize Firebase or contact any project.
-2. Generate and commit exact dependency lock; prove clean npm ci.
-3. Pass lint, strict typecheck, unit/component tests and production build.
-4. Run Auth and Firestore emulators using explicit demo project and execute isolated rules/session suites.
-5. Prove tests fail closed if either emulator host is missing or project ID is not demo.
-6. Test protected routes/APIs against missing, expired, revoked and inactive-admin sessions before privileged access.
-7. Run Playwright login route, noindex, keyboard, responsive and protected-route tests.
-8. Review changes for secrets, production IDs, unsafe rule relaxation and frozen Phase 4/5 changes.
-9. Merge only after PR checks pass; verify post-merge main checks.
-10. Record merge SHA, CI run IDs and test counts after owner-authorized merge.
+1. Fix test isolation; prove default tests cannot initialize Firebase or contact any project. **Verified.**
+2. Generate and commit exact dependency lock; prove clean npm ci. **Verified.**
+3. Pass lint, strict typecheck, unit/component tests and production build. **Verified.**
+4. Run Auth and Firestore emulators using explicit demo project and execute isolated rules/session suites. **Verified: 12 tests passed.**
+5. Prove tests fail closed if either emulator host is missing or project ID is not demo. **Verified by guard tests.**
+6. Test protected routes/APIs against missing, expired, revoked and inactive-admin sessions before privileged access. **Verified for implemented routes/APIs.**
+7. Run Playwright login route, noindex, keyboard, responsive and protected-route tests. **Verified: 6 tests passed.**
+8. Review changes for secrets, production IDs, unsafe rule relaxation and frozen Phase 4/5 changes. **Credential-pattern scan and targeted review passed; shared Phase 4 re-openings documented.**
+9. Merge after final PR checks pass; verify post-merge main checks. **Pending.**
+10. Record merge SHA, CI run IDs and test counts after merge. **Pending.**
 
 ## 7. Current decision
 
-**Phase 7 is not accepted or closed.** Authentication code, centralized authorization, provisioning/disablement controls and emulator tests are authored on PR #25. Final-head CI and emulator execution are blocked because GitHub marked the latest workflows `action_required` and started no jobs. Exact identities and live Firebase Console configuration remain owner-controlled gates before production login.
+**Phase 7 implementation and PR-head verification are complete, but the phase is not yet accepted or closed.** PR #25 must be marked ready, merged after review, and verified by post-merge main CI. The exact owner/father identities and live Firebase Console settings remain owner-controlled production setup gates; they are not prerequisites for accepting the repository security foundation.
