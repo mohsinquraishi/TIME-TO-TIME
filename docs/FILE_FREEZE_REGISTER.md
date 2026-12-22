@@ -140,7 +140,7 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Scope, architecture and acceptance evidence updated; PR-head CI run #51087478589 passed | Freeze after merge, post-merge main CI and formal Phase 8 acceptance. |
+| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Scope, architecture and acceptance evidence updated; final PR-head CI run #51088873502 passed | Freeze after merge, post-merge main CI and formal Phase 8 acceptance. |
 | `src/components/admin/admin-shell.tsx`, `admin-forms.tsx`, `admin-form-utils.ts`, `forms.module.css` | Phase 8-owned protected shell/forms; stable retry idempotency keys and inline feedback | Freeze after acceptance; no Firebase Admin imports or unguarded mutations in client components. |
 | `src/app/admin/page.tsx`, `src/app/admin/customers/**`, `src/app/admin/enquiries/**`, `workspace.module.css` | Dashboard, customer/enquiry detail and paginated history screens implemented | Every page keeps independent active-admin guard; only Phase 8 modules enabled. |
 | `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**`, `src/app/api/admin/follow-ups/**`, `src/app/api/admin/attachments/route.ts` | Guarded Node.js APIs implemented; PR-head CI passed | All private routes use `withAdminApi`; POST/PATCH use bounded JSON, CSRF/Origin and idempotency. |
