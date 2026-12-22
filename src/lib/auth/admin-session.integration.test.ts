@@ -108,6 +108,19 @@ describe("administrator authentication against Firebase emulators", () => {
     }));
     expect(invalid.status).toBe(response.status);
     expect((await invalid.json()).error).toBe((await response.json()).error);
+
+    const spoofed = await createAdminSession(new Request("http://localhost:3000/api/admin/session", {
+      method: "POST",
+      headers: {
+        origin: "http://localhost:3000",
+        "content-type": "application/json",
+        cookie: `${getCsrfCookieName()}=${csrf}`,
+        "x-csrf-token": csrf,
+      },
+      body: JSON.stringify({ idToken: user.idToken, actorUid: "attacker", uid: "attacker", role: "admin" }),
+    }));
+    expect(spoofed.status).toBe(400);
+    expect(spoofed.headers.get("set-cookie")).toBeNull();
   });
 
   it("rejects inactive, unverified and mismatched allowlist identities", async () => {
@@ -231,7 +244,12 @@ describe("administrator authentication against Firebase emulators", () => {
     }
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
     expect(decisions.filter((decision) => !decision.allowed)).toHaveLength(2);
-    const rateLimitRecord = await getAdminDb().collection("admins").doc(uid).get();
+    const adminRef = getAdminDb().collection("admins").doc(uid);
+    const rateLimitRecord = await adminRef.get();
     expect(rateLimitRecord.get("sessionExchangeCount")).toBe(10);
+    await adminRef.update({ active: false });
+    await expect(consumeAdminSessionRateLimit(uid)).rejects.toThrow();
+    await adminRef.update({ active: true, sessionExchangeCount: "malformed" });
+    await expect(consumeAdminSessionRateLimit(uid)).rejects.toThrow();
   });
 });
