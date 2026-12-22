@@ -158,7 +158,7 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 
 ### Controlled Phase 4 CI workflow reopen — Phase 7 dependency security
 
-- `.github/workflows/frontend-ci.yml` was reopened to add `npm audit --audit-level=high` after `npm ci`.
+- `.github/workflows/frontend-ci.yml` was reopened to add `npm audit --audit-level=moderate` after `npm ci`.
 - Rationale: Phase 7 adds Firebase Admin/Auth and emulator tooling; the existing CI verified build/tests but did not gate on published dependency advisories.
 - Scope: one read-only audit step; no deployment, cloud permissions, secrets or workflow write access.
 - Re-run full CI and re-freeze after Phase 7 acceptance.
