@@ -1,7 +1,7 @@
 # Time To Time — Phase-Based Backlog
 
 **Status:** Reorganised under the owner-approved roadmap; item-level implementation status remains subject to verification  
-**Last updated:** 21 December 2026  
+**Last updated:** 22 December 2026  
 **Rule:** A backlog item is not complete until its owning phase acceptance evidence is recorded.
 
 ## Phase 0 — Repository transition and audit
@@ -98,13 +98,20 @@
 - [x] Pass Phase 6 PR-head CI run #45, complete changed-file review, merge PR #21 and verify post-merge main CI run #46; record formal acceptance.
 
 ## Phase 7 — Authentication, authorization and security
-- [ ] Reconcile security architecture and admin authentication design.
-- [ ] Correct and execute isolated Auth/Firestore emulator tests.
-- [ ] Centralise protected admin route and API authorization.
-- [ ] Verify session lifecycle, CSRF/origin checks and logout/revocation policy.
-- [ ] Define secure admin provisioning and disablement for exactly two admins.
-- [ ] Verify Firebase Auth settings before production login.
-- [ ] Review upload access, secrets, audit boundaries and threat model.
+- [x] Inspect main, Phase 6 boundary, Firestore rules, CI and PR #8 candidate files/metadata.
+- [x] Reconcile admin identity/session design with current Firebase and Next.js official guidance.
+- [x] Define threat boundaries, allowlist checks, session/CSRF/Origin, logout/revocation, provisioning and Storage security boundaries.
+- [x] Record delegated technical defaults D-139–D-146 and retain owner-controlled identity/live-cloud gates.
+- [x] Define Engineering/Product/Experience acceptance and emulator isolation requirements.
+- [ ] Fix PR #8 emulator test isolation; default suite must never load emulator tests.
+- [ ] Generate exact Firebase dependency lockfile and prove clean npm ci.
+- [ ] Implement server-only Firebase Auth/Admin initialization and bounded session exchange.
+- [ ] Implement shared active-admin guard and enforce it on every protected page/API.
+- [ ] Implement CSRF/Origin, secure cookies, logout, revocation and fail-closed disablement.
+- [ ] Add isolated Auth/Firestore emulator tests; execute concurrency and failure-path cases.
+- [ ] Add bounded emulator CI job and pass all existing frontend/server regression checks.
+- [ ] Review, merge verified PR, pass post-merge CI and record formal acceptance evidence.
+- [ ] Verify live Firebase Auth settings and provision the two real identities under owner control before production login.
 
 ## Phase 8 — Shared business platform
 - [ ] Build protected admin shell and navigation.
