@@ -182,3 +182,5 @@ Use these labels consistently:
 | D-148 | Pin Firebase Web SDK 13.5.1 and Firebase Admin Node SDK 14.7.0; use exact lockfile dependencies. | Verified against official Firebase release notes dated 14–15 Dec 2026; CI compatibility still pending |
 | D-149 | Use Firebase CLI 16.0.0 and Java 25 for Auth/Firestore emulator CI. | Verified against official Firebase CLI 16.0.0 release notes (16 Dec 2026); CI execution pending |
 | D-150 | Use Zod 4.6.7 and Firebase Rules Unit Testing 6.0.0 for request validation and emulator rules tests. | Accepted implementation dependency choice; exact versions pinned in package.json/package-lock.json |
+
+| D-151 | Add `admins.sessionVersion`, hashed per-session records under `admins/{uid}/sessions`, and session-exchange rate-limit state under `admins/{uid}/securityRateLimits`. Logout revokes one session; disablement increments the version to invalidate all sessions. | Accepted Phase 7 security design; minimal controlled reopen of Phase 6 `DATABASE_SCHEMA.md`; emulator verification pending |
