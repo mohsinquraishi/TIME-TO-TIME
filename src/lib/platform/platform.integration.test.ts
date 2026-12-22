@@ -210,9 +210,9 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       }, actorUid, randomUUID());
     });
     const metadata = await listPrivateAttachmentMetadata("customer", customer.customerId, { pageSize: "25", cursor: null });
-    expect(metadata).toHaveLength(1);
-    expect(metadata[0]).not.toHaveProperty("storageObjectPath");
-    expect(metadata[0]).toMatchObject({ originalName: "reference.pdf", access: "admin_only", status: "private" });
+    expect(metadata.items).toHaveLength(1);
+    expect(metadata.items[0]).not.toHaveProperty("storageObjectPath");
+    expect(metadata.items[0]).toMatchObject({ originalName: "reference.pdf", access: "admin_only", status: "private" });
   });
 
   it("allocates unique sequential references under concurrent transactions", async () => {
