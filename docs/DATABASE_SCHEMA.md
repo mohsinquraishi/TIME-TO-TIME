@@ -57,8 +57,16 @@ Some collections are later-phase candidates. Avoid creating every collection bef
 - `active`
 - `createdAt`, `updatedAt`
 - `provisionedBy`
+- `sessionVersion` — non-negative integer; defaults to `0` and increments whenever all existing sessions must be invalidated. Never decrement or reset on reactivation.
 
-Only controlled server-side provisioning may create or change admin authorization records. Never store passwords in Firestore.
+`admins/{uid}/sessions/{sessionHash}` stores only a SHA-256 digest of the Firebase session cookie as its document ID, never the cookie/token itself:
+- `active` — boolean;
+- `sessionVersion` — version captured when the session was created;
+- `createdAt`, `expiresAt`, and optional `revokedAt`.
+
+`admins/{uid}/securityRateLimits/sessionExchange` stores the transactionally updated session-exchange window/count. This is an operational subcollection, not a new root collection.
+
+Only controlled server-side provisioning may create or change admin authorization records. Never store passwords or raw session cookies in Firestore. Each protected request verifies the Firebase session cookie with revocation checking, the active allowlist record, and a matching active unexpired session record. Logout revokes one session record; admin disablement increments `sessionVersion` to invalidate all prior session records.
 
 ### 3.2 Customers
 
