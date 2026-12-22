@@ -147,6 +147,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const item = queue.items.find((entry) => entry.id === created.followUpId);
     expect(item).toBeDefined();
     expect(new Date(String(item?.dueAt)).getTime()).toBeLessThan(Date.now());
+    expect(item?.isOverdue).toBe(true);
     await expect(listFollowUpsDueSoon({ windowDays: "31", pageSize: "25", cursor: null })).rejects.toMatchObject({ code: "INVALID_REQUEST" });
   });
 
