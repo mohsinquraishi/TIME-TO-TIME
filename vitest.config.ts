@@ -3,7 +3,10 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    alias: { "server-only": fileURLToPath(new URL("./src/test/server-only-mock.ts", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "server-only": fileURLToPath(new URL("./src/test/server-only-mock.ts", import.meta.url)),
+    },
     conditions: ["module", "node", "development", "react-server"],
   },
   test: {
