@@ -58,13 +58,15 @@ Some collections are later-phase candidates. Avoid creating every collection bef
 - `createdAt`, `updatedAt`
 - `provisionedBy`
 - `sessionVersion` — non-negative integer; defaults to `0` and increments whenever all existing sessions must be invalidated. Never decrement or reset on reactivation.
+- `sessionExchangeWindowStartedAt` — optional Firestore Timestamp for the current server-side rate-limit window.
+- `sessionExchangeCount` — optional non-negative integer count in that window; updated transactionally on the existing admin document.
 
 `admins/{uid}/sessions/{sessionHash}` stores only a SHA-256 digest of the Firebase session cookie as its document ID, never the cookie/token itself:
 - `active` — boolean;
 - `sessionVersion` — version captured when the session was created;
 - `createdAt`, `expiresAt`, and optional `revokedAt`.
 
-`admins/{uid}/securityRateLimits/sessionExchange` stores the transactionally updated session-exchange window/count. This is an operational subcollection, not a new root collection.
+The session-exchange rate limit is stored on the existing admin document rather than a separate collection, so concurrent transactions contend on the same allowlist record.
 
 Only controlled server-side provisioning may create or change admin authorization records. Never store passwords or raw session cookies in Firestore. Each protected request verifies the Firebase session cookie with revocation checking, the active allowlist record, and a matching active unexpired session record. Logout revokes one session record; admin disablement increments `sessionVersion` to invalidate all prior session records.
 
