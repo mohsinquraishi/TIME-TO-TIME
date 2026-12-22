@@ -77,6 +77,8 @@ Protected routes:
 - `GET/POST /api/admin/customers/[customerId]/communications`
 - `GET/POST /api/admin/enquiries`
 - `GET/POST /api/admin/enquiries/[enquiryId]/communications`
+- `GET /api/admin/enquiries/[enquiryId]/activity`
+- `GET /api/admin/attachments?ownerType=customer|enquiry&ownerId=...`
 
 Mutations require exact trusted Origin, CSRF double-submit and active-admin session through `withAdminApi`; POST/PATCH additionally require Idempotency-Key. JSON is bounded by the Phase 5 parser. All responses use the common no-store/request-ID/error contract. List APIs accept pageSize (1–100), opaque cursor, status and bounded q filters. API responses never expose raw Firestore documents or storage paths.
 
