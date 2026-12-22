@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Notice } from "@/components/ui/primitives";
 
 export function AdminLogoutButton() {
   const router = useRouter();
@@ -32,10 +33,10 @@ export function AdminLogoutButton() {
 
   return (
     <div className="mt-8">
-      <button type="button" onClick={handleLogout} disabled={busy} className="rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold disabled:opacity-60">
+      <Button variant="secondary" type="button" onClick={handleLogout} disabled={busy}>
         {busy ? "Signing out…" : "Sign out"}
-      </button>
-      {error ? <p role="alert" className="mt-2 text-sm text-red-700">{error}</p> : null}
+      </Button>
+      {error ? <div className="mt-3"><Notice tone="error">{error}</Notice></div> : null}
     </div>
   );
 }

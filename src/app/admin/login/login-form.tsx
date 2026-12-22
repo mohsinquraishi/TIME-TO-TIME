@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 import { inMemoryPersistence, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signOut, type Auth } from "firebase/auth";
 import { useRouter } from "next/navigation";
+import { Button, Notice, TextField } from "@/components/ui/primitives";
 import { getClientAuth } from "@/lib/firebase/client";
 import styles from "./login-form.module.css";
 
@@ -38,7 +39,6 @@ export function AdminLoginForm() {
     setBusy(true);
     setError(null);
     let auth: Auth | undefined;
-    let sessionCreated = false;
     try {
       const csrfResponse = await fetch("/api/admin/csrf", { credentials: "same-origin", cache: "no-store" });
       if (!csrfResponse.ok) throw new Error("Secure sign-in could not be initialized.");
@@ -54,7 +54,6 @@ export function AdminLoginForm() {
         body: JSON.stringify({ idToken }),
       });
       if (!response.ok) throw new Error("Administrator sign-in was rejected.");
-      sessionCreated = true;
       router.replace("/admin");
       router.refresh();
     } catch {
@@ -62,7 +61,6 @@ export function AdminLoginForm() {
     } finally {
       if (auth) await signOut(auth).catch(() => undefined);
       setBusy(false);
-      if (sessionCreated) setPassword("");
     }
   }
 
@@ -72,22 +70,14 @@ export function AdminLoginForm() {
         <h1 className={styles.heading}>Administrator sign in</h1>
         <p className={styles.description}>Access is limited to the two pre-approved administrator accounts.</p>
       </div>
-      <label className={styles.field}>
-        <span>Email</span>
-        <input autoComplete="username" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
-      </label>
-      <label className={styles.field}>
-        <span>Password</span>
-        <input autoComplete="current-password" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} />
-      </label>
-      <button className={styles.link} type="button" onClick={handlePasswordReset} disabled={resetBusy}>
+      <TextField id="admin-email" label="Email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
+      <TextField id="admin-password" label="Password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+      <Button variant="tertiary" size="sm" type="button" disabled={resetBusy} onClick={handlePasswordReset} className={styles.reset}>
         {resetBusy ? "Sending…" : "Forgot password?"}
-      </button>
-      {resetMessage ? <p role="status" className={styles.status}>{resetMessage}</p> : null}
-      {error ? <p role="alert" className={styles.error}>{error}</p> : null}
-      <button className={styles.submit} disabled={busy} type="submit">
-        {busy ? "Signing in…" : "Sign in"}
-      </button>
+      </Button>
+      {resetMessage ? <Notice tone="info">{resetMessage}</Notice> : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
+      <Button type="submit" disabled={busy} className={styles.submit}>{busy ? "Signing in…" : "Sign in"}</Button>
     </form>
   );
 }
