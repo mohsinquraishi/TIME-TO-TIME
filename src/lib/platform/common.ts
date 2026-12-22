@@ -95,7 +95,7 @@ export async function allocateReferenceInTransaction(
   return `TT/${prefix}/${year}/${String(next).padStart(3, "0")}`;
 }
 
-export type Cursor = Readonly<{ sort: "createdAt" | "updatedAt" | "occurredAt" | "normalizedName"; value: string | number; id: string }>;
+export type Cursor = Readonly<{ sort: "createdAt" | "updatedAt" | "occurredAt" | "dueAt" | "normalizedName"; value: string | number; id: string }>;
 
 export function encodeCursor(cursor: Cursor): string {
   return Buffer.from(JSON.stringify(cursor), "utf8").toString("base64url");
