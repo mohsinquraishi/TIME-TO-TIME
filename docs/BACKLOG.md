@@ -104,13 +104,14 @@
 - [x] Record delegated technical defaults D-139–D-146 and retain owner-controlled identity/live-cloud gates.
 - [x] Define Engineering/Product/Experience acceptance and emulator isolation requirements.
 - [x] Fix emulator test isolation in the Phase 7 implementation: default suite excludes integration/rules tests; explicit suite has a fail-closed demo-project guard.
-- [x] Pin Firebase CLI 15.39.0 and Firebase/Auth dependencies; generate and commit exact package lock; clean npm ci passed in PR-head run #216 (rerun required after subsequent changes).
-- [x] Implement lazy server-only Firebase Auth/Admin initialization and bounded session exchange; latest code still requires emulator verification.
+- [x] Pin Firebase CLI 16.0.1 and Firebase/Auth dependencies; generate and commit exact package lock; clean npm ci, high/critical audit and production moderate-or-higher audit passed in PR-head run #51053733030. Seven moderate findings remain in development-only Firebase CLI transitive dependencies; no forced downgrade applied.
+- [x] Implement lazy server-only Firebase Auth/Admin initialization and bounded session exchange; verified in final PR-head CI.
 - [x] Implement shared active-admin guard, protected admin page and reusable protected API wrapper with mutation CSRF/Origin checks.
 - [x] Implement CSRF/Origin, secure cookies, logout, recent-auth/revocation checks, admin disablement and audit.
-- [x] Author isolated Auth/Firestore emulator tests for rules, provisioning cap, session lifecycle, protected API, concurrent rate limit and disablement. Execution remains pending.
-- [ ] Add bounded emulator CI job and pass all existing frontend/server regression checks.
-- [ ] Review, merge verified PR, pass post-merge CI and record formal acceptance evidence.
+- [x] Pass 12 isolated Auth/Firestore emulator tests for rules, provisioning cap, session lifecycle, protected API, concurrent rate limit and disablement on run #51053733030.
+- [x] Add bounded read-only emulator CI job; pass clean install, lint, strict typecheck, server/client boundary checks, 36 unit/component tests, production build, 6 Playwright tests and 12 Auth/Firestore emulator tests on run #51053733030.
+- [x] Add tracked-file credential-pattern scan; pass production dependency audit at moderate severity. Temporary write-enabled lockfile bootstrap workflow was removed after lock generation.
+- [ ] Mark PR #25 ready, merge after review, pass post-merge main CI and record formal Phase 7 acceptance evidence.
 - [ ] Verify live Firebase Auth settings and provision the two real identities under owner control before production login.
 
 ## Phase 8 — Shared business platform
