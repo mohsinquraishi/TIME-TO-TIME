@@ -125,7 +125,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     await db.runTransaction(async (transaction) => {
       const parent = await transaction.get(db.collection("customers").doc(customer.customerId));
       expect(parent.exists).toBe(true);
-      registerPrivateAttachmentMetadataInTransaction(transaction, {
+      await registerPrivateAttachmentMetadataInTransaction(transaction, {
         ownerType: "customer", ownerId: customer.customerId,
         originalName: "reference.pdf", contentType: "application/pdf", sizeBytes: 1024,
         storageObjectPath,
