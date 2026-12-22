@@ -515,3 +515,185 @@ export async function listCustomerCommunications(customerId: string, params: { p
   const snapshot = await query.limit(pageSize + 1).get();
   return pageResult(snapshot.docs, pageSize, "occurredAt");
 }
+
+async function addAssignedAdminEmails(items: Array<Record<string, unknown> & { id: string }>) {
+  const db = getAdminDb();
+  const uids = [...new Set(items.map((item) => item.assignedAdminUid).filter((value): value is string => typeof value === "string"))];
+  const adminDocs = await Promise.all(uids.map((uid) => db.collection("admins").doc(uid).get()));
+  const emails = new Map<string, string>();
+  adminDocs.forEach((snapshot, index) => {
+    const uid = uids[index];
+    if (uid) emails.set(uid, typeof snapshot.get("email") === "string" ? snapshot.get("email") as string : "Administrator");
+  });
+  return items.map((item) => ({
+    ...item,
+    assignedAdminEmail: typeof item.assignedAdminUid === "string"
+      ? emails.get(item.assignedAdminUid) ?? "Administrator"
+      : "Unassigned",
+  }));
+}
+
+export async function createFollowUp(input: {
+  enquiryId: string; data: FollowUpCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
+}) {
+  assertRecordId(input.enquiryId);
+  const db = getAdminDb();
+  const enquiryRef = db.collection("enquiries").doc(input.enquiryId);
+  const followUpRef = db.collection("followUps").doc();
+  const dueAtDate = new Date(input.data.dueAt);
+  if (!Number.isFinite(dueAtDate.getTime()) || dueAtDate.getTime() <= Date.now()) {
+    throw new ApiError("VALIDATION_FAILED");
+  }
+  const assignedAdminUid = input.data.assignedAdminUid || input.actorUid;
+  assertRecordId(assignedAdminUid);
+  const result = await runIdempotentTransaction({
+    db, actorUid: input.actorUid, operation: `enquiry.followup.create:${input.enquiryId}`,
+    idempotencyKey: input.idempotencyKey, requestId: input.requestId, payload: input.data,
+    execute: async (transaction) => {
+      const enquiry = await transaction.get(enquiryRef);
+      if (!enquiry.exists) throw new ApiError("NOT_FOUND");
+      if (["closed", "not_proceeding"].includes(String(enquiry.get("status")))) throw new ApiError("CONFLICT");
+      if (assignedAdminUid !== input.actorUid) {
+        const admin = await transaction.get(db.collection("admins").doc(assignedAdminUid));
+        if (!admin.exists || admin.get("active") !== true || admin.get("role") !== "admin") {
+          throw new ApiError("VALIDATION_FAILED");
+        }
+      }
+      transaction.create(followUpRef, {
+        enquiryId: input.enquiryId,
+        customerId: enquiry.get("customerId") ?? null,
+        assignedAdminUid,
+        dueAt: Timestamp.fromDate(dueAtDate),
+        timeZone: "Asia/Kolkata",
+        ...(input.data.notes ? { notes: input.data.notes } : {}),
+        status: "scheduled",
+        createdAt: FieldValue.serverTimestamp(), createdBy: input.actorUid,
+        updatedAt: FieldValue.serverTimestamp(), updatedBy: input.actorUid,
+        schemaVersion: 1,
+      });
+      appendActivity(transaction, {
+        entityType: "enquiry", entityId: input.enquiryId, action: "followup.scheduled",
+        summary: "Follow-up scheduled", actorUid: input.actorUid, requestId: input.requestId,
+      });
+      return { followUpId: followUpRef.id };
+    },
+  });
+  return { ...result.value, replayed: result.replayed };
+}
+
+export async function completeFollowUp(input: {
+  followUpId: string; data: FollowUpCompleteInput; actorUid: string; requestId: string; idempotencyKey: string;
+}) {
+  assertRecordId(input.followUpId);
+  const db = getAdminDb();
+  const ref = db.collection("followUps").doc(input.followUpId);
+  const result = await runIdempotentTransaction({
+    db, actorUid: input.actorUid, operation: `followup.complete:${input.followUpId}`,
+    idempotencyKey: input.idempotencyKey, requestId: input.requestId, payload: input.data,
+    execute: async (transaction) => {
+      const snapshot = await transaction.get(ref);
+      if (!snapshot.exists) throw new ApiError("NOT_FOUND");
+      if (snapshot.get("status") !== "scheduled") throw new ApiError("CONFLICT");
+      const enquiryId = String(snapshot.get("enquiryId"));
+      transaction.update(ref, {
+        status: "completed",
+        ...(input.data.outcomeNotes ? { outcomeNotes: input.data.outcomeNotes } : {}),
+        completedAt: FieldValue.serverTimestamp(),
+        completedBy: input.actorUid,
+        updatedAt: FieldValue.serverTimestamp(),
+        updatedBy: input.actorUid,
+      });
+      appendActivity(transaction, {
+        entityType: "enquiry", entityId: enquiryId, action: "followup.completed",
+        summary: "Follow-up completed", actorUid: input.actorUid, requestId: input.requestId,
+      });
+      return { followUpId: ref.id };
+    },
+  });
+  return { ...result.value, replayed: result.replayed };
+}
+
+export async function rescheduleFollowUp(input: {
+  followUpId: string; data: FollowUpRescheduleInput; actorUid: string; requestId: string; idempotencyKey: string;
+}) {
+  assertRecordId(input.followUpId);
+  const db = getAdminDb();
+  const previousRef = db.collection("followUps").doc(input.followUpId);
+  const nextRef = db.collection("followUps").doc();
+  const dueAtDate = new Date(input.data.dueAt);
+  if (!Number.isFinite(dueAtDate.getTime()) || dueAtDate.getTime() <= Date.now()) {
+    throw new ApiError("VALIDATION_FAILED");
+  }
+  const result = await runIdempotentTransaction({
+    db, actorUid: input.actorUid, operation: `followup.reschedule:${input.followUpId}`,
+    idempotencyKey: input.idempotencyKey, requestId: input.requestId, payload: input.data,
+    execute: async (transaction) => {
+      const previous = await transaction.get(previousRef);
+      if (!previous.exists) throw new ApiError("NOT_FOUND");
+      if (previous.get("status") !== "scheduled") throw new ApiError("CONFLICT");
+      const enquiryId = String(previous.get("enquiryId"));
+      const nextNotes = input.data.notes ?? previous.get("notes");
+      transaction.update(previousRef, {
+        status: "rescheduled",
+        rescheduledToId: nextRef.id,
+        rescheduledAt: FieldValue.serverTimestamp(),
+        rescheduledBy: input.actorUid,
+        updatedAt: FieldValue.serverTimestamp(),
+        updatedBy: input.actorUid,
+      });
+      transaction.create(nextRef, {
+        enquiryId,
+        customerId: previous.get("customerId") ?? null,
+        assignedAdminUid: previous.get("assignedAdminUid"),
+        dueAt: Timestamp.fromDate(dueAtDate),
+        timeZone: "Asia/Kolkata",
+        ...(typeof nextNotes === "string" && nextNotes ? { notes: nextNotes } : {}),
+        status: "scheduled",
+        rescheduledFromId: previousRef.id,
+        createdAt: FieldValue.serverTimestamp(), createdBy: input.actorUid,
+        updatedAt: FieldValue.serverTimestamp(), updatedBy: input.actorUid,
+        schemaVersion: 1,
+      });
+      appendActivity(transaction, {
+        entityType: "enquiry", entityId: enquiryId, action: "followup.rescheduled",
+        summary: "Follow-up rescheduled", actorUid: input.actorUid, requestId: input.requestId,
+      });
+      return { previousFollowUpId: previousRef.id, followUpId: nextRef.id };
+    },
+  });
+  return { ...result.value, replayed: result.replayed };
+}
+
+export async function listFollowUpsDueSoon(params: {
+  windowDays: string | null; pageSize: string | null; cursor: string | null;
+}) {
+  const windowDays = params.windowDays === null ? 7 : Number(params.windowDays);
+  if (!Number.isInteger(windowDays) || windowDays < 1 || windowDays > 30) throw new ApiError("INVALID_REQUEST");
+  const pageSize = parsePageSize(params.pageSize);
+  const cutoff = Timestamp.fromMillis(Date.now() + windowDays * 24 * 60 * 60 * 1000);
+  let query: Query<DocumentData> = getAdminDb().collection("followUps")
+    .where("status", "==", "scheduled")
+    .where("dueAt", "<=", cutoff)
+    .orderBy("dueAt", "asc")
+    .orderBy(FieldPath.documentId(), "asc");
+  query = applyCursor(query, decodeCursor(params.cursor, "dueAt"), "dueAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  const result = pageResult(snapshot.docs, pageSize, "dueAt");
+  return { ...result, items: await addAssignedAdminEmails(result.items) };
+}
+
+export async function listEnquiryFollowUps(enquiryId: string, params: {
+  pageSize: string | null; cursor: string | null;
+}) {
+  assertRecordId(enquiryId);
+  const db = getAdminDb();
+  const enquiry = await db.collection("enquiries").doc(enquiryId).get();
+  if (!enquiry.exists) throw new ApiError("NOT_FOUND");
+  const pageSize = parsePageSize(params.pageSize);
+  let query: Query<DocumentData> = db.collection("followUps").where("enquiryId", "==", enquiryId)
+    .orderBy("dueAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  query = applyCursor(query, decodeCursor(params.cursor, "dueAt"), "dueAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  const result = pageResult(snapshot.docs, pageSize, "dueAt");
+  return { ...result, items: await addAssignedAdminEmails(result.items) };
+}
