@@ -147,3 +147,13 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 | `package.json`, `package-lock.json`, `.github/workflows/frontend-ci.yml` | Phase 4-owned frozen shared files | Reopen minimally for exact Firebase dependencies and emulator CI; preserve read-only permissions, npm ci and full regression. |
 
 Phase 7 is not accepted. No real admin identities, Firebase Console settings, cloud resources, Storage bucket or billing changes are authorized by this branch.
+
+
+### Phase 7 shared-file reopening record
+
+| File | Reopening | Evidence / rule |
+|---|---|---|
+| `next.config.ts` | Phase 7 added production-only HSTS without removing existing headers | Playwright assertion added; rerun full browser suite on final head before freeze. |
+| `.gitignore` | Added explicit `!.env.emulator.example` exception only | Required to commit non-secret demo emulator template; all other `.env.*` remain ignored. |
+| `package.json` / `package-lock.json` | Added exact Firebase/Auth/Zod/rules-test/CLI dependencies and regenerated lock | Clean npm ci passed on run #216 pre-latest-test snapshot; full CI rerun required. |
+| `.github/workflows/frontend-ci.yml` | Added a separate read-only Auth/Firestore emulator job using JDK 25 | Preserve existing validate job and contents:read permissions; emulator result pending. |
