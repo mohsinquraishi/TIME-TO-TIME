@@ -127,3 +127,16 @@ The current phase-specific target is documented in [PHASE_7_SECURITY_ARCHITECTUR
 PR #8 remains an unmerged candidate. Its emulator test-isolation defect and missing committed lockfile must be resolved before reuse. No live Firebase setting, real identity or production resource has been configured by this design work.
 
 This is a design baseline, not evidence of implemented or tested authentication.
+
+
+---
+
+## Phase 7 implementation status (22 December 2026)
+
+The Phase 7 branch now contains server-only Firebase Auth/Admin initialization, a verified-email active-admin allowlist, bounded session exchange, recent-auth and token-revocation checks, CSRF/Origin protection, secure session cookies, a reusable protected API wrapper, a 10-per-15-minute session-exchange limiter, audit writes, a two-active-admin provisioning service, and fail-closed disablement.
+
+The login/reset UI and protected admin landing page are implemented. Emulator test suites cover allowlist, CSRF, demo-project guard, default-deny Firestore rules, session exchange, provisioning cap, protected API checks, rate-limit concurrency and disablement.
+
+Exact dependency pins and a committed lockfile are present. PR-head run #216 passed clean npm ci, lint, strict typecheck, server/client boundary check, unit/component tests, production build and browser smoke tests on the pre-provisioning-test snapshot. The final provisioning/disablement changes and dedicated emulator CI job still require a new passing run.
+
+Firebase CLI 15.39.0 is pinned. Current Firebase documentation requires JDK 25+ for the Firestore emulator. No real administrator identities, live Firebase Console settings, cloud resources or production data were changed.
