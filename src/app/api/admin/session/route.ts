@@ -50,7 +50,7 @@ export const POST = withApiHandler(async (request, context) => {
     return denied();
   }
 
-  let adminRecord: FirebaseFirestore.DocumentData | undefined;
+  let adminRecord: Record<string, unknown> | undefined;
   try {
     const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
     adminRecord = snapshot.exists ? snapshot.data() : undefined;
