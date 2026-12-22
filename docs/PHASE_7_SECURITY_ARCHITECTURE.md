@@ -139,7 +139,21 @@ Required events include session created, logout, admin provisioned, activated, d
 - Use hosting runtime ADC in deployment. Validate required env variables at startup and reject insecure production origins/cookie settings.
 - Never commit populated `.env` files, private keys, tokens or secrets.
 
-## 10. Threat model and required controls
+## 10. Implementation dependency baseline
+
+The Phase 7 branch pins the following exact versions after checking official release notes and compatibility with the accepted Node 24.12.0 / Next.js 16.5.3 foundation:
+
+| Package | Pinned version | Purpose / evidence |
+|---|---:|---|
+| `firebase` | `13.5.1` | Browser Email/Password Auth SDK; latest JS release shown in Firebase release notes on 14 Dec 2026 |
+| `firebase-admin` | `14.7.0` | Server token/session verification and Firestore access; latest Admin Node release shown on 15 Dec 2026 |
+| `firebase-tools` | `16.0.0` | Auth/Firestore emulator orchestration; emulator CI uses Java 25 per current CLI release requirements |
+| `@firebase/rules-unit-testing` | `6.0.0` | Firestore Rules emulator tests |
+| `zod` | `4.6.7` | Runtime validation for session exchange |
+
+The committed `package-lock.json` is generated from the exact package manifest and CI installs with `npm ci`. No floating dependency ranges are used for direct dependencies. Re-review current security advisories and release notes before each production release.
+
+## 11. Threat model and required controls
 
 | Threat | Required control | Verification |
 |---|---|---|
@@ -156,7 +170,7 @@ Required events include session created, logout, admin provisioned, activated, d
 | Auth service outage | Fail closed; safe 503, no bypass | Fault-injection tests |
 | Cross-environment data access | Explicit project ID and emulator guard | Startup and emulator tests |
 
-## 11. Acceptance criteria
+## 12. Acceptance criteria
 
 ### Engineering
 - Firebase Admin/client SDK dependencies and lockfile are exact and reproducible.
@@ -180,7 +194,7 @@ Required events include session created, logout, admin provisioned, activated, d
 - Authentication failures do not reveal account existence or internal system details.
 - Manual screen-reader/usability and WCAG 2.2 AA conformance remain Phase 14 verification, not claimed here.
 
-## 12. Owner and external approval gates
+## 13. Owner and external approval gates
 
 **Blocked — owner:** two administrator names/emails and verification; session duration/recent-auth/rate-limit policy; production activation; any account provisioning or disablement.
 **Blocked — owner/security:** production Firebase project selection, IAM permissions, domain/origin and hosting environment.
@@ -189,7 +203,7 @@ Required events include session created, logout, admin provisioned, activated, d
 **Confirmed:** exactly two separate full admins; no customer accounts; Firebase Authentication; Cloud Firestore primary database; default-deny private data.
 **Proposed:** 12-hour session, five-minute recent-auth, SameSite=Strict, per-admin session exchange limit. Treat as implementation defaults only until owner approves production policy.
 
-## 13. Official references
+## 14. Official references
 
 - Firebase session cookies and revocation: https://firebase.google.com/docs/auth/admin/manage-cookies
 - Firebase user management / disable self-service account creation: https://firebase.google.com/docs/auth/users
