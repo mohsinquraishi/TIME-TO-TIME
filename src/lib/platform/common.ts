@@ -17,7 +17,9 @@ function stableValue(value: unknown): unknown {
 }
 
 export function hashRequest(value: unknown): string {
-  return createHash("sha256").update(JSON.stringify(stableValue(value))).digest("hex");
+  const serialized = JSON.stringify(stableValue(value));
+  if (serialized === undefined) throw new TypeError("Idempotency payload must be JSON serializable.");
+  return createHash("sha256").update(serialized).digest("hex");
 }
 
 export function readIdempotencyKey(request: Request): string {
@@ -123,7 +125,4 @@ export function parsePageSize(value: string | null): number {
   return size;
 }
 
-export function cursorTimestamp(value: number): Timestamp {
-  return Timestamp.fromMillis(value);
-}
 
