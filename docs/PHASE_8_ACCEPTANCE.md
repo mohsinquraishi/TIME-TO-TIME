@@ -1,6 +1,6 @@
 # Time To Time — Phase 8 Shared Business Platform Acceptance
 
-**Status:** Implementation and PR-head verification passed; merge and post-merge main CI pending  
+**Status:** Accepted and closed — PR #26 merged; post-merge main CI passed  
 **Phase:** 8 — Shared business platform  
 **Authority:** Routine technical decisions delegated by owner; production/legal/accountant gates remain owner-controlled.
 
@@ -12,7 +12,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 
 | ID | Criterion | Evidence required | Status |
 |---|---|---|---|
-| P8-ENG-01 | Admin shell and all Phase 8 pages authenticate independently | Page-guard use review and anonymous browser redirect tests | PR-head verified |
+| P8-ENG-01 | Admin shell and all Phase 8 pages authenticate independently | Page-guard use review and anonymous browser redirect tests | PR-head and main verified |
 | P8-ENG-02 | Private data access is server-only and uses Phase 7 guard | Route review, import boundary CI and unauthenticated/inactive admin tests | PR-head verified |
 | P8-ENG-03 | Customer/contact/location persistence is validated and transactional | Emulator tests including primary/default invariants | PR-head verified |
 | P8-ENG-04 | Enquiries and communications preserve source/contact history and references | Emulator integration tests | PR-head verified |
@@ -21,8 +21,8 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 | P8-ENG-07 | Audit and activity events are append-only and atomic with mutations | Emulator tests and code review | PR-head verified |
 | P8-ENG-08 | Search and pagination are bounded, stable and cursor-based | Emulator cursor/search tests and bounded-query review; no offsets/unbounded reads | PR-head verified |
 | P8-ENG-09 | Attachment metadata is private and does not expose binary/download paths | Schema/service tests; no upload/download endpoint | PR-head verified |
-| P8-ENG-10 | Existing Phase 4–7 foundation remains stable | Full lint/type/build/unit/browser/Auth/Firestore CI | PR-head verified; post-merge pending |
-| P8-ENG-11 | No live cloud, secrets, region, billing, identities or customer data changed | Changed-file/environment review | Reviewed: no live cloud or business data changed; post-merge pending |
+| P8-ENG-10 | Existing Phase 4–7 foundation remains stable | Full lint/type/build/unit/browser/Auth/Firestore CI | PR-head and post-merge main verified |
+| P8-ENG-11 | No live cloud, secrets, region, billing, identities or customer data changed | Changed-file/environment review | Reviewed: no live cloud or business data changed |
 | P8-ENG-12 | Customer-only and enquiry-linked communications are supported | Emulator tests for both relationships and customer/enquiry timelines | PR-head verified |
 | P8-ENG-13 | Follow-up due/overdue queue, completion and reschedule lineage are transactional and timezone-safe | Emulator tests for due windows, completion, reschedule links, assignment validation, replay/conflict and Asia/Kolkata boundary | PR-head verified |
 
@@ -58,10 +58,10 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 
 ## 6. Verification record
 
-- Final PR-head CI run [#51088873502](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51088873502) passed both jobs on `dfeb2184dde3e57265258003261146614eb7372e`.
-- 37 unit/component tests, 7 Playwright browser tests and 26 Auth/Firestore emulator tests passed. ESLint, strict TypeScript, production build, clean `npm ci`, dependency audit gates, tracked-file credential-pattern scan and server/client boundary checks passed.
-- Merge SHA and post-merge main CI remain pending. Update this record only with exact evidence after merge. Auth/Firestore emulator tests must run against the explicit demo project and both emulator hosts; never run them against a production project.
+- Final PR-head CI [#51089417294](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51089417294) passed on `44e17f024bca8dea6bfdea98e7f337157cff5246`.
+- PR #26 merged to canonical `main` as `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef`; post-merge main CI [#51089968164](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51089968164) passed.
+- Both runs passed 37 unit/component tests, 7 Playwright browser tests and 26 Auth/Firestore emulator tests. ESLint, strict TypeScript, production build, clean `npm ci`, dependency audit gates, tracked-file credential-pattern scan and server/client boundary checks passed. Emulator tests ran only against the explicit demo project and both emulator hosts.
 
 ## 7. Acceptance decision
 
-**Phase 8 is not accepted yet.** Repository-scope PR-head checks passed, but formal acceptance requires the PR to merge to canonical main, post-merge main CI to pass, and file ownership/freeze records to be complete. The merge must not proceed with failing checks. Record any production gate separately without claiming it was completed.
+**Phase 8 is accepted and closed for the repository shared-platform scope.** PR #26 is merged, PR-head and post-merge main CI passed, and file ownership/freeze records are complete. Production Firebase configuration, real administrator identities, region/billing approval and Storage upload/download remain owner-controlled later-phase gates; they are not represented as completed.
