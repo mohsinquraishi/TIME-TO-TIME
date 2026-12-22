@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { canAccessAdmin } from "@/lib/auth/admin-access";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
+import { getExpiredCsrfCookieOptions, getExpiredSessionCookieOptions } from "@/lib/auth/cookie-options";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
@@ -50,14 +51,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     ? NextResponse.json({ error: "Session cleared, but the security event could not be recorded." }, { status: 503 })
     : NextResponse.json({ data: { ok: true } });
   response.headers.set("Cache-Control", "no-store");
-  const options = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict" as const,
-    path: "/",
-    maxAge: 0,
-  };
-  response.cookies.set(getSessionCookieName(), "", options);
-  response.cookies.set(getCsrfCookieName(), "", { ...options, httpOnly: false });
+  response.cookies.set(getSessionCookieName(), "", getExpiredSessionCookieOptions());
+  response.cookies.set(getCsrfCookieName(), "", getExpiredCsrfCookieOptions());
   return response;
 }
