@@ -74,3 +74,24 @@ export type ContactCreateInput = z.infer<typeof contactCreateSchema>;
 export type LocationCreateInput = z.infer<typeof locationCreateSchema>;
 export type EnquiryCreateInput = z.infer<typeof enquiryCreateSchema>;
 export type CommunicationCreateInput = z.infer<typeof communicationCreateSchema>;
+
+export const followUpCreateSchema = z.object({
+  dueAt: z.string().datetime({ offset: true }),
+  timeZone: z.literal("Asia/Kolkata").default("Asia/Kolkata"),
+  notes: optionalText(1000),
+  assignedAdminUid: z.string().trim().min(1).max(128).optional(),
+}).strict();
+
+export const followUpCompleteSchema = z.object({
+  outcomeNotes: optionalText(1000),
+}).strict();
+
+export const followUpRescheduleSchema = z.object({
+  dueAt: z.string().datetime({ offset: true }),
+  timeZone: z.literal("Asia/Kolkata").default("Asia/Kolkata"),
+  notes: optionalText(1000),
+}).strict();
+
+export type FollowUpCreateInput = z.infer<typeof followUpCreateSchema>;
+export type FollowUpCompleteInput = z.infer<typeof followUpCompleteSchema>;
+export type FollowUpRescheduleInput = z.infer<typeof followUpRescheduleSchema>;
