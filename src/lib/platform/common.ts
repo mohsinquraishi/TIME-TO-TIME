@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
-import { FieldPath, FieldValue, Timestamp, type Firestore, type Transaction } from "firebase-admin/firestore";
+import { FieldValue, Timestamp, type Firestore, type Transaction } from "firebase-admin/firestore";
 import { ApiError } from "@/server/http/errors";
 
 export type IdempotentResult<T> = Readonly<{ value: T; replayed: boolean }>;
@@ -127,4 +127,3 @@ export function cursorTimestamp(value: number): Timestamp {
   return Timestamp.fromMillis(value);
 }
 
-export const documentIdField = FieldPath.documentId;
