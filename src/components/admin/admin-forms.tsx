@@ -191,7 +191,9 @@ export function LocationCreateForm({ customerId }: { customerId: string }) {
   </form>;
 }
 
-export function CommunicationCreateForm({ enquiryId }: { enquiryId: string }) {
+type CommunicationFormProps = { enquiryId: string; customerId?: never } | { customerId: string; enquiryId?: never };
+
+export function CommunicationCreateForm({ enquiryId, customerId }: CommunicationFormProps) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -201,7 +203,10 @@ export function CommunicationCreateForm({ enquiryId }: { enquiryId: string }) {
     const form = event.currentTarget; const values = new FormData(form);
     const payload = { channel: String(values.get("channel") ?? ""), summary: String(values.get("summary") ?? "") };
     try {
-      await submitAdminMutation(`/api/admin/enquiries/${encodeURIComponent(enquiryId)}/communications`, "POST", payload);
+      const path = enquiryId
+        ? `/api/admin/enquiries/${encodeURIComponent(enquiryId)}/communications`
+        : `/api/admin/customers/${encodeURIComponent(customerId!)}/communications`;
+      await submitAdminMutation(path, "POST", payload);
       form.reset(); setSuccess("Communication recorded."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Communication could not be recorded."); }
     finally { setBusy(false); }
