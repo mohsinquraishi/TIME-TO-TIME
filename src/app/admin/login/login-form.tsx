@@ -22,12 +22,12 @@ async function fetchCsrfToken(): Promise<string> {
   return body.token;
 }
 
-export function AdminLoginForm() {
+export function AdminLoginForm({ securityWarning = false }: { securityWarning?: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(securityWarning ? "You are signed out. The security event could not be recorded; please notify the owner." : null);
   const [busy, setBusy] = useState(false);
   const [resetBusy, setResetBusy] = useState(false);
 
