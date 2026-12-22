@@ -1,0 +1,10 @@
+.form { display:grid; gap:1rem; padding:1rem; border:1px solid var(--color-border-default); border-radius:var(--radius-card); background:var(--color-surface-default); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.field { display:grid; gap:.4rem; color:var(--color-text-secondary); font-size:.9rem; font-weight:600; }
+.field input,.field select,.field textarea, .form select, .form textarea { width:100%; min-height:2.7rem; padding:.6rem .7rem; border:1px solid var(--color-border-default); border-radius:var(--radius-control); color:var(--color-text-primary); background:var(--color-surface-default); }
+.field textarea,.form textarea { min-height:6rem; resize:vertical; }
+.fieldset { display:flex; flex-wrap:wrap; gap:1rem; border:1px solid var(--color-border-default); border-radius:var(--radius-control); padding:.75rem 1rem; }
+.fieldset legend { padding-inline:.35rem; font-weight:650; }
+.fieldset label,.checkbox { display:flex; align-items:center; gap:.5rem; }
+.checkbox { color:var(--color-text-secondary); font-size:.92rem; }
+@media(max-width:640px) { .grid { grid-template-columns:minmax(0,1fr); } .fieldset { display:grid; } }
