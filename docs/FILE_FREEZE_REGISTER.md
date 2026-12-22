@@ -154,3 +154,11 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 - Dependencies: Phase 7 session verifier, logout route, disable operation, emulator tests and the accepted Phase 6 append-only audit contract.
 - Risk control: raw cookies are never persisted; Firestore client Rules remain default-deny; no new root collections, business queries, indexes or finance models are introduced.
 - Re-freeze `docs/DATABASE_SCHEMA.md` after Phase 7 acceptance and post-merge regression verification.
+
+
+### Controlled Phase 4 CI workflow reopen — Phase 7 dependency security
+
+- `.github/workflows/frontend-ci.yml` was reopened to add `npm audit --audit-level=high` after `npm ci`.
+- Rationale: Phase 7 adds Firebase Admin/Auth and emulator tooling; the existing CI verified build/tests but did not gate on published dependency advisories.
+- Scope: one read-only audit step; no deployment, cloud permissions, secrets or workflow write access.
+- Re-run full CI and re-freeze after Phase 7 acceptance.
