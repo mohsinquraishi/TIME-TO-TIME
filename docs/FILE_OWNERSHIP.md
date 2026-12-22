@@ -1,6 +1,6 @@
 # Time To Time — File Ownership and Change-Control Register
 
-**Status:** Proposed governance baseline under the owner-approved roadmap  
+**Status:** Accepted file ownership baseline under the owner-approved roadmap  
 **Applies to:** Canonical repository `mohsinquraishi/TIME-TO-TIME`
 
 ## Purpose
