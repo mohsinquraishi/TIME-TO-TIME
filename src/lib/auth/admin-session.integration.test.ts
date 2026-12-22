@@ -94,6 +94,20 @@ describe("administrator authentication against Firebase emulators", () => {
     const { response } = await createSession(user.idToken);
     expect(response.status).toBe(401);
     expect(response.headers.get("set-cookie")).toBeNull();
+
+    const csrf = randomBytes(32).toString("base64url");
+    const invalid = await createAdminSession(new Request("http://localhost:3000/api/admin/session", {
+      method: "POST",
+      headers: {
+        origin: "http://localhost:3000",
+        "content-type": "application/json",
+        cookie: `${getCsrfCookieName()}=${csrf}`,
+        "x-csrf-token": csrf,
+      },
+      body: JSON.stringify({ idToken: "invalid-token" }),
+    }));
+    expect(invalid.status).toBe(response.status);
+    expect((await invalid.json()).error).toBe((await response.json()).error);
   });
 
   it("rejects inactive, unverified and mismatched allowlist identities", async () => {
@@ -167,6 +181,8 @@ describe("administrator authentication against Firebase emulators", () => {
       .collection("sessions").doc(hashSessionCookie(cookie!)).get();
     expect(sessionRecord.get("active")).toBe(false);
     await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
+    const auditEvents = await getAdminDb().collection("auditEvents").where("entityId", "==", user.uid).get();
+    expect(auditEvents.docs.some((event) => event.get("action") === "admin.session.ended")).toBe(true);
   });
 
 
@@ -201,6 +217,8 @@ describe("administrator authentication against Firebase emulators", () => {
     expect((await getAdminAuth().getUser(target.uid)).disabled).toBe(true);
     await expect(getAdminAuth().verifySessionCookie(cookie!, true)).rejects.toThrow();
     await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
+    const auditEvents = await getAdminDb().collection("auditEvents").where("entityId", "==", target.uid).get();
+    expect(auditEvents.docs.some((event) => event.get("action") === "admin.disabled")).toBe(true);
   });
 
   it("enforces the per-admin session limit under concurrent exchanges", async () => {
