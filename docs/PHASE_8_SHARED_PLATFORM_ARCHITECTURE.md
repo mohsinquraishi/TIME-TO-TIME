@@ -24,7 +24,7 @@ Included:
 
 Excluded:
 - Public pages, public enquiry intake, public Firestore access or customer accounts (Phase 9).
-- Full CRM duplicate merge, follow-up workflows, quotations, approvals, orders, production and fulfilment (Phase 10).
+- Full CRM duplicate merge, quotations, approvals, orders, production and fulfilment (Phase 10).
 - Invoices, tax, payments, expenses or finance reporting (Phase 11).
 - Binary file upload, storage provisioning, signed URLs or external sharing (Phase 13/15).
 - Production Firestore creation, permanent region selection, billing, IAM/service-account changes, real customer data or live admin identities.
@@ -43,6 +43,7 @@ Phase 8 introduces only the collections needed by this phase:
 - `customerLocations`: customerId, label, locationType, partial address fields, isDefault, active and server-owned metadata.
 - `enquiries`: optional customerId, original contact snapshot, source, productCategories, initialRequirements, status, optional assignee and server-owned metadata.
 - `communications`: optional customerId/enquiryId, channel, summary, occurredAt, recordedBy, requestId and schemaVersion.
+- `followUps`: enquiryId, optional customerId, assignedAdminUid, dueAt (UTC Firestore Timestamp), timeZone (`Asia/Kolkata` display convention), notes, status, completion outcome fields and reschedule lineage fields.
 - `activityEvents`: append-only user-visible event summaries linked to entityType/entityId.
 - `auditEvents`: existing Phase 7 audit collection; append-only security/administrative record. Never include passwords, session cookies, ID tokens, raw attachment URLs or unnecessary customer PII.
 - `numberCounters`: transactionally allocated counter per series/year.
@@ -60,6 +61,9 @@ Technical document IDs are Firestore-generated IDs. Do not activate customer/enq
 - Historical communication/enquiry contact snapshots are preserved when linked to a customer. Linking does not erase original contact details.
 - Enquiries can exist without a customer. Source is explicit: WhatsApp, phone, walk-in, website or other. Phase 8 admin UI may record website-originated contacts manually; no public endpoint is introduced.
 - Communications require at least one existing customer or enquiry reference. Customer-only and enquiry-linked communications are supported. A communication record is append-only; corrections are additional records, not silent edits.
+- Follow-ups are scheduled against an existing enquiry and assigned to the creating admin by default; optional reassignment is validated against an active admin record. Due instants are stored as Firestore Timestamps (UTC) and displayed in the proposed Asia/Kolkata business timezone.
+- Follow-up queue includes scheduled records overdue or due within a bounded 1–30 day window. Completion changes status and records outcome/actor/time. Rescheduling marks the old record `rescheduled` and creates a new scheduled record with `rescheduledFromId`; the old record stores `rescheduledToId`. Never overwrite the old due date or delete history.
+- Follow-up reminders are in-app dashboard/detail views only. No WhatsApp, SMS, email, cron or external auto-message is triggered.
 - Activity and audit events are created atomically with the mutation. They contain safe summaries and actor/request attribution, not secrets or unnecessary raw payloads.
 - Create commands require an Idempotency-Key. Same actor + operation + key + same canonical request hash returns the original result. Reuse with a different hash is HTTP 409. Keys are hashed before storage.
 - Reference counter increments occur in the same Firestore transaction as the target record when used. Counters are never reset or decremented. No sequence format is activated for customer/enquiry until its owning phase approves it.
@@ -88,7 +92,7 @@ Phase 8 stores metadata/associations only. Upload bytes, file scanning, MIME sni
 
 ## 7. Admin experience
 
-The protected shell provides a consistent header, workspace navigation, current administrator context and logout. Enabled navigation is limited to Dashboard, Customers and Enquiries. Finance, Products, Orders, DTP, Media and Inventory must not appear as active modules before their owning phases. Lists show loading/empty/error states, search and pagination affordances, and responsive mobile navigation. Create forms validate before submission and retain user input after recoverable failures. All controls have labels, visible focus and keyboard operation.
+The protected shell provides a consistent header, workspace navigation, current administrator context and logout. Dashboard includes a paginated upcoming/overdue follow-up queue. Enquiry detail includes follow-up scheduling, completion, rescheduling and immutable history. Enabled navigation is limited to Dashboard, Customers and Enquiries. Finance, Products, Orders, DTP, Media and Inventory must not appear as active modules before their owning phases. Lists show loading/empty/error states, search and pagination affordances, and responsive mobile navigation. Create forms validate before submission and retain user input after recoverable failures. All controls have labels, visible focus and keyboard operation.
 
 ## 8. Security, privacy and operations
 
