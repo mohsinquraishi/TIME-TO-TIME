@@ -1,0 +1,43 @@
+import "server-only";
+
+import { cookies } from "next/headers";
+import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { canAccessAdmin } from "./admin-access";
+import { getSessionCookieName } from "./cookie-names";
+
+export class AdminAuthenticationError extends Error {
+  constructor() {
+    super("Administrator authentication required.");
+    this.name = "AdminAuthenticationError";
+  }
+}
+
+export function authorizeAdminRecord(
+  record: unknown,
+  tokenEmail: string | undefined,
+  emailVerified: boolean | undefined,
+): boolean {
+  if (!record || typeof record !== "object" || Array.isArray(record)) return false;
+  return canAccessAdmin(record, tokenEmail, emailVerified);
+}
+
+export async function requireActiveAdmin(): Promise<{ uid: string; email: string }> {
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get(getSessionCookieName())?.value;
+  if (!sessionCookie) throw new AdminAuthenticationError();
+
+  let decoded: Awaited<ReturnType<typeof adminAuth.verifySessionCookie>>;
+  try {
+    decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
+  } catch {
+    throw new AdminAuthenticationError();
+  }
+
+  const snapshot = await adminDb.collection("admins").doc(decoded.uid).get();
+  const record = snapshot.data();
+  if (!snapshot.exists || !authorizeAdminRecord(record, decoded.email, decoded.email_verified)) {
+    throw new AdminAuthenticationError();
+  }
+
+  return { uid: decoded.uid, email: decoded.email ?? "" };
+}
