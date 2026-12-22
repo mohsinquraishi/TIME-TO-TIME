@@ -59,7 +59,7 @@ Technical document IDs are Firestore-generated IDs. Do not activate customer/enq
 - Contacts and locations must belong to the route's customer. A customer may have at most one active primary contact and one active default location. Transactions clear the prior primary/default only after validating the new record; all reads occur before writes.
 - Historical communication/enquiry contact snapshots are preserved when linked to a customer. Linking does not erase original contact details.
 - Enquiries can exist without a customer. Source is explicit: WhatsApp, phone, walk-in, website or other. Phase 8 admin UI may record website-originated contacts manually; no public endpoint is introduced.
-- Communications require at least one existing customer or enquiry reference. A communication record is append-only; corrections are additional records, not silent edits.
+- Communications require at least one existing customer or enquiry reference. Customer-only and enquiry-linked communications are supported. A communication record is append-only; corrections are additional records, not silent edits.
 - Activity and audit events are created atomically with the mutation. They contain safe summaries and actor/request attribution, not secrets or unnecessary raw payloads.
 - Create commands require an Idempotency-Key. Same actor + operation + key + same canonical request hash returns the original result. Reuse with a different hash is HTTP 409. Keys are hashed before storage.
 - Reference counter increments occur in the same Firestore transaction as the target record when used. Counters are never reset or decremented. No sequence format is activated for customer/enquiry until its owning phase approves it.
@@ -74,6 +74,7 @@ Protected routes:
 - `GET/PATCH /api/admin/customers/[customerId]`
 - `GET/POST /api/admin/customers/[customerId]/contacts`
 - `GET/POST /api/admin/customers/[customerId]/locations`
+- `GET/POST /api/admin/customers/[customerId]/communications`
 - `GET/POST /api/admin/enquiries`
 - `GET/POST /api/admin/enquiries/[enquiryId]/communications`
 
