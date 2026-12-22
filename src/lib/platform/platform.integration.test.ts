@@ -10,8 +10,6 @@ import { GET as getCustomers } from "@/app/api/admin/customers/route";
 
 const db = getAdminDb();
 const actorUid = `phase8-test-${randomUUID()}`;
-const requestIds: string[] = [];
-
 beforeAll(async () => {
   await db.collection("admins").doc(actorUid).set({
     email: `${actorUid}@example.test`, role: "admin", active: true, schemaVersion: 1,
