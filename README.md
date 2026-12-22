@@ -24,6 +24,7 @@ Business website and operations platform for Time To Time, a GI-sheet manufactur
 - [Phase 6 database acceptance criteria](docs/PHASE_6_DATABASE_ACCEPTANCE.md)
 - [Phase 7 security architecture](docs/PHASE_7_SECURITY_ARCHITECTURE.md) — implementation baseline
 - [Phase 7 security acceptance](docs/PHASE_7_SECURITY_ACCEPTANCE.md) — live verification checklist
+- [Administrator provisioning runbook](docs/ADMIN_PROVISIONING_RUNBOOK.md) — owner-controlled two-account setup
 
 ## Confirmed products
 
