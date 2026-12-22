@@ -8,17 +8,17 @@
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
 
-## Phase 7 — authentication, authorization and security (in progress)
+## Phase 7 — authentication, authorization and security (PR-head verified; merge pending)
 
-- Started Phase 7 on 22 December 2026 on dedicated branch `phase-7/auth-security-implementation`, based on main commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`. Main is unchanged by this phase branch.
-- Prepared Phase 7 security architecture and acceptance criteria; updated the administrator authentication design against current Firebase session-cookie, self-service-account, email-enumeration, emulator and Next.js authorization guidance.
-- Recorded delegated routine defaults D-139–D-146: two-admin-only Email/Password identity, 12-hour maximum session, five-minute recent-auth window, strict host-only cookies, CSRF/Origin, centralized server authorization, default-deny Firestore client access and isolated emulator testing.
-- Reviewed PR #8 (56 changed files): remains open/draft/unmerged/non-mergeable with no reported CI runs and no committed lockfile. Its default Vitest config risks running emulator suites without the guard (P0); its session route needs Phase 5 bounded parsing and protected API guard coverage. Do not merge wholesale.
-- Added exact Firebase client/Admin, Zod, rules-testing and Firebase CLI dependencies with committed package lock. Clean `npm ci`, lint, strict typecheck, server/client boundary checks, unit/component tests, production build and Playwright smoke tests passed in PR-head workflow run #216 on the pre-provisioning-test snapshot (commit `a326583f9f6b735d57f5d54b4fec7c7f27911166`). Later provisioning/disablement test additions and emulator CI job still require a fresh run.
-- Implemented server-only Firebase Admin initialization with strict demo-project pairing, session exchange using the Phase 5 bounded parser, active-admin guard, CSRF/Origin checks, secure cookies, rate limiting, audit, controlled two-admin provisioning and fail-closed disablement services. New emulator tests cover these paths; their execution is pending.
-- Firebase CLI 16.0.1 is pinned in package.json/package-lock.json; the emulator CI job uses JDK 25. Runtime compatibility remains pending final emulator execution.
-- GitHub CI remains the runtime verification route; no local repository clone was available in this execution environment.
-- Latest observed PR-head workflows were marked `action_required` with no jobs started, so final-head CI evidence is blocked on repository workflow approval. No Auth/Firestore emulator execution has been verified on the latest head. No live Firebase Console changes, real admin provisioning, production resources, Storage bucket or billing changes have occurred. Phase 7 is not accepted or closed.
+- Phase 7 implementation is on dedicated branch `phase-7/auth-security-implementation`, PR #25, based on main commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`. Main remains unchanged until merge.
+- Implemented lazy server-only Firebase Admin initialization with strict demo-project/emulator pairing; bounded session exchange; five-minute recent-auth and revocation checks; verified-email active-admin allowlist; secure session cookies; CSRF/Origin checks; durable session rate limit; audit events; centralized protected API wrapper; protected admin landing page; controlled provisioning cap of two admins; fail-closed disablement and last-admin lockout protection.
+- Firestore client rules remain default-deny. Default Vitest excludes emulator integration/rules suites; explicit Auth/Firestore emulator suite fails closed unless project ID is `demo-*` and both emulator hosts are set.
+- Final verified PR head: `752c8d076394343f9430338086b11291aa3aae11`; PR-head workflow run [#51053733030](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51053733030) passed both frontend/security and Auth/Firestore emulator jobs.
+- Verified in that run: clean npm ci; high/critical full-tree audit; production dependency audit at moderate severity; tracked-file credential-pattern scan; ESLint; strict TypeScript; server/client boundary checks; 36 unit/component tests; production build; 6 Playwright browser tests; and 12 Auth/Firestore emulator tests.
+- Firebase CLI 16.0.1 is pinned and emulator CI uses JDK 25. Seven moderate audit findings remain in development-only Firebase CLI transitive dependencies; production dependencies passed the separate moderate-or-higher audit. No forced breaking downgrade was applied.
+- Temporary write-enabled lockfile bootstrap workflow was removed after generating the committed lockfile. The final workflow has read-only repository permissions.
+- Shared Phase 4 TextField and browser smoke files were minimally reopened for verified accessibility/test defects; changes and regression requirements are recorded in ownership/freeze docs.
+- Phase 7 is not yet accepted: PR #25 must be marked ready, merged after review, and pass post-merge main CI. No live Firebase Console settings, real admin identities, production resources, Storage bucket or billing changes have been made; exact owner/father identities and live settings remain owner-controlled production setup gates.
 
 ## Verified repository state
 
@@ -113,11 +113,11 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 ## Current blockers and controls
 
 - Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are merged to `main` through documentation-only PR #11. No application code or cloud resources were changed.
-- PR #8 remains an open draft, unmerged and not executable-verified. Its head is not mergeable at the time of inspection. Preserve it as a candidate and do not merge as-is.
+- PR #8 is a historical candidate from the earlier foundation effort; PR #25 is the active Phase 7 delivery. Do not merge PR #8 wholesale.
 - PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
-- The PR #8 P0 test-isolation defect remains: the default Vitest suite may include emulator integration tests without the emulator-only guard.
+- The Phase 7 implementation fixes emulator test isolation: default unit tests exclude integration/rules suites, and the explicit emulator suite requires a demo project plus both emulator hosts.
 - Phase 4 frontend clean install, lockfile, lint, type-check, component tests, production build and Playwright smoke tests are verified through PR #16 and main CI run #19. Firebase emulator/integration tests and the separate PR #8 auth/security test suite remain unverified.
-- Frontend CI is configured and passing. Phase 5 bounded request-body handling and server/client import-boundary enforcement are merged and verified by PR-head CI run #29 and post-merge main CI run #30. Protected admin route enforcement, append-only audit enforcement, admin provisioning/disablement, Firebase Auth production settings and emulator tests remain outstanding for Phases 7–8 and 14.
+- Frontend CI and Phase 5 server-boundary enforcement remain verified. Phase 7 admin authentication, centralized route/API authorization, audit events, provisioning/disablement and emulator tests are implemented and passed PR-head CI run #51053733030. Post-merge main verification remains pending.
 - Local PC synchronization is not verified.
 - Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
@@ -125,7 +125,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 
 ## Next sequential action
 
-Begin Phase 7 — authentication, authorization and security — using the accepted Phase 5 server contracts and Phase 6 persistence architecture. Keep PR #8 open and unmerged; review/reuse only after fixing its test-isolation defect and verifying each component in its owning phase.
+Complete Phase 7 by marking PR #25 ready for review, merging only after final checks, verifying post-merge main CI and recording the merge SHA. Do not proceed to Phase 8 until Phase 7 acceptance is recorded.
 
 ## Release discipline
 
