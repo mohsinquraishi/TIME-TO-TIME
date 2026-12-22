@@ -17,7 +17,7 @@ jobs:
   validate:
     name: Lint, types, unit, build and browser smoke
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -46,6 +46,15 @@ jobs:
 
       - name: Unit and component tests
         run: npm run test:unit
+
+      - name: Firebase emulator Java runtime
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Auth and Firestore emulator tests
+        run: npm run test:emulated
 
       - name: Production build
         run: npm run build
