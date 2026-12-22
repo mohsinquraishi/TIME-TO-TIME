@@ -3,8 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { allocateReferenceInTransaction } from "@/lib/platform/common";
 import {
-  createCommunication, createContact, createCustomer, createEnquiry, createLocation,
-  listActivity, listCommunications, listContacts, listLocations,
+  createCommunication, createCustomerCommunication, createContact, createCustomer, createEnquiry, createLocation,
+  listActivity, listCommunications, listCustomerCommunications, listContacts, listLocations,
 } from "@/lib/platform/service";
 import { GET as getCustomers } from "@/app/api/admin/customers/route";
 import { isPrivateObjectPath, listPrivateAttachmentMetadata, registerPrivateAttachmentMetadataInTransaction } from "@/lib/platform/attachments";
@@ -112,6 +112,22 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(audit.size).toBeGreaterThanOrEqual(2);
   });
 
+
+
+  it("records customer-only communications without requiring an enquiry", async () => {
+    const customer = await createCustomer({
+      data: { customerType: "individual", displayName: "Communication Customer" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `customer-communication-owner-${randomUUID()}`,
+    });
+    const created = await createCustomerCommunication({
+      customerId: customer.customerId,
+      data: { channel: "phone", summary: "Customer called with a general question." },
+      actorUid, requestId: randomUUID(), idempotencyKey: `customer-communication-${randomUUID()}`,
+    });
+    const history = await listCustomerCommunications(customer.customerId);
+    expect(history.map((entry) => entry.id)).toContain(created.communicationId);
+    expect(history[0]).toMatchObject({ customerId: customer.customerId, channel: "phone" });
+  });
 
   it("keeps attachment metadata private and never returns storage object paths", async () => {
     const customer = await createCustomer({
