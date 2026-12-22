@@ -13,18 +13,18 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 | ID | Criterion | Evidence required | Status |
 |---|---|---|---|
 | P8-ENG-01 | Admin shell and all Phase 8 pages authenticate independently | Page-guard use review and anonymous browser redirect tests | PR-head and main verified |
-| P8-ENG-02 | Private data access is server-only and uses Phase 7 guard | Route review, import boundary CI and unauthenticated/inactive admin tests | PR-head verified |
-| P8-ENG-03 | Customer/contact/location persistence is validated and transactional | Emulator tests including primary/default invariants | PR-head verified |
-| P8-ENG-04 | Enquiries and communications preserve source/contact history and references | Emulator integration tests | PR-head verified |
-| P8-ENG-05 | Create mutations are durable-idempotent and conflict on key reuse with different payload | Shared primitive replay/conflict tests, concurrent counter test and stable client retry-key review | PR-head verified |
-| P8-ENG-06 | Reference counter is transaction-safe and never decrements/reuses values | Concurrent emulator allocation test plus monotonic transaction code review | PR-head verified |
-| P8-ENG-07 | Audit and activity events are append-only and atomic with mutations | Emulator tests and code review | PR-head verified |
-| P8-ENG-08 | Search and pagination are bounded, stable and cursor-based | Emulator cursor/search tests and bounded-query review; no offsets/unbounded reads | PR-head verified |
-| P8-ENG-09 | Attachment metadata is private and does not expose binary/download paths | Schema/service tests; no upload/download endpoint | PR-head verified |
+| P8-ENG-02 | Private data access is server-only and uses Phase 7 guard | Route review, import boundary CI and unauthenticated/inactive admin tests | PR-head and main verified |
+| P8-ENG-03 | Customer/contact/location persistence is validated and transactional | Emulator tests including primary/default invariants | PR-head and main verified |
+| P8-ENG-04 | Enquiries and communications preserve source/contact history and references | Emulator integration tests | PR-head and main verified |
+| P8-ENG-05 | Create mutations are durable-idempotent and conflict on key reuse with different payload | Shared primitive replay/conflict tests, concurrent counter test and stable client retry-key review | PR-head and main verified |
+| P8-ENG-06 | Reference counter is transaction-safe and never decrements/reuses values | Concurrent emulator allocation test plus monotonic transaction code review | PR-head and main verified |
+| P8-ENG-07 | Audit and activity events are append-only and atomic with mutations | Emulator tests and code review | PR-head and main verified |
+| P8-ENG-08 | Search and pagination are bounded, stable and cursor-based | Emulator cursor/search tests and bounded-query review; no offsets/unbounded reads | PR-head and main verified |
+| P8-ENG-09 | Attachment metadata is private and does not expose binary/download paths | Schema/service tests; no upload/download endpoint | PR-head and main verified |
 | P8-ENG-10 | Existing Phase 4–7 foundation remains stable | Full lint/type/build/unit/browser/Auth/Firestore CI | PR-head and post-merge main verified |
 | P8-ENG-11 | No live cloud, secrets, region, billing, identities or customer data changed | Changed-file/environment review | Reviewed: no live cloud or business data changed |
-| P8-ENG-12 | Customer-only and enquiry-linked communications are supported | Emulator tests for both relationships and customer/enquiry timelines | PR-head verified |
-| P8-ENG-13 | Follow-up due/overdue queue, completion and reschedule lineage are transactional and timezone-safe | Emulator tests for due windows, completion, reschedule links, assignment validation, replay/conflict and Asia/Kolkata boundary | PR-head verified |
+| P8-ENG-12 | Customer-only and enquiry-linked communications are supported | Emulator tests for both relationships and customer/enquiry timelines | PR-head and main verified |
+| P8-ENG-13 | Follow-up due/overdue queue, completion and reschedule lineage are transactional and timezone-safe | Emulator tests for due windows, completion, reschedule links, assignment validation, replay/conflict and Asia/Kolkata boundary | PR-head and main verified |
 
 ## 3. Product acceptance
 
