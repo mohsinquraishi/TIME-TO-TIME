@@ -158,3 +158,8 @@ Prepare a simple incident procedure before production:
 6. Record root cause and preventive actions.
 
 Do not make legal notification promises without verifying applicable obligations.
+
+
+## Phase 7 implementation baseline
+
+The active implementation contract is [PHASE_7_SECURITY_ARCHITECTURE.md](PHASE_7_SECURITY_ARCHITECTURE.md), with progress and evidence in [PHASE_7_SECURITY_ACCEPTANCE.md](PHASE_7_SECURITY_ACCEPTANCE.md). Phase 7 keeps Firestore client rules default-deny, centralizes session/allowlist authorization, requires exact Origin and synchronizer-token CSRF checks, and separates unit tests from demo-project emulator suites. No Auth provider settings, real admin accounts, IAM, billing or cloud resources are changed by repository work. Do not treat this baseline as an implementation or certification until the acceptance matrix is complete.
