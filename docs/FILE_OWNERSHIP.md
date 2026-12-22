@@ -279,3 +279,6 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 
 | `scripts/check-server-boundaries.mjs`, `src/server/architecture.test.ts` | Phase 5 owner; controlled Phase 7 reopen | Detect explicit `server-only` markers and add transitive import-boundary regression fixtures |
 | `firebase.json` | Phase 6 local Firebase config; controlled Phase 7 reopen | Adds Auth emulator endpoint for isolated tests; no real project, rules or cloud resources |
+
+
+**Controlled Phase 6 infrastructure-fact correction (Phase 7 safety dependency):** `.firebaserc` was deleted and the `location` value removed from `firebase.json`; README, FIREBASE_SETUP, PROJECT_STATUS, DECISIONS and PHASE_6_DATABASE_ARCHITECTURE were corrected. The previously tracked Firebase project ID and asia-south1 region had no owner approval or independently verifiable evidence. No project alias or region is selected. This prevents accidental deployment to an unsupported project or irreversible location. All cloud commands now require an explicit owner-approved project ID. Re-freeze these files after Phase 7 closeout.
