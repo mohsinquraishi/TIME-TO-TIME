@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   generate-lock:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'phase-7/auth-security-implementation'
+    if: github.event.pull_request.head.ref == 'phase-7/auth-security-implementation'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
