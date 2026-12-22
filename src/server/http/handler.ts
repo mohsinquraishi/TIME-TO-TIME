@@ -7,6 +7,7 @@ assertServerRuntime();
 export type ApiHandler = (
   request: Request,
   context: RequestContext,
+  routeContext?: unknown,
 ) => Promise<Response>;
 
 function attachResponseHeaders(response: Response, requestId: string): Response {
@@ -27,11 +28,11 @@ function attachResponseHeaders(response: Response, requestId: string): Response 
  * mapping and non-cacheable response defaults.
  */
 export function withApiHandler(handler: ApiHandler) {
-  return async function handle(request: Request): Promise<Response> {
+  return async function handle(request: Request, routeContext?: unknown): Promise<Response> {
     const context = createRequestContext();
 
     try {
-      const response = await handler(request, context);
+      const response = await handler(request, context, routeContext);
       return attachResponseHeaders(response, context.requestId);
     } catch (error) {
       return attachResponseHeaders(
