@@ -81,6 +81,24 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(upcoming.items.map((item) => item.id)).toContain(scheduled.followUpId);
     expect(upcoming.items.find((item) => item.id === scheduled.followUpId)?.assignedAdminUid).toBe(actorUid);
 
+    const localDateParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(new Date(Date.now() + 48 * 60 * 60 * 1000));
+    const localDate = Object.fromEntries(localDateParts.map((part) => [part.type, part.value]));
+    const boundaryDueAt = `${localDate.year}-${localDate.month}-${localDate.day}T00:30:00+05:30`;
+    const boundaryFollowUp = await createFollowUp({
+      enquiryId: enquiry.enquiryId,
+      data: { dueAt: boundaryDueAt, timeZone: "Asia/Kolkata" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `followup-boundary-${randomUUID()}`,
+    });
+    const boundaryItem = (await listEnquiryFollowUps(enquiry.enquiryId, { pageSize: "25", cursor: null }))
+      .items.find((item) => item.id === boundaryFollowUp.followUpId);
+    expect(boundaryItem?.timeZone).toBe("Asia/Kolkata");
+    const renderedLocalDate = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+    }).format(new Date(String(boundaryItem?.dueAt)));
+    expect(renderedLocalDate).toBe(`${localDate.year}-${localDate.month}-${localDate.day}`);
+
     const nextDueAt = new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString();
     const rescheduled = await rescheduleFollowUp({
       followUpId: scheduled.followUpId,
