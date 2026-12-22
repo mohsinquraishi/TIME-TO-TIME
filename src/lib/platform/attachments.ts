@@ -1,9 +1,10 @@
 import "server-only";
 
-import { FieldValue, type Transaction } from "firebase-admin/firestore";
+import { FieldPath, FieldValue, Timestamp, type Transaction } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
+import { decodeCursor, encodeCursor, parsePageSize } from "./common";
 
 export type AttachmentOwner = "customer" | "enquiry";
 
@@ -75,27 +76,40 @@ export async function registerPrivateAttachmentMetadataInTransaction(
   return ref.id;
 }
 
-export async function listPrivateAttachmentMetadata(ownerType: AttachmentOwner, ownerId: string) {
+export async function listPrivateAttachmentMetadata(ownerType: AttachmentOwner, ownerId: string, params: { pageSize: string | null; cursor: string | null }) {
   const db = getAdminDb();
   const parentCollection = ownerType === "customer" ? "customers" : "enquiries";
   const parent = await db.collection(parentCollection).doc(ownerId).get();
   if (!parent.exists) throw new ApiError("NOT_FOUND");
-  const snapshot = await db.collection("attachmentMetadata")
+  const pageSize = parsePageSize(params.pageSize);
+  let query = db.collection("attachmentMetadata")
     .where("ownerType", "==", ownerType)
     .where("ownerId", "==", ownerId)
     .orderBy("createdAt", "desc")
-    .limit(100)
-    .get();
-  return snapshot.docs.map((document) => {
-    const data = document.data();
-    return {
-      id: document.id,
-      originalName: data.originalName,
-      contentType: data.contentType,
-      sizeBytes: data.sizeBytes,
-      access: "admin_only" as const,
-      status: data.status,
-      createdAt: data.createdAt?.toDate?.().toISOString?.() ?? null,
-    };
-  });
+    .orderBy(FieldPath.documentId(), "desc");
+  const cursor = decodeCursor(params.cursor, "createdAt");
+  if (cursor) query = query.startAfter(Timestamp.fromMillis(cursor.value as number), cursor.id);
+  const snapshot = await query.limit(pageSize + 1).get();
+  const hasMore = snapshot.docs.length > pageSize;
+  const page = hasMore ? snapshot.docs.slice(0, pageSize) : snapshot.docs;
+  const last = page.at(-1);
+  const nextCursor = hasMore && last
+    ? encodeCursor({ sort: "createdAt", value: (last.get("createdAt") as Timestamp).toMillis(), id: last.id })
+    : null;
+  return {
+    items: page.map((document) => {
+      const data = document.data();
+      return {
+        id: document.id,
+        originalName: data.originalName,
+        contentType: data.contentType,
+        sizeBytes: data.sizeBytes,
+        access: "admin_only" as const,
+        status: data.status,
+        createdAt: data.createdAt?.toDate?.().toISOString?.() ?? null,
+      };
+    }),
+    nextCursor,
+    hasMore,
+  };
 }
