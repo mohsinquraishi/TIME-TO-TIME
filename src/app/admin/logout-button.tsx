@@ -25,8 +25,9 @@ export function AdminLogoutButton() {
         cache: "no-store",
         headers: { "x-csrf-token": csrf.token },
       });
-      if (!response.ok) throw new Error("Logout could not be fully recorded.");
-      router.replace("/admin/login");
+      if (!response.ok) throw new Error("Logout could not be completed.");
+      const result = await response.json().catch(() => ({})) as { warning?: string };
+      router.replace(result.warning ? "/admin/login?securityWarning=1" : "/admin/login");
       router.refresh();
     } catch {
       setError("Unable to complete logout. Please retry.");
