@@ -3,7 +3,7 @@ import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 
 export const runtime = "nodejs";
 
@@ -21,8 +21,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   let auditFailed = false;
   if (session) {
     try {
-      const decoded = await adminAuth.verifySessionCookie(session, true);
-      const snapshot = await adminDb.collection("admins").doc(decoded.uid).get();
+      const decoded = await getAdminAuth().verifySessionCookie(session, true);
+      const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
       const record = snapshot.data();
       if (snapshot.exists && record?.active === true && record?.role === "admin"
         && record?.email === decoded.email && decoded.email_verified === true) {
