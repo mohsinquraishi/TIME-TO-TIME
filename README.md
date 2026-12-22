@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–6 are accepted and merged. Phase 6 PR #21 merge commit `fedbb8a24bcc014e2094725af2d212ac81ae8c9d`; PR-head CI run #45 and post-merge main CI run #46 passed. Current sequential phase: Phase 7 — authentication, authorization and security.
+**Project status:** Phases 0–7 are accepted and merged. Phase 7 PR #25 merge commit `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; PR-head CI run #51054460649 and post-merge main CI run #51055180328 passed. Current sequential phase: Phase 8 — shared business platform.
 
 ## Current planning documents
 
@@ -78,7 +78,7 @@ The owner-approved roadmap contains **15 delivery phases (1–15), preceded by P
 
 Phase-owned files are frozen only after verification and acceptance. Shared/frozen files can be changed for justified defects or approved requirements, with documented impact analysis and regression testing. See [approved roadmap](docs/ROADMAP.md), [file ownership](docs/FILE_OWNERSHIP.md), and [file freeze register](docs/FILE_FREEZE_REGISTER.md).
 
-The earlier UX proposal in [PR #10](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10) was reviewed and superseded by the accepted Phase 2 documentation in [PR #13](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/13); its stale Phase 1 status files were not merged. [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) remains an unmerged implementation candidate; review and selectively reuse its server/auth work only in Phases 5–7 after fixing its test-isolation defect and passing executable verification. Never merge it wholesale.
+The earlier UX proposal in [PR #10](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/10) was reviewed and superseded by the accepted Phase 2 documentation in [PR #13](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/13); its stale Phase 1 status files were not merged. [PR #8 engineering foundation](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/8) remains an unmerged historical candidate; do not merge it wholesale. The accepted Phase 7 authentication/security implementation is [PR #25](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/25).
 
 ## Important business workflows
 
@@ -126,7 +126,7 @@ The master plan is the integrated scope, dependency, risk and acceptance baselin
 - [Current project status](docs/PROJECT_STATUS.md)
 - [Repository transition audit](docs/TRANSITION_AUDIT.md)
 
-The Phase 6 logical data model and query contract are accepted architecture baselines, not deployed collections, indexes, repositories, security rules, backups or production data. Authentication and deployment documents remain proposals until their owning phases pass acceptance.
+The Phase 6 logical data model and query contract are accepted architecture baselines, not deployed collections, indexes, repositories, backups or production data. Phase 7 authentication/security design and implementation are accepted; deployment and production Firebase configuration remain owner-controlled future gates.
 
 ## Owner verification required
 
