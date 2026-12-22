@@ -22,3 +22,5 @@
 .filters button:hover { background:var(--color-surface-subtle); }
 
 .overdue { color:var(--color-status-danger); font-weight:700; }
+
+.followUpActions { display:grid; gap:.65rem; width:min(100%,34rem); }
