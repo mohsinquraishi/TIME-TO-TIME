@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Notice, TextField } from "@/components/ui/primitives";
-import { submitAdminMutation } from "./admin-form-utils";
+import { submitAdminMutation, useIdempotencyKey } from "./admin-form-utils";
 import styles from "./forms.module.css";
 
 function FormFeedback({ error, success }: { error: string | null; success: string | null }) {
@@ -14,6 +14,7 @@ function FormFeedback({ error, success }: { error: string | null; success: strin
 
 export function CustomerCreateForm() {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -32,7 +33,8 @@ export function CustomerCreateForm() {
       ...(values.get("email") ? { email: String(values.get("email")) } : {}),
     };
     try {
-      await submitAdminMutation("/api/admin/customers", "POST", payload);
+      await submitAdminMutation("/api/admin/customers", "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setType("individual"); setSuccess("Customer created.");
       router.refresh();
     } catch (cause) {
@@ -83,7 +85,8 @@ export function EnquiryCreateForm() {
       ...(contactPhone ? { contactPhone } : {}),
     };
     try {
-      await submitAdminMutation("/api/admin/enquiries", "POST", payload);
+      await submitAdminMutation("/api/admin/enquiries", "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setSuccess("Enquiry recorded.");
       router.refresh();
     } catch (cause) {
@@ -133,7 +136,8 @@ export function ContactCreateForm({ customerId }: { customerId: string }) {
       isPrimary: values.get("isPrimary") === "on",
     };
     try {
-      await submitAdminMutation(`/api/admin/customers/${encodeURIComponent(customerId)}/contacts`, "POST", payload);
+      await submitAdminMutation(`/api/admin/customers/${encodeURIComponent(customerId)}/contacts`, "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setSuccess("Contact added."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Contact could not be added."); }
     finally { setBusy(false); }
@@ -169,7 +173,8 @@ export function LocationCreateForm({ customerId }: { customerId: string }) {
       ...optional, isDefault: values.get("isDefault") === "on",
     };
     try {
-      await submitAdminMutation(`/api/admin/customers/${encodeURIComponent(customerId)}/locations`, "POST", payload);
+      await submitAdminMutation(`/api/admin/customers/${encodeURIComponent(customerId)}/locations`, "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setSuccess("Location added."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Location could not be added."); }
     finally { setBusy(false); }
@@ -212,7 +217,8 @@ export function CommunicationCreateForm({ enquiryId, customerId }: Communication
       const path = enquiryId
         ? `/api/admin/enquiries/${encodeURIComponent(enquiryId)}/communications`
         : `/api/admin/customers/${encodeURIComponent(customerId!)}/communications`;
-      await submitAdminMutation(path, "POST", payload);
+      await submitAdminMutation(path, "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setSuccess("Communication recorded."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Communication could not be recorded."); }
     finally { setBusy(false); }
@@ -247,11 +253,13 @@ export function FollowUpCreateForm({ enquiryId }: { enquiryId: string }) {
     event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
     const form = event.currentTarget; const values = new FormData(form);
     try {
-      await submitAdminMutation(`/api/admin/enquiries/${encodeURIComponent(enquiryId)}/follow-ups`, "POST", {
+      const payload = {
         dueAt: toBusinessIso(String(values.get("dueAt") ?? "")),
-        timeZone: "Asia/Kolkata",
+        timeZone: "Asia/Kolkata" as const,
         ...(values.get("notes") ? { notes: String(values.get("notes")) } : {}),
-      });
+      };
+      await submitAdminMutation(`/api/admin/enquiries/${encodeURIComponent(enquiryId)}/follow-ups`, "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setSuccess("Follow-up scheduled."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Follow-up could not be scheduled."); }
     finally { setBusy(false); }
@@ -275,9 +283,9 @@ export function FollowUpCompleteForm({ followUpId }: { followUpId: string }) {
     event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
     const values = new FormData(event.currentTarget);
     try {
-      await submitAdminMutation(`/api/admin/follow-ups/${encodeURIComponent(followUpId)}/complete`, "POST", {
-        ...(values.get("outcomeNotes") ? { outcomeNotes: String(values.get("outcomeNotes")) } : {}),
-      });
+      const payload = { ...(values.get("outcomeNotes") ? { outcomeNotes: String(values.get("outcomeNotes")) } : {}) };
+      await submitAdminMutation(`/api/admin/follow-ups/${encodeURIComponent(followUpId)}/complete`, "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       setSuccess("Follow-up completed."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Follow-up could not be completed."); }
     finally { setBusy(false); }
@@ -298,11 +306,13 @@ export function FollowUpRescheduleForm({ followUpId }: { followUpId: string }) {
     event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
     const form = event.currentTarget; const values = new FormData(form);
     try {
-      await submitAdminMutation(`/api/admin/follow-ups/${encodeURIComponent(followUpId)}/reschedule`, "POST", {
+      const payload = {
         dueAt: toBusinessIso(String(values.get("dueAt") ?? "")),
-        timeZone: "Asia/Kolkata",
+        timeZone: "Asia/Kolkata" as const,
         ...(values.get("notes") ? { notes: String(values.get("notes")) } : {}),
-      });
+      };
+      await submitAdminMutation(`/api/admin/follow-ups/${encodeURIComponent(followUpId)}/reschedule`, "POST", payload, idempotency.forPayload(payload));
+      idempotency.clear();
       form.reset(); setSuccess("Follow-up rescheduled. The previous record is retained."); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Follow-up could not be rescheduled."); }
     finally { setBusy(false); }
