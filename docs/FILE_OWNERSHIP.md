@@ -258,18 +258,18 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | Admin allowlist/provision/disable/revoke and security audit | 7 | Exactly two owner-provisioned admins; server-authoritative identity and audit |
 | `firestore.rules`, future `storage.rules` | 7 | Default-deny/narrow tested policy; no public expansion before feature phase |
 | Auth/Firestore emulator tests/config | 7 | Explicit demo-project execution; excluded from default unit suite |
-| Phase 7 CI steps/scripts | 7 (shared CI) | Minimal emulator job; preserve read-only permissions and npm ci |
+| Phase 7 CI steps/scripts | 7 (shared CI) | Read-only emulator job, dependency audits and tracked-file credential-pattern scan; preserve npm ci and contents:read permissions |
 | `package.json`, `package-lock.json` | 4 (shared-file change requested by 7) | Exact dependency pins and reproducible lock; full CI required |
-| `.github/workflows/frontend-ci.yml` | 4 (shared-file change requested by 7) | Bounded emulator job only with regression verification |
+| `.github/workflows/frontend-ci.yml` | 4 (shared-file change requested by 7) | Bounded read-only emulator job plus dependency/credential checks with regression verification |
 
-Phase 7 design files are on `phase-7/authentication-security`. No auth source is merged or accepted yet. PR #8 remains candidate code only; reuse individual files after review and test-isolation fixes.
+Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`. Phase 7 is accepted for the repository security-foundation scope. PR #8 remains a historical, unmerged candidate and is not the delivery branch.
 
 
 ### Phase 7 shared-file reopening record
 
-- `next.config.ts` is Phase 4-owned. Phase 7 reopened it minimally to add production-only HSTS (`max-age=31536000`) because this is a baseline transport-security control. The existing security headers were preserved; Playwright now asserts HSTS and the prior smoke suite passed on the preceding code snapshot. Re-run full browser regression on the final Phase 7 head.
+- `next.config.ts` is Phase 4-owned. Phase 7 reopened it minimally to add production-only HSTS (`max-age=31536000`) because this is a baseline transport-security control. The existing security headers were preserved; Playwright asserts HSTS; all 6 browser tests passed on PR-head and post-merge main CI run #51055180328. File re-frozen after acceptance.
 - `.gitignore` is Phase 0/4 shared hygiene; Phase 7 added only the explicit `.env.emulator.example` exception so the safe demo-only template can be committed. No secret or local env file is tracked.
-- `package.json`/lock and `.github/workflows/frontend-ci.yml` were minimally reopened for exact Firebase dependencies, reproducible lock and read-only emulator CI job. Preserve Phase 4 lint/type/build/browser checks and read-only permissions.
-- `src/components/ui/primitives.tsx` was minimally reopened to fix an accessible-name separator regression exposed by Phase 7 CI (`Phone numberRequired` → `Phone number Required`). This is a whitespace-only correction to the Phase 4-owned shared TextField; full component/browser regression is required before re-freeze.
-- `e2e/smoke.spec.ts` was minimally reopened after Phase 7 Playwright CI showed its homepage test was still looking for administrator login fields on the public root route. Those stale focus assertions were removed; dedicated skip-link and `/admin/login` tests remain. Full Playwright regression is required before re-freeze.
-- `.github/workflows/frontend-ci.yml` was minimally reopened again to add a tracked-file credential-pattern scan to the validate job. It complements manual changed-file review and does not replace GitHub Secret Protection or a full history-aware secret scanner.
+- `package.json`/lock and `.github/workflows/frontend-ci.yml` were minimally reopened for exact Firebase dependencies, reproducible lock and read-only emulator CI job. Preserve Phase 4 lint/type/build/browser checks and read-only permissions; PR-head and post-merge main CI passed clean npm ci, audits, credential-pattern scan, emulator, unit and browser tests.
+- `src/components/ui/primitives.tsx` was minimally reopened to fix an accessible-name separator regression exposed by Phase 7 CI (`Phone numberRequired` → `Phone number Required`). This is a whitespace-only correction to the Phase 4-owned shared TextField; 36 unit/component tests and all 6 Playwright tests passed on PR-head and post-merge main CI; file re-frozen.
+- `e2e/smoke.spec.ts` was minimally reopened after Phase 7 Playwright CI showed its homepage test was still looking for administrator login fields on the public root route. Those stale focus assertions were removed; dedicated skip-link and `/admin/login` tests remain. All 6 Playwright tests passed on PR-head and post-merge main CI; file re-frozen.
+- `.github/workflows/frontend-ci.yml` was minimally reopened again to add a tracked-file credential-pattern scan to the validate job. It passed on PR-head and post-merge main CI. It complements targeted changed-file review and does not replace GitHub Secret Protection or a full history-aware secret scanner.
