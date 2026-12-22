@@ -50,8 +50,16 @@ export async function disableAdminAccount(
     await getAdminAuth().updateUser(targetUid, { disabled: true });
     await getAdminAuth().revokeRefreshTokens(targetUid);
   } catch {
-    // The allowlist is already inactive, so application access remains denied.
-    throw new AdminDisablementError("The allowlist is disabled, but Firebase identity disablement or revocation needs operator follow-up.");
+    // The allowlist is already inactive and sessionVersion has advanced, so old app sessions fail closed.
+    await appendAuditEvent({
+      entityType: "admin",
+      entityId: targetUid,
+      action: "admin.allowlist.disabled",
+      actorUid: actor.uid,
+      requestId,
+      reason: reason.trim(),
+    }).catch(() => undefined);
+    throw new AdminDisablementError("The allowlist is disabled and prior application sessions are invalid, but Firebase identity disablement or token revocation needs operator follow-up.");
   }
 
   try {
