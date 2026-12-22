@@ -31,7 +31,7 @@ Excluded:
 
 ## 2. Architecture
 
-All private data operations use Next.js Node.js Route Handlers → Phase 7 `withAdminApi` → Phase 5 bounded JSON/request context → Zod schema → Phase 8 application service → Firebase Admin Firestore. The browser never imports Firebase Admin or accesses private Firestore collections directly. Firestore Rules remain default-deny; Admin SDK bypasses Rules, so every server route must authenticate the session and active-admin record before calling a service.
+All private data operations use Next.js Node.js Route Handlers → Phase 7 `withAdminApi` → Phase 5 bounded JSON/request context → Zod schema → Phase 8 application service → Firebase Admin Firestore. The Phase 5 HTTP wrapper forwards optional Next.js route context so dynamic resource IDs remain outside caller-controlled JSON; its request-ID, no-store and safe-error behavior is unchanged. The browser never imports Firebase Admin or accesses private Firestore collections directly. Firestore Rules remain default-deny; Admin SDK bypasses Rules, so every server route must authenticate the session and active-admin record before calling a service.
 
 Domain and application services remain independent of React/Next request objects. Routes stay thin. Server pages authenticate independently before reading data. Client components submit to protected APIs and render safe API errors.
 
