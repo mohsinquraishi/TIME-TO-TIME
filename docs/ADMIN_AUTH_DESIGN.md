@@ -109,3 +109,10 @@ Use Firebase Authentication's password-reset flow for the pre-provisioned accoun
 - Firestore server client libraries bypass Security Rules: https://firebase.google.com/docs/firestore/solutions/role-based-access
 
 This is a proposed security design, not evidence that authentication or authorization has been implemented or tested.
+
+
+---
+
+## Phase 7 superseding implementation contract
+
+The detailed, current security implementation contract is [PHASE_7_SECURITY_ARCHITECTURE.md](PHASE_7_SECURITY_ARCHITECTURE.md), with evidence tracked in [PHASE_7_SECURITY_ACCEPTANCE.md](PHASE_7_SECURITY_ACCEPTANCE.md). Where this earlier proposal differs, Phase 7 architecture controls. In particular, use SameSite=Strict, require verified email matching the active allowlist, use the Phase 5 bounded streaming request parser, keep emulator tests isolated from default unit tests, and fail closed on audit/authorization failures. The 12-hour session, five-minute recent-auth window and any rate-limit thresholds remain proposed until owner approval for production.
