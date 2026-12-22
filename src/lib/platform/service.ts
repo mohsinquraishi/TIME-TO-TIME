@@ -429,3 +429,47 @@ export async function getEnquiry(enquiryId: string) {
     updatedAt: data.updatedAt instanceof Timestamp ? data.updatedAt.toDate().toISOString() : null,
   };
 }
+
+export async function createCustomerCommunication(input: {
+  customerId: string; data: CommunicationCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
+}) {
+  const db = getAdminDb();
+  const customerRef = db.collection("customers").doc(input.customerId);
+  const communicationRef = db.collection("communications").doc();
+  const result = await runIdempotentTransaction({
+    db, actorUid: input.actorUid, operation: `customer.communication.create:${input.customerId}`,
+    idempotencyKey: input.idempotencyKey, requestId: input.requestId, payload: input.data,
+    execute: async (transaction) => {
+      const customer = await transaction.get(customerRef);
+      if (!customer.exists) throw new ApiError("NOT_FOUND");
+      const occurredAt = input.data.occurredAt
+        ? Timestamp.fromDate(new Date(input.data.occurredAt))
+        : Timestamp.now();
+      transaction.create(communicationRef, {
+        customerId: input.customerId,
+        channel: input.data.channel,
+        summary: input.data.summary,
+        occurredAt,
+        recordedAt: FieldValue.serverTimestamp(),
+        recordedBy: input.actorUid,
+        requestId: input.requestId,
+        schemaVersion: 1,
+      });
+      appendActivity(transaction, {
+        entityType: "customer", entityId: input.customerId, action: "customer.communication.recorded",
+        summary: "Customer communication recorded", actorUid: input.actorUid, requestId: input.requestId,
+      });
+      return { communicationId: communicationRef.id };
+    },
+  });
+  return { ...result.value, replayed: result.replayed };
+}
+
+export async function listCustomerCommunications(customerId: string) {
+  const db = getAdminDb();
+  const customer = await db.collection("customers").doc(customerId).get();
+  if (!customer.exists) throw new ApiError("NOT_FOUND");
+  const snapshot = await db.collection("communications").where("customerId", "==", customerId)
+    .orderBy("occurredAt", "desc").limit(100).get();
+  return snapshot.docs.map(toPlain);
+}
