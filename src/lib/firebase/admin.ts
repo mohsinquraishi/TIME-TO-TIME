@@ -1,16 +1,27 @@
 import "server-only";
 
-import { applicationDefault, getApps, initializeApp } from "firebase-admin/app";
+import { applicationDefault, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { getServerEnv } from "@/lib/env";
 
-const env = getServerEnv();
-const existing = getApps().find((app) => app.name === "[DEFAULT]");
-const app = existing ?? initializeApp({
-  projectId: env.FIREBASE_PROJECT_ID,
-  ...(env.usingEmulators ? {} : { credential: applicationDefault() }),
-});
+let firebaseApp: App | undefined;
 
-export const adminAuth = getAuth(app);
-export const adminDb = getFirestore(app);
+function getFirebaseApp(): App {
+  if (firebaseApp) return firebaseApp;
+  const env = getServerEnv();
+  const existing = getApps().find((app) => app.name === "[DEFAULT]");
+  firebaseApp = existing ?? initializeApp({
+    projectId: env.FIREBASE_PROJECT_ID,
+    ...(env.usingEmulators ? {} : { credential: applicationDefault() }),
+  });
+  return firebaseApp;
+}
+
+export function getAdminAuth() {
+  return getAuth(getFirebaseApp());
+}
+
+export function getAdminDb() {
+  return getFirestore(getFirebaseApp());
+}
