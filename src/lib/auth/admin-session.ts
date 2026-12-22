@@ -18,7 +18,7 @@ export function authorizeAdminRecord(
   emailVerified: boolean | undefined,
 ): boolean {
   if (!record || typeof record !== "object" || Array.isArray(record)) return false;
-  return canAccessAdmin(record, tokenEmail, emailVerified);
+  return canAccessAdmin(record as Record<string, unknown>, tokenEmail, emailVerified);
 }
 
 export async function requireActiveAdmin(): Promise<{ uid: string; email: string }> {
@@ -26,9 +26,9 @@ export async function requireActiveAdmin(): Promise<{ uid: string; email: string
   const sessionCookie = cookieStore.get(getSessionCookieName())?.value;
   if (!sessionCookie) throw new AdminAuthenticationError();
 
-  let decoded: Awaited<ReturnType<typeof getAdminAuth().verifySessionCookie>>;
+  let decoded: Awaited<ReturnType<ReturnType<typeof getAdminAuth>["verifySessionCookie"]>>;
   try {
-    decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
+    decoded = await getAdminAuth().verifySessionCookie(sessionCookie, true);
   } catch {
     throw new AdminAuthenticationError();
   }
