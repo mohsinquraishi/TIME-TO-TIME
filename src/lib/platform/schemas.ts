@@ -55,7 +55,7 @@ export const enquiryCreateSchema = z.object({
   contactName: optionalText(120),
   contactPhone: phoneSchema.optional(),
   source: z.enum(["whatsapp", "phone", "walk_in", "website", "other"]),
-  productCategories: z.array(z.enum(["stencils", "motor_covers", "chimneys"])).min(1).max(3),
+  productCategories: z.array(z.enum(["stencils", "motor_covers", "chimneys"])).min(1).max(3).refine((values) => new Set(values).size === values.length),
   initialRequirements: z.string().trim().min(1).max(3000),
   assignedAdminUid: z.string().trim().min(1).max(128).optional(),
 }).strict().refine((value) => Boolean(value.customerId || value.contactName || value.contactPhone), {
