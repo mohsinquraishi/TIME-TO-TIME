@@ -9,7 +9,7 @@ const MAX_REQUESTS = 10;
 
 export async function consumeAdminSessionRateLimit(uid: string): Promise<RateLimitDecision> {
   if (!uid || uid.length > 128) throw new TypeError("Invalid administrator identifier.");
-  const ref = getAdminDb().collection("securityRateLimits").doc(`admin-session-${uid}`);
+  const ref = getAdminDb().collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange");
   const nowMs = Date.now();
 
   return getAdminDb().runTransaction(async (transaction) => {
