@@ -1,6 +1,6 @@
 # Time To Time — Phase 7 Security Acceptance
 
-**Status:** PR-head implementation and verification passed; merge and post-merge main CI remain pending  
+**Status:** Accepted and merged — PR #25 and post-merge main CI passed  
 **Phase:** 7 — Authentication, authorization and security  
 **Owner authority:** Routine technical defaults delegated 22 December 2026; identities and production infrastructure remain owner-controlled
 
@@ -47,7 +47,7 @@ Phase 7 is complete only when server-side authentication and authorization are i
 
 - Phase-start main commit: `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`.
 - Active implementation: PR #25, branch `phase-7/auth-security-implementation`; it remains open, draft and unmerged pending final acceptance.
-- Verified PR head: `cb3dafd13874b0eb674cff7a7ffe80a6f79047a9`. Final observed PR-head CI run #51054460649 passed both jobs: frontend/security and Auth/Firestore emulator.
+- Verified PR head: `cb3dafd13874b0eb674cff7a7ffe80a6f79047a9`; PR-head CI run #51054460649 passed both jobs. Post-merge main CI run #51055180328 also passed both jobs on merge commit `d4a9c5427fba73a7c10c377cd39e31d177d7531e`.
 - The lockfile is committed and exact direct dependency pins match. The temporary write-enabled lockfile bootstrap workflow has been removed. `test:rules` points to `vitest.emulator.config.mts`.
 - Default Vitest configuration excludes emulator integration/rules suites. The explicit emulator config includes the fail-closed demo-project guard. Emulator evidence: 12 tests passed.
 - Phase 5 bounded request parsing and server-only import checks are reused by the session route and CI.
@@ -66,9 +66,9 @@ Phase 7 is complete only when server-side authentication and authorization are i
 6. Test protected routes/APIs against missing, expired, revoked and inactive-admin sessions before privileged access. **Verified for implemented routes/APIs.**
 7. Run Playwright login route, noindex, keyboard, responsive and protected-route tests. **Verified: 6 tests passed.**
 8. Review changes for secrets, production IDs, unsafe rule relaxation and frozen Phase 4/5 changes. **Credential-pattern scan and targeted review passed; shared Phase 4 re-openings documented.**
-9. Merge after final PR checks pass; verify post-merge main checks. **Pending.**
-10. Record merge SHA, CI run IDs and test counts after merge. **Pending.**
+9. Merge after final PR checks pass; verify post-merge main checks. **Verified: PR #25 merged; main CI run #51055180328 passed.**
+10. Record merge SHA, CI run IDs and test counts after merge. **Verified: merge `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; PR-head run #51054460649; post-merge main run #51055180328; 36 unit/component, 6 Playwright and 12 emulator tests passed.**
 
 ## 7. Current decision
 
-**Phase 7 implementation and PR-head verification are complete, but the phase is not yet accepted or closed.** PR #25 must be marked ready, merged after review, and verified by post-merge main CI. The exact owner/father identities and live Firebase Console settings remain owner-controlled production setup gates; they are not prerequisites for accepting the repository security foundation.
+**Phase 7 is accepted and closed for the repository security-foundation scope.** PR #25 is merged and post-merge main CI passed. Exact owner/father identities and live Firebase Console settings remain owner-controlled production setup gates before production login; no real identities or live settings were created by this phase.
