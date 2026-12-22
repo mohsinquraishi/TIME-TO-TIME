@@ -246,3 +246,20 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `firestore.indexes.json` | 6 (manifest contract) | Keep empty until an implemented query requires a validated composite index |
 | `firebase.json` Firestore config | 6/15 shared boundary | Local emulator/database config only; permanent region remains blocked pending owner approval |
 | `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
+
+
+## Phase 7 authentication and security ownership
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `docs/ADMIN_AUTH_DESIGN.md`, `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | 7 | Identity/session design, threat boundaries and phase evidence; no production configuration claim |
+| Firebase client/Admin initialization | 7 | Auth client and server-only Admin SDK; emulator/production separation |
+| Admin login, session, CSRF, logout, protected route/API | 7 | Session lifecycle and centralized authorization; consume Phase 5 bounded parser |
+| Admin allowlist/provision/disable/revoke and security audit | 7 | Exactly two owner-provisioned admins; server-authoritative identity and audit |
+| `firestore.rules`, future `storage.rules` | 7 | Default-deny/narrow tested policy; no public expansion before feature phase |
+| Auth/Firestore emulator tests/config | 7 | Explicit demo-project execution; excluded from default unit suite |
+| Phase 7 CI steps/scripts | 7 (shared CI) | Minimal emulator job; preserve read-only permissions and npm ci |
+| `package.json`, `package-lock.json` | 4 (shared-file change requested by 7) | Exact dependency pins and reproducible lock; full CI required |
+| `.github/workflows/frontend-ci.yml` | 4 (shared-file change requested by 7) | Bounded emulator job only with regression verification |
+
+Phase 7 design files are on `phase-7/authentication-security`. No auth source is merged or accepted yet. PR #8 remains candidate code only; reuse individual files after review and test-isolation fixes.
