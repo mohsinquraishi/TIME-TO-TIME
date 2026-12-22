@@ -44,6 +44,7 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
       <section className={styles.section}><h2>Record customer communication</h2><CommunicationCreateForm customerId={customerId} /></section>
       <section className={styles.section}><h2>Communication history</h2>
         {communications.items.length ? <ul className={styles.list}>{communications.items.map((entry) => <li className={styles.listItem} key={String(entry.id)}><div><strong>{String(entry.channel)}</strong><p>{String(entry.summary)}</p></div><span className={styles.meta}>{String(entry.occurredAt ?? "")}</span></li>)}</ul> : <p className={styles.empty}>No communication recorded yet.</p>}
+        {communications.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?communicationsCursor=${encodeURIComponent(communications.nextCursor)}`}>More communications</Link></p> : null}
       </section>
       {activity.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?activityCursor=${encodeURIComponent(activity.nextCursor)}`}>More activity</Link></p> : null}
       <section className={styles.section}><h2>Contacts</h2><ContactCreateForm customerId={customerId} />
