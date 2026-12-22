@@ -268,7 +268,7 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `src/lib/auth/cookie-options.ts` and tests | Phase 7 | Shared strict cookie policy and production/development assertions |
 
 
-**Controlled Phase 6 schema reopen (Phase 7 security dependency):** `docs/DATABASE_SCHEMA.md` was minimally extended with `admins.sessionVersion`, `admins/{uid}/sessions/{sha256(cookie)}` and the nested session-exchange rate-limit state. This is required to revoke one session on logout and invalidate all older sessions on admin disablement without adding new root collections. No business entities, financial fields, indexes or query catalogue entries were changed. Re-freeze after Phase 7 acceptance.
+**Controlled Phase 6 schema reopen (Phase 7 security dependency):** `docs/DATABASE_SCHEMA.md` was minimally extended with `admins.sessionVersion`, `admins/{uid}/sessions/{sha256(cookie)}` and transactional session-exchange rate-limit fields on the admin document. This is required to revoke one session on logout and invalidate all older sessions on admin disablement without adding new root collections. No business entities, financial fields, indexes or query catalogue entries were changed. Re-freeze after Phase 7 acceptance.
 
 | `scripts/provision-admins.mjs` | Phase 7 | Dry-run by default; owner-gated creation/activation of exactly two allowlist records; no Auth user/password creation |
 | `scripts/disable-admin.mjs` | Phase 7 | Owner-gated disablement of the non-owner admin; no public route; ADC only |
