@@ -72,11 +72,28 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       actorUid, requestId: randomUUID(), idempotencyKey: `followup-enquiry-${randomUUID()}`,
     });
     const firstDueAt = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
+    const createKey = `followup-create-${randomUUID()}`;
+    const createData = { dueAt: firstDueAt, timeZone: "Asia/Kolkata" as const, notes: "Call customer back." };
     const scheduled = await createFollowUp({
-      enquiryId: enquiry.enquiryId,
-      data: { dueAt: firstDueAt, timeZone: "Asia/Kolkata", notes: "Call customer back." },
-      actorUid, requestId: randomUUID(), idempotencyKey: `followup-create-${randomUUID()}`,
+      enquiryId: enquiry.enquiryId, data: createData,
+      actorUid, requestId: randomUUID(), idempotencyKey: createKey,
     });
+    const replayedCreate = await createFollowUp({
+      enquiryId: enquiry.enquiryId, data: createData,
+      actorUid, requestId: randomUUID(), idempotencyKey: createKey,
+    });
+    expect(replayedCreate.replayed).toBe(true);
+    expect(replayedCreate.followUpId).toBe(scheduled.followUpId);
+    await expect(createFollowUp({
+      enquiryId: enquiry.enquiryId,
+      data: { ...createData, dueAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString() },
+      actorUid, requestId: randomUUID(), idempotencyKey: createKey,
+    })).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(createFollowUp({
+      enquiryId: enquiry.enquiryId,
+      data: { dueAt: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(), timeZone: "Asia/Kolkata", assignedAdminUid: "missing-admin" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `followup-assignment-${randomUUID()}`,
+    })).rejects.toMatchObject({ code: "VALIDATION_FAILED" });
     const upcoming = await listFollowUpsDueSoon({ windowDays: "7", pageSize: "25", cursor: null });
     expect(upcoming.items.map((item) => item.id)).toContain(scheduled.followUpId);
     expect(upcoming.items.find((item) => item.id === scheduled.followUpId)?.assignedAdminUid).toBe(actorUid);
@@ -100,11 +117,18 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(renderedLocalDate).toBe(`${localDate.year}-${localDate.month}-${localDate.day}`);
 
     const nextDueAt = new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString();
+    const rescheduleKey = `followup-reschedule-${randomUUID()}`;
+    const rescheduleData = { dueAt: nextDueAt, timeZone: "Asia/Kolkata" as const };
     const rescheduled = await rescheduleFollowUp({
-      followUpId: scheduled.followUpId,
-      data: { dueAt: nextDueAt, timeZone: "Asia/Kolkata" },
-      actorUid, requestId: randomUUID(), idempotencyKey: `followup-reschedule-${randomUUID()}`,
+      followUpId: scheduled.followUpId, data: rescheduleData,
+      actorUid, requestId: randomUUID(), idempotencyKey: rescheduleKey,
     });
+    const replayedReschedule = await rescheduleFollowUp({
+      followUpId: scheduled.followUpId, data: rescheduleData,
+      actorUid, requestId: randomUUID(), idempotencyKey: rescheduleKey,
+    });
+    expect(replayedReschedule.replayed).toBe(true);
+    expect(replayedReschedule.followUpId).toBe(rescheduled.followUpId);
     const previous = await db.collection("followUps").doc(scheduled.followUpId).get();
     const next = await db.collection("followUps").doc(rescheduled.followUpId).get();
     expect(previous.get("status")).toBe("rescheduled");
@@ -115,11 +139,17 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const history = await listEnquiryFollowUps(enquiry.enquiryId, { pageSize: "25", cursor: null });
     expect(history.items.map((item) => item.id)).toEqual(expect.arrayContaining([scheduled.followUpId, rescheduled.followUpId]));
 
+    const completeKey = `followup-complete-${randomUUID()}`;
+    const completeData = { outcomeNotes: "Customer was contacted." };
     const completed = await completeFollowUp({
-      followUpId: rescheduled.followUpId,
-      data: { outcomeNotes: "Customer was contacted." },
-      actorUid, requestId: randomUUID(), idempotencyKey: `followup-complete-${randomUUID()}`,
+      followUpId: rescheduled.followUpId, data: completeData,
+      actorUid, requestId: randomUUID(), idempotencyKey: completeKey,
     });
+    const replayedCompletion = await completeFollowUp({
+      followUpId: rescheduled.followUpId, data: completeData,
+      actorUid, requestId: randomUUID(), idempotencyKey: completeKey,
+    });
+    expect(replayedCompletion.replayed).toBe(true);
     expect(completed.followUpId).toBe(rescheduled.followUpId);
     const completedDoc = await db.collection("followUps").doc(rescheduled.followUpId).get();
     expect(completedDoc.get("status")).toBe("completed");
