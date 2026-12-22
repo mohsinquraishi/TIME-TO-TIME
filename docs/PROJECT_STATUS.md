@@ -1,30 +1,30 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–6 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–7 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 22 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 7 — authentication, authorization and security. Phases 0–6 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 8 — shared business platform. Phases 0–7 are accepted and closed for their documented acceptance scopes.
 
-This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
+This document distinguishes merged source, authored tests and verified execution.
 
-## Phase 7 — authentication, authorization and security (PR-head verified; merge pending)
+## Phase 7 — authentication, authorization and security (accepted and merged)
 
-- Phase 7 implementation is on dedicated branch `phase-7/auth-security-implementation`, PR #25, based on main commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`. Main remains unchanged until merge.
+- Phase 7 implementation merged to canonical `main` through PR #25 as squash commit `d4a9c5427fba73a7c10c377cd39e31d177d7531e` on 22 December 2026.
 - Implemented lazy server-only Firebase Admin initialization with strict demo-project/emulator pairing; bounded session exchange; five-minute recent-auth and revocation checks; verified-email active-admin allowlist; secure session cookies; CSRF/Origin checks; durable session rate limit; audit events; centralized protected API wrapper; protected admin landing page; controlled provisioning cap of two admins; fail-closed disablement and last-admin lockout protection.
 - Firestore client rules remain default-deny. Default Vitest excludes emulator integration/rules suites; explicit Auth/Firestore emulator suite fails closed unless project ID is `demo-*` and both emulator hosts are set.
-- Final verified PR head: `cb3dafd13874b0eb674cff7a7ffe80a6f79047a9`; PR-head workflow run [#51054460649](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51054460649) passed both frontend/security and Auth/Firestore emulator jobs.
-- Verified in that run: clean npm ci; high/critical full-tree audit; production dependency audit at moderate severity; tracked-file credential-pattern scan; ESLint; strict TypeScript; server/client boundary checks; 36 unit/component tests; production build; 6 Playwright browser tests; and 12 Auth/Firestore emulator tests.
+- PR-head CI run [#51054460649](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51054460649) and post-merge main CI run [#51055180328](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51055180328) passed both frontend/security and Auth/Firestore emulator jobs.
+- Verified on both CI runs: clean npm ci; high/critical full-tree audit; production dependency audit at moderate severity; tracked-file credential-pattern scan; ESLint; strict TypeScript; server/client boundary checks; 36 unit/component tests; production build; 6 Playwright browser tests; and 12 Auth/Firestore emulator tests.
 - Firebase CLI 16.0.1 is pinned and emulator CI uses JDK 25. Seven moderate audit findings remain in development-only Firebase CLI transitive dependencies; production dependencies passed the separate moderate-or-higher audit. No forced breaking downgrade was applied.
 - Temporary write-enabled lockfile bootstrap workflow was removed after generating the committed lockfile. The final workflow has read-only repository permissions.
-- Shared Phase 4 TextField and browser smoke files were minimally reopened for verified accessibility/test defects; changes and regression requirements are recorded in ownership/freeze docs.
-- Phase 7 is not yet accepted: PR #25 must be marked ready, merged after review, and pass post-merge main CI. No live Firebase Console settings, real admin identities, production resources, Storage bucket or billing changes have been made; exact owner/father identities and live settings remain owner-controlled production setup gates.
+- Shared Phase 4 TextField and browser smoke files were minimally reopened for verified accessibility/test defects; changes and regression evidence are recorded in ownership/freeze docs.
+- Phase 7 is accepted and closed for the repository security-foundation scope. No live Firebase Console settings, real admin identities, production resources, Storage bucket or billing changes were made; exact owner/father identities and live settings remain owner-controlled production setup gates before production login.
 
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
 - Phase 0 merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent changes on `main` in this closeout were documentation-only status corrections.
-- Main contains the approved planning/documentation baseline, accepted Phase 4 frontend source tree and accepted Phase 5 generic server foundation. Firebase persistence, authentication and business modules remain unimplemented.
+- Main contains the approved planning/documentation baseline, accepted Phase 4 frontend source tree, Phase 5 generic server foundation and Phase 7 authentication/security foundation. Phase 8 persistence adapters and later business modules remain unimplemented.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
