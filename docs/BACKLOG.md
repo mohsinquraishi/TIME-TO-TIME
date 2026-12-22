@@ -119,16 +119,16 @@
 - [x] Define Phase 8 architecture, collection ownership, API boundaries, invariants and acceptance criteria.
 - [x] Record delegated technical decisions D-149–D-161; preserve region, billing, retention and storage approval gates.
 - [x] Implement protected admin shell and navigation (Dashboard, Customers, Enquiries only).
-- [x] Implement server-only Firestore platform services and guarded customer/contact/location APIs.
+- [x] Implement server-only Firestore customer/contact/location services and guarded APIs.
 - [x] Implement internal enquiry and customer/enquiry communication records; no public intake.
 - [x] Implement append-only activity/audit history with atomic attribution.
-- [x] Implement durable idempotency with retry-stable client keys and generic transaction-safe reference counters.
+- [x] Implement durable retry-stable idempotency and generic transaction-safe reference counters.
 - [x] Implement private attachment metadata contract only; no binary upload/download.
 - [x] Implement bounded cursor pagination for customer/enquiry lists, nested histories and attachment metadata; normalized customer search.
 - [x] Implement in-app follow-up scheduling, due/overdue dashboard queue, completion outcomes, Asia/Kolkata time handling and immutable reschedule lineage; no external messages.
-- [x] final PR-head CI run #51088873502 passed: 37 unit/component tests, 7 Playwright tests and 26 Auth/Firestore emulator tests; lint, strict typecheck, production build, dependency audits, credential scan and server/client boundary checks passed.
-- [ ] Review/freeze all Phase 8-owned files and record shared-file reopenings.
-- [ ] Mark PR #26 ready, merge to canonical main and verify post-merge CI before formal acceptance.
+- [x] Final PR-head CI #51089417294 passed: 37 unit/component, 7 Playwright and 26 Auth/Firestore emulator tests; lint, strict typecheck, production build, clean install, dependency audits, credential scan and server/client boundary checks passed.
+- [x] Merge PR #26 as `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef`; post-merge main CI #51089968164 passed.
+- [x] Complete Phase 8 file ownership/freeze records and formal acceptance.
 
 ## Phase 9 — Public website and enquiry intake
 - [ ] Build responsive public pages for the three confirmed products.
