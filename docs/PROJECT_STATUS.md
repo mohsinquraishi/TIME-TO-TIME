@@ -4,7 +4,7 @@
 
 **Last updated:** 22 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 8 — shared business platform (architecture and acceptance criteria defined; implementation in progress). Phases 0–7 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 9 — public website and enquiries. Phases 0–8 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes merged source, authored tests and verified execution.
 
