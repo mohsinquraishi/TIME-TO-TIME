@@ -136,6 +136,19 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
 
 
+## Phase 8 shared business platform — in progress
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Phase 8 scope and acceptance criteria defined; implementation pending | Update only with evidence-backed corrections; freeze after acceptance. |
+| `src/components/admin/**` | Phase 8-owned new admin shell | Keep server-only session enforcement on pages; browser components must not import server modules. |
+| `src/lib/platform/**` | Phase 8-owned platform services | All writes transactional/idempotent; preserve schemaVersion, actor attribution, no unbounded reads. |
+| `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**` | Phase 8-owned guarded routes | Must use Phase 7 `withAdminApi`, Phase 5 bounded JSON and Node runtime. |
+| `src/app/admin/**` Phase 8 pages/forms | Phase 8-owned pages; login route preserved | Each protected page must verify active admin; only enabled modules shown. |
+| `firestore.rules` | Phase 7 frozen default-deny | No client read/write grants; all private data through guarded server routes. |
+| `firestore.indexes.json` | Phase 6 contract; currently empty | Add only exact composite indexes needed by shipped queries; production index validation remains separate. |
+| `package.json`, lock and CI | Phase 4 shared foundation | No change unless justified; full regression and lockfile/audit checks required. |
+
 ## Phase 7 authentication and security — accepted, merged and frozen
 
 | File / item | Status | Change rule |
