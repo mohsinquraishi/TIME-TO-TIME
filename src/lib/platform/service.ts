@@ -679,7 +679,11 @@ export async function listFollowUpsDueSoon(params: {
   query = applyCursor(query, decodeCursor(params.cursor, "dueAt"), "dueAt");
   const snapshot = await query.limit(pageSize + 1).get();
   const result = pageResult(snapshot.docs, pageSize, "dueAt");
-  return { ...result, items: await addAssignedAdminEmails(result.items) };
+  const items = await addAssignedAdminEmails(result.items);
+  return { ...result, items: items.map((item) => ({
+    ...item,
+    isOverdue: new Date(String(item.dueAt)).getTime() < Date.now(),
+  })) };
 }
 
 export async function listEnquiryFollowUps(enquiryId: string, params: {
