@@ -246,3 +246,19 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `firestore.indexes.json` | 6 (manifest contract) | Keep empty until an implemented query requires a validated composite index |
 | `firebase.json` Firestore config | 6/15 shared boundary | Local emulator/database config only; permanent region remains blocked pending owner approval |
 | `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
+
+
+## Phase 7 file ownership additions
+
+| File / area | Primary owner | Notes |
+|---|---|---|
+| `docs/PHASE_7_SECURITY_ARCHITECTURE.md` | Phase 7 | Threat model and auth/security implementation contract |
+| `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | Phase 7 | Verification evidence and acceptance boundary |
+| `src/lib/firebase/**` | Phase 7 | Firebase client/Admin initialization and environment guards; no privileged client imports |
+| `src/lib/auth/**` | Phase 7 | Session, active-admin allowlist, CSRF and cookie lifecycle |
+| `src/lib/security/**` | Phase 7 | Auth-specific rate limiting and security helpers |
+| `src/lib/audit/**` | Phase 7 foundation; shared thereafter | Server-authored security events; later business audit extensions require compatibility review |
+| `src/app/api/admin/**` | Phase 7 | Authentication/session/CSRF/logout/provisioning security endpoints only |
+| `src/app/admin/login/**`, `src/app/admin/**` | Phase 7 foundation | Login and protected shell only; business modules remain later-phase owned |
+| `firestore.rules`, `storage.rules` (if introduced) | Phase 7 | Default-deny rules and emulator test coverage; do not provision/deploy here |
+| `vitest.config.ts`, emulator test configs, `package.json`, `package-lock.json`, CI workflow | Shared / Phase 7 change owner | Reopen minimally with clean-install and full regression evidence; preserve Phase 4/5 contracts |
