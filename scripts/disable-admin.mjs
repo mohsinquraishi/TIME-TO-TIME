@@ -50,9 +50,6 @@ async function main() {
     || !reason || reason.length > 500) {
     throw new Error("Provide the two approved administrator emails, a valid target email and a bounded reason.");
   }
-  if (targetEmail === ownerEmail) {
-    throw new Error("This controlled operation cannot disable the owner actor. Use the documented emergency recovery process.");
-  }
   if (apply && process.env.OWNER_APPROVED_ADMIN_DISABLEMENT !== "true") {
     throw new Error("Set OWNER_APPROVED_ADMIN_DISABLEMENT=true only after explicit owner approval.");
   }
