@@ -130,6 +130,10 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { name: "Primary Two", phone: "+91 90000 00003", isPrimary: true },
       actorUid, requestId: randomUUID(), idempotencyKey: `contact-${randomUUID()}`,
     });
+    const firstContactPage = await listContacts(customer.customerId, { pageSize: "1", cursor: null });
+    expect(firstContactPage.nextCursor).toBeTruthy();
+    const secondContactPage = await listContacts(customer.customerId, { pageSize: "1", cursor: firstContactPage.nextCursor });
+    expect(secondContactPage.items).toHaveLength(1);
     const contacts = (await listContacts(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(contacts.find((item) => item.id === firstContact.contactId)?.isPrimary).toBe(false);
     expect(contacts.find((item) => item.id === secondContact.contactId)?.isPrimary).toBe(true);
@@ -145,6 +149,10 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { label: "Second site", locationType: "site", area: "Test Area", isDefault: true },
       actorUid, requestId: randomUUID(), idempotencyKey: `location-${randomUUID()}`,
     });
+    const firstLocationPage = await listLocations(customer.customerId, { pageSize: "1", cursor: null });
+    expect(firstLocationPage.nextCursor).toBeTruthy();
+    const secondLocationPage = await listLocations(customer.customerId, { pageSize: "1", cursor: firstLocationPage.nextCursor });
+    expect(secondLocationPage.items).toHaveLength(1);
     const locations = (await listLocations(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(locations.find((item) => item.id === firstLocation.locationId)?.isDefault).toBe(false);
     expect(locations.find((item) => item.id === secondLocation.locationId)?.isDefault).toBe(true);
@@ -168,6 +176,8 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     });
     const history = (await listCommunications(enquiry.enquiryId, { pageSize: "100", cursor: null })).items;
     expect(history.map((entry) => entry.id)).toContain(communication.communicationId);
+    const activityPage = await listActivity("enquiry", enquiry.enquiryId, { pageSize: "1", cursor: null });
+    expect(activityPage.nextCursor).toBeTruthy();
     const activity = (await listActivity("enquiry", enquiry.enquiryId, { pageSize: "100", cursor: null })).items;
     expect(activity.length).toBeGreaterThanOrEqual(2);
     const audit = await db.collection("auditEvents").where("entityId", "==", enquiry.enquiryId).get();
@@ -186,6 +196,15 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
       data: { channel: "phone", summary: "Customer called with a general question." },
       actorUid, requestId: randomUUID(), idempotencyKey: `customer-communication-${randomUUID()}`,
     });
+    await createCustomerCommunication({
+      customerId: customer.customerId,
+      data: { channel: "whatsapp", summary: "Customer sent a follow-up message." },
+      actorUid, requestId: randomUUID(), idempotencyKey: `customer-communication-${randomUUID()}`,
+    });
+    const firstPage = await listCustomerCommunications(customer.customerId, { pageSize: "1", cursor: null });
+    expect(firstPage.nextCursor).toBeTruthy();
+    const secondPage = await listCustomerCommunications(customer.customerId, { pageSize: "1", cursor: firstPage.nextCursor });
+    expect(secondPage.items).toHaveLength(1);
     const history = (await listCustomerCommunications(customer.customerId, { pageSize: "100", cursor: null })).items;
     expect(history.map((entry) => entry.id)).toContain(created.communicationId);
     expect(history[0]).toMatchObject({ customerId: customer.customerId, channel: "phone" });
