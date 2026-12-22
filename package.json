@@ -17,7 +17,7 @@
     "check": "npm run lint && npm run typecheck && npm run test:unit",
     "check:server-boundaries": "node scripts/check-server-boundaries.mjs",
     "test:emulated": "firebase emulators:exec --project demo-time-to-time --only auth,firestore \"npm run test:emulator-suite\"",
-    "test:emulator-suite": "vitest run --config vitest.emulator.config.ts",
+    "test:emulator-suite": "vitest run --config vitest.emulator.config.mts",
     "test:rules": "vitest run --config vitest.emulator.config.ts --testNamePattern=\"default-deny Firestore rules\""
   },
   "dependencies": {
