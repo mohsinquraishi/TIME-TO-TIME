@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 
 const serverEnvSchema = z.object({
-  FIREBASE_PROJECT_ID: z.string().trim().min(1),
+  FIREBASE_PROJECT_ID: z.string().trim().min(1).refine((value) => value !== "replace-with-approved-project-id"),
   APP_ORIGIN: z.string().url(),
   FIREBASE_SESSION_MAX_AGE_SECONDS: z.coerce.number().int().min(300).max(1_209_600).default(43_200),
 });
