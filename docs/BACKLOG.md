@@ -101,7 +101,7 @@
 - [x] Inspect main, Phase 6 boundary, Firestore rules, CI and PR #8 candidate files/metadata.
 - [x] Reconcile admin identity/session design with current Firebase and Next.js official guidance.
 - [x] Define threat boundaries, allowlist checks, session/CSRF/Origin, logout/revocation, provisioning and Storage security boundaries.
-- [x] Record delegated technical defaults D-139–D-146 and retain owner-controlled identity/live-cloud gates.
+- [x] Record delegated technical defaults D-139–D-148 and retain owner-controlled identity/live-cloud gates.
 - [x] Define Engineering/Product/Experience acceptance and emulator isolation requirements.
 - [x] Fix emulator test isolation in the Phase 7 implementation: default suite excludes integration/rules tests; explicit suite has a fail-closed demo-project guard.
 - [x] Pin Firebase CLI 16.0.1 and Firebase/Auth dependencies; generate and commit exact package lock; clean npm ci, high/critical audit and production moderate-or-higher audit passed in PR-head run #51054460649. Seven moderate findings remain in development-only Firebase CLI transitive dependencies; no forced downgrade applied.
@@ -111,8 +111,8 @@
 - [x] Pass 12 isolated Auth/Firestore emulator tests for rules, provisioning cap, session lifecycle, protected API, concurrent rate limit and disablement on run #51054460649.
 - [x] Add bounded read-only emulator CI job; pass clean install, lint, strict typecheck, server/client boundary checks, 36 unit/component tests, production build, 6 Playwright tests and 12 Auth/Firestore emulator tests on run #51054460649.
 - [x] Add tracked-file credential-pattern scan; pass production dependency audit at moderate severity. Temporary write-enabled lockfile bootstrap workflow was removed after lock generation.
-- [ ] Mark PR #25 ready, merge after review, pass post-merge main CI and record formal Phase 7 acceptance evidence.
-- [ ] Verify live Firebase Auth settings and provision the two real identities under owner control before production login.
+- [x] Mark PR #25 ready, merge as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`, pass post-merge main CI run #51055180328 and record formal Phase 7 acceptance evidence.
+- [ ] Verify live Firebase Auth settings and provision the two real identities under owner control before production login (owner-controlled production setup gate; not a blocker to repository Phase 7 acceptance).
 
 ## Phase 8 — Shared business platform
 - [ ] Build protected admin shell and navigation.
