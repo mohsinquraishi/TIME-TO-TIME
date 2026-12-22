@@ -159,6 +159,21 @@ describe("administrator authentication against Firebase emulators", () => {
     expect(cleared).toContain(getSessionCookieName());
   });
 
+
+  it("clears an invalid or expired session cookie without blocking logout", async () => {
+    const csrf = randomBytes(32).toString("base64url");
+    const response = await logoutAdmin(new Request("http://localhost:3000/api/admin/logout", {
+      method: "POST",
+      headers: {
+        origin: "http://localhost:3000",
+        cookie: `${getSessionCookieName()}=not-a-valid-session; ${getCsrfCookieName()}=${csrf}`,
+        "x-csrf-token": csrf,
+      },
+    }));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
+  });
+
   it("disables an administrator allowlist first, then disables the identity and revokes sessions", async () => {
     const actor = await createUser("owner-actor");
     const target = await createUser("target-admin");
