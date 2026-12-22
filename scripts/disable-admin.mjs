@@ -35,6 +35,7 @@ async function main() {
   const projectId = process.env.FIREBASE_PROJECT_ID?.trim();
   const ownerEmail = normalizeEmail(process.env.ADMIN_OWNER_EMAIL);
   const fatherEmail = normalizeEmail(process.env.ADMIN_FATHER_EMAIL);
+  const actorEmail = normalizeEmail(process.env.ADMIN_ACTOR_EMAIL);
   const targetEmail = normalizeEmail(process.env.ADMIN_TARGET_EMAIL);
   const reason = process.env.ADMIN_DISABLE_REASON?.trim() ?? "";
   const apply = process.argv.includes("--apply");
@@ -44,7 +45,9 @@ async function main() {
     throw new Error("Disablement requires an approved non-demo Firebase project and no emulator configuration.");
   }
   if (!ownerEmail || !fatherEmail || ownerEmail === fatherEmail
-    || !targetEmail || ![ownerEmail, fatherEmail].includes(targetEmail) || !reason || reason.length > 500) {
+    || !actorEmail || ![ownerEmail, fatherEmail].includes(actorEmail)
+    || !targetEmail || ![ownerEmail, fatherEmail].includes(targetEmail) || actorEmail === targetEmail
+    || !reason || reason.length > 500) {
     throw new Error("Provide the two approved administrator emails, a valid target email and a bounded reason.");
   }
   if (targetEmail === ownerEmail) {
@@ -60,23 +63,25 @@ async function main() {
   const users = await listAllUsers(auth);
   if (users.length !== 2) throw new Error("Expected exactly two Firebase Authentication users.");
 
-  const owner = users.find((user) => normalizeEmail(user.email) === ownerEmail);
+  const actor = users.find((user) => normalizeEmail(user.email) === actorEmail);
   const target = users.find((user) => normalizeEmail(user.email) === targetEmail);
+  const owner = users.find((user) => normalizeEmail(user.email) === ownerEmail);
   const father = users.find((user) => normalizeEmail(user.email) === fatherEmail);
-  if (!owner || !father || !target || !owner.emailVerified || !father.emailVerified
-    || owner.disabled || father.disabled || !target.emailVerified || target.disabled) {
+  if (!actor || !target || !owner || !father || !owner.emailVerified || !father.emailVerified
+    || owner.disabled || father.disabled || !actor.emailVerified || actor.disabled
+    || !target.emailVerified || target.disabled) {
     throw new Error("The two approved verified and enabled administrator identities could not be confirmed.");
   }
 
   const admins = await db.collection("admins").get();
   if (admins.size !== 2) throw new Error("Expected exactly two administrator allowlist records.");
-  const ownerRef = db.collection("admins").doc(owner.uid);
+  const actorRef = db.collection("admins").doc(actor.uid);
   const targetRef = db.collection("admins").doc(target.uid);
-  const ownerRecord = await ownerRef.get();
+  const actorRecord = await actorRef.get();
   const targetRecord = await targetRef.get();
-  if (!ownerRecord.exists || ownerRecord.get("active") !== true || ownerRecord.get("role") !== "admin"
-    || normalizeEmail(ownerRecord.get("email")) !== ownerEmail) {
-    throw new Error("The owner actor is not an active verified administrator.");
+  if (!actorRecord.exists || actorRecord.get("active") !== true || actorRecord.get("role") !== "admin"
+    || normalizeEmail(actorRecord.get("email")) !== actorEmail) {
+    throw new Error("The acting administrator is not active and authorized.");
   }
   if (!targetRecord.exists || targetRecord.get("active") !== true || targetRecord.get("role") !== "admin"
     || normalizeEmail(targetRecord.get("email")) !== targetEmail) {
@@ -84,18 +89,18 @@ async function main() {
   }
 
   if (!apply) {
-    console.log("DRY RUN: verified the owner actor and target. No records or Auth users were changed.");
-    console.log("Re-run with --apply after owner approval to disable the target and revoke sessions.");
+    console.log("DRY RUN: verified the active administrator actor and target. No records or Auth users were changed.");
+    console.log("Re-run with --apply after explicit owner approval to disable the target and revoke sessions.");
     return;
   }
 
   const requestId = randomUUID();
   await db.runTransaction(async (transaction) => {
-    const ownerSnapshot = await transaction.get(ownerRef);
+    const actorSnapshot = await transaction.get(actorRef);
     const snapshot = await transaction.get(targetRef);
-    if (!ownerSnapshot.exists || ownerSnapshot.get("active") !== true || ownerSnapshot.get("role") !== "admin"
-      || normalizeEmail(ownerSnapshot.get("email")) !== ownerEmail) {
-      throw new Error("Owner actor is no longer active; refusing disablement.");
+    if (!actorSnapshot.exists || actorSnapshot.get("active") !== true || actorSnapshot.get("role") !== "admin"
+      || normalizeEmail(actorSnapshot.get("email")) !== actorEmail) {
+      throw new Error("Acting administrator is no longer active; refusing disablement.");
     }
     if (!snapshot.exists || snapshot.get("active") !== true || snapshot.get("role") !== "admin") {
       throw new Error("Target administrator state changed; refusing disablement.");
@@ -117,7 +122,7 @@ async function main() {
     await appendEvent(db, {
       entityId: target.uid,
       action: "admin.allowlist.disabled",
-      actorUid: owner.uid,
+      actorUid: actor.uid,
       requestId,
       reason,
     });
@@ -132,7 +137,7 @@ async function main() {
     await appendEvent(db, {
       entityId: target.uid,
       action: "admin.disablement.partial",
-      actorUid: owner.uid,
+      actorUid: actor.uid,
       requestId: randomUUID(),
       reason: "Allowlist is inactive and sessionVersion advanced; Auth disablement or refresh-token revocation requires operator follow-up.",
     }).catch(() => undefined);
@@ -142,7 +147,7 @@ async function main() {
   await appendEvent(db, {
     entityId: target.uid,
     action: "admin.disabled",
-    actorUid: owner.uid,
+    actorUid: actor.uid,
     requestId: randomUUID(),
     reason,
   });
