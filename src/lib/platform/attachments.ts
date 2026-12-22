@@ -31,7 +31,7 @@ export async function registerPrivateAttachmentMetadataInTransaction(
   requestId: string,
 ): Promise<string> {
   if (!/^[A-Za-z0-9_-]{1,128}$/.test(input.ownerId)
-    || !input.originalName.trim() || input.originalName.length > 255 || /[\\/\\\\\\u0000-\\u001f\\u007f]/.test(input.originalName)
+    || !input.originalName.trim() || input.originalName.length > 255 || input.originalName.includes("/") || input.originalName.includes(String.fromCharCode(92)) || [...input.originalName].some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127)
     || !/^[\w.+-]+\/[\w.+-]+$/.test(input.contentType)
     || !Number.isSafeInteger(input.sizeBytes) || input.sizeBytes < 1
     || !isPrivateObjectPath(input.storageObjectPath, input.ownerType, input.ownerId)) {
