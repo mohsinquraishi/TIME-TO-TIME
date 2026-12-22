@@ -218,7 +218,7 @@ export async function createContact(input: {
         }
       }
       const existingPrimary = input.data.isPrimary
-        ? await transaction.get(db.collection("customerContacts").where("customerId", "==", input.customerId).where("active", "==", true).where("isPrimary", "==", true))
+        ? await transaction.get(db.collection("customerContacts").where("customerId", "==", input.customerId).where("active", "==", true).where("isPrimary", "==", true).limit(2))
         : null;
       if (existingPrimary && existingPrimary.size > 1) throw new Error("Primary contact invariant is already corrupt.");
       for (const existing of existingPrimary?.docs ?? []) transaction.update(existing.ref, {
@@ -275,7 +275,7 @@ export async function createLocation(input: {
       const customer = await transaction.get(customerRef);
       if (!customer.exists || customer.get("status") !== "active") throw new ApiError("NOT_FOUND");
       const existingDefault = input.data.isDefault
-        ? await transaction.get(db.collection("customerLocations").where("customerId", "==", input.customerId).where("active", "==", true).where("isDefault", "==", true))
+        ? await transaction.get(db.collection("customerLocations").where("customerId", "==", input.customerId).where("active", "==", true).where("isDefault", "==", true).limit(2))
         : null;
       if (existingDefault && existingDefault.size > 1) throw new Error("Default location invariant is already corrupt.");
       for (const existing of existingDefault?.docs ?? []) transaction.update(existing.ref, {
