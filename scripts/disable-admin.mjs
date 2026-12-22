@@ -40,7 +40,7 @@ async function main() {
   const reason = process.env.ADMIN_DISABLE_REASON?.trim() ?? "";
   const apply = process.argv.includes("--apply");
 
-  if (!projectId || projectId.startsWith("demo-")
+  if (!projectId || projectId === "replace-with-approved-project-id" || projectId.startsWith("demo-")
     || process.env.FIREBASE_AUTH_EMULATOR_HOST || process.env.FIRESTORE_EMULATOR_HOST
     || (process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
       && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== projectId)) {
