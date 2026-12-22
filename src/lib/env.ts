@@ -33,6 +33,22 @@ export function parseServerEnv(source: NodeJS.ProcessEnv = process.env): ServerE
   }
 
   const usingEmulators = Boolean(authEmulator && firestoreEmulator);
+  if (usingEmulators) {
+    for (const host of [authEmulator!, firestoreEmulator!]) {
+      if (host.includes("://")) throw new Error("Firebase emulator host values must not include a protocol.");
+      let parsedHost: URL;
+      try {
+        parsedHost = new URL(`http://${host}`);
+      } catch {
+        throw new Error("Firebase emulator host configuration is invalid.");
+      }
+      if (!["127.0.0.1", "localhost"].includes(parsedHost.hostname)
+        || parsedHost.pathname !== "/" || parsedHost.search || parsedHost.hash) {
+        throw new Error("Firebase emulators must use loopback hosts only.");
+      }
+    }
+  }
+
   if (source.NODE_ENV === "production") {
     if (usingEmulators || parsed.data.FIREBASE_PROJECT_ID.startsWith("demo-")
       || source.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true" || origin.protocol !== "https:") {
