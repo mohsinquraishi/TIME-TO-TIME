@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { allocateReferenceInTransaction, decodeCursor, encodeCursor, parsePageSize } from "@/lib/platform/common";
+import { allocateReferenceInTransaction, decodeCursor, encodeCursor, hashRequest, parsePageSize, readIdempotencyKey } from "@/lib/platform/common";
 import {
   createCommunication, createCustomerCommunication, createContact, createCustomer, createEnquiry, createLocation,
   listActivity, listCommunications, listCustomerCommunications, listContacts, listCustomers, listLocations,
@@ -34,6 +34,32 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
+
+
+  it("canonicalizes idempotency payload hashes and validates request keys", () => {
+    expect(hashRequest({ b: 2, a: 1 })).toBe(hashRequest({ a: 1, b: 2 }));
+    const request = new Request("https://example.test", { headers: { "idempotency-key": "phase8-test-key-0001" } });
+    expect(readIdempotencyKey(request)).toBe("phase8-test-key-0001");
+    expect(() => readIdempotencyKey(new Request("https://example.test"))).toThrow();
+  });
+
+  it("links an enquiry to a customer without losing its original contact snapshot", async () => {
+    const customer = await createCustomer({
+      data: { customerType: "business", displayName: "Linked Customer", businessName: "Linked Customer Works", primaryPhone: "+91 92222 22222" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `linked-customer-${randomUUID()}`,
+    });
+    const enquiry = await createEnquiry({
+      data: {
+        customerId: customer.customerId, contactName: "Person Who Called",
+        contactPhone: "+91 93333 33333", source: "phone",
+        productCategories: ["motor_covers"], initialRequirements: "Linked enquiry fixture.",
+      },
+      actorUid, requestId: randomUUID(), idempotencyKey: `linked-enquiry-${randomUUID()}`,
+    });
+    const saved = await db.collection("enquiries").doc(enquiry.enquiryId).get();
+    expect(saved.get("customerId")).toBe(customer.customerId);
+    expect(saved.get("contactSnapshot")).toEqual({ name: "Person Who Called", phone: "+91 93333 33333" });
+  });
 
   it("validates bounded page sizes and opaque cursor contracts", () => {
     expect(parsePageSize(null)).toBe(25);
