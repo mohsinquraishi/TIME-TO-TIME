@@ -63,3 +63,15 @@ test("password recovery uses an account-enumeration-safe confirmation", async ({
     "If an eligible administrator account exists, password-reset instructions will be sent.",
   );
 });
+
+test("administrator login fields and actions follow a predictable keyboard order", async ({ page }) => {
+  await page.goto("/admin/login");
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("Email address")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("Password")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Forgot password?" })).toBeFocused();
+});
