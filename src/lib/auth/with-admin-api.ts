@@ -1,7 +1,8 @@
 import "server-only";
 
 import { ApiError } from "@/server/http/errors";
-import { withApiHandler, type RequestContext } from "@/server/http/handler";
+import { withApiHandler } from "@/server/http/handler";
+import type { RequestContext } from "@/server/http/request-context";
 import { getSessionCookieName } from "./cookie-names";
 import { readCookie } from "./csrf-core";
 import { AdminAuthenticationError, requireActiveAdmin } from "./admin-session";
