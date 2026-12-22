@@ -28,3 +28,15 @@ export function getCsrfCookieOptions(
   validateMaxAge(maxAge);
   return { httpOnly: false, secure: isProduction, sameSite: "strict", path: "/", maxAge };
 }
+
+export function getExpiredSessionCookieOptions(
+  isProduction = process.env.NODE_ENV === "production",
+): AuthCookieOptions {
+  return { ...getSessionCookieOptions(300, isProduction), maxAge: 0 };
+}
+
+export function getExpiredCsrfCookieOptions(
+  isProduction = process.env.NODE_ENV === "production",
+): AuthCookieOptions {
+  return { ...getCsrfCookieOptions(0, isProduction), maxAge: 0 };
+}
