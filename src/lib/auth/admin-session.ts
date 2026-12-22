@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
+import type { DecodedIdToken } from "firebase-admin/auth";
 import { isActiveFullAdmin, isVerifiedAdminIdentity } from "./admin-access";
 
 export class AdminAuthenticationError extends Error {
@@ -13,7 +14,7 @@ export class AdminAuthenticationError extends Error {
 export async function requireActiveAdmin(sessionCookie: string | undefined): Promise<{ uid: string }> {
   if (!sessionCookie) throw new AdminAuthenticationError();
 
-  let decoded: Awaited<ReturnType<ReturnType<typeof getAdminAuth>["verifySessionCookie"]>>;
+  let decoded: DecodedIdToken;
   try {
     decoded = await getAdminAuth().verifySessionCookie(sessionCookie, true);
   } catch {
