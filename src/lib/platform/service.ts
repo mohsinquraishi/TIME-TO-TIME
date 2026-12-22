@@ -55,15 +55,17 @@ function appendActivity(transaction: import("firebase-admin/firestore").Transact
   });
 }
 
+function toSerializable(value: unknown): unknown {
+  if (value instanceof Timestamp) return value.toDate().toISOString();
+  if (Array.isArray(value)) return value.map(toSerializable);
+  if (value !== null && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([key, item]) => [key, toSerializable(item)]));
+  }
+  return value;
+}
+
 function toPlain(doc: QueryDocumentSnapshot<DocumentData>) {
-  const data = doc.data();
-  return {
-    id: doc.id,
-    ...data,
-    createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toDate().toISOString() : null,
-    updatedAt: data.updatedAt instanceof Timestamp ? data.updatedAt.toDate().toISOString() : null,
-    occurredAt: data.occurredAt instanceof Timestamp ? data.occurredAt.toDate().toISOString() : null,
-  };
+  return { id: doc.id, ...toSerializable(doc.data()) as Record<string, unknown> };
 }
 
 function pageResult(
@@ -168,7 +170,9 @@ export async function listCustomers(params: {
 }) {
   const pageSize = parsePageSize(params.pageSize);
   let query: Query<DocumentData> = db.collection("customers");
-  const search = params.q?.trim().slice(0, 80) ?? "";
+  const rawSearch = params.q?.trim() ?? "";
+  if (rawSearch.length > 80) throw new ApiError("INVALID_REQUEST");
+  const search = rawSearch;
   const phoneSearch = search.length > 0 && /^[+()\d\s.-]+$/.test(search);
   const sort: Cursor["sort"] = search && !phoneSearch ? "normalizedName" : "createdAt";
   if (params.status) {
