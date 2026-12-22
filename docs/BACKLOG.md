@@ -117,16 +117,18 @@
 ## Phase 8 — Shared business platform
 - [x] Audit canonical main, Phase 5/6/7 boundaries, schema/query contracts and Phase 8 ownership before implementation.
 - [x] Define Phase 8 architecture, collection ownership, API boundaries, invariants and acceptance criteria.
-- [x] Record delegated technical decisions D-149–D-157; preserve region, billing, retention and storage approval gates.
-- [ ] Implement protected admin shell and navigation (Dashboard, Customers, Enquiries only).
-- [ ] Implement server-only Firestore platform services and guarded customer/contact/location APIs.
-- [ ] Implement internal enquiry and communication records; no public intake.
-- [ ] Implement append-only activity/audit history with atomic attribution.
-- [ ] Implement durable idempotency and generic transaction-safe reference counters.
-- [ ] Implement private attachment metadata contract only; no binary upload/download.
-- [ ] Verify stable cursor pagination, bounded search, validation and safe errors.
-- [ ] Pass unit, Auth/Firestore emulator, browser and full regression CI; review changed files and freeze records.
-- [ ] Merge Phase 8 PR to canonical main and verify post-merge CI before acceptance.
+- [x] Record delegated technical decisions D-149–D-161; preserve region, billing, retention and storage approval gates.
+- [x] Implement protected admin shell and navigation (Dashboard, Customers, Enquiries only).
+- [x] Implement server-only Firestore platform services and guarded customer/contact/location APIs.
+- [x] Implement internal enquiry and customer/enquiry communication records; no public intake.
+- [x] Implement append-only activity/audit history with atomic attribution.
+- [x] Implement durable idempotency with retry-stable client keys and generic transaction-safe reference counters.
+- [x] Implement private attachment metadata contract only; no binary upload/download.
+- [x] Implement bounded cursor pagination for customer/enquiry lists, nested histories and attachment metadata; normalized customer search.
+- [x] Implement in-app follow-up scheduling, due/overdue dashboard queue, completion outcomes, Asia/Kolkata time handling and immutable reschedule lineage; no external messages.
+- [x] PR-head CI run #51087478589 passed: 37 unit/component tests, 7 Playwright tests and 26 Auth/Firestore emulator tests; lint, strict typecheck, production build, dependency audits, credential scan and server/client boundary checks passed.
+- [ ] Review/freeze all Phase 8-owned files and record shared-file reopenings.
+- [ ] Mark PR #26 ready, merge to canonical main and verify post-merge CI before formal acceptance.
 
 ## Phase 9 — Public website and enquiry intake
 - [ ] Build responsive public pages for the three confirmed products.
@@ -138,7 +140,8 @@
 
 ## Phase 10 — CRM, quotations, orders and production
 - [ ] Record all WhatsApp, phone, walk-in and website enquiries/orders.
-- [ ] Implement customer records, duplicate review, contacts and saved locations.
+- [ ] Extend Phase 8 customer records with duplicate review/merge, advanced CRM and customer linking controls.
+- [ ] Implement enquiry stage transitions, closure reasons, assignment controls and full follow-up workflow management.
 - [ ] Implement quote versions and exact-version approval records.
 - [ ] Implement multi-category orders and item-level progress.
 - [ ] Implement stencil feasibility and approval/payment-before-design controls.
