@@ -149,7 +149,7 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 
 ### Controlled Phase 6 schema reopen — Phase 7 security dependency
 
-- `docs/DATABASE_SCHEMA.md` was reopened only to add the administrator session-version field and two operational subcollections beneath `admins/{uid}`.
+- `docs/DATABASE_SCHEMA.md` was reopened only to add the administrator session-version field and one `sessions` subcollection beneath `admins/{uid}` plus two optional rate-limit fields on the admin document.
 - Rationale: a Firebase cookie alone cannot be individually revoked without revoking every device; the hashed session record supports one-session logout, and monotonic `sessionVersion` invalidates all sessions after disablement even if the account is later reactivated.
 - Dependencies: Phase 7 session verifier, logout route, disable operation, emulator tests and the accepted Phase 6 append-only audit contract.
 - Risk control: raw cookies are never persisted; Firestore client Rules remain default-deny; no new root collections, business queries, indexes or finance models are introduced.
