@@ -126,7 +126,7 @@
 - [x] Implement private attachment metadata contract only; no binary upload/download.
 - [x] Implement bounded cursor pagination for customer/enquiry lists, nested histories and attachment metadata; normalized customer search.
 - [x] Implement in-app follow-up scheduling, due/overdue dashboard queue, completion outcomes, Asia/Kolkata time handling and immutable reschedule lineage; no external messages.
-- [x] PR-head CI run #51087478589 passed: 37 unit/component tests, 7 Playwright tests and 26 Auth/Firestore emulator tests; lint, strict typecheck, production build, dependency audits, credential scan and server/client boundary checks passed.
+- [x] final PR-head CI run #51088873502 passed: 37 unit/component tests, 7 Playwright tests and 26 Auth/Firestore emulator tests; lint, strict typecheck, production build, dependency audits, credential scan and server/client boundary checks passed.
 - [ ] Review/freeze all Phase 8-owned files and record shared-file reopenings.
 - [ ] Mark PR #26 ready, merge to canonical main and verify post-merge CI before formal acceptance.
 
