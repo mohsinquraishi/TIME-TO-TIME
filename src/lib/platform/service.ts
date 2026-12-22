@@ -235,6 +235,11 @@ export async function createContact(input: {
         createdAt: FieldValue.serverTimestamp(), createdBy: input.actorUid,
         updatedAt: FieldValue.serverTimestamp(), updatedBy: input.actorUid, schemaVersion: 1,
       });
+      if (input.data.isPrimary) transaction.update(customerRef, {
+        primaryContactId: contactRef.id,
+        updatedAt: FieldValue.serverTimestamp(),
+        updatedBy: input.actorUid,
+      });
       appendActivity(transaction, {
         entityType: "customer", entityId: input.customerId, action: "customer.contact.created",
         summary: "Customer contact added", actorUid: input.actorUid, requestId: input.requestId,
@@ -277,6 +282,11 @@ export async function createLocation(input: {
         customerId: input.customerId, ...input.data, active: true,
         createdAt: FieldValue.serverTimestamp(), createdBy: input.actorUid,
         updatedAt: FieldValue.serverTimestamp(), updatedBy: input.actorUid, schemaVersion: 1,
+      });
+      if (input.data.isDefault) transaction.update(customerRef, {
+        primaryLocationId: locationRef.id,
+        updatedAt: FieldValue.serverTimestamp(),
+        updatedBy: input.actorUid,
       });
       appendActivity(transaction, {
         entityType: "customer", entityId: input.customerId, action: "customer.location.created",
