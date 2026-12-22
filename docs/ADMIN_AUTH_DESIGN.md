@@ -1,6 +1,6 @@
 # Time To Time — Administrator Authentication Design
 
-**Status:** Proposed implementation design; not implemented or tested  
+**Status:** Accepted Phase 7 design; repository implementation merged and CI/emulator verified. Live Firebase settings and real admin identities remain owner-controlled.  
 **Date:** 6 December 2026  
 **Scope:** Exactly two initial administrators; no customer accounts and no public administrator registration.
 
@@ -133,7 +133,7 @@ This is a design baseline, not evidence of implemented or tested authentication.
 
 ## Phase 7 implementation status (22 December 2026)
 
-The Phase 7 branch now contains server-only Firebase Auth/Admin initialization, a verified-email active-admin allowlist, bounded session exchange, recent-auth and token-revocation checks, CSRF/Origin protection, secure session cookies, a reusable protected API wrapper, a 10-per-15-minute session-exchange limiter, audit writes, a two-active-admin provisioning service, and fail-closed disablement.
+The Phase 7 implementation merged to main through PR #25 (`d4a9c5427fba73a7c10c377cd39e31d177d7531e`). It includes server-only Firebase Auth/Admin initialization, a verified-email active-admin allowlist, bounded session exchange, recent-auth and token-revocation checks, CSRF/Origin protection, secure session cookies, a reusable protected API wrapper, a 10-per-15-minute session-exchange limiter, audit writes, a two-active-admin provisioning service, and fail-closed disablement. PR-head CI #51054460649 and post-merge main CI #51055180328 passed; 36 unit/component, 6 Playwright and 12 Auth/Firestore emulator tests passed. No real administrator identities or live Firebase settings were configured.
 
 The login/reset UI and protected admin landing page are implemented. Emulator test suites cover allowlist, CSRF, demo-project guard, default-deny Firestore rules, session exchange, provisioning cap, protected API checks, rate-limit concurrency and disablement.
 
