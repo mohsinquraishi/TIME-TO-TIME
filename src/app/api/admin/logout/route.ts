@@ -22,21 +22,27 @@ export async function POST(request: Request): Promise<NextResponse> {
   const session = getCookieValue(request.headers.get("cookie"), getSessionCookieName());
   let auditFailed = false;
   if (session) {
+    let decoded: Awaited<ReturnType<ReturnType<typeof getAdminAuth>["verifySessionCookie"]>> | undefined;
     try {
-      const decoded = await getAdminAuth().verifySessionCookie(session, true);
-      const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
-      const record = snapshot.data();
-      if (snapshot.exists && canAccessAdmin(record, decoded.email, decoded.email_verified)) {
-        await appendAuditEvent({
-          entityType: "admin",
-          entityId: decoded.uid,
-          action: "admin.session.ended",
-          actorUid: decoded.uid,
-          requestId: randomUUID(),
-        });
-      }
+      decoded = await getAdminAuth().verifySessionCookie(session, true);
     } catch {
-      auditFailed = true;
+      // Invalid, expired or revoked sessions can still be cleared without an audit actor.
+    }
+    if (decoded) {
+      try {
+        const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
+        if (snapshot.exists && canAccessAdmin(snapshot.data(), decoded.email, decoded.email_verified)) {
+          await appendAuditEvent({
+            entityType: "admin",
+            entityId: decoded.uid,
+            action: "admin.session.ended",
+            actorUid: decoded.uid,
+            requestId: randomUUID(),
+          });
+        }
+      } catch {
+        auditFailed = true;
+      }
     }
   }
 
