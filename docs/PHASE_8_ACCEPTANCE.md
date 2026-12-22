@@ -58,7 +58,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 
 ## 6. Verification record
 
-- PR-head CI run [#51087478589](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51087478589) passed both jobs on `52f49c80d05888d94023ce37d73182d7f498cc00`.
+- Final PR-head CI run [#51088873502](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51088873502) passed both jobs on `dfeb2184dde3e57265258003261146614eb7372e`.
 - 37 unit/component tests, 7 Playwright browser tests and 26 Auth/Firestore emulator tests passed. ESLint, strict TypeScript, production build, clean `npm ci`, dependency audit gates, tracked-file credential-pattern scan and server/client boundary checks passed.
 - Merge SHA and post-merge main CI remain pending. Update this record only with exact evidence after merge. Auth/Firestore emulator tests must run against the explicit demo project and both emulator hosts; never run them against a production project.
 
