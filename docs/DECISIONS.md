@@ -178,3 +178,7 @@ Use these labels consistently:
 | D-145 | Keep Firestore client rules default-deny during Phase 7; privileged server access is separately guarded because Admin SDK bypasses Rules. | Confirmed security boundary; emulator proof required before any later rule change |
 | D-146 | Do not create, activate, disable or recover the two real admin accounts without owner-supplied verified identities and environment approval. | Blocked owner-controlled action; no credentials or identities inferred |
 | D-147 | Do not provision Storage, deploy rules, change IAM, enable billing or create cloud resources as part of repository implementation. | Confirmed phase boundary and owner approval gate |
+
+| D-148 | Pin Firebase Web SDK 13.5.1 and Firebase Admin Node SDK 14.7.0; use exact lockfile dependencies. | Verified against official Firebase release notes dated 14–15 Dec 2026; CI compatibility still pending |
+| D-149 | Use Firebase CLI 16.0.0 and Java 25 for Auth/Firestore emulator CI. | Verified against official Firebase CLI 16.0.0 release notes (16 Dec 2026); CI execution pending |
+| D-150 | Use Zod 4.6.7 and Firebase Rules Unit Testing 6.0.0 for request validation and emulator rules tests. | Accepted implementation dependency choice; exact versions pinned in package.json/package-lock.json |
