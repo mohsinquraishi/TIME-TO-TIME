@@ -22,9 +22,7 @@ export function authorizeAdminRecord(
   return canAccessAdmin(record as Record<string, unknown>, tokenEmail, emailVerified);
 }
 
-export async function requireActiveAdmin(): Promise<{ uid: string; email: string }> {
-  const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get(getSessionCookieName())?.value;
+export async function verifyActiveAdminSession(sessionCookie: string): Promise<{ uid: string; email: string }> {
   if (!sessionCookie) throw new AdminAuthenticationError();
 
   let decoded: Awaited<ReturnType<ReturnType<typeof getAdminAuth>["verifySessionCookie"]>>;
@@ -50,4 +48,11 @@ export async function requireActiveAdmin(): Promise<{ uid: string; email: string
   }
 
   return { uid: decoded.uid, email: decoded.email ?? "" };
+}
+
+export async function requireActiveAdmin(): Promise<{ uid: string; email: string }> {
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get(getSessionCookieName())?.value;
+  if (!sessionCookie) throw new AdminAuthenticationError();
+  return verifyActiveAdminSession(sessionCookie);
 }
