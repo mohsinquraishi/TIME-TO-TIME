@@ -22,7 +22,7 @@ Do not run emulator tests against the real Firebase project. Never put service-a
 
 ## CI
 
-The security emulator job uses the committed exact lockfile, Firebase CLI 15.39.0 and JDK 25. It runs only Auth/Firestore emulators with a demo project and has read-only repository permissions. The Firestore emulator currently requires JDK 25 or newer; see the official Firebase Emulator Suite installation guide and CLI release notes.
+The security emulator job uses the committed exact lockfile, Firebase CLI 16.0.1 and JDK 25. It runs only Auth/Firestore emulators with a demo project and has read-only repository permissions. The Firestore emulator currently requires JDK 25 or newer; see the official Firebase Emulator Suite installation guide and CLI release notes.
 
 Official references:
 - https://firebase.google.com/docs/emulator-suite/install_and_configure
