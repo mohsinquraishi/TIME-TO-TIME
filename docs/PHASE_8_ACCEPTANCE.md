@@ -1,0 +1,62 @@
+# Time To Time — Phase 8 Shared Business Platform Acceptance
+
+**Status:** Acceptance criteria defined; implementation and verification pending  
+**Phase:** 8 — Shared business platform  
+**Authority:** Routine technical decisions delegated by owner; production/legal/accountant gates remain owner-controlled.
+
+## 1. Exit requirements
+
+A Phase 8 acceptance decision requires every required repository-scope criterion below to pass on the PR head and post-merge main CI. A documented production gate is not falsely marked complete and does not block acceptance of the repository foundation if no production resource is used.
+
+## 2. Engineering acceptance
+
+| ID | Criterion | Evidence required | Status |
+|---|---|---|---|
+| P8-ENG-01 | Admin shell and all Phase 8 pages authenticate independently | Server page guard tests and browser tests | Pending |
+| P8-ENG-02 | Private data access is server-only and uses Phase 7 guard | Route review, import boundary CI and unauthenticated/inactive admin tests | Pending |
+| P8-ENG-03 | Customer/contact/location persistence is validated and transactional | Emulator tests including primary/default invariants | Pending |
+| P8-ENG-04 | Enquiries and communications preserve source/contact history and references | Emulator integration tests | Pending |
+| P8-ENG-05 | Create mutations are durable-idempotent and conflict on key reuse with different payload | Replay/conflict/concurrency tests | Pending |
+| P8-ENG-06 | Reference counter is transaction-safe and never decrements/reuses values | Concurrent emulator allocation test | Pending |
+| P8-ENG-07 | Audit and activity events are append-only and atomic with mutations | Emulator tests and code review | Pending |
+| P8-ENG-08 | Search and pagination are bounded, stable and cursor-based | Unit + emulator tests; no offsets/unbounded reads | Pending |
+| P8-ENG-09 | Attachment metadata is private and does not expose binary/download paths | Schema/service tests; no upload/download endpoint | Pending |
+| P8-ENG-10 | Existing Phase 4–7 foundation remains stable | Full lint/type/build/unit/browser/Auth/Firestore CI | Pending |
+| P8-ENG-11 | No live cloud, secrets, region, billing, identities or customer data changed | Changed-file/environment review | Pending |
+
+## 3. Product acceptance
+
+- The administrator can create and view a customer with individual/business type without invented defaults.
+- Contacts and locations are independently managed and tied to the correct customer.
+- The administrator can record an enquiry before a customer is known, including source, product category and initial requirements.
+- An enquiry may be linked to an existing customer without losing the original contact snapshot.
+- Communications can be recorded against an existing enquiry/customer and remain append-only.
+- Activity history is visible and actor-attributed; audit history remains private.
+- No public website, public enquiry endpoint, customer login, quote, order, production or finance workflow is introduced prematurely.
+
+## 4. Experience acceptance
+
+- Admin shell is consistent, responsive and keyboard-operable.
+- Customers and enquiries have clear empty, loading, validation, success and error states.
+- Forms retain entered values after recoverable failures and provide clear field-level feedback.
+- Navigation shows only Dashboard, Customers and Enquiries as enabled Phase 8 modules.
+- Labels, focus visibility, semantic headings, touch targets and status feedback meet the existing design-system contracts.
+- No WCAG 2.2 AA conformance claim is made without Phase 14 audit.
+
+## 5. Security and data boundaries
+
+- Every protected API mutation requires session, active-admin check, trusted Origin and CSRF.
+- All private Firestore access is server-side; Firestore client rules remain default-deny.
+- Actor UID, timestamps, request ID and schema version are server-derived.
+- Audit events contain no session tokens, credentials or raw request payloads.
+- No automatic deletion, TTL, customer anonymisation or production backup activation.
+- Attachment metadata only; upload, download and Storage bucket are deferred to Phase 13/15.
+- Production Firestore region and billing remain blocked until owner approval.
+
+## 6. Verification record
+
+Fill only with exact CI run IDs, merge SHA and test counts after successful execution. Auth/Firestore emulator tests must run against the explicit demo project and both emulator hosts; never run them against a production project.
+
+## 7. Acceptance decision
+
+**Phase 8 is not accepted until all repository-scope criteria above pass, the PR is merged to canonical main, and post-merge main CI passes.** The merge must not proceed with failing checks. Record any production gate separately without claiming it was completed.
