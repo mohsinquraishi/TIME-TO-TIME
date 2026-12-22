@@ -63,6 +63,7 @@ export function CustomerCreateForm() {
 
 export function EnquiryCreateForm() {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -123,6 +124,7 @@ export function EnquiryCreateForm() {
 
 export function ContactCreateForm({ customerId }: { customerId: string }) {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -157,6 +159,7 @@ export function ContactCreateForm({ customerId }: { customerId: string }) {
 
 export function LocationCreateForm({ customerId }: { customerId: string }) {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -206,6 +209,7 @@ type CommunicationFormProps = { enquiryId: string; customerId?: never } | { cust
 
 export function CommunicationCreateForm({ enquiryId, customerId }: CommunicationFormProps) {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -246,6 +250,7 @@ function toBusinessIso(value: string): string {
 
 export function FollowUpCreateForm({ enquiryId }: { enquiryId: string }) {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -276,6 +281,7 @@ export function FollowUpCreateForm({ enquiryId }: { enquiryId: string }) {
 
 export function FollowUpCompleteForm({ followUpId }: { followUpId: string }) {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -299,6 +305,7 @@ export function FollowUpCompleteForm({ followUpId }: { followUpId: string }) {
 
 export function FollowUpRescheduleForm({ followUpId }: { followUpId: string }) {
   const router = useRouter();
+  const idempotency = useIdempotencyKey();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
