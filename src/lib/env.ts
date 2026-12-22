@@ -15,7 +15,7 @@ export type ServerEnv = Readonly<{
   usingEmulators: boolean;
 }>;
 
-export function parseServerEnv(source: NodeJS.ProcessEnv = process.env): ServerEnv {
+export function parseServerEnv(source: Record<string, string | undefined> = process.env): ServerEnv {
   const parsed = serverEnvSchema.safeParse(source);
   if (!parsed.success) {
     throw new Error("Required server environment configuration is invalid.");
