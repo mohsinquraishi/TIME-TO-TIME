@@ -184,3 +184,6 @@ Use these labels consistently:
 | D-150 | Use Zod 4.6.7 and Firebase Rules Unit Testing 6.0.0 for request validation and emulator rules tests. | Accepted implementation dependency choice; exact versions pinned in package.json/package-lock.json |
 
 | D-151 | Add `admins.sessionVersion`, hashed per-session records under `admins/{uid}/sessions`, and session-exchange rate-limit state under `admins/{uid}/securityRateLimits`. Logout revokes one session; disablement increments the version to invalidate all sessions. | Accepted Phase 7 security design; minimal controlled reopen of Phase 6 `DATABASE_SCHEMA.md`; emulator verification pending |
+
+| D-152 | Both administrator accounts retain equal full-admin roles; no permanent role hierarchy is introduced. Disabling either account requires explicit owner approval and the other active admin as actor. | Confirmed by preserving the two-equal-admin project requirement; operator workflow is implemented but not executed |
+| D-153 | Bootstrap, activation and disablement operator scripts are dry-run/approval-gated, use ADC, refuse demo/emulator projects and never create passwords or public routes. | Accepted security implementation; actual execution remains owner-blocked |
