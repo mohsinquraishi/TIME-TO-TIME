@@ -8,9 +8,10 @@ import { jsonSuccess } from "@/server/http/handler";
 export const runtime = "nodejs";
 type RouteContext = { params: Promise<{ customerId: string }> };
 
-export const GET = withAdminApi(async (_request, context, _admin, routeContext) => {
+export const GET = withAdminApi(async (request, context, _admin, routeContext) => {
   const { customerId } = await (routeContext as RouteContext).params;
-  return jsonSuccess({ items: await listCustomerCommunications(customerId) }, context);
+  const url = new URL(request.url);
+  return jsonSuccess(await listCustomerCommunications(customerId, { pageSize: url.searchParams.get("pageSize"), cursor: url.searchParams.get("cursor") }), context);
 });
 
 export const POST = withAdminApi(async (request, context, admin, routeContext) => {
