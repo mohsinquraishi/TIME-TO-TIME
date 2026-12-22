@@ -191,3 +191,5 @@ Use these labels consistently:
 | D-154 | Gate CI on `npm audit --audit-level=moderate` after clean lockfile installation. | Accepted Phase 7 security hardening; full audit verification pending |
 
 | D-155 | Override only `archiver-utils.glob` and `exegesis.glob` to patched `glob` 14.0.6; retain Archiver 7 and the Firebase CLI API surface. | Accepted scoped dependency remediation based on upstream compatibility evidence; lockfile and emulator verification pending |
+
+| D-156 | Keep the rate limiter as a Firestore transaction on the existing admin document; verify sequential boundaries in the emulator and require a 25+ request concurrent staging test before production. | Accepted because emulator contention differs from production; staging evidence remains blocked |
