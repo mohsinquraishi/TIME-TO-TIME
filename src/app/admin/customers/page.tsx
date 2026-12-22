@@ -8,9 +8,14 @@ import styles from "../workspace.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Customers", robots: { index: false, follow: false } };
 
-export default async function CustomersPage() {
+type PageProps = { searchParams: Promise<{ q?: string; status?: string; cursor?: string }> };
+
+export default async function CustomersPage({ searchParams }: PageProps) {
   await requireAdminPage();
-  const result = await listCustomers({ pageSize: "25", cursor: null, q: null, status: null });
+  const params = await searchParams;
+  const q = params.q ?? "";
+  const status = params.status ?? "";
+  const result = await listCustomers({ pageSize: "25", cursor: params.cursor ?? null, q: q || null, status: status || null });
   return (
     <AdminShell active="customers">
       <p className={styles.eyebrow}>Shared records</p>
@@ -21,6 +26,11 @@ export default async function CustomersPage() {
         <CustomerCreateForm />
       </section>
       <section className={styles.section} aria-labelledby="customer-list-heading">
+        <form className={styles.filters} method="get">
+          <label>Search name or phone<input type="search" name="q" defaultValue={q} maxLength={80} /></label>
+          <label>Status<select name="status" defaultValue={status}><option value="">All</option><option value="active">Active</option><option value="archived">Archived</option></select></label>
+          <button type="submit">Apply filters</button>
+        </form>
         <div className={styles.sectionHeading}><h2 id="customer-list-heading">Customer records</h2><span className={styles.meta}>{result.items.length} shown</span></div>
         {result.items.length ? <ul className={styles.list}>
           {result.items.map((customer) => (
@@ -30,7 +40,7 @@ export default async function CustomersPage() {
             </li>
           ))}
         </ul> : <p className={styles.empty}>No customer records yet. Add a customer to begin.</p>}
-        {result.nextCursor ? <p className={styles.meta}>More records are available through the paginated API.</p> : null}
+        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers?cursor=${encodeURIComponent(result.nextCursor)}&q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}`}>Next page</Link></p> : null}
       </section>
     </AdminShell>
   );
