@@ -54,3 +54,12 @@ test("administrator login layout has no horizontal overflow at 320 CSS pixels", 
   }));
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
 });
+
+test("password recovery uses an account-enumeration-safe confirmation", async ({ page }) => {
+  await page.goto("/admin/login");
+  await page.getByLabel("Email address").fill("unknown-account@example.test");
+  await page.getByRole("button", { name: "Forgot password?" }).click();
+  await expect(page.getByRole("status")).toHaveText(
+    "If an eligible administrator account exists, password-reset instructions will be sent.",
+  );
+});
