@@ -24,19 +24,22 @@ export function isPrivateObjectPath(value: string, ownerType: AttachmentOwner, o
 }
 
 /** Called only by a trusted server-side storage adapter after an upload has been validated. */
-export function registerPrivateAttachmentMetadataInTransaction(
+export async function registerPrivateAttachmentMetadataInTransaction(
   transaction: Transaction,
   input: PrivateAttachmentMetadataInput,
   actorUid: string,
   requestId: string,
-): string {
+): Promise<string> {
   if (!/^[A-Za-z0-9_-]{1,128}$/.test(input.ownerId)
-    || !input.originalName.trim() || input.originalName.length > 255
+    || !input.originalName.trim() || input.originalName.length > 255 || /[\\/\\\\\\u0000-\\u001f\\u007f]/.test(input.originalName)
     || !/^[\w.+-]+\/[\w.+-]+$/.test(input.contentType)
     || !Number.isSafeInteger(input.sizeBytes) || input.sizeBytes < 1
     || !isPrivateObjectPath(input.storageObjectPath, input.ownerType, input.ownerId)) {
     throw new ApiError("VALIDATION_FAILED");
   }
+  const parentCollection = input.ownerType === "customer" ? "customers" : "enquiries";
+  const parent = await transaction.get(getAdminDb().collection(parentCollection).doc(input.ownerId));
+  if (!parent.exists) throw new ApiError("NOT_FOUND");
   const ref = getAdminDb().collection("attachmentMetadata").doc();
   transaction.create(ref, {
     ownerType: input.ownerType,
