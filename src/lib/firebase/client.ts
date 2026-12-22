@@ -19,6 +19,9 @@ export function getClientAuth(): Auth {
   }
 
   const app = getApps().length > 0 ? getApp() : initializeApp(config);
+  if (app.options.projectId !== config.projectId) {
+    throw new Error("Existing Firebase client app targets a different project.");
+  }
   authInstance ??= getAuth(app);
 
   if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true") {
