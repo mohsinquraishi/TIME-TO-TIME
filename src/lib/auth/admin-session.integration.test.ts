@@ -119,7 +119,7 @@ describe("administrator authentication against Firebase emulators", () => {
       },
       body: JSON.stringify({ idToken: user.idToken, actorUid: "attacker", uid: "attacker", role: "admin" }),
     }));
-    expect(spoofed.status).toBe(400);
+    expect(spoofed.status).toBe(422);
     expect(spoofed.headers.get("set-cookie")).toBeNull();
   });
 
