@@ -232,6 +232,12 @@ describe("administrator authentication against Firebase emulators", () => {
     await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
     const auditEvents = await getAdminDb().collection("auditEvents").where("entityId", "==", target.uid).get();
     expect(auditEvents.docs.some((event) => event.get("action") === "admin.disabled")).toBe(true);
+
+    await getAdminAuth().updateUser(target.uid, { disabled: false });
+    await getAdminDb().collection("admins").doc(target.uid).update({ active: true });
+    const reactivated = await getAdminDb().collection("admins").doc(target.uid).get();
+    expect(reactivated.get("sessionVersion")).toBe(1);
+    await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
   });
 
   it("enforces the per-admin session limit across successive exchanges", async () => {
