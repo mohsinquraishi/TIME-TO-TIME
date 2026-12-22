@@ -84,7 +84,7 @@ function pageResult(
   return { items: page.map(toPlain), nextCursor, hasMore };
 }
 
-function applyCursor(query: Query<DocumentData>, cursor: Cursor | null, sort: Cursor["sort"], direction: "asc" | "desc") {
+function applyCursor(query: Query<DocumentData>, cursor: Cursor | null, sort: Cursor["sort"]) {
   if (!cursor) return query;
   const value = sort === "normalizedName" ? cursor.value : Timestamp.fromMillis(cursor.value as number);
   return query.startAfter(value, cursor.id);
@@ -186,7 +186,7 @@ export async function listCustomers(params: {
     query = query.orderBy("createdAt", "desc").orderBy(FieldPath.documentId(), "desc");
   }
   const cursor = decodeCursor(params.cursor, sort);
-  query = applyCursor(query, cursor, sort, sort === "normalizedName" ? "asc" : "desc");
+  query = applyCursor(query, cursor, sort);
   const snapshot = await query.limit(pageSize + 1).get();
   return pageResult(snapshot.docs, pageSize, sort);
 }
@@ -340,7 +340,7 @@ export async function listEnquiries(params: { pageSize: string | null; cursor: s
   }
   query = query.orderBy("createdAt", "desc").orderBy(FieldPath.documentId(), "desc");
   const cursor = decodeCursor(params.cursor, "createdAt");
-  query = applyCursor(query, cursor, "createdAt", "desc");
+  query = applyCursor(query, cursor, "createdAt");
   const snapshot = await query.limit(pageSize + 1).get();
   return pageResult(snapshot.docs, pageSize, "createdAt");
 }
@@ -392,4 +392,28 @@ export async function listActivity(entityType: string, entityId: string) {
   const snapshot = await db.collection("activityEvents").where("entityType", "==", entityType)
     .where("entityId", "==", entityId).orderBy("occurredAt", "desc").limit(100).get();
   return snapshot.docs.map(toPlain);
+}
+
+export async function getCustomer(customerId: string) {
+  const snapshot = await db.collection("customers").doc(customerId).get();
+  if (!snapshot.exists) throw new ApiError("NOT_FOUND");
+  const data = snapshot.data() ?? {};
+  return {
+    id: snapshot.id,
+    ...data,
+    createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toDate().toISOString() : null,
+    updatedAt: data.updatedAt instanceof Timestamp ? data.updatedAt.toDate().toISOString() : null,
+  };
+}
+
+export async function getEnquiry(enquiryId: string) {
+  const snapshot = await db.collection("enquiries").doc(enquiryId).get();
+  if (!snapshot.exists) throw new ApiError("NOT_FOUND");
+  const data = snapshot.data() ?? {};
+  return {
+    id: snapshot.id,
+    ...data,
+    createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toDate().toISOString() : null,
+    updatedAt: data.updatedAt instanceof Timestamp ? data.updatedAt.toDate().toISOString() : null,
+  };
 }
