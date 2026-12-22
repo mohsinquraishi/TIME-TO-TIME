@@ -1,0 +1,16 @@
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    conditions: ["module", "node", "development", "react-server"],
+  },
+  test: {
+    environment: "node",
+    include: ["src/lib/firebase/firestore.rules.test.ts"],
+    setupFiles: ["src/test/rules-emulator-guard.ts"],
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
+  },
+});
