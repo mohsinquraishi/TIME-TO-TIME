@@ -1,5 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { appendAuditEvent } from "@/lib/audit/audit-event";
+import { canAccessAdmin } from "@/lib/auth/admin-access";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
@@ -24,14 +26,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       const decoded = await getAdminAuth().verifySessionCookie(session, true);
       const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
       const record = snapshot.data();
-      if (snapshot.exists && record?.active === true && record?.role === "admin"
-        && record?.email === decoded.email && decoded.email_verified === true) {
+      if (snapshot.exists && canAccessAdmin(record, decoded.email, decoded.email_verified)) {
         await appendAuditEvent({
           entityType: "admin",
           entityId: decoded.uid,
           action: "admin.session.ended",
           actorUid: decoded.uid,
-          requestId: crypto.randomUUID(),
+          requestId: randomUUID(),
         });
       }
     } catch {
