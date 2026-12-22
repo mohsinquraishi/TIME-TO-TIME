@@ -50,7 +50,6 @@ afterAll(async () => {
     const sessions = await db.collection("admins").doc(uid).collection("sessions").get();
     await Promise.all([
       ...sessions.docs.map((session) => session.ref.delete()),
-      db.collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange").delete().catch(() => undefined),
       db.collection("admins").doc(uid).delete().catch(() => undefined),
       getAdminAuth().deleteUser(uid).catch(() => undefined),
     ]);
@@ -204,16 +203,14 @@ describe("administrator authentication against Firebase emulators", () => {
     await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
   });
 
-  it("enforces the per-admin session limit across successive exchanges", async () => {
+  it("enforces the per-admin session limit under concurrent exchanges", async () => {
     const uid = `rate-test-${suffix}`;
     createdUserIds.push(uid);
     await getAdminDb().collection("admins").doc(uid).set({ uid, active: true, role: "admin" });
-    const decisions = [];
-    for (let attempt = 0; attempt < 12; attempt += 1) {
-      decisions.push(await consumeAdminSessionRateLimit(uid));
-    }
+    const decisions = await Promise.all(Array.from({ length: 12 }, () => consumeAdminSessionRateLimit(uid)));
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
     expect(decisions.filter((decision) => !decision.allowed)).toHaveLength(2);
-    await getAdminDb().collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange").delete();
+    const rateLimitRecord = await getAdminDb().collection("admins").doc(uid).get();
+    expect(rateLimitRecord.get("sessionExchangeCount")).toBe(10);
   });
 });
