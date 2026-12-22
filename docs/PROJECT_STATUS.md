@@ -1,6 +1,6 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–7 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–8 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 22 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
@@ -8,27 +8,16 @@
 
 This document distinguishes merged source, authored tests and verified execution.
 
-## Phase 8 — shared business platform (in progress)
+## Phase 8 — shared business platform (accepted and merged)
 
-- Phase 8 branch: `phase-8/shared-business-platform`, created from canonical main `ef970daad02128d6766b159a0d81015b953a7991`.
-- Audited Phase 1 requirements, Phase 2 admin UX, Phase 5 HTTP/server contracts, Phase 6 Firestore schema/query/invariants and Phase 7 auth/security implementation before starting feature work.
-- Added `PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md` and `PHASE_8_ACCEPTANCE.md`; recorded D-149–D-161 and Phase 8 file ownership/freeze boundaries.
-- Implementation includes the protected admin shell, customer/contact/location services and screens, internal enquiry/customer/enquiry communication APIs and screens, append-only activity/audit events, durable retry-stable idempotency, generic reference counters, private attachment metadata-only service, bounded cursor pagination, normalized search, query indexes and in-app follow-up scheduling/due queue/completion/reschedule lineage with Asia/Kolkata time handling.
-- Draft PR #26: `phase-8/shared-business-platform`; verified head `dfeb2184dde3e57265258003261146614eb7372e`. Final PR-head CI run #51088873502 passed both frontend/security and Auth/Firestore emulator jobs: 37 unit/component, 7 Playwright and 26 emulator tests; lint, strict typecheck, build, audits, credential scan and boundary checks passed.
-- Remaining: finish file ownership/freeze evidence, mark PR ready, merge to canonical main, and pass post-merge main CI before Phase 8 acceptance. No Phase 9 work has started.
-- Production region, billing, Storage, retention and real customer data remain outside this phase's authority.
-
-## Phase 7 — authentication, authorization and security (accepted and merged)
-
-- Phase 7 implementation merged to canonical `main` through PR #25 as squash commit `d4a9c5427fba73a7c10c377cd39e31d177d7531e` on 22 December 2026.
-- Implemented lazy server-only Firebase Admin initialization with strict demo-project/emulator pairing; bounded session exchange; five-minute recent-auth and revocation checks; verified-email active-admin allowlist; secure session cookies; CSRF/Origin checks; durable session rate limit; audit events; centralized protected API wrapper; protected admin landing page; controlled provisioning cap of two admins; fail-closed disablement and last-admin lockout protection.
-- Firestore client rules remain default-deny. Default Vitest excludes emulator integration/rules suites; explicit Auth/Firestore emulator suite fails closed unless project ID is `demo-*` and both emulator hosts are set.
-- PR-head CI run [#51054460649](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51054460649) and post-merge main CI run [#51055180328](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51055180328) passed both frontend/security and Auth/Firestore emulator jobs.
-- Verified on both CI runs: clean npm ci; high/critical full-tree audit; production dependency audit at moderate severity; tracked-file credential-pattern scan; ESLint; strict TypeScript; server/client boundary checks; 36 unit/component tests; production build; 6 Playwright browser tests; and 12 Auth/Firestore emulator tests.
-- Firebase CLI 16.0.1 is pinned and emulator CI uses JDK 25. Seven moderate audit findings remain in development-only Firebase CLI transitive dependencies; production dependencies passed the separate moderate-or-higher audit. No forced breaking downgrade was applied.
-- Temporary write-enabled lockfile bootstrap workflow was removed after generating the committed lockfile. The final workflow has read-only repository permissions.
-- Shared Phase 4 TextField and browser smoke files were minimally reopened for verified accessibility/test defects; changes and regression evidence are recorded in ownership/freeze docs.
-- Phase 7 is accepted and closed for the repository security-foundation scope. No live Firebase Console settings, real admin identities, production resources, Storage bucket or billing changes were made; exact owner/father identities and live settings remain owner-controlled production setup gates before production login.
+- Phase 8 implementation merged to canonical `main` through PR #26 as squash commit `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef` on 22 December 2026.
+- Final PR-head CI [#51089417294](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51089417294) passed on `44e17f024bca8dea6bfdea98e7f337157cff5246`; post-merge main CI [#51089968164](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51089968164) passed on the merge commit.
+- Verified on both runs: clean npm ci; high/critical full-tree audit; production dependency audit at moderate severity; tracked-file credential-pattern scan; ESLint; strict TypeScript; server/client boundary checks; 37 unit/component tests; production build; 7 Playwright browser tests; and 26 Auth/Firestore emulator tests.
+- Implemented protected admin shell; customer/contact/location services and screens; internal enquiries and customer/enquiry communications; append-only activity/audit history; retry-stable idempotency; generic transaction-safe reference counters; private attachment metadata-only support; bounded cursor pagination and normalized customer search; in-app follow-up scheduling, due/overdue queue, completion outcomes and immutable reschedule lineage with Asia/Kolkata time handling.
+- Phase 8 file ownership and shared-file reopening evidence are recorded in `docs/FILE_OWNERSHIP.md` and `docs/FILE_FREEZE_REGISTER.md`. Phase 8 is accepted and frozen.
+- Seven moderate audit findings remain in development-only Firebase CLI transitive dependencies; production dependency audit passed. No forced breaking downgrade was applied.
+- No live Firebase Console settings, real admin identities, production resources, Storage bucket, billing or region changes were made. Production setup remains owner-controlled; attachment binary upload/download remains Phase 13/15.
+- **Next sequential phase: Phase 9 — public website and enquiries.** Begin with its requirements, architecture, public data boundary, security and acceptance criteria. No Phase 9 implementation has started.
 
 ## Verified repository state
 
