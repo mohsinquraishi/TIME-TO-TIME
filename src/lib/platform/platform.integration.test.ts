@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { allocateReferenceInTransaction } from "@/lib/platform/common";
+import { allocateReferenceInTransaction, decodeCursor, encodeCursor, parsePageSize } from "@/lib/platform/common";
 import {
   createCommunication, createCustomerCommunication, createContact, createCustomer, createEnquiry, createLocation,
-  listActivity, listCommunications, listCustomerCommunications, listContacts, listLocations,
+  listActivity, listCommunications, listCustomerCommunications, listContacts, listCustomers, listLocations,
 } from "@/lib/platform/service";
 import { GET as getCustomers } from "@/app/api/admin/customers/route";
 import { isPrivateObjectPath, listPrivateAttachmentMetadata, registerPrivateAttachmentMetadataInTransaction } from "@/lib/platform/attachments";
@@ -32,6 +32,40 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const response = await getCustomers(new Request("http://localhost:3000/api/admin/customers"));
     expect(response.status).toBe(401);
     expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+
+  it("validates bounded page sizes and opaque cursor contracts", () => {
+    expect(parsePageSize(null)).toBe(25);
+    expect(parsePageSize("100")).toBe(100);
+    expect(() => parsePageSize("101")).toThrow();
+    const cursor = { sort: "createdAt" as const, value: 1_800_000_000_000, id: "document-1" };
+    expect(decodeCursor(encodeCursor(cursor), "createdAt")).toEqual(cursor);
+    expect(() => decodeCursor(encodeCursor(cursor), "normalizedName")).toThrow();
+    expect(() => decodeCursor("not-a-cursor", "createdAt")).toThrow();
+  });
+
+  it("searches customers by normalized name/phone and paginates deterministically", async () => {
+    const created = await Promise.all(["Alpha", "Beta", "Gamma"].map((name, index) => createCustomer({
+      data: {
+        customerType: "individual", displayName: `Search Customer ${name} ${actorUid.slice(-6)}`,
+        primaryPhone: `+91 91111 1111${index}`,
+      },
+      actorUid, requestId: randomUUID(), idempotencyKey: `search-customer-${randomUUID()}`,
+    })));
+    const first = await listCustomers({ pageSize: "1", cursor: null, q: "Search Customer", status: "active" });
+    expect(first.items).toHaveLength(1);
+    expect(first.hasMore).toBe(true);
+    expect(first.nextCursor).toBeTruthy();
+    const second = await listCustomers({
+      pageSize: "1", cursor: first.nextCursor, q: "Search Customer", status: "active",
+    });
+    expect(second.items).toHaveLength(1);
+    expect(second.items[0].id).not.toBe(first.items[0].id);
+    const phone = await listCustomers({
+      pageSize: "25", cursor: null, q: "+91 91111 11110", status: "active",
+    });
+    expect(phone.items.map((item) => item.id)).toContain(created[0].customerId);
   });
 
   it("creates a customer idempotently and rejects changed payload under the same key", async () => {
