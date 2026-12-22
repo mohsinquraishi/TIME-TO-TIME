@@ -163,3 +163,18 @@ Use these labels consistently:
 - Routine library/version choices may be made during implementation after compatibility review.
 - Any change to confirmed business workflows, customer access, two-admin scope, financial/tax behaviour, permanent region, billing, security boundary or data-retention policy requires explicit owner/professional approval as appropriate.
 - Every material decision change must update this register, MASTER_PROJECT_PLAN.md and affected detailed documents.
+
+
+## Phase 7 security decisions
+
+| ID | Decision | Status / boundary |
+|---|---|---|
+| D-139 | Firebase Authentication Email/Password is the only initial administrator sign-in provider; no public registration or customer accounts. | Confirmed project direction; provider enablement remains a manual owner-controlled Firebase setting |
+| D-140 | Use Firebase session cookies, verify with revocation checking, and re-read `admins/{uid}` on every protected request. | Accepted Phase 7 architecture default; implementation and tests pending |
+| D-141 | Require `active=true`, `role=admin`, verified token email and case-insensitive email match to the allowlist record. | Accepted Phase 7 authorization contract; exact two identities remain owner-blocked |
+| D-142 | Use exact Origin validation plus constant-time synchronizer-token CSRF protection for session exchange, logout and later mutations. | Accepted Phase 7 architecture default; implementation/tests pending |
+| D-143 | Proposed session maximum 12 hours, recent-auth window five minutes and SameSite=Strict; require Secure production host-only cookies. | Proposed application defaults; owner approval required before production activation |
+| D-144 | Default unit tests must exclude all emulator integration suites; dedicated emulator commands require a demo project and both Auth/Firestore emulator hosts. | Required Phase 7 test-isolation invariant; implementation/tests pending |
+| D-145 | Keep Firestore client rules default-deny during Phase 7; privileged server access is separately guarded because Admin SDK bypasses Rules. | Confirmed security boundary; emulator proof required before any later rule change |
+| D-146 | Do not create, activate, disable or recover the two real admin accounts without owner-supplied verified identities and environment approval. | Blocked owner-controlled action; no credentials or identities inferred |
+| D-147 | Do not provision Storage, deploy rules, change IAM, enable billing or create cloud resources as part of repository implementation. | Confirmed phase boundary and owner approval gate |
