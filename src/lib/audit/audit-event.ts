@@ -22,3 +22,17 @@ export async function appendAuditEvent(input: AuditEventInput): Promise<string> 
   });
   return eventRef.id;
 }
+
+export function appendAuditEventInTransaction(
+  transaction: import("firebase-admin/firestore").Transaction,
+  input: AuditEventInput,
+): string {
+  const eventRef = getAdminDb().collection("auditEvents").doc();
+  transaction.create(eventRef, {
+    ...input,
+    occurredAt: FieldValue.serverTimestamp(),
+    recordedAt: FieldValue.serverTimestamp(),
+    schemaVersion: 1,
+  });
+  return eventRef.id;
+}
