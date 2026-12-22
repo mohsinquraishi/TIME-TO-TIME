@@ -140,10 +140,10 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/ADMIN_AUTH_DESIGN.md`, `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | Design baseline prepared on `phase-7/authentication-security`; not accepted | Update during implementation; freeze only after acceptance and CI/emulator evidence. |
+| `docs/ADMIN_AUTH_DESIGN.md`, `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | Design baseline and implementation in progress on `phase-7/auth-security-implementation`; not accepted | Update during implementation; freeze only after acceptance and CI/emulator evidence. |
 | `firestore.rules` | Existing default-deny safe baseline retained | Do not relax client access; rule changes require emulator tests. |
-| Firebase/Auth/session/CSRF/provisioning modules | Not implemented on main; PR #8 candidate held | Reuse only after review, lockfile verification, test isolation and Phase 7 tests. Do not merge PR #8 wholesale. |
-| Auth/Firestore emulator config/tests | PR #8 candidate unverified; default-suite isolation defect identified | Must fail closed outside explicit demo project and stay excluded from default unit suite. |
+| Firebase/Auth/session/CSRF/provisioning modules | Implemented on Phase 7 branch PR #25; not merged to main | Review and verify all routes, emulator tests and final-head CI before acceptance; PR #8 is historical and must not be merged wholesale. |
+| Auth/Firestore emulator config/tests | Implemented on PR #25; latest-head execution pending | Must fail closed outside explicit demo project and stay excluded from default unit suite. |
 | `package.json`, `package-lock.json`, `.github/workflows/frontend-ci.yml` | Phase 4-owned frozen shared files | Reopen minimally for exact Firebase dependencies and emulator CI; preserve read-only permissions, npm ci and full regression. |
 
 Phase 7 is not accepted. No real admin identities, Firebase Console settings, cloud resources, Storage bucket or billing changes are authorized by this branch.
@@ -155,5 +155,6 @@ Phase 7 is not accepted. No real admin identities, Firebase Console settings, cl
 |---|---|---|
 | `next.config.ts` | Phase 7 added production-only HSTS without removing existing headers | Playwright assertion added; rerun full browser suite on final head before freeze. |
 | `.gitignore` | Added explicit `!.env.emulator.example` exception only | Required to commit non-secret demo emulator template; all other `.env.*` remain ignored. |
-| `package.json` / `package-lock.json` | Added exact Firebase/Auth/Zod/rules-test/CLI dependencies and regenerated lock | Clean npm ci passed on run #216 pre-latest-test snapshot; full CI rerun required. |
-| `.github/workflows/frontend-ci.yml` | Added a separate read-only Auth/Firestore emulator job using JDK 25 | Preserve existing validate job and contents:read permissions; emulator result pending. |
+| `package.json` / `package-lock.json` | Added exact Firebase/Auth/Zod/rules-test/CLI dependencies and regenerated lock | Lock refresh workflow completed and `npm audit --audit-level=high` passed; clean npm ci and full CI on final head remain pending. |
+| `.github/workflows/frontend-ci.yml` | Added a separate read-only Auth/Firestore emulator job using JDK 25 | Preserve existing validate job and contents:read permissions; final-head CI approval/execution pending. |
+| `src/components/ui/primitives.tsx` | Phase 7 reopened the Phase 4-owned shared TextField label to add a literal accessible-name separator between label and Required/Optional status | CI exposed a failing existing accessibility query because adjacent spans collapsed into `Phone numberRequired`. Minimal whitespace-only correction; rerun full component and browser regression before re-freeze. |
