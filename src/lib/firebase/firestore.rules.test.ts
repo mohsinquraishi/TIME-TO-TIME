@@ -27,6 +27,8 @@ describe("default-deny Firestore rules", () => {
       await assertFails(getDoc(doc(db, name, "sample")));
       await assertFails(setDoc(doc(db, name, "sample"), { unauthorized: true }));
     }
+    await assertFails(getDoc(doc(db, "admins", "sample", "sessions", "session-hash")));
+    await assertFails(getDoc(doc(db, "admins", "sample", "securityRateLimits", "sessionExchange")));
   });
 
   it("denies authenticated non-admin reads, writes and queries", async () => {
