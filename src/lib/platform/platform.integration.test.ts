@@ -7,6 +7,7 @@ import {
   listActivity, listCommunications, listContacts, listLocations,
 } from "@/lib/platform/service";
 import { GET as getCustomers } from "@/app/api/admin/customers/route";
+import { isPrivateObjectPath, listPrivateAttachmentMetadata, registerPrivateAttachmentMetadataInTransaction } from "@/lib/platform/attachments";
 
 const db = getAdminDb();
 const actorUid = `phase8-test-${randomUUID()}`;
@@ -20,7 +21,7 @@ afterAll(async () => {
   const collections = [
     ["customers", "createdBy"], ["customerContacts", "createdBy"],
     ["customerLocations", "createdBy"], ["enquiries", "createdBy"],
-    ["communications", "recordedBy"], ["activityEvents", "actorUid"],
+    ["communications", "recordedBy"], ["attachmentMetadata", "uploadedBy"], ["activityEvents", "actorUid"],
     ["auditEvents", "actorUid"], ["idempotencyRecords", "actorUid"],
   ] as const;
   for (const [collection, field] of collections) {
@@ -109,6 +110,31 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(activity.length).toBeGreaterThanOrEqual(2);
     const audit = await db.collection("auditEvents").where("entityId", "==", enquiry.enquiryId).get();
     expect(audit.size).toBeGreaterThanOrEqual(2);
+  });
+
+
+  it("keeps attachment metadata private and never returns storage object paths", async () => {
+    const customer = await createCustomer({
+      data: { customerType: "individual", displayName: "Attachment Owner" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `attachment-owner-${randomUUID()}`,
+    });
+    const objectId = randomUUID().replace(/-/g, "");
+    const storageObjectPath = `private/customer/${customer.customerId}/${objectId}`;
+    expect(isPrivateObjectPath(storageObjectPath, "customer", customer.customerId)).toBe(true);
+    expect(isPrivateObjectPath(`private/customer/${customer.customerId}/../public/file`, "customer", customer.customerId)).toBe(false);
+    await db.runTransaction(async (transaction) => {
+      const parent = await transaction.get(db.collection("customers").doc(customer.customerId));
+      expect(parent.exists).toBe(true);
+      registerPrivateAttachmentMetadataInTransaction(transaction, {
+        ownerType: "customer", ownerId: customer.customerId,
+        originalName: "reference.pdf", contentType: "application/pdf", sizeBytes: 1024,
+        storageObjectPath,
+      }, actorUid, randomUUID());
+    });
+    const metadata = await listPrivateAttachmentMetadata("customer", customer.customerId);
+    expect(metadata).toHaveLength(1);
+    expect(metadata[0]).not.toHaveProperty("storageObjectPath");
+    expect(metadata[0]).toMatchObject({ originalName: "reference.pdf", access: "admin_only", status: "private" });
   });
 
   it("allocates unique sequential references under concurrent transactions", async () => {
