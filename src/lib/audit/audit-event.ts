@@ -1,7 +1,7 @@
 import "server-only";
 
 import { FieldValue } from "firebase-admin/firestore";
-import { adminDb } from "@/lib/firebase/admin";
+import { getAdminDb } from "@/lib/firebase/admin";
 
 export type AuditEventInput = Readonly<{
   entityType: string;
@@ -20,7 +20,7 @@ export async function appendAuditEvent(input: AuditEventInput): Promise<string> 
     throw new TypeError("Audit reason exceeds the allowed length.");
   }
 
-  const eventRef = adminDb.collection("auditEvents").doc();
+  const eventRef = getAdminDb().collection("auditEvents").doc();
   await eventRef.create({
     ...input,
     occurredAt: FieldValue.serverTimestamp(),
