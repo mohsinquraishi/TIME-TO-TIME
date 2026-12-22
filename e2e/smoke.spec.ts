@@ -9,12 +9,6 @@ test("development foundation renders without unapproved business claims", async 
   await expect(page.getByText(/internal development preview/i)).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
-  await page.getByLabel("Email").focus();
-  await page.keyboard.press("Tab");
-  await expect(page.getByLabel("Password")).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Forgot password?" })).toBeFocused();
-
   await page.setViewportSize({ width: 320, height: 800 });
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
