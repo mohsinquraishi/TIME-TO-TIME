@@ -73,6 +73,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const contacts = await listContacts(customer.customerId);
     expect(contacts.find((item) => item.id === firstContact.contactId)?.isPrimary).toBe(false);
     expect(contacts.find((item) => item.id === secondContact.contactId)?.isPrimary).toBe(true);
+    expect((await db.collection("customers").doc(customer.customerId).get()).get("primaryContactId")).toBe(secondContact.contactId);
 
     const firstLocation = await createLocation({
       customerId: customer.customerId,
@@ -87,6 +88,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const locations = await listLocations(customer.customerId);
     expect(locations.find((item) => item.id === firstLocation.locationId)?.isDefault).toBe(false);
     expect(locations.find((item) => item.id === secondLocation.locationId)?.isDefault).toBe(true);
+    expect((await db.collection("customers").doc(customer.customerId).get()).get("primaryLocationId")).toBe(secondLocation.locationId);
   });
 
   it("preserves unlinked enquiry contact details and records append-only communications", async () => {
