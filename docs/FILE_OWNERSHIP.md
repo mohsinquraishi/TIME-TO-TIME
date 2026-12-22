@@ -284,3 +284,11 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 **Controlled Phase 6 infrastructure-fact correction (Phase 7 safety dependency):** `.firebaserc` was deleted and the `location` value removed from `firebase.json`; README, FIREBASE_SETUP, PROJECT_STATUS, DECISIONS and PHASE_6_DATABASE_ARCHITECTURE were corrected. The previously tracked Firebase project ID and asia-south1 region had no owner approval or independently verifiable evidence. No project alias or region is selected. This prevents accidental deployment to an unsupported project or irreversible location. All cloud commands now require an explicit owner-approved project ID. Re-freeze these files after Phase 7 closeout.
 
 | `.firebaserc` | Phase 6 local project binding; deleted in Phase 7 | No owner-approved Firebase project ID or default alias exists; require explicit project selection for cloud operations |
+
+| .env.example, .env.emulator.example | Phase 7 | Placeholders and explicit demo emulator configuration only; never commit real project credentials |
+| src/test/server-only-mock.ts | Phase 7 | Empty Vitest-only alias target; production Next.js build resolves the real server-only package |
+| src/test/setup.ts, vitest.config.ts, vitest.emulator.config.ts, vitest.rules.config.ts | Phase 4 owner; controlled Phase 7 reopen | Isolate unit and emulator suites; prevent Firebase integration tests from running without explicit demo emulator guard |
+| e2e/smoke.spec.ts | Phase 4 owner; controlled Phase 7 reopen | Add admin login keyboard, responsive and safe-message browser regression tests |
+| docs/FIREBASE_SETUP.md | Phase 6/7 shared | Owner-gated Firebase project setup, no unapproved project ID/region |
+| docs/SECURITY.md | Phase 7 | Current security implementation status, evidence and production blockers |
+| docs/ADMIN_AUTH_DESIGN.md | Phase 7 historical | Original proposal retained for history; superseded by Phase 7 architecture |
