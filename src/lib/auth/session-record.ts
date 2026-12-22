@@ -11,7 +11,8 @@ export function hashSessionCookie(cookie: string): string {
 
 export function getAdminSessionVersion(record: unknown): number | undefined {
   if (!record || typeof record !== "object" || Array.isArray(record)) return undefined;
-  const value = (record as Record<string, unknown>).sessionVersion ?? 0;
+  const rawVersion = (record as Record<string, unknown>).sessionVersion;
+  const value = rawVersion === undefined ? 0 : rawVersion;
   return Number.isSafeInteger(value) && typeof value === "number" && value >= 0 ? value : undefined;
 }
 
