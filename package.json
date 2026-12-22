@@ -18,7 +18,7 @@
     "check:server-boundaries": "node scripts/check-server-boundaries.mjs",
     "test:emulated": "firebase emulators:exec --project demo-time-to-time --only auth,firestore \"npm run test:emulator-suite\"",
     "test:emulator-suite": "vitest run --config vitest.emulator.config.mts",
-    "test:rules": "vitest run --config vitest.emulator.config.ts --testNamePattern=\"default-deny Firestore rules\""
+    "test:rules": "vitest run --config vitest.emulator.config.mts --testNamePattern=\"default-deny Firestore rules\""
   },
   "dependencies": {
     "next": "16.5.3",
