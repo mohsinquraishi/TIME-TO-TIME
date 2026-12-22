@@ -12,14 +12,14 @@ Included: Firebase Authentication for exactly two separately provisioned adminis
 
 Excluded: production Auth users or Firebase Console changes; Firestore/Storage/billing/hosting provisioning; customer/business modules; public catalogue reads; finance, inventory, DTP, media/3D and release certification. No real customer or production data is used.
 
-## 2. Verified starting state and candidate review
+## 2. Baseline and candidate review
 
 - Firebase Authentication and Cloud Firestore are confirmed platform choices. Exactly two separate full-admin identities and no customer accounts/public registration are confirmed requirements.
 - Phase 5 provides bounded JSON parsing, server-only import enforcement, Route Handler conventions and safe error contracts. Phase 6 requires privileged Firestore access to remain server-only because Admin SDK bypasses Firestore Rules.
-- Main has no Firebase Auth implementation or Firebase SDK dependencies. Its Firestore rules remain default-deny.
-- PR #8 was an earlier candidate and is not the active Phase 7 delivery branch. PR #25 on `phase-7/auth-security-implementation` is the active Phase 7 implementation and remains open/unmerged.
-- The active Phase 7 branch separates default unit tests from emulator-only integration/rules tests. The emulator-only config applies a fail-closed demo-project/Auth/Firestore-host guard before Firebase Admin test imports.
-- Main CI requires `npm ci`; adding Firebase dependencies without a reviewed committed lockfile is not acceptable. This blocks safe application dependency integration until lockfile generation and clean CI are verified.
+- At Phase 7 start, main had no Firebase Auth implementation or Firebase SDK dependencies. That baseline has been superseded: the accepted Firebase Auth/Admin implementation and exact dependencies are now merged to main. Firestore client rules remain default-deny.
+- PR #8 was an earlier candidate and was not merged wholesale. PR #25 on `phase-7/auth-security-implementation` was accepted and merged to main as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`.
+- The accepted implementation separates default unit tests from emulator-only integration/rules tests. The emulator-only config applies a fail-closed demo-project/Auth/Firestore-host guard before Firebase Admin test imports; 12 emulator tests passed on PR-head and post-merge main CI.
+- Main CI requires `npm ci`; exact Firebase dependencies and the committed lockfile are verified by clean install. PR-head run #51054460649 and post-merge main run #51055180328 passed the frontend and emulator jobs.
 
 ## 3. Trust and authorization model
 
