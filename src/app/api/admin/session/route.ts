@@ -36,7 +36,7 @@ export const POST = withApiHandler(async (request, context) => {
   }
 
   const body = await readJsonBody(request, sessionBodySchema, { maxBytes: 16 * 1024 });
-  let decoded;
+  let decoded: Awaited<ReturnType<ReturnType<typeof getAdminAuth>["verifyIdToken"]>>;
   try {
     decoded = await getAdminAuth().verifyIdToken(body.idToken, true);
   } catch {
