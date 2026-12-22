@@ -115,12 +115,18 @@
 - [ ] Verify live Firebase Auth settings and provision the two real identities under owner control before production login (owner-controlled production setup gate; not a blocker to repository Phase 7 acceptance).
 
 ## Phase 8 — Shared business platform
-- [ ] Build protected admin shell and navigation.
-- [ ] Implement reusable customer/contact/location primitives.
-- [ ] Implement enquiry and communication records.
-- [ ] Implement attachment metadata/access controls and activity history.
-- [ ] Implement server-controlled references and audit primitives.
-- [ ] Verify reusable search, pagination, validation and error handling.
+- [x] Audit canonical main, Phase 5/6/7 boundaries, schema/query contracts and Phase 8 ownership before implementation.
+- [x] Define Phase 8 architecture, collection ownership, API boundaries, invariants and acceptance criteria.
+- [x] Record delegated technical decisions D-149–D-157; preserve region, billing, retention and storage approval gates.
+- [ ] Implement protected admin shell and navigation (Dashboard, Customers, Enquiries only).
+- [ ] Implement server-only Firestore platform services and guarded customer/contact/location APIs.
+- [ ] Implement internal enquiry and communication records; no public intake.
+- [ ] Implement append-only activity/audit history with atomic attribution.
+- [ ] Implement durable idempotency and generic transaction-safe reference counters.
+- [ ] Implement private attachment metadata contract only; no binary upload/download.
+- [ ] Verify stable cursor pagination, bounded search, validation and safe errors.
+- [ ] Pass unit, Auth/Firestore emulator, browser and full regression CI; review changed files and freeze records.
+- [ ] Merge Phase 8 PR to canonical main and verify post-merge CI before acceptance.
 
 ## Phase 9 — Public website and enquiry intake
 - [ ] Build responsive public pages for the three confirmed products.
