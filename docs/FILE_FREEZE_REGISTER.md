@@ -134,3 +134,14 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 | `firebase.json` | Local project/database candidate config; region not approved | Do not treat `asia-south1` as a permanent region choice. No database provisioning before D-310/D-311 approval. |
 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
+
+
+## Phase 7 — authentication and security (active; not frozen)
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_7_SECURITY_ARCHITECTURE.md`, `docs/PHASE_7_SECURITY_ACCEPTANCE.md` | Phase 7 implementation and acceptance baselines | Freeze only after verified PR-head and post-merge CI and formal three-dimension acceptance |
+| `src/lib/firebase/**`, `src/lib/auth/**`, `src/lib/security/**`, `src/lib/audit/**` | Phase 7-owned security foundation | No business-domain behavior; server-only boundary and tests required |
+| `src/app/api/admin/**`, `src/app/admin/**` | Phase 7 authentication and protected-shell surface | No business endpoints or admin modules before their owning phases |
+| `firestore.rules`, optional `storage.rules` | Default-deny security rules | Never deploy from this phase; any rule relaxation requires emulator proof and later release approval |
+| `package.json`, `package-lock.json`, `vitest.config.ts`, `.github/workflows/frontend-ci.yml` | Shared files reopened minimally for Phase 7 dependencies/test isolation/CI | Exact lockfile; full Phase 4/5 regression; document dependency and workflow impacts |
