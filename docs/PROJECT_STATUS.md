@@ -2,7 +2,7 @@
 
 **Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–6 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
-**Last updated:** 21 December 2026  
+**Last updated:** 22 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
 **Current phase:** Phase 7 — authentication, authorization and security. Phases 0–6 are accepted and closed for their documented acceptance scopes.
 
@@ -16,7 +16,7 @@ This document distinguishes tracked source, unmerged branch work, authored tests
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
-- Firebase project ID is `time-to-time-stencil-maker`; prior user-reported CLI initialization and database listing are historical evidence, not a live cloud audit.
+- No Firebase project ID or project alias has been supplied/approved. The previously tracked unverified identifier and unapproved region were removed from local configuration; no cloud project is verified.
 - Main Firestore rules deny all client reads and writes.
 - No cloud resource was provisioned by this repository documentation work.
 
@@ -120,11 +120,14 @@ Begin Phase 7 — authentication, authorization and security — using the accep
 Defer launch if any mandatory security, data integrity, finance, accessibility, recovery or owner-acceptance gate remains incomplete.
 
 
-## Phase 7 — authentication, authorization and security (in progress)
+## Phase 7 — authentication, authorization and security (implementation verified; merge pending)
 
-- Phase 7 branch `phase-7/auth-authorization-security` created from accepted Phase 6 closeout commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`.
-- Added `PHASE_7_SECURITY_ARCHITECTURE.md` and `PHASE_7_SECURITY_ACCEPTANCE.md` defining the threat model, server authorization contract, two-admin allowlist, CSRF/session lifecycle, audit, environment controls, scope boundaries and Engineering/Product/Experience acceptance criteria.
-- Reviewed the unmerged PR #8 candidate source selectively. Confirmed its default Vitest configuration includes emulator integration tests under `src/**/*.test.ts`, so the emulator guard is not guaranteed to protect the default test command. Also identified direct `request.json()` use in the session endpoint instead of Phase 5 bounded streaming parsing. PR #8 remains unmerged and must not be merged wholesale.
-- Firebase Admin SDK session-cookie and emulator behavior checked against current official Firebase documentation. The current Firebase Admin Node SDK release notes list 14.7.0 (15 December 2026); dependency/lockfile compatibility must be resolved before implementation.
-- No Firebase project settings, users, database, rules deployment, IAM roles, billing, cloud resources or production data have been changed.
-- Phase 7 is **not accepted**. Source implementation, emulator/browser verification, CI, owner identity gates and formal freeze remain pending.
+- PR #23 is the Phase 7 implementation branch, created from the accepted Phase 6 closeout commit.
+- Implemented Firebase client sign-in with in-memory persistence, server-only Admin SDK initialization via ADC, strict environment validation and static client/server import enforcement.
+- Implemented CSRF and exact-origin protected Route Handlers, recent-auth and verified-email checks, the exactly-two-admin allowlist, secure session cookies, hashed per-session records, sessionVersion invalidation, append-only audit events and transactional session-exchange rate limiting.
+- Added owner-gated dry-run/provision/activate/disable operator scripts. They create no Auth users/passwords; they require exactly two pre-created verified Auth identities and explicit owner approval.
+- Firestore client Rules remain default-deny. Auth/Firestore emulator suites verify session, logout, disablement, rate-limit boundaries and client denial. No production Rules are deployed.
+- Final PR-head CI run [#51038313126](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51038313126) passed all 14 workflow steps: clean npm ci, npm audit with zero vulnerabilities at moderate severity, lint, strict TypeScript, static server/client boundary, 43 unit tests, 11 Auth/Firestore emulator tests, production build and 8 Playwright browser tests.
+- A concurrent rate-limit stress test did not provide reliable emulator serialization evidence. The code uses a Firestore transaction; a 25+ request concurrent test against a non-production provisioned Firestore database is a mandatory production gate.
+- The two real administrator identities, actual Firebase project ID, production Auth settings, IAM, permanent Firestore location, billing, backups and cloud resources remain owner-approval gates. No Auth user, project, database, deployed Rules, IAM role, billing, Storage bucket or production data was created or changed.
+- PR #23 merge, post-merge main CI and final file-freeze closeout remain pending. Phase 7 is not formally closed until those steps pass.
