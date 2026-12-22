@@ -57,15 +57,21 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     expect(first.items).toHaveLength(1);
     expect(first.hasMore).toBe(true);
     expect(first.nextCursor).toBeTruthy();
+    const firstPageItem = first.items[0];
+    if (!firstPageItem) throw new Error("First customer page was unexpectedly empty.");
     const second = await listCustomers({
       pageSize: "1", cursor: first.nextCursor, q: "Search Customer", status: "active",
     });
     expect(second.items).toHaveLength(1);
-    expect(second.items[0].id).not.toBe(first.items[0].id);
+    const secondPageItem = second.items[0];
+    if (!secondPageItem) throw new Error("Second customer page was unexpectedly empty.");
+    expect(secondPageItem.id).not.toBe(firstPageItem.id);
     const phone = await listCustomers({
       pageSize: "25", cursor: null, q: "+91 91111 11110", status: "active",
     });
-    expect(phone.items.map((item) => item.id)).toContain(created[0].customerId);
+    const firstCustomer = created[0];
+    if (!firstCustomer) throw new Error("Search fixture customer was not created.");
+    expect(phone.items.map((item) => item.id)).toContain(firstCustomer.customerId);
   });
 
   it("creates a customer idempotently and rejects changed payload under the same key", async () => {
