@@ -71,7 +71,7 @@ export function AdminLoginForm() {
         body: JSON.stringify({ idToken }),
       });
       if (!response.ok) throw new Error("Sign-in was rejected.");
-      await signOut(auth);
+      await signOut(auth).catch(() => undefined);
       router.replace("/admin");
       router.refresh();
     } catch {
