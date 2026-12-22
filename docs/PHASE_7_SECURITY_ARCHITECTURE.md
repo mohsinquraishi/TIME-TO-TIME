@@ -1,6 +1,6 @@
 # Time To Time — Phase 7 Authentication, Authorization and Security Architecture
 
-**Status:** Design baseline prepared; implementation and verification in progress  
+**Status:** Implementation in progress; frontend CI passed on an earlier snapshot; emulator CI pending  
 **Phase owner:** 7 — Authentication, authorization and security  
 **Last reviewed:** 22 December 2026
 
@@ -89,7 +89,7 @@ PR #8 remains a candidate only. Reuse individual files only after review, depend
 ## 10. Blockers and non-claims
 
 - No Firebase Auth code/dependencies are merged on main; candidate PR #8 is unverified.
-- No committed lockfile exists for the Firebase/Auth dependency set.
+- Exact Firebase/Auth dependency pins and lockfile are committed; clean npm ci passed on run #216 before the latest provisioning/emulator additions.
 - Current execution environment cannot clone the repo locally; GitHub CI is required for runtime verification.
 - Live Firebase Console settings and exact owner/father identities are not available to configure/provision.
 - No emulator execution, production Firebase resources, Storage bucket, billing or IAM changes occurred.
