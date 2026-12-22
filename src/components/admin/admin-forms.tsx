@@ -71,13 +71,16 @@ export function EnquiryCreateForm() {
     const form = event.currentTarget;
     const values = new FormData(form);
     const categories = values.getAll("productCategories").map(String);
+    const contactName = String(values.get("contactName") ?? "").trim();
+    const contactPhone = String(values.get("contactPhone") ?? "").trim();
     if (categories.length === 0) { setError("Select at least one product category."); setBusy(false); return; }
+    if (!contactName && !contactPhone) { setError("Add a contact name or phone number."); setBusy(false); return; }
     const payload = {
       source: String(values.get("source") ?? ""),
       productCategories: categories,
       initialRequirements: String(values.get("initialRequirements") ?? ""),
-      ...(values.get("contactName") ? { contactName: String(values.get("contactName")) } : {}),
-      ...(values.get("contactPhone") ? { contactPhone: String(values.get("contactPhone")) } : {}),
+      ...(contactName ? { contactName } : {}),
+      ...(contactPhone ? { contactPhone } : {}),
     };
     try {
       await submitAdminMutation("/api/admin/enquiries", "POST", payload);
@@ -157,7 +160,10 @@ export function LocationCreateForm({ customerId }: { customerId: string }) {
     event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
     const form = event.currentTarget; const values = new FormData(form);
     const fields = ["addressLine1","addressLine2","area","city","state","postalCode","country","landmarkOrDirections"] as const;
-    const optional = Object.fromEntries(fields.flatMap((key) => values.get(key) ? [[key, String(values.get(key))]] : []));
+    const optional = Object.fromEntries(fields.flatMap((key) => values.get(key) ? [[key, String(values.get(key))] as const] : []));
+    if (!values.get("addressLine1") && !values.get("area") && !values.get("city")) {
+      setError("Provide an address line, area or city."); setBusy(false); return;
+    }
     const payload = {
       label: String(values.get("label") ?? ""), locationType: String(values.get("locationType") ?? "other"),
       ...optional, isDefault: values.get("isDefault") === "on",
