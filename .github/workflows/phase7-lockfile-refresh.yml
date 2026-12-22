@@ -27,8 +27,8 @@ jobs:
           package-manager-cache: false
       - name: Regenerate lock from exact direct dependency pins
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Apply compatible audited transitive updates
-        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
+      - name: Block high and critical dependency vulnerabilities
+        run: npm audit --audit-level=high
       - name: Commit generated lockfile only
         env:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
