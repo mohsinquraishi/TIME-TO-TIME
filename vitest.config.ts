@@ -1,7 +1,11 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  resolve: { conditions: ["module", "node", "development", "react-server"] },
+  resolve: {
+    alias: { "server-only": fileURLToPath(new URL("./src/test/server-only-mock.ts", import.meta.url)) },
+    conditions: ["module", "node", "development", "react-server"],
+  },
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
