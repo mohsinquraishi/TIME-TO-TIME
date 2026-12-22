@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { allocateReferenceInTransaction } from "@/lib/platform/common";
 import {
@@ -11,12 +11,6 @@ import { isPrivateObjectPath, listPrivateAttachmentMetadata, registerPrivateAtta
 
 const db = getAdminDb();
 const actorUid = `phase8-test-${randomUUID()}`;
-beforeAll(async () => {
-  await db.collection("admins").doc(actorUid).set({
-    email: `${actorUid}@example.test`, role: "admin", active: true, schemaVersion: 1,
-  });
-});
-
 afterAll(async () => {
   const collections = [
     ["customers", "createdBy"], ["customerContacts", "createdBy"],
@@ -31,7 +25,6 @@ afterAll(async () => {
     if (!snapshot.empty) await batch.commit();
   }
   await db.collection("numberCounters").doc("TST_2099").delete();
-  await db.collection("admins").doc(actorUid).delete();
 });
 
 describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
@@ -159,7 +152,7 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const references = await Promise.all(Array.from({ length: 4 }, () =>
       db.runTransaction((transaction) => allocateReferenceInTransaction(db, transaction, "TST", 2099)),
     ));
-    expect(new Set(references).size).toBe(12);
+    expect(new Set(references).size).toBe(4);
     expect(references.map((value) => Number(value.slice(-3))).sort((a, b) => a - b))
       .toEqual(Array.from({ length: 4 }, (_, index) => index + 1));
   });
