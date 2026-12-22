@@ -3,6 +3,7 @@ import { z } from "zod";
 import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { canAccessAdmin } from "@/lib/auth/admin-access";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
+import { getSessionCookieOptions } from "@/lib/auth/cookie-options";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
@@ -95,12 +96,6 @@ export const POST = withApiHandler(async (request, context) => {
   }
 
   const response = NextResponse.json({ data: { ok: true }, requestId: context.requestId });
-  response.cookies.set(getSessionCookieName(), sessionCookie, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-    maxAge: env.FIREBASE_SESSION_MAX_AGE_SECONDS,
-  });
+  response.cookies.set(getSessionCookieName(), sessionCookie, getSessionCookieOptions(env.FIREBASE_SESSION_MAX_AGE_SECONDS));
   return response;
 });
