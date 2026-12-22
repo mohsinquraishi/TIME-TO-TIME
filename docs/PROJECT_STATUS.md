@@ -113,11 +113,11 @@ This document distinguishes merged source, authored tests and verified execution
 ## Current blockers and controls
 
 - Phase 0 static inventory, PR mapping, ownership/freeze mapping and requirements phase reconciliation are merged to `main` through documentation-only PR #11. No application code or cloud resources were changed.
-- PR #8 is a historical candidate from the earlier foundation effort; PR #25 is the active Phase 7 delivery. Do not merge PR #8 wholesale.
+- PR #8 is a historical candidate from the earlier foundation effort and remains unmerged; PR #25 is merged and accepted as Phase 7. Do not merge PR #8 wholesale.
 - PR #10's original UX proposal has been superseded by Phase 2 PR #13; its stale Phase 1 status changes were intentionally excluded.
 - The Phase 7 implementation fixes emulator test isolation: default unit tests exclude integration/rules suites, and the explicit emulator suite requires a demo project plus both emulator hosts.
-- Phase 4 frontend clean install, lockfile, lint, type-check, component tests, production build and Playwright smoke tests are verified through PR #16 and main CI run #19. Firebase emulator/integration tests and the separate PR #8 auth/security test suite remain unverified.
-- Frontend CI and Phase 5 server-boundary enforcement remain verified. Phase 7 admin authentication, centralized route/API authorization, audit events, provisioning/disablement and emulator tests are implemented and passed PR-head CI run #51054460649. Post-merge main verification remains pending.
+- Phase 4 frontend foundation remains verified through PR #16 and main CI run #19. Phase 7 Auth/Firestore emulator tests are verified: 12 tests passed on PR-head and post-merge main CI. PR #8's historical candidate tests are not part of the accepted delivery.
+- Frontend CI and Phase 5 server-boundary enforcement remain verified. Phase 7 admin authentication, centralized route/API authorization, audit events, provisioning/disablement and emulator tests passed PR-head CI run #51054460649 and post-merge main CI run #51055180328.
 - Local PC synchronization is not verified.
 - Do not provision Firestore, Storage, hosting, billing or production accounts without their separate approvals.
 - GST/tax and formal finance issuance remain accountant-gated.
@@ -125,7 +125,7 @@ This document distinguishes merged source, authored tests and verified execution
 
 ## Next sequential action
 
-Complete Phase 7 by marking PR #25 ready for review, merging only after final checks, verifying post-merge main CI and recording the merge SHA. Do not proceed to Phase 8 until Phase 7 acceptance is recorded.
+Begin Phase 8 — shared business platform — with its requirements, architecture, data ownership, security and acceptance criteria. Phase 7 is accepted; do not begin dependent feature work before the Phase 8 design is approved.
 
 ## Release discipline
 
