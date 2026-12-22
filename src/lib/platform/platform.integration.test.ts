@@ -1,0 +1,135 @@
+import { randomUUID } from "node:crypto";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { getAdminDb } from "@/lib/firebase/admin";
+import { allocateReferenceInTransaction } from "@/lib/platform/common";
+import {
+  createCommunication, createContact, createCustomer, createEnquiry, createLocation,
+  listActivity, listCommunications, listContacts, listLocations,
+} from "@/lib/platform/service";
+import { GET as getCustomers } from "@/app/api/admin/customers/route";
+
+const db = getAdminDb();
+const actorUid = `phase8-test-${randomUUID()}`;
+const requestIds: string[] = [];
+
+beforeAll(async () => {
+  await db.collection("admins").doc(actorUid).set({
+    email: `${actorUid}@example.test`, role: "admin", active: true, schemaVersion: 1,
+  });
+});
+
+afterAll(async () => {
+  const collections = [
+    ["customers", "createdBy"], ["customerContacts", "createdBy"],
+    ["customerLocations", "createdBy"], ["enquiries", "createdBy"],
+    ["communications", "recordedBy"], ["activityEvents", "actorUid"],
+    ["auditEvents", "actorUid"], ["idempotencyRecords", "actorUid"],
+  ] as const;
+  for (const [collection, field] of collections) {
+    const snapshot = await db.collection(collection).where(field, "==", actorUid).get();
+    const batch = db.batch();
+    snapshot.docs.forEach((document) => batch.delete(document.ref));
+    if (!snapshot.empty) await batch.commit();
+  }
+  await db.collection("numberCounters").doc("TST_2099").delete();
+  await db.collection("admins").doc(actorUid).delete();
+});
+
+describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
+  it("denies unauthenticated private API reads before data access", async () => {
+    const response = await getCustomers(new Request("http://localhost:3000/api/admin/customers"));
+    expect(response.status).toBe(401);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("creates a customer idempotently and rejects changed payload under the same key", async () => {
+    const key = `customer-create-${randomUUID()}`;
+    const data = { customerType: "individual" as const, displayName: "Test Customer", primaryPhone: "+91 90000 00001" };
+    const first = await createCustomer({ data, actorUid, requestId: randomUUID(), idempotencyKey: key });
+    const replay = await createCustomer({ data, actorUid, requestId: randomUUID(), idempotencyKey: key });
+    expect(first.customerId).toBe(replay.customerId);
+    expect(first.replayed).toBe(false);
+    expect(replay.replayed).toBe(true);
+    await expect(createCustomer({
+      data: { ...data, displayName: "Different Customer" }, actorUid,
+      requestId: randomUUID(), idempotencyKey: key,
+    })).rejects.toMatchObject({ code: "CONFLICT" });
+  });
+
+  it("enforces one active primary contact and one active default location", async () => {
+    const customer = await createCustomer({
+      data: { customerType: "business", displayName: "Invariant Test", businessName: "Invariant Test Works" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `cust-${randomUUID()}`,
+    });
+    const firstContact = await createContact({
+      customerId: customer.customerId,
+      data: { name: "Primary One", phone: "+91 90000 00002", isPrimary: true },
+      actorUid, requestId: randomUUID(), idempotencyKey: `contact-${randomUUID()}`,
+    });
+    const secondContact = await createContact({
+      customerId: customer.customerId,
+      data: { name: "Primary Two", phone: "+91 90000 00003", isPrimary: true },
+      actorUid, requestId: randomUUID(), idempotencyKey: `contact-${randomUUID()}`,
+    });
+    const contacts = await listContacts(customer.customerId);
+    expect(contacts.find((item) => item.id === firstContact.contactId)?.isPrimary).toBe(false);
+    expect(contacts.find((item) => item.id === secondContact.contactId)?.isPrimary).toBe(true);
+
+    const firstLocation = await createLocation({
+      customerId: customer.customerId,
+      data: { label: "First site", locationType: "site", city: "Hyderabad", isDefault: true },
+      actorUid, requestId: randomUUID(), idempotencyKey: `location-${randomUUID()}`,
+    });
+    const secondLocation = await createLocation({
+      customerId: customer.customerId,
+      data: { label: "Second site", locationType: "site", area: "Test Area", isDefault: true },
+      actorUid, requestId: randomUUID(), idempotencyKey: `location-${randomUUID()}`,
+    });
+    const locations = await listLocations(customer.customerId);
+    expect(locations.find((item) => item.id === firstLocation.locationId)?.isDefault).toBe(false);
+    expect(locations.find((item) => item.id === secondLocation.locationId)?.isDefault).toBe(true);
+  });
+
+  it("preserves unlinked enquiry contact details and records append-only communications", async () => {
+    const enquiry = await createEnquiry({
+      data: {
+        contactName: "Walk-in Test", contactPhone: "+91 90000 00004",
+        source: "walk_in", productCategories: ["stencils"], initialRequirements: "Test requirement only.",
+      },
+      actorUid, requestId: randomUUID(), idempotencyKey: `enquiry-${randomUUID()}`,
+    });
+    const saved = await db.collection("enquiries").doc(enquiry.enquiryId).get();
+    expect(saved.get("contactSnapshot")).toEqual({ name: "Walk-in Test", phone: "+91 90000 00004" });
+    const communication = await createCommunication({
+      enquiryId: enquiry.enquiryId,
+      data: { channel: "phone", summary: "Discussed test requirements." },
+      actorUid, requestId: randomUUID(), idempotencyKey: `communication-${randomUUID()}`,
+    });
+    const history = await listCommunications(enquiry.enquiryId);
+    expect(history.map((entry) => entry.id)).toContain(communication.communicationId);
+    const activity = await listActivity("enquiry", enquiry.enquiryId);
+    expect(activity.length).toBeGreaterThanOrEqual(2);
+    const audit = await db.collection("auditEvents").where("entityId", "==", enquiry.enquiryId).get();
+    expect(audit.size).toBeGreaterThanOrEqual(2);
+  });
+
+  it("allocates unique sequential references under concurrent transactions", async () => {
+    const references = await Promise.all(Array.from({ length: 12 }, () =>
+      db.runTransaction((transaction) => allocateReferenceInTransaction(db, transaction, "TST", 2099)),
+    ));
+    expect(new Set(references).size).toBe(12);
+    expect(references.map((value) => Number(value.slice(-3))).sort((a, b) => a - b))
+      .toEqual(Array.from({ length: 12 }, (_, index) => index + 1));
+  });
+
+  it("writes activity and audit records with server attribution", async () => {
+    const created = await createCustomer({
+      data: { customerType: "individual", displayName: "Audit Test" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `audit-${randomUUID()}`,
+    });
+    const activity = await listActivity("customer", created.customerId);
+    expect(activity.some((event) => event.action === "customer.created" && event.actorUid === actorUid)).toBe(true);
+    const audit = await db.collection("auditEvents").where("entityId", "==", created.customerId).get();
+    expect(audit.docs.some((event) => event.get("action") === "customer.created" && event.get("actorUid") === actorUid)).toBe(true);
+  });
+});
