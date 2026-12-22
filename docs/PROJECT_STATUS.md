@@ -2,11 +2,20 @@
 
 **Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–6 are accepted and closed for their documented scopes. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
-**Last updated:** 21 December 2026  
+**Last updated:** 22 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
 **Current phase:** Phase 7 — authentication, authorization and security. Phases 0–6 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes tracked source, unmerged branch work, authored tests and verified execution.
+
+## Phase 7 — authentication, authorization and security (in progress)
+
+- Started Phase 7 on 22 December 2026 on dedicated branch `phase-7/authentication-security`, based on main commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`. Main is unchanged by this phase branch.
+- Prepared Phase 7 security architecture and acceptance criteria; updated the administrator authentication design against current Firebase session-cookie, self-service-account, email-enumeration, emulator and Next.js authorization guidance.
+- Recorded delegated routine defaults D-139–D-146: two-admin-only Email/Password identity, 12-hour maximum session, five-minute recent-auth window, strict host-only cookies, CSRF/Origin, centralized server authorization, default-deny Firestore client access and isolated emulator testing.
+- Reviewed PR #8 (56 changed files): remains open/draft/unmerged/non-mergeable with no reported CI runs and no committed lockfile. Its default Vitest config risks running emulator suites without the guard (P0); its session route needs Phase 5 bounded parsing and protected API guard coverage. Do not merge wholesale.
+- Main has no Firebase Auth implementation or dependencies. Safe code integration is blocked until exact dependencies and a committed lockfile can be generated and clean-install CI verified. Current execution environment cannot clone the repo; GitHub CI is required for runtime evidence.
+- No Auth/Firestore emulator execution, live Firebase Console changes, real admin provisioning, production resources, Storage bucket or billing changes have occurred. Phase 7 is not accepted or closed.
 
 ## Verified repository state
 
