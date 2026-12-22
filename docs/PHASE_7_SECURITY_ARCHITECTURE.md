@@ -17,8 +17,8 @@ Excluded: production Auth users or Firebase Console changes; Firestore/Storage/b
 - Firebase Authentication and Cloud Firestore are confirmed platform choices. Exactly two separate full-admin identities and no customer accounts/public registration are confirmed requirements.
 - Phase 5 provides bounded JSON parsing, server-only import enforcement, Route Handler conventions and safe error contracts. Phase 6 requires privileged Firestore access to remain server-only because Admin SDK bypasses Firestore Rules.
 - Main has no Firebase Auth implementation or Firebase SDK dependencies. Its Firestore rules remain default-deny.
-- PR #8 remains an open, unmerged, non-mergeable draft with 56 changed files, no reported CI runs and no committed lockfile. Do not merge it wholesale.
-- PR #8 has a P0 test-isolation defect: its candidate default Vitest config includes emulator integration tests without the emulator guard; the guard is attached only to the explicit emulator config. The candidate session route also needs Phase 5 bounded-body-parser integration and centralized protected API coverage.
+- PR #8 was an earlier candidate and is not the active Phase 7 delivery branch. PR #25 on `phase-7/auth-security-implementation` is the active Phase 7 implementation and remains open/unmerged.
+- The active Phase 7 branch separates default unit tests from emulator-only integration/rules tests. The emulator-only config applies a fail-closed demo-project/Auth/Firestore-host guard before Firebase Admin test imports.
 - Main CI requires `npm ci`; adding Firebase dependencies without a reviewed committed lockfile is not acceptable. This blocks safe application dependency integration until lockfile generation and clean CI are verified.
 
 ## 3. Trust and authorization model
@@ -84,11 +84,11 @@ Shared files require minimal reopening:
 - `firebase.json`: Phase 6/15 shared contract; no production region/resource changes.
 - `src/server/http/**`: frozen Phase 5 contract; consume bounded parser, do not duplicate it.
 
-PR #8 remains a candidate only. Reuse individual files only after review, dependency compatibility and test-isolation fixes.
+PR #25 is the active Phase 7 candidate. It must remain unmerged until final-head frontend and emulator CI pass and review is complete.
 
 ## 10. Blockers and non-claims
 
-- No Firebase Auth code/dependencies are merged on main; candidate PR #8 is unverified.
+- Firebase Auth code/dependencies are implemented on the Phase 7 branch but are not merged to main. Final CI is currently gated by GitHub `action_required`; no emulator execution on the latest head is verified.
 - Exact Firebase/Auth dependency pins and lockfile are committed; clean npm ci passed on run #216 before the latest provisioning/emulator additions.
 - Current execution environment cannot clone the repo locally; GitHub CI is required for runtime verification.
 - Live Firebase Console settings and exact owner/father identities are not available to configure/provision.
