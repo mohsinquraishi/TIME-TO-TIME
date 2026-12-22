@@ -40,6 +40,7 @@ Do not enable anonymous, phone, Google, social or other sign-in providers for th
    - email: verified email;
    - role: admin;
    - active: false initially;
+   - sessionVersion: 0;
    - createdAt, updatedAt: server timestamps;
    - provisionedBy: owner/operator identity or a documented bootstrap actor.
 5. Check that exactly two allowlist records exist and both map to the two verified Firebase users.
