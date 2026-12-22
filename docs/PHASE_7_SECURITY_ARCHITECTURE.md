@@ -84,11 +84,11 @@ Shared files require minimal reopening:
 - `firebase.json`: Phase 6/15 shared contract; no production region/resource changes.
 - `src/server/http/**`: frozen Phase 5 contract; consume bounded parser, do not duplicate it.
 
-PR #25 is the active Phase 7 candidate. Final-head frontend and emulator CI passed on run #51053733030; merge remains pending final review.
+PR #25 is the active Phase 7 candidate. Final-head frontend and emulator CI passed on run #51054460649; merge remains pending final review.
 
 ## 10. Blockers and non-claims
 
-- Firebase Auth code/dependencies are implemented on the Phase 7 branch but are not merged to main. Final PR-head CI run #51053733030 passed; 36 unit/component tests, 6 Playwright tests and 12 emulator tests passed. High/critical audit, production moderate-or-higher audit and credential-pattern scan passed. Seven moderate findings remain in development-only Firebase CLI transitive dependencies; production dependency audit is clean.
+- Firebase Auth code/dependencies are implemented on the Phase 7 branch but are not merged to main. Final PR-head CI run #51054460649 passed; 36 unit/component tests, 6 Playwright tests and 12 emulator tests passed. High/critical audit, production moderate-or-higher audit and credential-pattern scan passed. Seven moderate findings remain in development-only Firebase CLI transitive dependencies; production dependency audit is clean.
 - Exact Firebase/Auth dependency pins and lockfile are committed; clean npm ci passed on run #216 before the latest provisioning/emulator additions.
 - Current execution environment cannot clone the repo locally; GitHub CI is required for runtime verification.
 - Live Firebase Console settings and exact owner/father identities are not available to configure/provision.
