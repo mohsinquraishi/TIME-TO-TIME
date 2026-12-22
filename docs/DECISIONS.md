@@ -188,9 +188,9 @@ Use these labels consistently:
 | D-152 | Both administrator accounts retain equal full-admin roles; no permanent role hierarchy is introduced. Disabling either account requires explicit owner approval and the other active admin as actor. | Confirmed by preserving the two-equal-admin project requirement; operator workflow is implemented but not executed |
 | D-153 | Bootstrap, activation and disablement operator scripts are dry-run/approval-gated, use ADC, refuse demo/emulator projects and never create passwords or public routes. | Accepted security implementation; actual execution remains owner-blocked |
 
-| D-154 | Gate CI on `npm audit --audit-level=moderate` after clean lockfile installation. | Verified in CI run #51040222612; npm audit --audit-level=moderate reported 0 vulnerabilities |
+| D-154 | Gate CI on `npm audit --audit-level=moderate` after clean lockfile installation. | Verified in CI run #51040805276; npm audit --audit-level=moderate reported 0 vulnerabilities |
 
-| D-155 | Override only `archiver-utils.glob` and `exegesis.glob` to patched `glob` 14.0.6; retain Archiver 7 and the Firebase CLI API surface. | Verified in CI run #51040222612; lockfile resolved patched versions, npm audit reported 0 vulnerabilities and emulator tests passed |
+| D-155 | Override only `archiver-utils.glob` and `exegesis.glob` to patched `glob` 14.0.6; retain Archiver 7 and the Firebase CLI API surface. | Verified in CI run #51040805276; lockfile resolved patched versions, npm audit reported 0 vulnerabilities and emulator tests passed |
 
 | D-156 | Keep the rate limiter as a Firestore transaction on the existing admin document; verify sequential boundaries in the emulator and require a 25+ request concurrent staging test before production. | Accepted because the parallel emulator test did not provide reliable serialization evidence; a 25+ request non-production Firestore staging test remains mandatory |
 
