@@ -272,3 +272,5 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 
 | `scripts/provision-admins.mjs` | Phase 7 | Dry-run by default; owner-gated creation/activation of exactly two allowlist records; no Auth user/password creation |
 | `scripts/disable-admin.mjs` | Phase 7 | Owner-gated disablement of the non-owner admin; no public route; ADC only |
+
+| `scripts/disable-admin.mjs` | Phase 7 | Owner-approved disablement of either admin by the other; dry-run default; ADC; no public route |
