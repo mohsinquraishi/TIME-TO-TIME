@@ -118,3 +118,13 @@ Begin Phase 7 — authentication, authorization and security — using the accep
 ## Release discipline
 
 Defer launch if any mandatory security, data integrity, finance, accessibility, recovery or owner-acceptance gate remains incomplete.
+
+
+## Phase 7 — authentication, authorization and security (in progress)
+
+- Phase 7 branch `phase-7/auth-authorization-security` created from accepted Phase 6 closeout commit `42a4aa6a34b21f8e6b65d3dfd1579d05836b6e6b`.
+- Added `PHASE_7_SECURITY_ARCHITECTURE.md` and `PHASE_7_SECURITY_ACCEPTANCE.md` defining the threat model, server authorization contract, two-admin allowlist, CSRF/session lifecycle, audit, environment controls, scope boundaries and Engineering/Product/Experience acceptance criteria.
+- Reviewed the unmerged PR #8 candidate source selectively. Confirmed its default Vitest configuration includes emulator integration tests under `src/**/*.test.ts`, so the emulator guard is not guaranteed to protect the default test command. Also identified direct `request.json()` use in the session endpoint instead of Phase 5 bounded streaming parsing. PR #8 remains unmerged and must not be merged wholesale.
+- Firebase Admin SDK session-cookie and emulator behavior checked against current official Firebase documentation. The current Firebase Admin Node SDK release notes list 14.7.0 (15 December 2026); dependency/lockfile compatibility must be resolved before implementation.
+- No Firebase project settings, users, database, rules deployment, IAM roles, billing, cloud resources or production data have been changed.
+- Phase 7 is **not accepted**. Source implementation, emulator/browser verification, CI, owner identity gates and formal freeze remain pending.
