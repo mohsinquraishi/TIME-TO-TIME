@@ -50,7 +50,7 @@ async function main() {
   if (targetEmail === ownerEmail) {
     throw new Error("This controlled operation cannot disable the owner actor. Use the documented emergency recovery process.");
   }
-  if (process.env.OWNER_APPROVED_ADMIN_DISABLEMENT !== "true") {
+  if (apply && process.env.OWNER_APPROVED_ADMIN_DISABLEMENT !== "true") {
     throw new Error("Set OWNER_APPROVED_ADMIN_DISABLEMENT=true only after explicit owner approval.");
   }
 
@@ -91,7 +91,12 @@ async function main() {
 
   const requestId = randomUUID();
   await db.runTransaction(async (transaction) => {
+    const ownerSnapshot = await transaction.get(ownerRef);
     const snapshot = await transaction.get(targetRef);
+    if (!ownerSnapshot.exists || ownerSnapshot.get("active") !== true || ownerSnapshot.get("role") !== "admin"
+      || normalizeEmail(ownerSnapshot.get("email")) !== ownerEmail) {
+      throw new Error("Owner actor is no longer active; refusing disablement.");
+    }
     if (!snapshot.exists || snapshot.get("active") !== true || snapshot.get("role") !== "admin") {
       throw new Error("Target administrator state changed; refusing disablement.");
     }
@@ -107,13 +112,18 @@ async function main() {
     });
   });
 
-  await appendEvent(db, {
-    entityId: target.uid,
-    action: "admin.allowlist.disabled",
-    actorUid: owner.uid,
-    requestId,
-    reason,
-  });
+  let initialAuditFailed = false;
+  try {
+    await appendEvent(db, {
+      entityId: target.uid,
+      action: "admin.allowlist.disabled",
+      actorUid: owner.uid,
+      requestId,
+      reason,
+    });
+  } catch {
+    initialAuditFailed = true;
+  }
 
   try {
     await auth.updateUser(target.uid, { disabled: true });
@@ -136,6 +146,9 @@ async function main() {
     requestId: randomUUID(),
     reason,
   });
+  if (initialAuditFailed) {
+    throw new Error("Target is disabled and sessions are revoked, but the initial allowlist audit event could not be recorded.");
+  }
   console.log("Target administrator disabled. Existing application sessions are invalidated.");
 }
 
