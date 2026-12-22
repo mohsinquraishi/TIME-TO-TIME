@@ -1,0 +1,56 @@
+import { NextResponse } from "next/server";
+import { appendAuditEvent } from "@/lib/audit/audit-event";
+import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
+import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
+import { getServerEnv } from "@/lib/env";
+import { adminAuth, adminDb } from "@/lib/firebase/admin";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request): Promise<NextResponse> {
+  const env = getServerEnv();
+  if (!hasTrustedOrigin(request, env.APP_ORIGIN)) {
+    return NextResponse.json({ error: "Request origin rejected." }, { status: 403 });
+  }
+  const csrf = getCookieValue(request.headers.get("cookie"), getCsrfCookieName());
+  if (!hasValidCsrfToken(csrf, request.headers.get("x-csrf-token"))) {
+    return NextResponse.json({ error: "CSRF validation failed." }, { status: 403 });
+  }
+
+  const session = getCookieValue(request.headers.get("cookie"), getSessionCookieName());
+  let auditFailed = false;
+  if (session) {
+    try {
+      const decoded = await adminAuth.verifySessionCookie(session, true);
+      const snapshot = await adminDb.collection("admins").doc(decoded.uid).get();
+      const record = snapshot.data();
+      if (snapshot.exists && record?.active === true && record?.role === "admin"
+        && record?.email === decoded.email && decoded.email_verified === true) {
+        await appendAuditEvent({
+          entityType: "admin",
+          entityId: decoded.uid,
+          action: "admin.session.ended",
+          actorUid: decoded.uid,
+          requestId: crypto.randomUUID(),
+        });
+      }
+    } catch {
+      auditFailed = true;
+    }
+  }
+
+  const response = auditFailed
+    ? NextResponse.json({ error: "Session cleared, but the security event could not be recorded." }, { status: 503 })
+    : NextResponse.json({ data: { ok: true } });
+  response.headers.set("Cache-Control", "no-store");
+  const options = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict" as const,
+    path: "/",
+    maxAge: 0,
+  };
+  response.cookies.set(getSessionCookieName(), "", options);
+  response.cookies.set(getCsrfCookieName(), "", { ...options, httpOnly: false });
+  return response;
+}
