@@ -8,13 +8,12 @@ import styles from "../workspace.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Enquiries", robots: { index: false, follow: false } };
 
-type PageProps = { searchParams: Promise<{ status?: string; cursor?: string }> };
+type PageProps = { searchParams: Promise<{ cursor?: string }> };
 
 export default async function EnquiriesPage({ searchParams }: PageProps) {
   await requireAdminPage();
   const params = await searchParams;
-  const status = params.status ?? "";
-  const result = await listEnquiries({ pageSize: "25", cursor: params.cursor ?? null, status: status || null });
+  const result = await listEnquiries({ pageSize: "25", cursor: params.cursor ?? null, status: null });
   return (
     <AdminShell active="enquiries">
       <p className={styles.eyebrow}>Customer conversations</p>
@@ -25,13 +24,6 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
         <EnquiryCreateForm />
       </section>
       <section className={styles.section} aria-labelledby="enquiry-list-heading">
-        <form className={styles.filters} method="get">
-          <label>Status<select name="status" defaultValue={status}>
-            <option value="">All statuses</option><option value="new">New</option><option value="in_progress">In progress</option>
-            <option value="waiting_for_customer">Waiting for customer</option><option value="closed">Closed</option><option value="not_proceeding">Not proceeding</option>
-          </select></label>
-          <button type="submit">Apply filter</button>
-        </form>
         <div className={styles.sectionHeading}><h2 id="enquiry-list-heading">Recent enquiries</h2><span className={styles.meta}>{result.items.length} shown</span></div>
         {result.items.length ? <ul className={styles.list}>
           {result.items.map((enquiry) => {
@@ -42,7 +34,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
             </li>;
           })}
         </ul> : <p className={styles.empty}>No enquiries recorded yet.</p>}
-        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries?cursor=${encodeURIComponent(result.nextCursor)}&status=${encodeURIComponent(status)}`}>Next page</Link></p> : null}
+        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries?cursor=${encodeURIComponent(result.nextCursor)}`}>Next page</Link></p> : null}
       </section>
     </AdminShell>
   );
