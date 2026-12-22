@@ -189,3 +189,18 @@
 - Do not mark work complete based solely on authored code or documentation.
 - A blocked item must name the missing decision/evidence.
 - Re-scope only through the decision register and owner approval where required.
+
+
+## Phase 7 execution backlog (current)
+
+- [ ] Reconcile the accepted Phase 5 Route Handler/streaming body contract with Phase 7 session and logout endpoints.
+- [ ] Select exact Firebase Web/Admin SDK versions compatible with Node 24.12.0 and current Next.js; commit reproducible lockfile.
+- [ ] Implement server-only Admin SDK initialization with explicit project/emulator safety checks and ADC-only deployed credentials.
+- [ ] Implement Firebase Email/Password sign-in, in-memory client persistence, session exchange, revocation-aware protected guard and active-admin allowlist.
+- [ ] Implement exact Origin + constant-time CSRF token validation, secure cookie helpers, logout and safe password-reset flow.
+- [ ] Implement owner-controlled provisioning/disablement/revocation runbook; no account creation or activation until identity approval.
+- [ ] Preserve default-deny Firestore rules; test unauthenticated, non-admin, claimed-admin, active-admin and direct-write cases.
+- [ ] Separate default unit tests from rules and Auth/Firestore emulator suites; guard emulator commands against real projects.
+- [ ] Test audit failure, rate-limit concurrency, disabled/deleted/revoked identities, invalid origin/CSRF, malformed/oversized body and Firebase outage fail-closed behavior.
+- [ ] Verify browser login/logout, keyboard/focus/status behavior and responsive layout; document manual testing limits.
+- [ ] Pass PR-head and post-merge CI, update acceptance/traceability/decisions/ownership/freeze records and close Phase 7 before Phase 8.
