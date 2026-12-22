@@ -84,7 +84,7 @@ Use these labels consistently:
 | D-108 | Asia/Kolkata reporting/display timezone proposed | Matches business location; verify configuration and date-boundary tests |
 | D-109 | Firebase Emulator Suite, Vitest and Playwright proposed test stack | Test domain, Firebase rules and browser journeys before production |
 | D-110 | Firebase Storage proposed for binary assets | Region, access rules, pricing and retention must be reviewed before bucket provisioning |
-| D-111 | Firebase Hosting + Cloud Run Mumbai is current hosting candidate; App Hosting Singapore alternative | Current regional research; both require billing/Blaze and owner budget approval |
+| D-111 | Hosting product, architecture and region are not selected. Earlier Mumbai Cloud Run and Singapore App Hosting suggestions were not owner-approved. | **Invalidated as a current preference.** Research options and pricing only when deployment phase begins and obtain owner approval. |
 | D-112 | DTP SVG/Fabric.js, 3D Three.js/R3F, image Sharp/OpenCV are candidates | Select only after technical spikes and compatibility review |
 | D-113 | Feature-owned files, shared-service boundaries and phase freeze/change-control are required | Proposed implementation governance; approve folder ownership in Phases 4–5 |
 
