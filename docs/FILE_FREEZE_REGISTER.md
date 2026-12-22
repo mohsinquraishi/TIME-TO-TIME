@@ -185,3 +185,11 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 - Corrected README, Firebase setup, project status, decisions and Phase 6 architecture documents. Earlier claims of verified CLI project identity/database listing are invalidated or marked unverified; no real project ID or permanent region is selected.
 - Rationale: prevent accidental cloud deployment and an irreversible Firestore region choice based on unsupported repository assertions.
 - No cloud project was queried, created, changed or deployed. Re-freeze after Phase 7 closeout.
+
+### Controlled Phase 4 test harness reopen — Phase 7 security dependency
+
+- Reopened src/test/setup.ts and Vitest configuration files to keep unit/component tests separate from Auth/Firestore emulator integration tests and require an explicit demo-project emulator guard.
+- Reopened e2e/smoke.spec.ts for administrator login keyboard-order, responsive and generic-message browser checks.
+- Added a Vitest-only server-only alias target; production Next.js build continues to use the real server-only package.
+- Rationale: Phase 7 must verify authentication/persistence behavior without allowing tests to connect to an unapproved cloud project.
+- Full clean install, lint, type, boundary, unit, emulator, production build and browser CI is required before re-freeze.
