@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
+import { Timestamp } from "firebase-admin/firestore";
 import { allocateReferenceInTransaction, assertRecordId, decodeCursor, encodeCursor, hashRequest, parsePageSize, readIdempotencyKey } from "@/lib/platform/common";
 import {
-  createCommunication, createCustomerCommunication, createContact, createCustomer, createEnquiry, createLocation,
-  listActivity, listCommunications, listCustomerCommunications, listContacts, listCustomers, listLocations,
+  completeFollowUp, createCommunication, createCustomerCommunication, createContact, createCustomer, createEnquiry, createFollowUp, createLocation,
+  listActivity, listCommunications, listCustomerCommunications, listContacts, listCustomers, listEnquiryFollowUps, listFollowUpsDueSoon, listLocations, rescheduleFollowUp,
 } from "@/lib/platform/service";
 import { GET as getCustomers } from "@/app/api/admin/customers/route";
 import { isPrivateObjectPath, listPrivateAttachmentMetadata, registerPrivateAttachmentMetadataInTransaction } from "@/lib/platform/attachments";
@@ -14,7 +15,7 @@ const actorUid = `phase8-test-${randomUUID()}`;
 afterAll(async () => {
   const collections = [
     ["customers", "createdBy"], ["customerContacts", "createdBy"],
-    ["customerLocations", "createdBy"], ["enquiries", "createdBy"],
+    ["customerLocations", "createdBy"], ["enquiries", "createdBy"], ["followUps", "createdBy"],
     ["communications", "recordedBy"], ["attachmentMetadata", "uploadedBy"], ["activityEvents", "actorUid"],
     ["auditEvents", "actorUid"], ["idempotencyRecords", "actorUid"],
   ] as const;
@@ -59,6 +60,76 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
     const saved = await db.collection("enquiries").doc(enquiry.enquiryId).get();
     expect(saved.get("customerId")).toBe(customer.customerId);
     expect(saved.get("contactSnapshot")).toEqual({ name: "Person Who Called", phone: "+91 93333 33333" });
+  });
+
+
+  it("schedules, completes and reschedules follow-ups with immutable lineage", async () => {
+    const enquiry = await createEnquiry({
+      data: {
+        contactName: "Follow-up Test", source: "phone", productCategories: ["stencils"],
+        initialRequirements: "Follow-up lifecycle fixture.",
+      },
+      actorUid, requestId: randomUUID(), idempotencyKey: `followup-enquiry-${randomUUID()}`,
+    });
+    const firstDueAt = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
+    const scheduled = await createFollowUp({
+      enquiryId: enquiry.enquiryId,
+      data: { dueAt: firstDueAt, timeZone: "Asia/Kolkata", notes: "Call customer back." },
+      actorUid, requestId: randomUUID(), idempotencyKey: `followup-create-${randomUUID()}`,
+    });
+    const upcoming = await listFollowUpsDueSoon({ windowDays: "7", pageSize: "25", cursor: null });
+    expect(upcoming.items.map((item) => item.id)).toContain(scheduled.followUpId);
+    expect(upcoming.items.find((item) => item.id === scheduled.followUpId)?.assignedAdminUid).toBe(actorUid);
+
+    const nextDueAt = new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString();
+    const rescheduled = await rescheduleFollowUp({
+      followUpId: scheduled.followUpId,
+      data: { dueAt: nextDueAt, timeZone: "Asia/Kolkata" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `followup-reschedule-${randomUUID()}`,
+    });
+    const previous = await db.collection("followUps").doc(scheduled.followUpId).get();
+    const next = await db.collection("followUps").doc(rescheduled.followUpId).get();
+    expect(previous.get("status")).toBe("rescheduled");
+    expect(previous.get("rescheduledToId")).toBe(rescheduled.followUpId);
+    expect(next.get("rescheduledFromId")).toBe(scheduled.followUpId);
+    expect(next.get("notes")).toBe("Call customer back.");
+
+    const history = await listEnquiryFollowUps(enquiry.enquiryId, { pageSize: "25", cursor: null });
+    expect(history.items.map((item) => item.id)).toEqual(expect.arrayContaining([scheduled.followUpId, rescheduled.followUpId]));
+
+    const completed = await completeFollowUp({
+      followUpId: rescheduled.followUpId,
+      data: { outcomeNotes: "Customer was contacted." },
+      actorUid, requestId: randomUUID(), idempotencyKey: `followup-complete-${randomUUID()}`,
+    });
+    expect(completed.followUpId).toBe(rescheduled.followUpId);
+    const completedDoc = await db.collection("followUps").doc(rescheduled.followUpId).get();
+    expect(completedDoc.get("status")).toBe("completed");
+    expect(completedDoc.get("outcomeNotes")).toBe("Customer was contacted.");
+    await expect(completeFollowUp({
+      followUpId: rescheduled.followUpId, data: {}, actorUid, requestId: randomUUID(),
+      idempotencyKey: `followup-complete-again-${randomUUID()}`,
+    })).rejects.toMatchObject({ code: "CONFLICT" });
+  });
+
+  it("includes overdue scheduled follow-ups in the in-app queue", async () => {
+    const enquiry = await createEnquiry({
+      data: { contactName: "Overdue Test", source: "whatsapp", productCategories: ["chimneys"], initialRequirements: "Overdue fixture." },
+      actorUid, requestId: randomUUID(), idempotencyKey: `overdue-enquiry-${randomUUID()}`,
+    });
+    const created = await createFollowUp({
+      enquiryId: enquiry.enquiryId,
+      data: { dueAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), timeZone: "Asia/Kolkata" },
+      actorUid, requestId: randomUUID(), idempotencyKey: `overdue-followup-${randomUUID()}`,
+    });
+    await db.collection("followUps").doc(created.followUpId).update({
+      dueAt: Timestamp.fromMillis(Date.now() - 60 * 60 * 1000),
+    });
+    const queue = await listFollowUpsDueSoon({ windowDays: "7", pageSize: "25", cursor: null });
+    const item = queue.items.find((entry) => entry.id === created.followUpId);
+    expect(item).toBeDefined();
+    expect(new Date(String(item?.dueAt)).getTime()).toBeLessThan(Date.now());
+    await expect(listFollowUpsDueSoon({ windowDays: "31", pageSize: "25", cursor: null })).rejects.toMatchObject({ code: "INVALID_REQUEST" });
   });
 
   it("validates bounded page sizes and opaque cursor contracts", () => {
