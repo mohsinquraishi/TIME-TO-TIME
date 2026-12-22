@@ -523,7 +523,9 @@ export async function listCustomerCommunications(customerId: string, params: { p
   return pageResult(snapshot.docs, pageSize, "occurredAt");
 }
 
-async function addAssignedAdminEmails(items: Array<Record<string, unknown> & { id: string }>) {
+type AdminEnrichedRecord = Record<string, unknown> & { id: string; assignedAdminEmail: string };
+
+async function addAssignedAdminEmails(items: Array<Record<string, unknown> & { id: string }>): Promise<AdminEnrichedRecord[]> {
   const db = getAdminDb();
   const uids = [...new Set(items.map((item) => item.assignedAdminUid).filter((value): value is string => typeof value === "string"))];
   const adminDocs = await Promise.all(uids.map((uid) => db.collection("admins").doc(uid).get()));
@@ -537,7 +539,7 @@ async function addAssignedAdminEmails(items: Array<Record<string, unknown> & { i
     assignedAdminEmail: typeof item.assignedAdminUid === "string"
       ? emails.get(item.assignedAdminUid) ?? "Administrator"
       : "Unassigned",
-  }));
+  })) as AdminEnrichedRecord[];
 }
 
 export async function createFollowUp(input: {
@@ -690,7 +692,7 @@ export async function listFollowUpsDueSoon(params: {
   return { ...result, items: items.map((item) => ({
     ...item,
     isOverdue: new Date(String(item.dueAt)).getTime() < Date.now(),
-  })) };
+  })) as Array<AdminEnrichedRecord & { isOverdue: boolean }> };
 }
 
 export async function listEnquiryFollowUps(enquiryId: string, params: {
