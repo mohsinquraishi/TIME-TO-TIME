@@ -175,3 +175,5 @@ This matrix connects the agreed business scope to its design documents, delivery
 | SEC-12 | Login and password recovery responses do not disclose account existence | ADMIN_AUTH_DESIGN | 7 | UI/API response equality tests; Firebase setting verification |
 | SEC-13 | Runtime credentials use ADC and least-privilege IAM; no service-account keys in source | SECURITY sections 3 and 9 | 7, 15 | Source/secret scan and deployment IAM review |
 | SEC-14 | Authentication failure, rate-limit and dependency outages fail closed | Phase 5 backend architecture; Phase 7 threat model | 7 | Fault-injection and concurrency tests |
+
+| SEC-15 | Logout revokes only the current hashed session record; disablement increments a monotonic admin session version so all prior sessions remain invalid after reactivation. | Phase 7 security architecture; D-151 | 7 | Auth/Firestore emulator tests for logout, disablement and reactivation/version mismatch |
