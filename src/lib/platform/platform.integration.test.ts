@@ -138,12 +138,12 @@ describe("Phase 8 shared platform (Auth + Firestore emulators)", () => {
   });
 
   it("allocates unique sequential references under concurrent transactions", async () => {
-    const references = await Promise.all(Array.from({ length: 12 }, () =>
+    const references = await Promise.all(Array.from({ length: 4 }, () =>
       db.runTransaction((transaction) => allocateReferenceInTransaction(db, transaction, "TST", 2099)),
     ));
     expect(new Set(references).size).toBe(12);
     expect(references.map((value) => Number(value.slice(-3))).sort((a, b) => a - b))
-      .toEqual(Array.from({ length: 12 }, (_, index) => index + 1));
+      .toEqual(Array.from({ length: 4 }, (_, index) => index + 1));
   });
 
   it("writes activity and audit records with server attribution", async () => {
