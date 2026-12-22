@@ -18,6 +18,9 @@ import type {
   CustomerCreateInput,
   CustomerUpdateInput,
   EnquiryCreateInput,
+  FollowUpCompleteInput,
+  FollowUpCreateInput,
+  FollowUpRescheduleInput,
   LocationCreateInput,
 } from "./schemas";
 
@@ -311,14 +314,18 @@ export async function createLocation(input: {
   return { ...result.value, replayed: result.replayed };
 }
 
-export async function listLocations(customerId: string) {
+export async function listLocations(customerId: string, params: { pageSize: string | null; cursor: string | null }) {
   assertRecordId(customerId);
   const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
-  const snapshot = await db.collection("customerLocations").where("customerId", "==", customerId)
-    .orderBy("createdAt", "desc").limit(100).get();
-  return snapshot.docs.map(toPlain);
+  const pageSize = parsePageSize(params.pageSize);
+  let query: Query<DocumentData> = db.collection("customerLocations")
+    .where("customerId", "==", customerId).where("active", "==", true)
+    .orderBy("createdAt", "desc").orderBy(FieldPath.documentId(), "desc");
+  query = applyCursor(query, decodeCursor(params.cursor, "createdAt"), "createdAt");
+  const snapshot = await query.limit(pageSize + 1).get();
+  return pageResult(snapshot.docs, pageSize, "createdAt");
 }
 
 export async function createEnquiry(input: {
