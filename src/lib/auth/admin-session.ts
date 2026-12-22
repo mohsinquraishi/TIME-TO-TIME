@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
 import { canAccessAdmin } from "./admin-access";
 import { getSessionCookieName } from "./cookie-names";
+import { getAdminSessionVersion, hashSessionCookie, isActiveAdminSessionRecord } from "./session-record";
 
 export class AdminAuthenticationError extends Error {
   constructor() {
@@ -33,9 +34,18 @@ export async function requireActiveAdmin(): Promise<{ uid: string; email: string
     throw new AdminAuthenticationError();
   }
 
-  const snapshot = await getAdminDb().collection("admins").doc(decoded.uid).get();
-  const record = snapshot.data();
-  if (!snapshot.exists || !authorizeAdminRecord(record, decoded.email, decoded.email_verified)) {
+  const db = getAdminDb();
+  const adminSnapshot = await db.collection("admins").doc(decoded.uid).get();
+  const record = adminSnapshot.data();
+  if (!adminSnapshot.exists || !authorizeAdminRecord(record, decoded.email, decoded.email_verified)) {
+    throw new AdminAuthenticationError();
+  }
+
+  const sessionVersion = getAdminSessionVersion(record);
+  if (sessionVersion === undefined) throw new AdminAuthenticationError();
+  const sessionSnapshot = await db.collection("admins").doc(decoded.uid)
+    .collection("sessions").doc(hashSessionCookie(sessionCookie)).get();
+  if (!sessionSnapshot.exists || !isActiveAdminSessionRecord(sessionSnapshot.data(), sessionVersion)) {
     throw new AdminAuthenticationError();
   }
 
