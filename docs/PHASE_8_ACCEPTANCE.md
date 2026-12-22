@@ -21,6 +21,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 | P8-ENG-07 | Audit and activity events are append-only and atomic with mutations | Emulator tests and code review | Pending |
 | P8-ENG-08 | Search and pagination are bounded, stable and cursor-based | Unit + emulator tests; no offsets/unbounded reads | Pending |
 | P8-ENG-09 | Attachment metadata is private and does not expose binary/download paths | Schema/service tests; no upload/download endpoint | Pending |
+| P8-ENG-12 | Customer-only and enquiry-linked communications are supported | Emulator tests for both relationships and customer/enquiry timelines | Pending |
 | P8-ENG-10 | Existing Phase 4–7 foundation remains stable | Full lint/type/build/unit/browser/Auth/Firestore CI | Pending |
 | P8-ENG-11 | No live cloud, secrets, region, billing, identities or customer data changed | Changed-file/environment review | Pending |
 
@@ -30,7 +31,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 - Contacts and locations are independently managed and tied to the correct customer.
 - The administrator can record an enquiry before a customer is known, including source, product category and initial requirements.
 - An enquiry may be linked to an existing customer without losing the original contact snapshot.
-- Communications can be recorded against an existing enquiry/customer and remain append-only.
+- Communications can be recorded against an existing enquiry or customer-only record and remain append-only.
 - Activity history is visible and actor-attributed; audit history remains private.
 - No public website, public enquiry endpoint, customer login, quote, order, production or finance workflow is introduced prematurely.
 
