@@ -163,3 +163,6 @@ Do not make legal notification promises without verifying applicable obligations
 ## Phase 7 implementation baseline
 
 The active implementation contract is [PHASE_7_SECURITY_ARCHITECTURE.md](PHASE_7_SECURITY_ARCHITECTURE.md), with progress and evidence in [PHASE_7_SECURITY_ACCEPTANCE.md](PHASE_7_SECURITY_ACCEPTANCE.md). Phase 7 keeps Firestore client rules default-deny, centralizes session/allowlist authorization, requires exact Origin and synchronizer-token CSRF checks, and separates unit tests from demo-project emulator suites. No Auth provider settings, real admin accounts, IAM, billing or cloud resources are changed by repository work. Do not treat this baseline as an implementation or certification until the acceptance matrix is complete.
+
+
+Phase 7 implementation is being developed on the dedicated security branch. The default-deny rules baseline remains unchanged; emulator tests are being added before any rule change. See the [two-admin provisioning runbook](ADMIN_PROVISIONING_RUNBOOK.md). No Auth settings or real accounts are activated by source changes.
