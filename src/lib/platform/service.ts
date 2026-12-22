@@ -257,6 +257,7 @@ export async function listContacts(customerId: string) {
 export async function createLocation(input: {
   customerId: string; data: LocationCreateInput; actorUid: string; requestId: string; idempotencyKey: string;
 }) {
+  const db = getAdminDb();
   const customerRef = db.collection("customers").doc(input.customerId);
   const locationRef = db.collection("customerLocations").doc();
   const result = await runIdempotentTransaction({
@@ -288,6 +289,7 @@ export async function createLocation(input: {
 }
 
 export async function listLocations(customerId: string) {
+  const db = getAdminDb();
   const customer = await db.collection("customers").doc(customerId).get();
   if (!customer.exists) throw new ApiError("NOT_FOUND");
   const snapshot = await db.collection("customerLocations").where("customerId", "==", customerId)
