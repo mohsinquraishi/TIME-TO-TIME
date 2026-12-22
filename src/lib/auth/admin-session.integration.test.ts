@@ -48,7 +48,7 @@ afterAll(async () => {
   for (const uid of createdUserIds) {
     await Promise.all([
       db.collection("admins").doc(uid).delete().catch(() => undefined),
-      db.collection("securityRateLimits").doc(`admin-session-${uid}`).delete().catch(() => undefined),
+      db.collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange").delete().catch(() => undefined),
       getAdminAuth().deleteUser(uid).catch(() => undefined),
     ]);
     const events = await db.collection("auditEvents").where("entityId", "==", uid).get();
@@ -196,6 +196,6 @@ describe("administrator authentication against Firebase emulators", () => {
     const decisions = await Promise.all(Array.from({ length: 12 }, () => consumeAdminSessionRateLimit(uid)));
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
     expect(decisions.filter((decision) => !decision.allowed)).toHaveLength(2);
-    await getAdminDb().collection("securityRateLimits").doc(`admin-session-${uid}`).delete();
+    await getAdminDb().collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange").delete();
   });
 });
