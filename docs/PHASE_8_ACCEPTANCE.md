@@ -22,6 +22,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 | P8-ENG-08 | Search and pagination are bounded, stable and cursor-based | Unit + emulator tests; no offsets/unbounded reads | Pending |
 | P8-ENG-09 | Attachment metadata is private and does not expose binary/download paths | Schema/service tests; no upload/download endpoint | Pending |
 | P8-ENG-12 | Customer-only and enquiry-linked communications are supported | Emulator tests for both relationships and customer/enquiry timelines | Pending |
+| P8-ENG-13 | Follow-up due/overdue queue, completion and reschedule lineage are transactional and timezone-safe | Emulator tests for due windows, completion, reschedule links, idempotency and Asia/Kolkata boundary | Pending |
 | P8-ENG-10 | Existing Phase 4–7 foundation remains stable | Full lint/type/build/unit/browser/Auth/Firestore CI | Pending |
 | P8-ENG-11 | No live cloud, secrets, region, billing, identities or customer data changed | Changed-file/environment review | Pending |
 
@@ -32,6 +33,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 - The administrator can record an enquiry before a customer is known, including source, product category and initial requirements.
 - An enquiry may be linked to an existing customer without losing the original contact snapshot.
 - Communications can be recorded against an existing enquiry or customer-only record and remain append-only.
+- Follow-ups are assigned to an active admin, appear in a bounded upcoming/overdue dashboard queue, can be completed with an outcome, and rescheduling creates a linked new record without erasing the previous one. Reminders remain in-app only.
 - Activity history is visible and actor-attributed; audit history remains private.
 - No public website, public enquiry endpoint, customer login, quote, order, production or finance workflow is introduced prematurely.
 
@@ -39,7 +41,7 @@ A Phase 8 acceptance decision requires every required repository-scope criterion
 
 - Admin shell is consistent, responsive and keyboard-operable.
 - Customers and enquiries have clear empty, loading, validation, success and error states.
-- Forms retain entered values after recoverable failures and provide clear field-level feedback.
+- Forms retain entered values after recoverable failures and provide clear form-level validation feedback.
 - Navigation shows only Dashboard, Customers and Enquiries as enabled Phase 8 modules.
 - Labels, focus visibility, semantic headings, touch targets and status feedback meet the existing design-system contracts.
 - No WCAG 2.2 AA conformance claim is made without Phase 14 audit.
