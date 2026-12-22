@@ -31,7 +31,7 @@ export default async function AdminHomePage({ searchParams }: PageProps) {
       <section className={styles.section} aria-labelledby="follow-up-queue-heading">
         <div className={styles.sectionHeading}><h2 id="follow-up-queue-heading">Upcoming and overdue follow-ups</h2><span className={styles.meta}>Next 7 days · India time</span></div>
         {followUps.items.length ? <ul className={styles.list}>{followUps.items.map((item) => {
-          const overdue = new Date(String(item.dueAt)).getTime() < Date.now();
+          const overdue = item.isOverdue === true;
           return <li className={styles.listItem} key={String(item.id)}>
             <div><Link href={`/admin/enquiries/${encodeURIComponent(String(item.enquiryId))}`}>{String(item.notes || "Follow-up")}</Link><div className={styles.meta}>{formatBusinessDateTime(item.dueAt)} · Assigned to {String(item.assignedAdminEmail)}</div></div>
             <span className={overdue ? styles.overdue : styles.meta}>{overdue ? "Overdue" : "Upcoming"}</span>
