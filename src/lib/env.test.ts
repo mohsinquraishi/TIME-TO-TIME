@@ -35,6 +35,12 @@ describe("server environment validation", () => {
   });
 
 
+
+  it("rejects remote or protocol-qualified emulator hosts", () => {
+    expect(() => parseServerEnv({ ...emulatorEnv, FIRESTORE_EMULATOR_HOST: "https://127.0.0.1:8080" })).toThrow();
+    expect(() => parseServerEnv({ ...emulatorEnv, FIRESTORE_EMULATOR_HOST: "firestore.example.test:8080" })).toThrow();
+  });
+
   it("rejects demo project IDs and client emulator flags in production", () => {
     expect(() => parseServerEnv({
       ...emulatorEnv,
