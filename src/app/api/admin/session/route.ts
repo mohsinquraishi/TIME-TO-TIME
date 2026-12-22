@@ -4,6 +4,7 @@ import { appendAuditEvent } from "@/lib/audit/audit-event";
 import { canAccessAdmin } from "@/lib/auth/admin-access";
 import { getCsrfCookieName, getSessionCookieName } from "@/lib/auth/cookie-names";
 import { getSessionCookieOptions } from "@/lib/auth/cookie-options";
+import { createAdminSessionRecord, getAdminSessionVersion, revokeAdminSessionRecord } from "@/lib/auth/session-record";
 import { getCookieValue, hasTrustedOrigin, hasValidCsrfToken } from "@/lib/auth/csrf-core";
 import { getServerEnv } from "@/lib/env";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase/admin";
@@ -61,6 +62,8 @@ export const POST = withApiHandler(async (request, context) => {
   if (!canAccessAdmin(adminRecord, decoded.email, decoded.email_verified)) {
     return denied();
   }
+  const sessionVersion = getAdminSessionVersion(adminRecord);
+  if (sessionVersion === undefined) return denied();
 
   let limit;
   try {
@@ -84,6 +87,17 @@ export const POST = withApiHandler(async (request, context) => {
   }
 
   try {
+    await createAdminSessionRecord(
+      decoded.uid,
+      sessionCookie,
+      sessionVersion,
+      Date.now() + env.FIREBASE_SESSION_MAX_AGE_SECONDS * 1000,
+    );
+  } catch {
+    return unavailable();
+  }
+
+  try {
     await appendAuditEvent({
       entityType: "admin",
       entityId: decoded.uid,
@@ -92,6 +106,7 @@ export const POST = withApiHandler(async (request, context) => {
       requestId: context.requestId,
     });
   } catch {
+    await revokeAdminSessionRecord(decoded.uid, sessionCookie).catch(() => undefined);
     return unavailable();
   }
 
