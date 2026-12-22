@@ -154,6 +154,7 @@ Use these labels consistently:
 | D-155 | Phase 8 implements private attachment metadata/associations only. Binary upload, scanning, download URLs and Storage provisioning remain Phase 13/15. | Accepted safe boundary; no arbitrary object path or URL exposed. |
 | D-156 | Shared list APIs use default page size 25, maximum 100, stable cursor pagination and normalized exact-phone/name-prefix search; never use offsets or unbounded collection reads. | Accepted under owner delegation; verify cursor and query tests. |
 | D-157 | Contacts and locations are separate customer-owned documents. Server transactions enforce at most one active primary contact and one active default location; no automatic customer deduplication/merge in Phase 8. | Accepted under owner delegation; full duplicate review/merge remains Phase 10. |
+| D-158 | Extend the shared API wrapper to forward optional Next.js dynamic route context to guarded handlers. Keep authentication, CSRF, request IDs and safe errors unchanged; add regression coverage. | Accepted under owner delegation; Phase 5/7 shared-file reopening recorded and tested. |
 
 ## Verified repository/environment facts
 
