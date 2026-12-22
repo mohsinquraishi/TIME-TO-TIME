@@ -140,6 +140,21 @@ Use these labels consistently:
 | D-147 | Pin Firebase CLI 16.0.1 for emulator tooling and use JDK 25 or newer for Firestore emulator execution. | Repository dependency pin is 16.0.1; JDK 25 and Auth/Firestore emulator execution verified in PR-head run #51054460649. |
 | D-148 | Retain Firebase CLI 16.0.1 rather than applying an unverified `npm audit fix --force` downgrade. The full dependency graph has seven moderate findings in development-only Firebase CLI transitive dependencies; production dependencies pass the moderate-or-higher audit. Reassess when a compatible patched CLI release is available. | Accepted under owner delegation, 22 December 2026; PR-head CI run #51054460649 verified the production dependency audit and high/critical full-tree gate. No production dependency vulnerability was reported by the separate production audit. |
 
+
+## Phase 8 — shared business platform decisions
+
+| ID | Decision | Status |
+|---|---|---|
+| D-149 | Private business records are accessed only through Node.js Route Handlers guarded by the Phase 7 active-admin session wrapper; browser clients never query Firestore directly. Firestore Rules remain default-deny. | Accepted under owner delegation for Phase 8; verify every route and emulator test. |
+| D-150 | Use root collections for independently queried customer, contact, location, enquiry, communication, activity, attachment-metadata, idempotency and counter records; keep histories/events append-only and avoid unbounded arrays. | Accepted under owner delegation, aligned with Phase 6 logical model. |
+| D-151 | Require an actor/operation/Idempotency-Key digest and canonical request hash for every Phase 8 create mutation. Same key/hash replays original result; same key/different hash returns conflict. No TTL/cleanup until retention approval. | Accepted under owner delegation; verify transaction replay/conflict tests. |
+| D-152 | Implement a generic transaction-scoped reference counter with explicit caller-supplied series and year. Do not activate customer, enquiry or financial number formats until the owning phase has approved them. | Accepted under owner delegation; verify concurrent emulator allocation and no decrement/reuse. |
+| D-153 | Write an append-only activity event and audit event atomically with each Phase 8 business mutation. Keep audit payloads free of credentials, session material and unnecessary PII. | Accepted under owner delegation; verify atomicity and append-only behavior. |
+| D-154 | Phase 8 admin navigation exposes only Dashboard, Customers and Enquiries as enabled modules. Future modules are omitted/clearly unavailable until their owning phase. | Accepted under owner delegation; verify route guards and responsive browser tests. |
+| D-155 | Phase 8 implements private attachment metadata/associations only. Binary upload, scanning, download URLs and Storage provisioning remain Phase 13/15. | Accepted safe boundary; no arbitrary object path or URL exposed. |
+| D-156 | Shared list APIs use default page size 25, maximum 100, stable cursor pagination and normalized exact-phone/name-prefix search; never use offsets or unbounded collection reads. | Accepted under owner delegation; verify cursor and query tests. |
+| D-157 | Contacts and locations are separate customer-owned documents. Server transactions enforce at most one active primary contact and one active default location; no automatic customer deduplication/merge in Phase 8. | Accepted under owner delegation; full duplicate review/merge remains Phase 10. |
+
 ## Verified repository/environment facts
 
 | ID | Fact | Evidence / limitation |
