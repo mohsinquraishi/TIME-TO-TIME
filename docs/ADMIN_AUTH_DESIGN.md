@@ -109,3 +109,21 @@ Use Firebase Authentication's password-reset flow for the pre-provisioned accoun
 - Firestore server client libraries bypass Security Rules: https://firebase.google.com/docs/firestore/solutions/role-based-access
 
 This is a proposed security design, not evidence that authentication or authorization has been implemented or tested.
+
+
+---
+
+## Phase 7 security baseline (22 December 2026)
+
+The current phase-specific target is documented in [PHASE_7_SECURITY_ARCHITECTURE.md](PHASE_7_SECURITY_ARCHITECTURE.md). Routine defaults delegated by the owner are:
+
+- Firebase Email/Password for exactly two pre-provisioned administrators; disable end-user self-service account creation/deletion and enable email enumeration protection.
+- Maximum session lifetime 12 hours; require `auth_time` no older than five minutes for session exchange.
+- Production cookie: HttpOnly, Secure, SameSite=Strict, Path=/, host-only `__Host-` prefix. Require exact Origin and double-submit CSRF for state-changing auth requests.
+- Ordinary logout clears the current browser cookie; admin disablement deactivates the allowlist, disables the Auth user and revokes refresh tokens.
+- Every protected page/API uses a shared server-only active-admin guard. Middleware/Proxy is UX-only.
+- Firestore direct client access remains default-deny. Emulator tests run only through an explicit demo-project configuration and never in the default unit suite.
+
+PR #8 remains an unmerged candidate. Its emulator test-isolation defect and missing committed lockfile must be resolved before reuse. No live Firebase setting, real identity or production resource has been configured by this design work.
+
+This is a design baseline, not evidence of implemented or tested authentication.
