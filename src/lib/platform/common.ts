@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
-import { FieldValue, Timestamp, type Firestore, type Transaction } from "firebase-admin/firestore";
+import { FieldValue, type Firestore, type Transaction } from "firebase-admin/firestore";
 import { ApiError } from "@/server/http/errors";
 
 export type IdempotentResult<T> = Readonly<{ value: T; replayed: boolean }>;
