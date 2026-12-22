@@ -136,11 +136,11 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
 
 
-## Phase 8 shared business platform — implementation verified on PR head; merge pending
+## Phase 8 shared business platform — accepted, merged and frozen
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Scope, architecture and acceptance evidence updated; final PR-head CI run #51088873502 passed | Freeze after merge, post-merge main CI and formal Phase 8 acceptance. |
+| `docs/PHASE_8_SHARED_PLATFORM_ARCHITECTURE.md`, `docs/PHASE_8_ACCEPTANCE.md` | Scope, architecture and acceptance evidence updated; final PR-head CI run #51089417294 and post-merge main CI #51089968164 passed | Frozen after merge `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef`; PR-head and post-merge main CI passed. Reopen only for a demonstrated defect or approved requirement change. |
 | `src/components/admin/admin-shell.tsx`, `admin-forms.tsx`, `admin-form-utils.ts`, `forms.module.css` | Phase 8-owned protected shell/forms; stable retry idempotency keys and inline feedback | Freeze after acceptance; no Firebase Admin imports or unguarded mutations in client components. |
 | `src/app/admin/page.tsx`, `src/app/admin/customers/**`, `src/app/admin/enquiries/**`, `workspace.module.css` | Dashboard, customer/enquiry detail and paginated history screens implemented | Every page keeps independent active-admin guard; only Phase 8 modules enabled. |
 | `src/app/api/admin/customers/**`, `src/app/api/admin/enquiries/**`, `src/app/api/admin/follow-ups/**`, `src/app/api/admin/attachments/route.ts` | Guarded Node.js APIs implemented; PR-head CI passed | All private routes use `withAdminApi`; POST/PATCH use bounded JSON, CSRF/Origin and idempotency. |
