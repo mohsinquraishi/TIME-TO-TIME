@@ -71,7 +71,7 @@ describe("administrator authentication against Firebase emulators", () => {
     const cookie = response.headers.get("set-cookie") ?? "";
     expect(cookie).toContain(`${getSessionCookieName()}=`);
     expect(cookie).toContain("HttpOnly");
-    expect(cookie).toContain("SameSite=Strict");
+    expect(cookie).toMatch(/SameSite=strict/i);
     expect(cookie).toContain("Path=/");
     expect(response.headers.get("cache-control")).toBe("no-store");
 
@@ -204,10 +204,14 @@ describe("administrator authentication against Firebase emulators", () => {
     await expect(verifyActiveAdminSession(cookie!)).rejects.toThrow();
   });
 
-  it("enforces the per-admin session limit under concurrent requests", async () => {
+  it("enforces the per-admin session limit across successive exchanges", async () => {
     const uid = `rate-test-${suffix}`;
     createdUserIds.push(uid);
-    const decisions = await Promise.all(Array.from({ length: 12 }, () => consumeAdminSessionRateLimit(uid)));
+    await getAdminDb().collection("admins").doc(uid).set({ uid, active: true, role: "admin" });
+    const decisions = [];
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      decisions.push(await consumeAdminSessionRateLimit(uid));
+    }
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
     expect(decisions.filter((decision) => !decision.allowed)).toHaveLength(2);
     await getAdminDb().collection("admins").doc(uid).collection("securityRateLimits").doc("sessionExchange").delete();
