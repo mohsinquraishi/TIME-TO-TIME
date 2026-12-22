@@ -52,6 +52,10 @@ function isWithin(parent, candidate) {
   return pathFromParent === "" || (!pathFromParent.startsWith("..") && !pathFromParent.startsWith(sep));
 }
 
+function isMarkedServerOnly(source) {
+  return /^\\s*import\\s+["']server-only["']\\s*;?/m.test(source);
+}
+
 function hasUseClientDirective(source) {
   const withoutLeadingComments = source.replace(
     /^(?:(?:\s+)|(?:\/\/[^\n]*\n)|(?:\/\*[\s\S]*?\*\/))*/,
@@ -89,7 +93,8 @@ export function findServerBoundaryViolations(sourceRoot = resolve(process.cwd(),
             : null;
         const target = resolved ?? unresolvedAliasTarget;
 
-        if (target && isWithin(serverRoot, target)) {
+        if (target && (isWithin(serverRoot, target)
+          || (existsSync(target) && isMarkedServerOnly(readFileSync(target, "utf8"))))) {
           violations.add(
             `${relative(sourceRoot, clientFile)} reaches server-only module "${specifier}" from ${relative(sourceRoot, currentFile)}`,
           );
