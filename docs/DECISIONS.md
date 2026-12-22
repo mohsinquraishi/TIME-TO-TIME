@@ -120,7 +120,7 @@ Use these labels consistently:
 | D-133 | Version durable documents and use expand/backfill/validate/contract migrations with dry-run, checkpoints, bounded concurrency and recovery. | Accepted under owner delegation; PHASE_6_DATABASE_ARCHITECTURE §8 |
 | D-134 | Archive business records by default. Do not apply TTL or automatic deletion to customer, order, financial, approval or audit records until retention is approved. | Accepted safe default; D-309 retention approval remains blocked |
 | D-135 | Require scheduled backups and a successful restore drill before real data; daily cadence is the proposed minimum. Retention duration, activation and spend require approval. | Proposed operational target; D-311/D-309 remain blocked |
-| D-136 | The asia-south1 value in local firebase.json is only a candidate config value, not an approved permanent region or proof of a deployed database. Do not provision until D-310/D-311 are resolved. | Accepted status clarification; permanent region/billing remain blocked |
+| D-136 | The previously tracked asia-south1 value was an unapproved candidate, not a selected region or proof of a database. It has been removed from firebase.json. No permanent region is selected; do not provision until D-310/D-311 are resolved. | Corrected configuration; permanent region/billing remain blocked |
 | D-137 | Separate public catalogue/gallery projections from private source records. Public reads remain disabled until Phase 7 rules and Phase 9 publication tests pass. | Accepted under owner delegation |
 | D-138 | All privileged Firestore access is server-only. Admin SDK bypasses Firestore Rules; protected data access requires Phase 7 authentication/authorization first. | Confirmed phase boundary; official Firebase Admin/Rules guidance reviewed |
 
@@ -131,9 +131,9 @@ Use these labels consistently:
 |---|---|---|
 | D-201 | Canonical GitHub repository is mohsinquraishi/TIME-TO-TIME | Repository verified |
 | D-202 | GitHub write access is available | Repository permissions and current documentation branch operations verified |
-| D-203 | Dedicated Firebase project ID is time-to-time-stencil-maker | Previously verified in Firebase CLI/Console |
-| D-204 | Local Firebase CLI initialization selected default database and asia-south1 | Local config and prior user CLI output; not proof of cloud DB |
-| D-205 | Last recorded Firestore database listing returned no databases | Prior CLI output; recheck before provisioning |
+| D-203 | The previously tracked Firebase project ID time-to-time-stencil-maker has no owner approval or independently verified source in the project record. | **Invalidated.** Removed from .firebaserc, README and Firebase setup docs; do not use. |
+| D-204 | The prior claim that local Firebase CLI initialization selected (default) and asia-south1 is not independently evidenced. | **Invalidated.** No default project alias or Firestore region remains configured. |
+| D-205 | A prior document claimed a Firestore database listing returned no databases, but the underlying CLI output is not available for verification. | **Unverified historical claim.** Perform a fresh listing only after the owner supplies an approved project ID. |
 | D-206 | Repository Firestore rules are default-deny | Current tracked rules file inspected |
 | D-207 | Main contains the accepted Phase 4 frontend foundation and Phase 5 generic backend/server foundation; PR #8's Firebase/auth/server scaffold remains unmerged and unverified | PR #16 and PR #19 merges; Phase 5 PR-head CI #29 and post-merge main CI #30 passed; no Firebase persistence/authentication or business modules are merged |
 | D-208 | PR #8 is an open draft with 56 changed files and no reported CI checks | PR metadata and head status inspected 9 December 2026 |
@@ -195,3 +195,5 @@ Use these labels consistently:
 | D-156 | Keep the rate limiter as a Firestore transaction on the existing admin document; verify sequential boundaries in the emulator and require a 25+ request concurrent staging test before production. | Accepted because emulator contention differs from production; staging evidence remains blocked |
 
 | D-157 | Extend the Phase 5 static boundary checker to recognize explicit `server-only` module markers and test transitive client imports. | Accepted minimal Phase 5 file reopen; CI boundary regression passed |
+
+| D-158 | Remove the unsupported Firebase project ID and unapproved Firestore region from tracked configuration. Keep no default CLI alias; require an explicit owner-approved project ID for cloud operations. | Accepted safe correction; no cloud access or provisioning performed |
