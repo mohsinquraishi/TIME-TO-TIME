@@ -1,8 +1,8 @@
 # Time To Time — File Freeze and Hold Register
 
-**Status:** Initial register; static GitHub evidence only  
+**Status:** Active freeze register; Phase 7 accepted and merged  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
-**Last reviewed:** 21 December 2026
+**Last reviewed:** 22 December 2026
 
 ## Meaning of statuses
 
