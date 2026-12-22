@@ -131,7 +131,7 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 | `docs/DATABASE_SCHEMA.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/QUERY_CATALOGUE.md` | Accepted logical schema, relationship and query contracts | Frozen as Phase 6 architecture baselines. Feature-specific fields/indexes require owning-phase review, migration analysis and tests. |
 | `firestore.indexes.json` | Intentionally empty composite-index manifest | Add only with a shipped query and validated index definition; emulator alone is not index proof. |
 | `firestore.rules` | Default-deny frozen safe baseline; Phase 7 owner | Phase 6 must not relax rules. All rule changes require Phase 7 emulator tests. |
-| `firebase.json` | Local project/database candidate config; region not approved | Do not treat `asia-south1` as a permanent region choice. No database provisioning before D-310/D-311 approval. |
+| `firebase.json` | Local emulator configuration only; no project alias or Firestore region selected | Cloud provisioning requires an owner-approved project ID, region and billing decision. |
 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
 
