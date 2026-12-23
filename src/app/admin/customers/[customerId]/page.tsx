@@ -27,6 +27,7 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
     listCustomerCommunications(customerId, { pageSize: "25", cursor: cursors.communicationsCursor ?? null }),
     listPrivateAttachmentMetadata("customer", customerId, { pageSize: "25", cursor: cursors.attachmentsCursor ?? null }),
   ]);
+  const duplicates = await findCustomerDuplicates(customerId);
   return (
     <AdminShell active="customers">
       <p className={styles.eyebrow}><Link href="/admin/customers">Customers</Link> / Record</p>
