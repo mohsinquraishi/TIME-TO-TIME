@@ -34,6 +34,16 @@ export async function findCustomerDuplicates(customerId:string){
  return{sourceCustomerId:customerId,candidates:[...map.values()].slice(0,10)};
 }
 
+export async function previewCustomerMerge(sourceCustomerId:string,targetCustomerId:string){
+ assertRecordId(sourceCustomerId);assertRecordId(targetCustomerId);if(sourceCustomerId===targetCustomerId)throw new ApiError("VALIDATION_FAILED");const db=getAdminDb();
+ const [source,target]=await Promise.all([db.collection("customers").doc(sourceCustomerId).get(),db.collection("customers").doc(targetCustomerId).get()]);if(!source.exists||!target.exists)throw new ApiError("NOT_FOUND");
+ const collections=["customerContacts","customerLocations","enquiries","communications","followUps","quotes","orders"] as const;
+ const snapshots=await Promise.all(collections.map(name=>db.collection(name).where("customerId","==",sourceCustomerId).limit(101).get()));
+ const counts=Object.fromEntries(collections.map((name,index)=>[name,snapshots[index]?.size??0]));
+ const relatedRecordCount=Object.values(counts).reduce((sum,count)=>sum+count,0);
+ return{sourceCustomerId,targetCustomerId,sourceStatus:String(source.get("status")),targetStatus:String(target.get("status")),counts,relatedRecordCount,canMerge:source.get("status")!=="merged"&&target.get("status")==="active"&&relatedRecordCount<=100};
+}
+
 export async function mergeCustomerRecords(input:{sourceCustomerId:string;targetCustomerId:string}&Actor){
  const {sourceCustomerId,targetCustomerId}=input;assertRecordId(sourceCustomerId);assertRecordId(targetCustomerId);if(sourceCustomerId===targetCustomerId)throw new ApiError("VALIDATION_FAILED");
  const db=getAdminDb();const sourceRef=db.collection("customers").doc(sourceCustomerId);const targetRef=db.collection("customers").doc(targetCustomerId);
