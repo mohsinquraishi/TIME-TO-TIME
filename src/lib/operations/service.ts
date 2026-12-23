@@ -150,3 +150,6 @@ export async function getOrderDetail(orderId:string){
  const histories=await Promise.all(items.docs.map(item=>db.collection("orderItemEvents").where("entityId","==",item.id).orderBy("occurredAt","desc").limit(25).get()));
  return{order:{id:order.id,...order.data()},items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index].docs.map(asPlain)})),fulfilments:fulfilments.docs.map(asPlain)};
 }
+
+export async function listEnquiryStatusHistory(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("enquiryStatusEvents").where("entityId","==",enquiryId).orderBy("occurredAt","desc").limit(50).get();return snap.docs.map(asPlain);}
+export async function listChimneyMeasurementsForEnquiry(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("chimneyMeasurementVersions").where("enquiryId","==",enquiryId).orderBy("versionNumber","desc").limit(25).get();return snap.docs.map(asPlain);}
