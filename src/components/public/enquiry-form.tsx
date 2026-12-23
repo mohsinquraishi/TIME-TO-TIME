@@ -150,7 +150,7 @@ export function EnquiryForm({ initialCategory }: Props) {
       <button className={styles.submit} type="submit" disabled={busy}>
         {busy ? "Sending enquiry…" : "Send enquiry"}
       </button>
-      <p className={styles.privacyNote}>Please share only the information needed to understand your enquiry. Do not include payment details or sensitive identity information.</p>
+      <p className={styles.privacyNote}>Your details are recorded as an enquiry for the Time To Time team to review and respond. Do not include payment details or sensitive identity information.</p>
     </form>
   );
 }
