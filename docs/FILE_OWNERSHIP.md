@@ -312,6 +312,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `src/app/(public)/**`, `src/components/public/**`, `src/features/public-catalogue/**`, `src/features/public-enquiries/**` | 9 | Public routes, static verified product content, accessible navigation/gallery/form; no admin or Firebase client access. |
 | `src/app/api/public/enquiries/route.ts`, `src/lib/public-enquiries/**` | 9 | Anonymous intake route, strict schema, trusted-proxy resolver, anti-abuse/idempotency and server-only persistence command. |
 | `src/app/robots.ts` | 9 | Index public content; disallow admin/API. No canonical URL or sitemap until domain approval. |
+| `.env.example` | 5 (Phase 9 runtime configuration reopening) | Document trusted proxy hops, HMAC secret and TTL readiness variables only; no real secret values. |
 | `src/app/admin/enquiries/[enquiryId]/page.tsx`, `src/app/admin/enquiries/page.tsx` | 8 (Phase 9 minimal integration reopening) | Render Website source and safe public contact snapshot fields in the protected admin UI; preserve Phase 7 page guard and Phase 8 service boundaries. |
 | `src/server/http/errors.ts` | 5 (Phase 9 minimal shared response reopening) | Add safe 503 Service Unavailable mapping for fail-closed missing proxy/secret config; preserve existing error contract. |
 | `firestore.indexes.json` | 6 (Phase 9 TTL policy reopening) | Add TTL field overrides for `publicRateLimits.expiresAt` and `publicEnquiryIdempotency.expiresAt`; no query index is needed. |
