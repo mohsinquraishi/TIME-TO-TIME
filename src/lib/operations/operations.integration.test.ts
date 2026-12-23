@@ -1,0 +1,86 @@
+import { randomUUID } from "node:crypto";
+import { afterAll,describe,expect,it } from "vitest";
+import { getAdminDb } from "@/lib/firebase/admin";
+import { createCustomer,createEnquiry } from "@/lib/platform/service";
+import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem } from "./service";
+const db=getAdminDb(),actorUid="phase10-"+randomUUID();
+const key=()=> "phase10-"+randomUUID();
+async function customer(name:string){return createCustomer({data:{customerType:"individual",displayName:name,primaryPhone:"+91 90000 00001"},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
+async function enquiry(customerId:string,category:"stencils"|"motor_covers"|"chimneys"){return createEnquiry({data:{customerId,contactName:"Test Contact",contactPhone:"+91 90000 00001",source:"phone",productCategories:[category],initialRequirements:"Phase 10 integration fixture."},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
+async function approve(quoteId:string,versionId:string){await issueQuote({quoteId,quoteVersionId:versionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});await decideQuote({quoteId,quoteVersionId:versionId,decision:"approved",method:"in_person",notes:"Approved for integration test.",actorUid,requestId:randomUUID(),idempotencyKey:key()});}
+async function quoteFor(customerId:string,enquiryId:string,category:"stencils"|"motor_covers"|"chimneys",specifications:Record<string,unknown>,quantity=1){const created=await createQuote({data:{customerId,enquiryId,currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:category,description:"Test item",quantity,unit:"piece",unitRateMinor:1000,discountMinor:0,specifications}],additionalChargesMinor:0,overallDiscountMinor:0},actorUid,requestId:randomUUID(),idempotencyKey:key()});return created;}
+async function items(orderId:string){return (await db.collection("orderItems").where("orderId","==",orderId).get()).docs;}
+afterAll(async()=>{
+ const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedAt"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
+ for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
+});
+describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
+ it("revises quotations without changing issued/decided version content",async()=>{
+  const c=await customer("Quote Revision Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});
+  await issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await decideQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,decision:"rejected",method:"phone",notes:"Customer declined.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const revision=await reviseQuote({quoteId:q.quoteId,data:{currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:"motor_covers",description:"Revised motor cover",quantity:2,unit:"piece",unitRateMinor:1500,discountMinor:0,specifications:{hp:1.5}}],additionalChargesMinor:0,overallDiscountMinor:0,reason:"Customer changed quantity."},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect(revision.versionNumber).toBe(2);
+  expect((await db.collection("quoteVersions").doc(q.quoteVersionId).get()).get("state")).toBe("rejected");
+  expect((await db.collection("quotes").doc(q.quoteId).get()).get("latestVersionId")).toBe(revision.quoteVersionId);
+ });
+ it("requires stencil feasibility, exact quote approval and payment attestation before design",async()=>{
+  const c=await customer("Stencil Customer"),e=await enquiry(c.customerId,"stencils");
+  const f=await createStencilFeasibility({enquiryId:e.enquiryId,outcome:"feasible",findings:"Requested pattern is feasible.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const q=await quoteFor(c.customerId,e.enquiryId,"stencils",{feasibilityId:f.feasibilityId});
+  await approve(q.quoteId,q.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const item=(await items(order.orderId))[0];
+  await expect(transitionOrderItem({orderItemId:item.id,toStage:"design_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+  await confirmStencilPayment({orderItemId:item.id,reference:"TEST-PAID",notes:"Test attestation only.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:item.id,toStage:"design_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:item.id,toStage:"designing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const saved=await db.collection("orderItems").doc(item.id).get();
+  expect(saved.get("stage")).toBe("designing");expect(saved.get("paymentConfirmationReference")).toBe("TEST-PAID");
+ });
+ it("requires a completed Hyderabad measurement version before chimney quote issue and manufacture",async()=>{
+  const c=await customer("Chimney Customer"),e=await enquiry(c.customerId,"chimneys");
+  const m=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Test address only",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Test measurement",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const q=await quoteFor(c.customerId,e.enquiryId,"chimneys",{measurementVersionId:m.measurementVersionId});
+  await approve(q.quoteId,q.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const item=(await items(order.orderId))[0];expect(item.get("stage")).toBe("measured");
+  await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect((await db.collection("orderItems").doc(item.id).get()).get("stage")).toBe("manufacturing");
+  await expect(recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Mumbai",siteAddress:"Outside area",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Test",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+ });
+ it("converts one approved motor-cover quote once and enforces quality, bulk transport and partial fulfilment",async()=>{
+  const c=await customer("Motor Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:2},12);await approve(q.quoteId,q.quoteVersionId);
+  const first=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const second=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect(second.orderId).toBe(first.orderId);const item=(await items(first.orderId))[0];
+  await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing_preparation",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await recordQualityCheck({orderItemId:item.id,result:"failed",findings:"Test failure; rework.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await recordQualityCheck({orderItemId:item.id,result:"passed",findings:"Test pass.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await recordMotorTransport({orderItemId:item.id,provider:"other",customerPaid:true,reference:"TEST-TRANSPORT",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const fulfil=async(qty:number)=>recordFulfilment({orderId:first.orderId,method:"delivery",fulfilledAt:new Date().toISOString(),recipient:"Test recipient",destination:"Test destination",items:[{orderItemId:item.id,quantity:qty}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const outcomes=await Promise.allSettled([fulfil(7),fulfil(7)]);
+  expect(outcomes.filter(x=>x.status==="fulfilled")).toHaveLength(1);
+  expect(outcomes.filter(x=>x.status==="rejected")).toHaveLength(1);
+  await fulfil(5);
+  const saved=await db.collection("orderItems").doc(item.id).get();
+  expect(saved.get("fulfilledQuantity")).toBe(12);expect(saved.get("stage")).toBe("completed");
+ });
+ it("merges only explicit customers, repoints supported relationships and preserves source tombstone",async()=>{
+  const source=await customer("Duplicate Source"),target=await customer("Duplicate Target");
+  const e=await enquiry(source.customerId,"motor_covers");
+  const result=await mergeCustomerRecords({sourceCustomerId:source.customerId,targetCustomerId:target.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect(result.relatedRecordCount).toBeGreaterThan(0);
+  expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("customerId")).toBe(target.customerId);
+  const old=await db.collection("customers").doc(source.customerId).get();
+  expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);
+ });
+ it("prevents cancellation beyond the remaining active quantity",async()=>{
+  const c=await customer("Cancel Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:0.5},5);await approve(q.quoteId,q.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});const item=(await items(order.orderId))[0];
+  await cancelOrderItem({orderItemId:item.id,quantity:2,reason:"Customer cancelled two units.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await expect(cancelOrderItem({orderItemId:item.id,quantity:4,reason:"Too many.",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+ });
+});
