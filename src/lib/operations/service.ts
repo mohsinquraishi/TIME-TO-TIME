@@ -200,7 +200,7 @@ export async function confirmStencilPayment(input:{orderItemId:string;reference:
  }});return{...result.value,replayed:result.replayed};
 }
 
-export async function transitionOrderItem(input:{orderItemId:string;toStage:string;reason?:string}&Actor){
+export async function transitionOrderItem(input:{orderItemId:string;toStage:string;reason?:string|undefined}&Actor){
  assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.stage:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{toStage:input.toStage,reason:input.reason??null},execute:async tx=>{
   const item=await tx.get(ref);if(!item.exists)throw new ApiError("NOT_FOUND");const category=String(item.get("productCategory")) as ProductCategory;const from=String(item.get("stage"));
@@ -246,7 +246,7 @@ export async function createItemChangeRequest(input:{orderItemId:string;proposed
  }});return{...result.value,replayed:result.replayed};
 }
 
-export async function decideItemChangeRequest(input:{changeRequestId:string;decision:"approved"|"rejected";method:string;notes?:string;evidenceReference?:string}&Actor){
+export async function decideItemChangeRequest(input:{changeRequestId:string;decision:"approved"|"rejected";method:string;notes?:string|undefined;evidenceReference?:string|undefined}&Actor){
  assertRecordId(input.changeRequestId);const db=getAdminDb(),requestRef=db.collection("orderItemChangeRequests").doc(input.changeRequestId),decisionRef=db.collection("orderItemChangeDecisions").doc();
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.change-decision:${input.changeRequestId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{decision:input.decision,method:input.method,notes:input.notes??null,evidenceReference:input.evidenceReference??null},execute:async tx=>{
   const request=await tx.get(requestRef);if(!request.exists||request.get("status")!=="pending")throw new ApiError("CONFLICT");const itemRef=db.collection("orderItems").doc(String(request.get("orderItemId")));const item=await tx.get(itemRef);if(!item.exists)throw new ApiError("NOT_FOUND");if(item.get("stage")==="completed"||Number(item.get("specVersion")??1)!==Number(request.get("baseSpecVersion")??1))throw new ApiError("CONFLICT");
