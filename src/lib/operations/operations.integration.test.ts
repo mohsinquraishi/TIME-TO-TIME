@@ -16,6 +16,18 @@ afterAll(async()=>{
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
 });
 describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
+ it("snapshots selected customer location and its site contact into the approved order",async()=>{
+  const c=await customer("Order Snapshot Customer");
+  const location=await createLocation({customerId:c.customerId,data:{label:"Factory",locationType:"factory",city:"Hyderabad",addressLine1:"Test Road",contactName:"Factory Contact",contactPhone:"+91 90000 00003",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const q=await createQuote({data:{customerId:c.customerId,locationId:location.locationId,currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:"motor_covers",description:"Snapshot test cover",quantity:1,unit:"piece",unitRateMinor:1000,discountMinor:0,specifications:{hp:1}}],additionalChargesMinor:0,overallDiscountMinor:0},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await approve(q.quoteId,q.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const version=await db.collection("quoteVersions").doc(q.quoteVersionId).get();
+  const snapshot=version.get("customerSnapshot") as {location?:{contactName?:string;addressLine1?:string}};
+  expect(snapshot.location?.contactName).toBe("Factory Contact");expect(snapshot.location?.addressLine1).toBe("Test Road");
+  const savedOrder=await db.collection("orders").doc(order.orderId).get();
+  expect((savedOrder.get("customerSnapshot") as {location?:{contactName?:string}}).location?.contactName).toBe("Factory Contact");
+ });
  it("stores a site-specific contact on a customer location",async()=>{
   const c=await customer("Location Contact Customer");
   const location=await createLocation({customerId:c.customerId,data:{label:"Chimney site",locationType:"site",city:"Hyderabad",contactName:"Site Contact",contactPhone:"+91 90000 00002",contactEmail:"site@example.test",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
