@@ -354,7 +354,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `src/components/admin/operations-forms.tsx` | 10 | Accessible progressive command forms with stable idempotency and inline feedback. |
 | `src/components/admin/admin-shell.tsx`, `src/app/admin/page.tsx` | 8 (Phase 10 navigation reopening) | Adds Quotes, Orders and Production navigation/cards only; preserve Phase 8 authentication and layout contract. |
 | `src/app/admin/customers/**`, `src/app/admin/enquiries/**` | 8/9 (Phase 10 workflow reopening) | Duplicate review/merge, enquiry transitions/assignment, feasibility and measurement workflows; existing private data and history contracts preserved. |
-| `src/lib/platform/schemas.ts`, `service.ts`, `src/components/admin/admin-forms.tsx` | 8 (Phase 10 additive reopening) | Location-specific contact details and 2027 customer-number allocation; existing customer/contact/location API contracts remain backward-compatible. |
+| `src/lib/platform/schemas.ts`, `service.ts`, `src/components/admin/admin-forms.tsx` | 8 (Phase 10 additive reopening) | Location-specific contact details; existing customer/contact/location API contracts remain backward-compatible. |
 | `firestore.indexes.json` | 6 (Phase 10 query-driven reopening) | Composite indexes only for shipped Phase 10 lists and histories. Emulator coverage does not prove production index deployment. |
 | `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | 7/4 (Phase 10 suite reopening) | Add Phase 10 emulator suite and anonymous redirects; preserve explicit demo-project guard and existing public smoke tests. |
 | `docs/PHASE_10_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` | 10 | Phase 10 architecture, acceptance, decisions and verified progress. |
