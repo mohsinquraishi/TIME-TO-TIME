@@ -19,8 +19,13 @@ const MIN_FORM_AGE_MS = 3_000;
 const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
 
 export const POST = withApiHandler(async (request, context) => {
-  const { APP_ORIGIN } = getServerEnv();
-  if (request.headers.get("origin") !== APP_ORIGIN) throw new ApiError("FORBIDDEN");
+  let appOrigin: string;
+  try {
+    appOrigin = getServerEnv().APP_ORIGIN;
+  } catch {
+    throw new ApiError("SERVICE_UNAVAILABLE");
+  }
+  if (request.headers.get("origin") !== appOrigin) throw new ApiError("FORBIDDEN");
 
   const config = getPublicEnquiryRuntimeConfig();
   const clientAddress = resolveTrustedClientAddress(
