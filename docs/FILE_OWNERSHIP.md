@@ -7,7 +7,7 @@
 
 Reduce avoidable rework by assigning every file or file group one primary owner phase. Other phases should consume stable interfaces rather than repeatedly rewriting shared files.
 
-This register defines intended ownership. It does not claim that proposed directories or files already exist. Exact path-level assignments must be completed against the implementation tree when Phase 0 audit is refreshed and Phase 4 frontend / Phase 5 backend architecture are approved.
+This register distinguishes existing tracked files from planned file groups. Path-level ownership has been refreshed through Phase 9; each future phase must add exact paths before implementation and record shared-file reopenings before changing accepted files.
 
 ## Ownership principles
 
