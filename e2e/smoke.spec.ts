@@ -1,13 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("development foundation renders without unapproved business claims", async ({ page }) => {
+test("public homepage renders verified business information and is indexable", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
   expect(response?.headers()["strict-transport-security"]).toBe("max-age=31536000");
-  await expect(page.getByRole("heading", { level: 1, name: "Time To Time" })).toBeVisible();
-  await expect(page.getByText(/internal development preview/i)).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.getByRole("heading", { level: 1, name: "GI-sheet stencils, motor covers and custom chimneys." })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore products" })).toBeVisible();
+  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  expect(robots).not.toContain("noindex");
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
 
   await page.setViewportSize({ width: 320, height: 800 });
   const dimensions = await page.evaluate(() => ({
