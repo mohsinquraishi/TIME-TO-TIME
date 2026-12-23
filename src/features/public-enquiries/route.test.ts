@@ -6,6 +6,7 @@ const originalEnv = {
   appOrigin: process.env.APP_ORIGIN,
   proxyHops: process.env.PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS,
   secret: process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET,
+  nodeEnv: process.env.NODE_ENV,
 };
 
 function configureEnv() {
@@ -24,6 +25,8 @@ afterEach(() => {
   else process.env.PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS = originalEnv.proxyHops;
   if (originalEnv.secret === undefined) delete process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET;
   else process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET = originalEnv.secret;
+  if (originalEnv.nodeEnv === undefined) delete process.env.NODE_ENV;
+  else process.env.NODE_ENV = originalEnv.nodeEnv;
 });
 
 function request(headers: HeadersInit = {}) {
@@ -47,6 +50,9 @@ describe("public enquiry HTTP boundary", () => {
 
   it("fails closed when a trusted client address is unavailable", async () => {
     configureEnv();
+    process.env.NODE_ENV = "production";
+    process.env.PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS = "1";
+    process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET = "production-test-secret-with-more-than-32-characters";
     const response = await POST(request({
       "content-type": "application/json", origin: "https://time-to-time.example",
     }));
