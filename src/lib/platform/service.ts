@@ -5,6 +5,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
 import {
+  allocateReferenceInTransaction,
   assertRecordId,
   decodeCursor,
   encodeCursor,
@@ -105,7 +106,12 @@ export async function createCustomer(input: {
     db: getAdminDb(), actorUid: input.actorUid, operation: "customer.create", idempotencyKey: input.idempotencyKey,
     requestId: input.requestId, payload,
     execute: async (transaction) => {
+      const businessYear = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric" }).format(new Date()));
+      const customerNumber = businessYear >= 2027
+        ? await allocateReferenceInTransaction(db, transaction, "CUS", businessYear)
+        : null;
       transaction.create(ref, {
+        ...(customerNumber ? { customerNumber } : {}),
         customerType: payload.customerType,
         displayName: payload.displayName,
         normalizedName: normalizeName(payload.displayName),
