@@ -126,7 +126,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
  });
  it("prevents cancellation beyond the remaining active quantity",async()=>{
   const c=await customer("Cancel Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:0.5},5);await approve(q.quoteId,q.quoteVersionId);
-  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});const item=(await items(order.orderId))[0];
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});const item=await firstItem(order.orderId);
   await cancelOrderItem({orderItemId:item.id,quantity:2,reason:"Customer cancelled two units.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await expect(cancelOrderItem({orderItemId:item.id,quantity:4,reason:"Too many.",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
  });
