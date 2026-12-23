@@ -104,19 +104,20 @@ test("public robots policy allows public pages and excludes private routes", asy
   expect(privateRead.status()).toBe(405);
 });
 
-test("public navigation and layout reflow at mobile, tablet and desktop widths", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
-  for (const label of ["Home", "Products", "Gallery", "Contact"]) {
-    await expect(page.getByRole("navigation").getByRole("link", { name: label })).toBeVisible();
-  }
+test("every public route reflows at mobile, tablet and desktop widths", async ({ page }) => {
+  const routes = ["/", "/products", "/products/stencils", "/products/motor-covers", "/products/chimneys", "/gallery", "/contact"];
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 780 });
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      content: document.documentElement.scrollWidth,
-    }));
-    expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+    for (const route of routes) {
+      const response = await page.goto(route);
+      expect(response?.status(), `${route} at ${width}px`).toBe(200);
+      await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.content, `horizontal overflow on ${route} at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+    }
   }
 });
 
