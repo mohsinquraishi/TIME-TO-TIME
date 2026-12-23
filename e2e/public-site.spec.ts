@@ -119,3 +119,19 @@ test("public navigation and layout reflow at mobile, tablet and desktop widths",
     expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
+
+test("public navigation works with touch input on a narrow viewport", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 780 }, hasTouch: true });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    const productsLink = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Products" });
+    const bounds = await productsLink.boundingBox();
+    expect(bounds).not.toBeNull();
+    await page.touchscreen.tap(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2);
+    await expect(page).toHaveURL(/\/products$/);
+    await expect(page.getByRole("heading", { level: 1, name: "GI-sheet product categories" })).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
