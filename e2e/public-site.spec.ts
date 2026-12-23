@@ -121,7 +121,7 @@ test("public navigation and layout reflow at mobile, tablet and desktop widths",
 });
 
 test("public navigation works with touch input on a narrow viewport", async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 320, height: 780 }, hasTouch: true });
+  const context = await browser.newContext({ baseURL: "http://127.0.0.1:3000", viewport: { width: 320, height: 780 }, hasTouch: true });
   try {
     const page = await context.newPage();
     await page.goto("/");
