@@ -66,6 +66,7 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
     const requestId = randomUUID();
     requestIds.push(requestId);
     const addressDigest = digest("phase9-write-" + randomUUID());
+    const customersBefore = (await db.collection("customers").get()).size;
     const result = await createPublicEnquiry({
       data: payload(marker), idempotencyKey: `phase9-create-${randomUUID()}`,
       requestId, addressDigest, windowStartMs, nowMs,
@@ -88,8 +89,19 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
         location: "Hyderabad",
       },
     });
+    expect(record.data()).not.toHaveProperty("assignedAdminUid");
+    expect(record.data()).not.toHaveProperty("quoteId");
+    expect(record.data()).not.toHaveProperty("orderId");
+    expect(record.data()).not.toHaveProperty("paymentId");
     expect(record.data()).not.toHaveProperty("clientAddress");
     expect(record.data()).not.toHaveProperty("ipAddress");
+    expect((await db.collection("customers").get()).size).toBe(customersBefore);
+
+    const rateDocs = await db.collection("publicRateLimits").where("addressDigest", "==", addressDigest).get();
+    expect(rateDocs).toHaveLength;
+    expect(rateDocs.size).toBe(1);
+    expect(rateDocs.docs[0]!.data()).not.toHaveProperty("clientAddress");
+    expect(rateDocs.docs[0]!.data()).not.toHaveProperty("ipAddress");
 
     const [activity, audit] = await Promise.all([
       db.collection("activityEvents").where("entityId", "==", record.id).get(),
