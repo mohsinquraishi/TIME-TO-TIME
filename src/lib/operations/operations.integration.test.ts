@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { createCustomer,createEnquiry } from "@/lib/platform/service";
-import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem } from "./service";
+import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
 async function customer(name:string){return createCustomer({data:{customerType:"individual",displayName:name,primaryPhone:"+91 90000 00001"},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
@@ -54,6 +54,9 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const first=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const second=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect(second.orderId).toBe(first.orderId);const item=(await items(first.orderId))[0];
+  const change=await createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{hp:1.5},reason:"Customer approved a different motor rating.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await decideItemChangeRequest({changeRequestId:change.changeRequestId,decision:"approved",method:"phone",notes:"Customer confirmed change.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect((await db.collection("orderItems").doc(item.id).get()).get("specifications")).toEqual({hp:1.5});
   await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing_preparation",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await recordQualityCheck({orderItemId:item.id,result:"failed",findings:"Test failure; rework.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
