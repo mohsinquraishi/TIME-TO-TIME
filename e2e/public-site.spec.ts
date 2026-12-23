@@ -100,6 +100,8 @@ test("public robots policy allows public pages and excludes private routes", asy
   expect(body).toContain("Allow: /");
   expect(body).toContain("Disallow: /admin");
   expect(body).toContain("Disallow: /api");
+  const privateRead = await page.request.get("/api/public/enquiries");
+  expect(privateRead.status()).toBe(405);
 });
 
 test("public navigation and layout reflow at mobile, tablet and desktop widths", async ({ page }) => {
