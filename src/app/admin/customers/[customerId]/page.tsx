@@ -4,6 +4,8 @@ import { AdminShell } from "@/components/admin/admin-shell";
 import { ContactCreateForm, LocationCreateForm, CommunicationCreateForm } from "@/components/admin/admin-forms";
 import { getCustomer, listContacts, listLocations, listActivity, listCustomerCommunications } from "@/lib/platform/service";
 import { listPrivateAttachmentMetadata } from "@/lib/platform/attachments";
+import { findCustomerDuplicates } from "@/lib/operations/service";
+import { CustomerMergeForm } from "@/components/admin/operations-forms";
 import styles from "../../workspace.module.css";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +49,7 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
         {communications.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?communicationsCursor=${encodeURIComponent(communications.nextCursor)}`}>More communications</Link></p> : null}
       </section>
       {activity.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?activityCursor=${encodeURIComponent(activity.nextCursor)}`}>More activity</Link></p> : null}
-      <section className={styles.section}><h2>Contacts</h2><ContactCreateForm customerId={customerId} />
+      <section className={styles.section}><h2>Possible duplicate records</h2><p className={styles.meta}>Candidates are advisory only. Review both records before any merge. Merging is irreversible and preserves the source as a tombstone.</p>{duplicates.candidates.length?<ul className={styles.list}>{duplicates.candidates.map(candidate=><li className={styles.listItem} key={candidate.id}><div><strong>{candidate.displayName}</strong><div className={styles.meta}>{candidate.primaryPhone??"No phone"} · Match: {candidate.reasons.join(", ")}</div><p className={styles.meta}>Candidate ID: {candidate.id}</p></div><CustomerMergeForm sourceCustomerId={candidate.id} targetCustomerId={customerId}/></li>)}</ul>:<p className={styles.empty}>No exact normalized name or phone matches found.</p>}</section>\n      <section className={styles.section}><h2>Contacts</h2><ContactCreateForm customerId={customerId} />
         {contacts.items.length ? <ul className={styles.list}>{contacts.items.map((contact) => <li className={styles.listItem} key={String(contact.id)}><div><strong>{String(contact.name)}</strong><div className={styles.meta}>{String(contact.phone)} · {contact.isPrimary ? "Primary" : "Additional"}</div></div></li>)}</ul> : <p className={styles.empty}>No contacts recorded.</p>}
         {contacts.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?contactsCursor=${encodeURIComponent(contacts.nextCursor)}`}>More contacts</Link></p> : null}
       </section>
