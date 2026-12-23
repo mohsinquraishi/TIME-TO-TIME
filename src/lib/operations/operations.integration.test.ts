@@ -64,7 +64,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   await decideQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,decision:"rejected",method:"phone",notes:"Customer declined.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const revision=await reviseQuote({quoteId:q.quoteId,data:{currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:"motor_covers",description:"Revised motor cover",quantity:2,unit:"piece",unitRateMinor:1500,discountMinor:0,specifications:{hp:1.5}}],additionalChargesMinor:0,overallDiscountMinor:0,reason:"Customer changed quantity."},actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect(revision.versionNumber).toBe(2);
-  expect((await db.collection("quoteVersions").doc(q.quoteVersionId).get()).get("state")).toBe("rejected");
+  expect((await db.collection("quoteVersions").doc(q.quoteVersionId).get()).get("state")).toBe("superseded");expect((await db.collection("quoteApprovals").where("quoteVersionId","==",q.quoteVersionId).get()).size).toBe(1);
   expect((await db.collection("quotes").doc(q.quoteId).get()).get("latestVersionId")).toBe(revision.quoteVersionId);
  });
  it("requires stencil feasibility, exact quote approval and payment attestation before design",async()=>{
