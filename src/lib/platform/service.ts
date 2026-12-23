@@ -147,6 +147,7 @@ export async function updateCustomer(input: {
     execute: async (transaction) => {
       const snapshot = await transaction.get(ref);
       if (!snapshot.exists) throw new ApiError("NOT_FOUND");
+      if (snapshot.get("status") !== "active") throw new ApiError("CONFLICT");
       const patch: Record<string, unknown> = {
         updatedAt: FieldValue.serverTimestamp(),
         updatedBy: input.actorUid,
@@ -407,6 +408,11 @@ export async function createCommunication(input: {
     execute: async (transaction) => {
       const enquiry = await transaction.get(enquiryRef);
       if (!enquiry.exists) throw new ApiError("NOT_FOUND");
+      const linkedCustomerId = enquiry.get("customerId");
+      if (typeof linkedCustomerId === "string") {
+        const customer = await transaction.get(db.collection("customers").doc(linkedCustomerId));
+        if (!customer.exists || customer.get("status") !== "active") throw new ApiError("CONFLICT");
+      }
       const occurredAt = input.data.occurredAt
         ? Timestamp.fromDate(new Date(input.data.occurredAt))
         : Timestamp.now();
