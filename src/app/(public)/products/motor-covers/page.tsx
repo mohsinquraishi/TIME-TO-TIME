@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function MotorCoversPage() {
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <PageIntro eyebrow="Products / Motor covers" title="GI-sheet motor covers" description="Time To Time makes GI-sheet motor covers for the following confirmed motor sizes." />
         <div className={styles.contentGrid}>
@@ -23,6 +23,6 @@ export default function MotorCoversPage() {
           </aside>
         </div>
       </main>
-    </PublicPage>
+    
   );
 }
