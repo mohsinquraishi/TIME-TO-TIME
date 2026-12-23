@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <section className={styles.hero} aria-labelledby="home-title">
           <p className={styles.eyebrow}>GI-sheet products · Hyderabad, Telangana</p>
@@ -45,6 +45,6 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-    </PublicPage>
+    
   );
 }
