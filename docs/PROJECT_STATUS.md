@@ -4,7 +4,7 @@
 
 **Last updated:** 23 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 10 — CRM, quotations, orders and production. Phases 0–9 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 10 — CRM, quotations, orders and production. Architecture and acceptance criteria are defined; implementation and verification are in progress. Phases 0–9 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes merged source, authored tests and verified execution.
 
