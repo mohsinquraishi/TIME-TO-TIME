@@ -23,7 +23,7 @@ export default async function ContactPage({ searchParams }: PageProps) {
         <PageIntro eyebrow="Contact" title="Send an enquiry" description="Share your contact details and describe the product or requirements you would like to discuss." />
         <div className={styles.contentGrid}>
           <section>
-            <EnquiryForm initialCategory={initialCategory} />
+            <EnquiryForm {...(initialCategory ? { initialCategory } : {})} />
           </section>
           <aside className={styles.contentPanel}>
             <h2>What happens next?</h2>
