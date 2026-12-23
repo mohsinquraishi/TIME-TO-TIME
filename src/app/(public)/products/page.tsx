@@ -1,4 +1,4 @@
-import { ProductCards, PageIntro, PublicPage, publicStyles as styles } from "@/components/public/site";
+import { ProductCards, PageIntro,publicStyles as styles } from "@/components/public/site";
 
 export const metadata = {
   title: "Products",
