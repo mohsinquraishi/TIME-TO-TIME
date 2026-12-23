@@ -89,7 +89,7 @@ The route returns 503 and does not write if the trusted proxy configuration or H
 - Keep Admin SDK imports in server-only modules; no server code enters client bundles.
 - Use safe generic errors, request IDs and no-store response headers.
 - The public pages may be indexed; admin and API routes remain noindex/disallowed. Do not set canonical URLs or sitemap host until the domain is owner-verified.
-- No third-party analytics, advertising, remote fonts, embedded maps, CAPTCHA provider, external image host or tracking scripts are introduced in this phase.
+- No third-party analytics, advertising, remote fonts, embedded maps, CAPTCHA provider, external image host or tracking scripts are introduced in this phase. The form states the actual enquiry-recording purpose; a comprehensive privacy notice, retention schedule and any legal disclosures require owner/legal approval before public launch.
 - No uploads are offered; attachment support remains a later approved phase.
 
 ## 8. Experience and accessibility
