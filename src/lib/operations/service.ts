@@ -150,7 +150,7 @@ export async function convertApprovedQuote(input:{quoteId:string;quoteVersionId:
  assertRecordId(input.quoteId);assertRecordId(input.quoteVersionId);const db=getAdminDb(),quoteRef=db.collection("quotes").doc(input.quoteId),versionRef=db.collection("quoteVersions").doc(input.quoteVersionId),orderRef=db.collection("orders").doc();
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`quote.convert:${input.quoteVersionId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{quoteVersionId:input.quoteVersionId,orderNotes:input.orderNotes??null},execute:async tx=>{
   const [quote,version]=await Promise.all([tx.get(quoteRef),tx.get(versionRef)]);if(!quote.exists||!version.exists||version.get("quoteId")!==quoteRef.id)throw new ApiError("NOT_FOUND");
-  const existing=quote.get("convertedOrderId");if(existing)return{orderId:String(existing)};
+  const existing=quote.get("convertedOrderId");if(existing)return{orderId:String(existing),replayed:true};
   if(quote.get("latestVersionId")!==versionRef.id||quote.get("approvedVersionId")!==versionRef.id||version.get("state")!=="approved")throw new ApiError("CONFLICT");
   const lines=version.get("lines") as Array<Record<string,unknown>>;if(!Array.isArray(lines)||!lines.length||lines.length>50)throw new ApiError("VALIDATION_FAILED");
   const enquiryId=quote.get("enquiryId");const enquiryRef=typeof enquiryId==="string"?db.collection("enquiries").doc(enquiryId):null;const enquiry=enquiryRef?await tx.get(enquiryRef):null;
