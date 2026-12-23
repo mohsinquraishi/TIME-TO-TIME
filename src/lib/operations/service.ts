@@ -1,5 +1,5 @@
 import "server-only";
-import { FieldPath, FieldValue, Timestamp, type DocumentData, type Query, type QueryDocumentSnapshot, type DocumentSnapshot } from "firebase-admin/firestore";
+import { FieldPath, FieldValue, Timestamp, type DocumentData, type Query, type DocumentSnapshot } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
@@ -272,7 +272,7 @@ export async function getQuoteDetail(quoteId:string){
   db.collection("quoteVersions").where("quoteId","==",quoteId).orderBy("versionNumber","desc").limit(25).get(),
   db.collection("quoteApprovals").where("quoteId","==",quoteId).orderBy("recordedAt","desc").limit(25).get(),
  ]);
- return{quote:{id:quote.id,...quote.data()},versions:versions.docs.map(asPlain),decisions:decisions.docs.map(asPlain)};
+ return{quote:asPlain(quote),versions:versions.docs.map(asPlain),decisions:decisions.docs.map(asPlain)};
 }
 export async function getOrderDetail(orderId:string){
  assertRecordId(orderId);const db=getAdminDb();const ref=db.collection("orders").doc(orderId);const order=await ref.get();if(!order.exists)throw new ApiError("NOT_FOUND");
@@ -284,7 +284,7 @@ export async function getOrderDetail(orderId:string){
   Promise.all(items.docs.map(item=>db.collection("orderItemEvents").where("entityId","==",item.id).orderBy("occurredAt","desc").limit(25).get())),
   Promise.all(items.docs.map(item=>db.collection("orderItemChangeRequests").where("orderItemId","==",item.id).orderBy("requestedAt","desc").limit(20).get())),
  ]);
- return{order:{id:order.id,...order.data()},items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index]?.docs.map(asPlain)??[],changeRequests:changeRequests[index]?.docs.map(asPlain)??[]})),fulfilments:fulfilments.docs.map(asPlain)};
+ return{order:asPlain(order),items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index]?.docs.map(asPlain)??[],changeRequests:changeRequests[index]?.docs.map(asPlain)??[]})),fulfilments:fulfilments.docs.map(asPlain)};
 }
 
 export async function listEnquiryStatusHistory(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("enquiryStatusEvents").where("entityId","==",enquiryId).orderBy("occurredAt","desc").limit(50).get();return snap.docs.map(asPlain);}
