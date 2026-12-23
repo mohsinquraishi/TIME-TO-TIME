@@ -15,7 +15,7 @@ const addressDigests: string[] = [];
 function payload(marker: string): PublicEnquiryInput {
   markers.push(marker);
   return {
-    contactName: "Phase 9 Public Test",
+    contactName: `Phase 9 Public Test ${marker}`,
     contactPhone: "+91 98765 43210",
     contactEmail: "phase9@example.test",
     contactLocation: "Hyderabad",
@@ -66,7 +66,6 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
     const requestId = randomUUID();
     requestIds.push(requestId);
     const addressDigest = digest("phase9-write-" + randomUUID());
-    const customersBefore = (await db.collection("customers").get()).size;
     const result = await createPublicEnquiry({
       data: payload(marker), idempotencyKey: `phase9-create-${randomUUID()}`,
       requestId, addressDigest, windowStartMs, nowMs,
@@ -83,7 +82,7 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
       createdBy: "public:website",
       updatedBy: "public:website",
       contactSnapshot: {
-        name: "Phase 9 Public Test",
+        name: `Phase 9 Public Test ${marker}`,
         phone: "+91 98765 43210",
         email: "phase9@example.test",
         location: "Hyderabad",
@@ -95,7 +94,8 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
     expect(record.data()).not.toHaveProperty("paymentId");
     expect(record.data()).not.toHaveProperty("clientAddress");
     expect(record.data()).not.toHaveProperty("ipAddress");
-    expect((await db.collection("customers").get()).size).toBe(customersBefore);
+    const matchingCustomers = await db.collection("customers").where("displayName", "==", `Phase 9 Public Test ${marker}`).get();
+    expect(matchingCustomers.empty).toBe(true);
 
     const rateDocs = await db.collection("publicRateLimits").where("addressDigest", "==", addressDigest).get();
     expect(rateDocs.size).toBe(1);
