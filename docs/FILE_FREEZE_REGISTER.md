@@ -197,3 +197,20 @@ Phase 7 repository security foundation is accepted and frozen. No real admin ide
 | `.github/workflows/frontend-ci.yml` | Added a separate read-only Auth/Firestore emulator job using JDK 25, tracked-file credential-pattern scan, and production dependency audit | Final PR-head run #51054460649 passed both jobs; preserve contents:read permissions; PR-head and post-merge main CI passed. |
 | `src/components/ui/primitives.tsx` | Phase 7 reopened the Phase 4-owned shared TextField label to add a literal accessible-name separator between label and Required/Optional status | CI exposed a failing existing accessibility query because adjacent spans collapsed into `Phone numberRequired`. Minimal whitespace-only correction; component tests and full browser regression passed on PR-head and post-merge main CI; file re-frozen. |
 | `e2e/smoke.spec.ts` | Phase 7 reopened the Phase 4-owned browser smoke test to remove stale assumptions that the public homepage contains admin login fields | CI showed the root route is the internal public preview and admin sign-in is a separate `/admin/login` route. Dedicated skip-link and login-route tests passed on PR-head and post-merge main CI; file re-frozen. |
+
+## Phase 10 CRM, quotations, orders and production — implementation in progress
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_10_ARCHITECTURE.md`, `docs/PHASE_10_ACCEPTANCE.md` | Proposed scope and acceptance gates recorded; verification pending | Freeze only after accepted PR and post-merge main CI. |
+| `src/lib/operations/**` | Phase 10-owned server schemas, domain rules, transactional services and tests | Every mutation must be idempotent, transactionally guarded, actor-attributed and append-only audited; freeze after acceptance. |
+| `src/app/api/admin/operations/route.ts` | Phase 10 guarded command/list endpoint | Preserve `withAdminApi`, bounded Zod schemas, CSRF/Origin, no-store and stable idempotency; no public exposure. |
+| `src/app/admin/quotes/**`, `orders/**`, `production/**` | Phase 10 protected pages | Every page calls `requireAdminPage`; no client-side Firestore or privileged SDK. |
+| `src/components/admin/operations-forms.tsx` | Phase 10 reusable progressive forms | Preserve labels, keyboard operation, inline errors and stable retry keys. |
+| `src/components/admin/admin-shell.tsx`, `src/app/admin/page.tsx` | Phase 8 shared files reopened for Phase 10 navigation | Freeze after Phase 10 acceptance; preserve authentication/layout. |
+| `src/app/admin/customers/**`, `src/app/admin/enquiries/**` | Phase 8/9 screens reopened for CRM and product workflows | Keep existing contact/communication/activity/follow-up histories and page guards. |
+| `src/lib/platform/schemas.ts`, `service.ts`, `src/components/admin/admin-forms.tsx` | Phase 8 customer/location files reopened for location contact and 2027 customer number | Additive changes only; customer numbers start no earlier than 2027; test default-location and idempotency regressions. |
+| `firestore.indexes.json` | Phase 6 manifest reopened for exact Phase 10 query indexes | Never claim production index readiness from emulator CI alone. |
+| `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | Phase 7/4 test files reopened | Preserve demo-only emulator guard and existing browser coverage. |
+
+Shared-file reopenings are documented in `docs/FILE_OWNERSHIP.md`. Phase 10 remains unfrozen until full PR-head verification, merge and post-merge CI pass.
