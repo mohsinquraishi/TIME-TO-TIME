@@ -7,11 +7,11 @@ export const metadata = {
 
 export default function ProductsPage() {
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <PageIntro eyebrow="Products" title="GI-sheet product categories" description="Explore the confirmed GI-sheet products made by Time To Time. Send an enquiry to discuss your requirements." />
         <section className={styles.section} aria-label="Product categories"><ProductCards /></section>
       </main>
-    </PublicPage>
+    
   );
 }
