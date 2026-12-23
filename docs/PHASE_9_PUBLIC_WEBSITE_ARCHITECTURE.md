@@ -128,4 +128,4 @@ The route returns 503 and does not write if the trusted proxy configuration or H
 
 ## 12. Acceptance and release boundary
 
-Phase 9 can be accepted as a repository implementation only when all repository-scope criteria pass on PR head and post-merge `main` CI passes. Missing owner-controlled assets/contact details and deployment-specific trusted proxy/secret configuration are explicit publication/deployment gates; they must not be represented as completed. The enquiry endpoint remains fail-closed in any environment lacking its required verified configuration.
+Phase 9 is accepted as a repository implementation through PR #27 (`6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`); PR-head CI #51351801895 and post-merge `main` CI #51352324740 passed. Missing owner-controlled assets/contact details, legal privacy notice and deployment-specific trusted proxy/secret/TTL configuration remain explicit publication/deployment gates; they are not represented as completed. The enquiry endpoint remains fail-closed in production until its required verified configuration is present.
