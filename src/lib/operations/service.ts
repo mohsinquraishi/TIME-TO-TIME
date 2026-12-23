@@ -104,9 +104,9 @@ export async function createQuote(input:{data:QuoteInput}&Actor){
   const [customer,enquiry,contact,location]=await Promise.all([tx.get(customerRef),enquiryRef?tx.get(enquiryRef):Promise.resolve(null),contactRef?tx.get(contactRef):Promise.resolve(null),locationRef?tx.get(locationRef):Promise.resolve(null)]);
   if(!customer.exists||customer.get("status")!=="active")throw new ApiError("NOT_FOUND");
   if(enquiryRef&&(!enquiry||!enquiry.exists||enquiry.get("customerId")!==customerRef.id))throw new ApiError("VALIDATION_FAILED");
-  if(contactRef&&(!contact?.exists||contact.get("customerId")!==customerRef.id||contact.get("active")!==true))throw new ApiError("VALIDATION_FAILED");
-  if(locationRef&&(!location?.exists||location.get("customerId")!==customerRef.id||location.get("active")!==true))throw new ApiError("VALIDATION_FAILED");
-  if(contactRef&&locationRef&&contact?.get("locationId")&&contact.get("locationId")!==locationRef.id)throw new ApiError("VALIDATION_FAILED");
+  if(contactRef&&(!contact||!contact.exists||contact.get("customerId")!==customerRef.id||contact.get("active")!==true))throw new ApiError("VALIDATION_FAILED");
+  if(locationRef&&(!location||!location.exists||location.get("customerId")!==customerRef.id||location.get("active")!==true))throw new ApiError("VALIDATION_FAILED");
+  if(contactRef&&locationRef&&contact&&contact.exists&&contact.get("locationId")&&contact.get("locationId")!==locationRef.id)throw new ApiError("VALIDATION_FAILED");
   tx.create(quoteRef,{customerId:customerRef.id,enquiryId:input.data.enquiryId??null,contactId:input.data.contactId??null,locationId:input.data.locationId??null,latestVersionId:versionRef.id,latestVersionNumber:1,status:"draft",createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,schemaVersion:1});
   tx.create(versionRef,{quoteId:quoteRef.id,versionNumber:1,state:"draft",currencyCode:input.data.currencyCode,currencyPrecision:input.data.currencyPrecision,lines:input.data.lines,additionalChargesMinor:input.data.additionalChargesMinor,...totals,validUntil:input.data.validUntil??null,terms:input.data.terms??null,customerSnapshot:snapshotCustomer(customer,contact,location),enquiryId:input.data.enquiryId??null,createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,schemaVersion:1});
   appendEvent(tx,{entityType:"quote",entityId:quoteRef.id,action:"quote.created",summary:"Quotation draft created",actorUid:input.actorUid,requestId:input.requestId});
