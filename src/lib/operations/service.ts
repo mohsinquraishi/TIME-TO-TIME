@@ -122,6 +122,7 @@ export async function reviseQuote(input:{quoteId:string;data:z.infer<typeof sche
   const previousId=String(quote.get("latestVersionId"));const previousRef=db.collection("quoteVersions").doc(previousId);const previous=await tx.get(previousRef);
   if(!previous.exists||previous.get("state")==="draft")throw new ApiError("CONFLICT");
   const number=Number(quote.get("latestVersionNumber"))+1;
+  tx.update(previousRef,{state:"superseded",supersededByVersionId:versionRef.id});
   tx.create(versionRef,{quoteId:quoteRef.id,versionNumber:number,state:"draft",currencyCode:input.data.currencyCode,currencyPrecision:input.data.currencyPrecision,lines:input.data.lines,additionalChargesMinor:input.data.additionalChargesMinor,...totals,validUntil:input.data.validUntil??null,terms:input.data.terms??null,customerSnapshot:previous.get("customerSnapshot"),enquiryId:quote.get("enquiryId")??null,previousVersionId:previous.id,revisionReason:input.data.reason,createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,schemaVersion:1});
   tx.update(quoteRef,{latestVersionId:versionRef.id,latestVersionNumber:number,status:"draft",approvedVersionId:FieldValue.delete(),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
   appendEvent(tx,{entityType:"quote",entityId:quoteRef.id,action:"quote.revised",summary:`Quotation revised to version ${number}`,actorUid:input.actorUid,requestId:input.requestId});
