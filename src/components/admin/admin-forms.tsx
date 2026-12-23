@@ -166,7 +166,7 @@ export function LocationCreateForm({ customerId }: { customerId: string }) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(null); setSuccess(null);
     const form = event.currentTarget; const values = new FormData(form);
-    const fields = ["addressLine1","addressLine2","area","city","state","postalCode","country","landmarkOrDirections"] as const;
+    const fields = ["addressLine1","addressLine2","area","city","state","postalCode","country","landmarkOrDirections","contactName","contactPhone","contactEmail"] as const;
     const optional = Object.fromEntries(fields.flatMap((key) => values.get(key) ? [[key, String(values.get(key))] as const] : []));
     if (!values.get("addressLine1") && !values.get("area") && !values.get("city")) {
       setError("Provide an address line, area or city."); setBusy(false); return;
@@ -198,6 +198,9 @@ export function LocationCreateForm({ customerId }: { customerId: string }) {
       <TextField id="location-postal" name="postalCode" label="PIN / postal code" maxLength={20} />
       <TextField id="location-country" name="country" label="Country" maxLength={80} />
       <TextField id="location-landmark" name="landmarkOrDirections" label="Landmark / directions" maxLength={300} />
+      <TextField id="location-contact-name" name="contactName" label="Site contact person" maxLength={120} />
+      <TextField id="location-contact-phone" name="contactPhone" label="Site contact phone" maxLength={32} />
+      <TextField id="location-contact-email" name="contactEmail" label="Site contact email" type="email" maxLength={254} />
     </div>
     <label className={styles.checkbox}><input type="checkbox" name="isDefault" /> Make default location</label>
     <FormFeedback error={error} success={success} />
