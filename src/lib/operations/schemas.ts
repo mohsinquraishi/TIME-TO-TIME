@@ -23,3 +23,22 @@ export const itemCancelSchema=z.object({quantity,reason:z.string().trim().min(1)
 export const itemChangeRequestSchema=z.object({proposedSpecifications:z.record(z.string(),z.unknown()),reason:z.string().trim().min(1).max(1000)}).strict();
 export const itemChangeDecisionSchema=z.object({decision:z.enum(["approved","rejected"]),method:z.enum(["in_person","phone","whatsapp","email","written","other"]),notes:note,evidenceReference:z.string().trim().max(500).optional()}).strict();
 export const customerMergeSchema=z.object({sourceCustomerId:id,targetCustomerId:id,confirm:z.literal(true)}).strict();
+
+export const operationsCommandSchema=z.discriminatedUnion("action",[
+ z.object({action:z.literal("enquiry.transition"),enquiryId:id,toStatus:z.enum(ENQUIRY_STATUSES),reason:z.string().trim().min(1).max(1000).optional()}).strict(),
+ z.object({action:z.literal("enquiry.linkCustomer"),enquiryId:id,customerId:id}).strict(),
+ z.object({action:z.literal("enquiry.assign"),enquiryId:id,assignedAdminUid:id.nullable()}).strict(),
+ z.object({action:z.literal("customer.merge"),sourceCustomerId:id,targetCustomerId:id,confirm:z.literal(true)}).strict(),
+ z.object({action:z.literal("quote.create"),data:quoteCreateSchema}).strict(),
+ z.object({action:z.literal("quote.revise"),quoteId:id,data:quoteRevisionSchema}).strict(),
+ z.object({action:z.literal("quote.issue"),quoteId:id,quoteVersionId:id,confirmIssue:z.literal(true)}).strict(),
+ z.object({action:z.literal("quote.decision"),quoteId:id,quoteVersionId:id,decision:z.enum(["approved","rejected"]),method:z.enum(["in_person","phone","whatsapp","email","written","other"]),notes:note,evidenceReference:z.string().trim().max(500).optional()}).strict(),
+ z.object({action:z.literal("quote.convert"),quoteId:id,quoteVersionId:id,orderNotes:note}).strict(),
+ z.object({action:z.literal("stencil.feasibility"),enquiryId:id,outcome:z.enum(["feasible","feasible_with_changes","not_feasible"]),findings:z.string().trim().min(1).max(4000),constraints:note}).strict(),
+ z.object({action:z.literal("stencil.payment"),orderItemId:id,confirmed:z.literal(true),reference:z.string().trim().min(1).max(200),notes:note}).strict(),
+ z.object({action:z.literal("chimney.measurement"),data:chimneyMeasurementSchema}).strict(),
+ z.object({action:z.literal("item.stage"),orderItemId:id,toStage:z.string().trim().min(1).max(60),reason:note}).strict(),
+ z.object({action:z.literal("item.quality"),orderItemId:id,result:z.enum(["passed","failed"]),findings:z.string().trim().min(1).max(3000)}).strict(),
+ z.object({action:z.literal("item.cancel"),orderItemId:id,quantity,reason:z.string().trim().min(1).max(1000)}).strict(),
+ z.object({action:z.literal("fulfilment.create"),data:fulfilmentSchema}).strict(),
+]);
