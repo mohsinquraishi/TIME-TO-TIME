@@ -44,10 +44,12 @@ test("gallery does not display unapproved placeholder or external imagery", asyn
 
 test("contact form preselects the product, preserves values after failure and supports safe retry", async ({ page }) => {
   const idempotencyKeys: string[] = [];
+  const requestOrigins: string[] = [];
   let attempt = 0;
   await page.route("**/api/public/enquiries", async (route) => {
     attempt += 1;
     idempotencyKeys.push(route.request().headers()["idempotency-key"] ?? "");
+    requestOrigins.push(route.request().headers().origin ?? "");
     if (attempt === 1) {
       await route.fulfill({
         status: 503,
@@ -87,6 +89,7 @@ test("contact form preselects the product, preserves values after failure and su
   expect(attempt).toBe(2);
   expect(idempotencyKeys[0]).toBeTruthy();
   expect(idempotencyKeys[1]).toBe(idempotencyKeys[0]);
+  expect(requestOrigins).toEqual([new URL(page.url()).origin, new URL(page.url()).origin]);
   await expect(page.getByLabel(/Your name/)).toHaveValue("");
 });
 
