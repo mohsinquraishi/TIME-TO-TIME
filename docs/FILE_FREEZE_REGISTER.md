@@ -1,6 +1,6 @@
 # Time To Time — File Freeze and Hold Register
 
-**Status:** Active freeze register; Phases 0–8 accepted and merged; Phase 9 in progress  
+**Status:** Active freeze register; Phases 0–9 accepted and merged; Phase 10 is next  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Last reviewed:** 23 December 2026
 
@@ -136,16 +136,16 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
 
 
-## Phase 9 public website and enquiries — planning baseline; implementation active
+## Phase 9 public website and enquiries — accepted, merged and frozen
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md`, `docs/PHASE_9_ACCEPTANCE.md` | Planning baseline and acceptance criteria defined on Phase 9 branch | Freeze after Phase 9 acceptance; change only for demonstrated defect or approved requirement/decision change. |
-| `docs/DECISIONS.md` D-162–D-168 | Delegated technical decisions recorded | Preserve confirmed product facts and fail-closed security; owner approval remains required for business/asset/contact/infrastructure gates. |
-| `src/app/(public)/**`, `src/components/public/**`, `src/features/public-catalogue/**`, `src/features/public-enquiries/**` | Phase 9-owned implementation in progress | No unapproved assets/contact, pricing, ecommerce, account or external tracking additions. |
-| `src/app/api/public/enquiries/route.ts`, `src/lib/public-enquiries/**` | Phase 9-owned public intake in progress | Server-only, same-origin, bounded, strict validation, trusted proxy, HMAC rate limit, idempotency, atomic audit/activity; fail closed without verified config. |
-| `.env.example` | Phase 5-owned environment template reopened to document Phase 9 public intake settings | Keep values blank/placeholders only; never commit real proxy settings or HMAC secrets. Freeze after Phase 9 acceptance. |
-| Admin enquiry list/detail, `src/server/http/errors.ts`, `firestore.indexes.json`, emulator/browser harness | Phase 4 public route group, Phase 8 admin enquiry detail/list, Phase 5 HTTP errors, Phase 6 index manifest and Phase 4/7 test harnesses | Minimally reopened for the documented public website, admin display, 503, TTL and test alias needs; freeze after full regression and acceptance. |
+| `docs/PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md`, `docs/PHASE_9_ACCEPTANCE.md` | Accepted and merged via PR #27 `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; PR-head CI #51351801895 and post-merge main CI #51352324740 passed | Frozen after formal Phase 9 acceptance. Reopen only for a demonstrated defect or approved requirement/decision change. |
+| `docs/DECISIONS.md` D-162–D-169 | Delegated technical decisions recorded | Preserve confirmed product facts and fail-closed security; owner approval remains required for business/asset/contact/infrastructure gates. |
+| `src/app/(public)/**`, `src/components/public/**`, `src/features/public-catalogue/**`, `src/features/public-enquiries/**`, `src/app/robots.ts`, `e2e/public-site.spec.ts` | Phase 9 implementation accepted and merged; 65 unit, 15 browser and 30 emulator tests passed on PR head and main | Frozen. No unapproved assets/contact, pricing, ecommerce, account or external tracking additions. |
+| `src/app/api/public/enquiries/route.ts`, `src/features/public-enquiries/**` | Phase 9 public intake accepted and merged; emulator concurrency/idempotency/audit tests passed | Frozen. Server-only, same-origin, bounded, strict validation, trusted proxy, HMAC rate limit, idempotency, atomic audit/activity; production fails closed without verified config. |
+| `.env.example` | Phase 5-owned environment template reopened for Phase 9 settings; accepted and frozen | Values remain blank/placeholders only; never commit real proxy settings or HMAC secrets. |
+| Admin enquiry list/detail, `src/server/http/errors.ts`, `firestore.indexes.json`, `vitest.config.mjs`, `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | Phase 4/5/6/7/8 shared files minimally reopened; Phase 9 regression passed | Frozen after Phase 9 acceptance; reopen only for demonstrated defect or approved change. |
 | `firestore.rules`, `package.json`, `package-lock.json`, Firebase project configuration | Frozen / unchanged unless evidence requires otherwise | No public client grants, no new dependencies, no live Firebase or billing changes. |
 
 ## Phase 8 shared business platform — accepted, merged and frozen
