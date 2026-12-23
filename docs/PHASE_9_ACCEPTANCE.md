@@ -1,6 +1,6 @@
 # Time To Time — Phase 9 Public Website and Enquiries Acceptance
 
-**Status:** PR-head implementation and verification passed; merge and post-merge main CI pending  
+**Status:** Accepted and closed — PR #27 merged; post-merge main CI passed  
 **Phase owner:** 9 — Public website and enquiries  
 **Architecture:** [Phase 9 public website architecture](PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md)  
 **Base:** `main` at `f2a4e8c349e8fd45e607239aa49be86ffbc1a823`
@@ -9,7 +9,7 @@
 
 | ID | Criterion | Required evidence | Status |
 |---|---|---|---|
-| P9-ENG-01 | Public route set exists and is independent from protected admin routes | Route/browser tests for home, products, three detail pages, gallery and contact | PR-head verified |
+| P9-ENG-01 | Public route set exists and is independent from protected admin routes | Route/browser tests for home, products, three detail pages, gallery and contact | PR-head and post-merge main verified |
 | P9-ENG-02 | Public product copy is typed, bounded and limited to confirmed facts | Unit assertions for every public catalogue field and route copy review | PR-head verified |
 | P9-ENG-03 | Public POST is same-origin, JSON-only and bounded to 8 KiB | Route tests for missing/wrong Origin, content type and oversized body | PR-head verified |
 | P9-ENG-04 | Public schema rejects unknown/invalid fields and enforces contact/category/message requirements | Zod unit and route tests | PR-head verified |
@@ -44,13 +44,14 @@
 | P9-UX-02 | Every public route reflows at narrow, tablet and desktop widths | Playwright viewport tests for every public route at 320, 768 and 1280 CSS px; no horizontal overflow | PR-head verified |
 | P9-UX-03 | Form labels, required fields, hints, errors and success announcement are accessible | Semantic form source review and Playwright labels, error/success assertions | PR-head verified |
 | P9-UX-04 | Recoverable failure preserves user input; busy state prevents accidental double submit | Browser tests with intercepted failure/retry | PR-head verified |
-| P9-UX-05 | Public controls implement WCAG 2.2 AA foundations; full conformance audit is a Phase 14 release gate | Source-level accessibility checklist, contrast calculation and keyboard/touch/reflow browser tests; full assistive-technology and real-device review remains Phase 14 | PR-head verified for implemented scope; full WCAG verification remains Phase 14 |
+| P9-UX-05 | Public controls implement WCAG 2.2 AA foundations; full conformance audit is a Phase 14 release gate | Source-level accessibility checklist, contrast calculation and keyboard/touch/reflow browser tests; full assistive-technology and real-device review remains Phase 14 | PR-head and post-merge main verified for implemented scope; full WCAG verification remains Phase 14 |
 | P9-UX-06 | No essential information depends on photos, colour or animation | Content and keyboard review | PR-head verified |
 | P9-UX-07 | Form includes a concise data-use note and warning not to submit sensitive identity/payment details | Browser/content test | PR-head verified |
 
 ## 4. PR-head verification record
 
-- PR #27 head `4ab8a55600a477311c6fc2f7690d60ccd543a7a8` passed CI run [#51351278613](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51351278613).
+- PR #27 head `6ee53a9c49d6b538001578872db69f644a5bf5de` passed CI run [#51351801895](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51351801895).
+- PR #27 merged to canonical `main` as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; post-merge main CI [#51352324740](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51352324740) passed.
 - 65 unit/component tests, 15 Playwright browser tests and 30 Auth/Firestore emulator tests passed.
 - Clean `npm ci`, ESLint, strict TypeScript, production build, high/critical full-tree dependency audit, production dependency audit at moderate severity, tracked-file credential scan and server/client boundary checks passed.
 - Seven moderate findings remain in development-only Firebase CLI transitive dependencies; production dependency audit passed. No new dependency was added.
@@ -72,4 +73,4 @@
 
 ## 6. Phase 9 acceptance decision
 
-**Phase 9 is not accepted yet.** PR-head Engineering, Product and implemented-scope Experience checks passed. Formal acceptance still requires changed-file ownership/freeze records, merge to canonical `main` and post-merge main CI. Owner-controlled content, legal notice and production ingress/secret/TTL configuration remain explicit launch gates and must not be represented as complete.
+**Phase 9 is accepted and closed for the repository implementation scope.** PR #27 is merged, PR-head and post-merge main CI passed, and changed-file ownership/freeze records are complete. This does not mean production launch readiness: owner-controlled logo/photos/contact details/address/domain, legal privacy notice, production proxy topology, HMAC secret, verified Firestore TTL activation and Phase 14 assistive-technology/WCAG review remain explicit gates.
