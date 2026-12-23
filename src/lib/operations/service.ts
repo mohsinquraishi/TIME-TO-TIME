@@ -134,6 +134,47 @@ export async function issueQuote(input:{quoteId:string;quoteVersionId:string}&Ac
 }
 
 
+export async function recordMotorTransport(input:{orderItemId:string;provider:"porter"|"other";customerPaid:true;reference?:string;notes?:string}&Actor){
+ assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId);
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`motor.transport:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{provider:input.provider,customerPaid:input.customerPaid,reference:input.reference??null,notes:input.notes??null},execute:async tx=>{
+  const item=await tx.get(ref);if(!item.exists||item.get("productCategory")!=="motor_covers")throw new ApiError("NOT_FOUND");if(Number(item.get("orderedQuantity"))<=10||item.get("stage")!=="ready_for_collection")throw new ApiError("CONFLICT");
+  tx.update(ref,{stage:"delivery_arranged",transportArrangement:{provider:input.provider,customerPaid:true,reference:input.reference??null,notes:input.notes??null,recordedAt:FieldValue.serverTimestamp(),recordedBy:input.actorUid},updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"orderItem",entityId:ref.id,action:"motor.transport_arranged",summary:"Customer-paid bulk transport manually recorded",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{provider:input.provider,customerPaid:true}});
+  return{orderItemId:ref.id,stage:"delivery_arranged"};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function createItemChangeRequest(input:{orderItemId:string;proposedSpecifications:Record<string,unknown>;reason:string}&Actor){
+ assertRecordId(input.orderItemId);const db=getAdminDb(),itemRef=db.collection("orderItems").doc(input.orderItemId),requestRef=db.collection("orderItemChangeRequests").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.change-request:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{proposedSpecifications:input.proposedSpecifications,reason:input.reason},execute:async tx=>{
+  const item=await tx.get(itemRef);if(!item.exists||item.get("stage")==="completed"||item.get("stage")==="cancelled")throw new ApiError("CONFLICT");
+  const pending=await tx.get(db.collection("orderItemChangeRequests").where("orderItemId","==",itemRef.id).where("status","==","pending").limit(1));if(!pending.empty)throw new ApiError("CONFLICT");
+  tx.create(requestRef,{orderItemId:itemRef.id,orderId:item.get("orderId"),baseSpecVersion:Number(item.get("specVersion")??1),currentSpecifications:item.get("specifications")??{},proposedSpecifications:input.proposedSpecifications,reason:input.reason,status:"pending",requestedAt:FieldValue.serverTimestamp(),requestedBy:input.actorUid,schemaVersion:1});
+  appendEvent(tx,{entityType:"orderItem",entityId:itemRef.id,action:"orderItem.change_requested",summary:"Specification change requested",actorUid:input.actorUid,requestId:input.requestId});
+  return{changeRequestId:requestRef.id,orderItemId:itemRef.id};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function decideItemChangeRequest(input:{changeRequestId:string;decision:"approved"|"rejected";method:string;notes?:string;evidenceReference?:string}&Actor){
+ assertRecordId(input.changeRequestId);const db=getAdminDb(),requestRef=db.collection("orderItemChangeRequests").doc(input.changeRequestId),decisionRef=db.collection("orderItemChangeDecisions").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.change-decision:${input.changeRequestId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{decision:input.decision,method:input.method,notes:input.notes??null,evidenceReference:input.evidenceReference??null},execute:async tx=>{
+  const request=await tx.get(requestRef);if(!request.exists||request.get("status")!=="pending")throw new ApiError("CONFLICT");const itemRef=db.collection("orderItems").doc(String(request.get("orderItemId")));const item=await tx.get(itemRef);if(!item.exists)throw new ApiError("NOT_FOUND");if(item.get("stage")==="completed"||Number(item.get("specVersion")??1)!==Number(request.get("baseSpecVersion")??1))throw new ApiError("CONFLICT");
+  tx.create(decisionRef,{changeRequestId:requestRef.id,orderItemId:itemRef.id,decision:input.decision,method:input.method,notes:input.notes??null,evidenceReference:input.evidenceReference??null,decidedAt:FieldValue.serverTimestamp(),decidedBy:input.actorUid,schemaVersion:1});
+  tx.update(requestRef,{status:input.decision,decisionRecordId:decisionRef.id});
+  if(input.decision==="approved")tx.update(itemRef,{specifications:request.get("proposedSpecifications"),specVersion:Number(item.get("specVersion")??1)+1,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"orderItem",entityId:itemRef.id,action:`orderItem.change_${input.decision}`,summary:`Specification change ${input.decision}`,actorUid:input.actorUid,requestId:input.requestId});
+  return{changeRequestId:requestRef.id,decisionRecordId:decisionRef.id};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function listOperations(resource:"quotes"|"orders"|"production"|"enquiries",params:{pageSize:string|null;cursor:string|null;status?:string|null}){
+ const db=getAdminDb();const pageSize=parsePageSize(params.pageSize);const collection=resource==="quotes"?"quotes":resource==="orders"?"orders":resource==="production"?"orderItems":"enquiries";let query:Query<DocumentData>=db.collection(collection);
+ if(params.status){if(!["draft","issued","approved","rejected","converted","in_progress","completed","cancelled","new","contacted","requirements_pending","feasibility_checking","quotation_pending","quotation_sent","awaiting_customer_decision","not_proceeding"].includes(params.status))throw new ApiError("INVALID_REQUEST");query=query.where("status","==",params.status);}
+ query=query.orderBy("updatedAt","desc").orderBy(FieldPath.documentId(),"desc");
+ if(params.cursor){if(params.cursor.length>1024)throw new ApiError("INVALID_REQUEST");try{const c=JSON.parse(Buffer.from(params.cursor,"base64url").toString()) as {time:number;id:string};if(!Number.isFinite(c.time)||typeof c.id!=="string")throw new Error();query=query.startAfter(Timestamp.fromMillis(c.time),c.id);}catch{throw new ApiError("INVALID_REQUEST");}}
+ const snap=await query.limit(pageSize+1).get();const hasMore=snap.docs.length>pageSize;const docs=hasMore?snap.docs.slice(0,pageSize):snap.docs;const last=docs.at(-1);return{items:docs.map(asPlain),hasMore,nextCursor:hasMore&&last?Buffer.from(JSON.stringify({time:(last.get("updatedAt") as Timestamp).toMillis(),id:last.id})).toString("base64url"):null};
+}
+
 export async function getQuoteDetail(quoteId:string){
  assertRecordId(quoteId);const db=getAdminDb();const ref=db.collection("quotes").doc(quoteId);const quote=await ref.get();if(!quote.exists)throw new ApiError("NOT_FOUND");
  const [versions,decisions]=await Promise.all([
