@@ -118,6 +118,13 @@ The route returns 503 and does not write if the trusted proxy configuration or H
 - CI: clean `npm ci`, full-tree and production dependency audits, credential scan, lint, strict TypeScript, server/client boundary checks, unit/component tests, production build, Playwright Chromium, Auth/Firestore emulator suite.
 - Review exact changed-file ownership, all Phase 4/5/6/7/8 shared-file reopenings and documentation consistency before merge.
 
-## 11. Acceptance and release boundary
+## 11. Technical references reviewed
+
+- [MDN — X-Forwarded-For security and parsing](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For): forwarded client addresses are security-sensitive and must be selected only from headers appended by a known, correctly configured trusted proxy chain. The production hop count is intentionally a deployment gate, not guessed in code.
+- [Firebase App Hosting — configure backends and secrets](https://firebase.google.com/docs/app-hosting/configure): supports server-side Secret Manager references for runtime secrets; the HMAC key must remain server-only.
+- [Firestore — TTL policies](https://firebase.google.com/docs/firestore/ttl): TTL deletion is asynchronous (typically within 24 hours) and incurs delete operations. Application logic checks expiry itself; TTL is cleanup, not the idempotency/rate-limit correctness mechanism.
+- [Firestore — configure indexes in JSON](https://firebase.google.com/docs/firestore/query-data/configure-indexes-json): `fieldOverrides` supports TTL and an empty `indexes` array; TTL timestamp fields are exempted from unnecessary single-field indexing.
+
+## 12. Acceptance and release boundary
 
 Phase 9 can be accepted as a repository implementation only when all repository-scope criteria pass on PR head and post-merge `main` CI passes. Missing owner-controlled assets/contact details and deployment-specific trusted proxy/secret configuration are explicit publication/deployment gates; they must not be represented as completed. The enquiry endpoint remains fail-closed in any environment lacking its required verified configuration.
