@@ -70,7 +70,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
  it("requires stencil feasibility, exact quote approval and payment attestation before design",async()=>{
   const c=await customer("Stencil Customer"),e=await enquiry(c.customerId,"stencils");
   const f=await createStencilFeasibility({enquiryId:e.enquiryId,outcome:"feasible",findings:"Requested pattern is feasible.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  const q=await quoteFor(c.customerId,e.enquiryId,"stencils",{feasibilityId:f.feasibilityId});
+  const q=await quoteFor(c.customerId,e.enquiryId,"stencils",{feasibilityId:f.feasibilityId,sizeInches:5});
   await approve(q.quoteId,q.quoteVersionId);
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const item=await firstItem(order.orderId);
