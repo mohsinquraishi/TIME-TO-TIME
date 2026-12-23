@@ -103,16 +103,18 @@ test("public robots policy allows public pages and excludes private routes", asy
   expect(body).toContain("Disallow: /api");
 });
 
-test("public navigation and layout reflow without horizontal overflow at 320px", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 780 });
+test("public navigation and layout reflow at mobile, tablet and desktop widths", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
   for (const label of ["Home", "Products", "Gallery", "Contact"]) {
     await expect(page.getByRole("navigation").getByRole("link", { name: label })).toBeVisible();
   }
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    content: document.documentElement.scrollWidth,
-  }));
-  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 780 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
 });
