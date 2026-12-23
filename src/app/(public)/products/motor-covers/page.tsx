@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { PageIntro, ProductEnquiryLink, ProductFacts, publicStyles as styles } from "@/components/public/site";
+import { getPublicProduct } from "@/features/public-catalogue/catalogue";
 
 export const metadata = {
   title: "GI-sheet motor covers",
