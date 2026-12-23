@@ -37,7 +37,7 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
         <section className={styles.card}><h2>Customer details</h2>
           <p>{typeof customer.businessName === "string" ? customer.businessName : "No business name recorded"}</p>
           <p>{typeof customer.email === "string" ? customer.email : "No email recorded"}</p>
-          <p className={styles.meta}>Customer number: {String(customer.customerNumber??"Not assigned before the 2027 start date")}</p><p className={styles.meta}>Internal record ID: {customerId}</p>
+          <p className={styles.meta}>Internal record ID: {customerId}</p>
         </section>
         <section className={styles.card}><h2>Activity history</h2>
           {activity.items.length ? <ul className={styles.list}>{activity.items.map((event) => <li key={String(event.id)} className={styles.listItem}><span>{String(event.summary)}</span><span className={styles.meta}>{String(event.occurredAt ?? "")}</span></li>)}</ul> : <p className={styles.empty}>No activity recorded.</p>}
