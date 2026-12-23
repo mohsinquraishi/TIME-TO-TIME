@@ -16,6 +16,7 @@ function appendEvent(tx:import("firebase-admin/firestore").Transaction,input:{en
  if(input.eventCollection){const event=db.collection(input.eventCollection).doc();tx.create(event,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),...(input.eventData??{}),schemaVersion:1});}
 }
 function asPlain(doc:QueryDocumentSnapshot<DocumentData>){return{id:doc.id,...doc.data()};}
+function aggregateOrderStatus(items:Array<{orderedQuantity:number;cancelledQuantity:number;fulfilledQuantity:number}>){if(!items.length)return "in_progress";const resolved=items.every(item=>item.cancelledQuantity+item.fulfilledQuantity>=item.orderedQuantity);if(!resolved)return "in_progress";return items.every(item=>item.cancelledQuantity===item.orderedQuantity&&item.fulfilledQuantity===0)?"cancelled":"completed";}
 function ensureDate(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw new ApiError("VALIDATION_FAILED");return date;}
 function assertAmountTotals(data:QuoteInput){try{return calculateQuoteTotals(data.lines,data.additionalChargesMinor,data.overallDiscountMinor);}catch{throw new ApiError("VALIDATION_FAILED");}}
 function snapshotCustomer(doc:DocumentSnapshot){return{id:doc.id,customerType:doc.get("customerType"),displayName:doc.get("displayName"),businessName:doc.get("businessName")??null,primaryPhone:doc.get("primaryPhone")??null,email:doc.get("email")??null};}
@@ -152,4 +153,34 @@ export async function getOrderDetail(orderId:string){
 }
 
 export async function listEnquiryStatusHistory(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("enquiryStatusEvents").where("entityId","==",enquiryId).orderBy("occurredAt","desc").limit(50).get();return snap.docs.map(asPlain);}
-export async function listChimneyMeasurementsForEnquiry(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("chimneyMeasurementVersions").where("enquiryId","==",enquiryId).orderBy("versionNumber","desc").limit(25).get();return snap.docs.map(asPlain);}
+export async function listChimneyMeasurementsForEnquiry(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("chimneyMeasurementVersions").where("enquiryId","==",enquiryId).orderBy("versionNumber","desc").limit(25).get();return snap.docs.map(asPlain);}export async function recordFulfilment(input:z.infer<typeof schema.fulfilmentSchema>&Actor){
+ const db=getAdminDb(),fulfilmentRef=db.collection("fulfilments").doc();const unique=new Set(input.items.map(x=>x.orderItemId));if(unique.size!==input.items.length)throw new ApiError("VALIDATION_FAILED");
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`fulfilment.create:${input.orderId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:input,execute:async tx=>{
+  const orderRef=db.collection("orders").doc(input.orderId);const order=await tx.get(orderRef);if(!order.exists)throw new ApiError("NOT_FOUND");
+  const allItems=await tx.get(db.collection("orderItems").where("orderId","==",input.orderId).limit(51));if(allItems.size>50)throw new ApiError("CONFLICT");
+  const byId=new Map(allItems.docs.map(doc=>[doc.id,doc]));
+  for(const line of input.items){const item=byId.get(line.orderItemId);if(!item)throw new ApiError("VALIDATION_FAILED");const category=String(item.get("productCategory"));const stage=String(item.get("stage"));if(!(stage==="ready"||stage==="ready_for_collection"||stage==="ready_for_delivery"||stage==="delivery_arranged"||stage==="completed"))throw new ApiError("CONFLICT");if(category==="motor_covers"&&input.method==="delivery"&&stage!=="delivery_arranged")throw new ApiError("CONFLICT");if(category==="motor_covers"&&input.method==="collection"&&stage!=="ready_for_collection"&&stage!=="completed")throw new ApiError("CONFLICT");if(category==="chimneys"&&input.method!=="delivery")throw new ApiError("CONFLICT");const remaining=remainingToFulfil(Number(item.get("orderedQuantity")),Number(item.get("cancelledQuantity")??0),Number(item.get("fulfilledQuantity")??0));if(line.quantity>remaining)throw new ApiError("CONFLICT");}
+  tx.create(fulfilmentRef,{orderId:input.orderId,method:input.method,fulfilledAt:Timestamp.fromDate(ensureDate(input.fulfilledAt)),recipient:input.recipient,destination:input.destination,items:input.items,notes:input.notes??null,proofReference:input.proofReference??null,recordedAt:FieldValue.serverTimestamp(),recordedBy:input.actorUid,schemaVersion:1});
+  const future=allItems.docs.map(item=>{const line=input.items.find(entry=>entry.orderItemId===item.id);return{orderedQuantity:Number(item.get("orderedQuantity")),cancelledQuantity:Number(item.get("cancelledQuantity")??0),fulfilledQuantity:Number(item.get("fulfilledQuantity")??0)+(line?.quantity??0)};});
+  for(const line of input.items){const item=byId.get(line.orderItemId)!;const fulfilled=Number(item.get("fulfilledQuantity")??0)+line.quantity;const cancelled=Number(item.get("cancelledQuantity")??0),ordered=Number(item.get("orderedQuantity"));const complete=fulfilled+cancelled===ordered;tx.update(item.ref,{fulfilledQuantity:fulfilled,...(complete?{stage:"completed",completedAt:FieldValue.serverTimestamp()}:{}),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});appendEvent(tx,{entityType:"orderItem",entityId:item.id,action:"fulfilment.recorded",summary:`Fulfilled ${line.quantity} ${String(item.get("unit"))}`,actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{quantity:line.quantity,fulfilmentId:fulfilmentRef.id}});}
+  tx.update(orderRef,{status:aggregateOrderStatus(future),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"order",entityId:input.orderId,action:"fulfilment.recorded",summary:"Order fulfilment recorded",actorUid:input.actorUid,requestId:input.requestId});
+  return{fulfilmentId:fulfilmentRef.id,orderId:input.orderId};
+ }});return{...result.value,replayed:result.replayed};
+}
+export async function cancelOrderItem(input:{orderItemId:string;quantity:number;reason:string}&Actor){
+ assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId),cancelRef=db.collection("orderItemCancellations").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.cancel:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{quantity:input.quantity,reason:input.reason},execute:async tx=>{
+  const item=await tx.get(ref);if(!item.exists)throw new ApiError("NOT_FOUND");const orderRef=db.collection("orders").doc(String(item.get("orderId")));const order=await tx.get(orderRef);if(!order.exists)throw new ApiError("NOT_FOUND");
+  const allItems=await tx.get(db.collection("orderItems").where("orderId","==",String(item.get("orderId"))).limit(51));if(allItems.size>50)throw new ApiError("CONFLICT");
+  const remaining=remainingToFulfil(Number(item.get("orderedQuantity")),Number(item.get("cancelledQuantity")??0),Number(item.get("fulfilledQuantity")??0));if(input.quantity>remaining)throw new ApiError("CONFLICT");
+  tx.create(cancelRef,{orderItemId:ref.id,quantity:input.quantity,reason:input.reason,cancelledAt:FieldValue.serverTimestamp(),cancelledBy:input.actorUid,schemaVersion:1});
+  const future=allItems.docs.map(doc=>({orderedQuantity:Number(doc.get("orderedQuantity")),cancelledQuantity:Number(doc.get("cancelledQuantity")??0)+(doc.id===ref.id?input.quantity:0),fulfilledQuantity:Number(doc.get("fulfilledQuantity")??0)}));
+  const nextCancelled=Number(item.get("cancelledQuantity")??0)+input.quantity,ordered=Number(item.get("orderedQuantity")),fulfilled=Number(item.get("fulfilledQuantity")??0),resolved=nextCancelled+fulfilled===ordered;
+  tx.update(ref,{cancelledQuantity:nextCancelled,...(resolved?{stage:fulfilled>0?"completed":"cancelled"}:{}),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  tx.update(orderRef,{status:aggregateOrderStatus(future),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"orderItem",entityId:ref.id,action:"orderItem.quantity_cancelled",summary:`Cancelled ${input.quantity} ${String(item.get("unit"))}`,actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{quantity:input.quantity,reason:input.reason}});
+  return{orderItemId:ref.id,cancelledQuantity:input.quantity};
+ }});return{...result.value,replayed:result.replayed};
+}
+
