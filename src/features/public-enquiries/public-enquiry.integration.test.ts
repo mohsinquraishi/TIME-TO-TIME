@@ -120,6 +120,26 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
     expect((await db.collection("enquiries").where("initialRequirements", "==", marker).get()).size).toBe(1);
   });
 
+  it("caps concurrent submissions at five for the same client window", async () => {
+    const addressDigest = digest("phase9-concurrent-rate-" + randomUUID());
+    const submissions = Array.from({ length: 6 }, () => {
+      const marker = `phase9-concurrent-${randomUUID()}`;
+      const requestId = randomUUID();
+      requestIds.push(requestId);
+      return createPublicEnquiry({
+        data: payload(marker),
+        idempotencyKey: `phase9-concurrent-key-${randomUUID()}`,
+        requestId, addressDigest, windowStartMs, nowMs,
+      });
+    });
+    const results = await Promise.allSettled(submissions);
+    const accepted = results.filter((result) => result.status === "fulfilled");
+    const rejected = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
+    expect(accepted).toHaveLength(5);
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0]?.reason).toMatchObject({ code: "RATE_LIMITED" });
+  });
+
   it("enforces the five-per-window limit atomically for a client address", async () => {
     const addressDigest = digest("phase9-rate-limit-" + randomUUID());
     for (let index = 0; index < 5; index += 1) {
