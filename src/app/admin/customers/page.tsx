@@ -35,7 +35,7 @@ export default async function CustomersPage({ searchParams }: PageProps) {
         {result.items.length ? <ul className={styles.list}>
           {result.items.map((customer) => (
             <li className={styles.listItem} key={customer.id}>
-              <div><Link href={`/admin/customers/${encodeURIComponent(customer.id)}`}>{String(customer.displayName)}</Link><div className={styles.meta}>{String(customer.customerType)} · {String(customer.status)}</div></div>
+              <div><Link href={`/admin/customers/${encodeURIComponent(customer.id)}`}>{String(customer.displayName)}</Link><div className={styles.meta}>{String(customer.customerType)} · {String(customer.status)} · {String(customer.customerNumber??"Internal ID only")}</div></div>
               <span className={styles.meta}>{typeof customer.primaryPhone === "string" ? customer.primaryPhone : "No phone recorded"}</span>
             </li>
           ))}
