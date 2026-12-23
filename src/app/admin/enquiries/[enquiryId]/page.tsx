@@ -24,12 +24,13 @@ export default async function EnquiryDetailPage({ params, searchParams }: PagePr
     listPrivateAttachmentMetadata("enquiry", enquiryId, { pageSize: "25", cursor: cursors.attachmentsCursor ?? null }),
     listEnquiryFollowUps(enquiryId, { pageSize: "25", cursor: cursors.followUpsCursor ?? null }),
   ]);
-  const contact = enquiry.contactSnapshot as { name?: string | null; phone?: string | null } | undefined;
+  const contact = enquiry.contactSnapshot as { name?: string | null; phone?: string | null; email?: string | null; location?: string | null } | undefined;
   return (
     <AdminShell active="enquiries">
       <p className={styles.eyebrow}><Link href="/admin/enquiries">Enquiries</Link> / Record</p>
       <h1 className={styles.heading}>{String(contact?.name || contact?.phone || "Enquiry")}</h1>
-      <p className={styles.description}>{String(enquiry.source)} · {String(enquiry.status)} · {Array.isArray(enquiry.productCategories) ? enquiry.productCategories.map(String).join(", ") : ""}</p>
+      <p className={styles.description}>{enquiry.source === "website" ? "Website" : String(enquiry.source)} · {String(enquiry.status)} · {Array.isArray(enquiry.productCategories) ? enquiry.productCategories.map(String).join(", ") : ""}</p>
+      <section className={styles.card}><h2>Contact details</h2><p>Name: {String(contact?.name || "Not provided")}</p><p>Phone: {String(contact?.phone || "Not provided")}</p>{contact?.email ? <p>Email: {contact.email}</p> : null}{contact?.location ? <p>City or area: {contact.location}</p> : null}</section>
       <section className={styles.card}><h2>Initial requirements</h2><p>{String(enquiry.initialRequirements)}</p><p className={styles.meta}>Record ID: {enquiryId}</p></section>
       <section className={styles.section}><h2>Record communication</h2><CommunicationCreateForm enquiryId={enquiryId} /></section>
       <section className={styles.section}><h2>Schedule a follow-up</h2><p className={styles.meta}>Due dates use the Asia/Kolkata business timezone. No automatic messages are sent.</p><FollowUpCreateForm enquiryId={enquiryId} /></section>
