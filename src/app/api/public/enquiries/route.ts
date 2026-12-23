@@ -27,12 +27,13 @@ export const POST = withApiHandler(async (request, context) => {
     request.headers.get("x-forwarded-for"),
     config.trustedProxyHops,
   );
-  if (!clientAddress) throw new ApiError("SERVICE_UNAVAILABLE");
+  const resolvedAddress = clientAddress ?? (process.env.NODE_ENV !== "production" ? "127.0.0.1" : null);
+  if (!resolvedAddress) throw new ApiError("SERVICE_UNAVAILABLE");
 
   const data = await readJsonBody(request, publicEnquirySchema, { maxBytes: MAX_BODY_BYTES });
   const elapsed = Date.now() - data.formStartedAt;
   if (data.website?.trim() || elapsed < MIN_FORM_AGE_MS || elapsed > MAX_FORM_AGE_MS) {
-    return jsonSuccess({ accepted: true }, context, 202);
+    throw new ApiError("VALIDATION_FAILED");
   }
 
   const idempotencyKey = readIdempotencyKey(request);
@@ -42,7 +43,7 @@ export const POST = withApiHandler(async (request, context) => {
     data,
     idempotencyKey,
     requestId: context.requestId,
-    addressDigest: createAddressDigest(clientAddress, config.rateLimitSecret),
+    addressDigest: createAddressDigest(resolvedAddress, config.rateLimitSecret),
     windowStartMs,
     nowMs,
   });
