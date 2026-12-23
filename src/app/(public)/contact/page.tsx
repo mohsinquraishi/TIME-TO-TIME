@@ -18,7 +18,7 @@ export default async function ContactPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const initialCategory = params.product ? categoryByProduct[params.product] : undefined;
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <PageIntro eyebrow="Contact" title="Send an enquiry" description="Share your contact details and tell us what you need. The enquiry will be recorded for the Time To Time team to review." />
         <div className={styles.contentGrid}>
@@ -33,6 +33,6 @@ export default async function ContactPage({ searchParams }: PageProps) {
           </aside>
         </div>
       </main>
-    </PublicPage>
+    
   );
 }
