@@ -1,5 +1,5 @@
 import { EnquiryForm } from "@/components/public/enquiry-form";
-import { PageIntro, PublicPage, publicStyles as styles } from "@/components/public/site";
+import { PageIntro,publicStyles as styles } from "@/components/public/site";
 
 export const metadata = {
   title: "Contact and enquiry",
