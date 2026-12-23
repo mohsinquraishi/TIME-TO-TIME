@@ -10,6 +10,7 @@ async function enquiry(customerId:string,category:"stencils"|"motor_covers"|"chi
 async function approve(quoteId:string,versionId:string){await issueQuote({quoteId,quoteVersionId:versionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});await decideQuote({quoteId,quoteVersionId:versionId,decision:"approved",method:"in_person",notes:"Approved for integration test.",actorUid,requestId:randomUUID(),idempotencyKey:key()});}
 async function quoteFor(customerId:string,enquiryId:string,category:"stencils"|"motor_covers"|"chimneys",specifications:Record<string,unknown>,quantity=1){const created=await createQuote({data:{customerId,enquiryId,currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:category,description:"Test item",quantity,unit:"piece",unitRateMinor:1000,discountMinor:0,specifications}],additionalChargesMinor:0,overallDiscountMinor:0},actorUid,requestId:randomUUID(),idempotencyKey:key()});return created;}
 async function items(orderId:string){return (await db.collection("orderItems").where("orderId","==",orderId).get()).docs;}
+async function firstItem(orderId:string){const found=await items(orderId);const item=found[0];if(!item)throw new Error("Expected an order item.");return item;}
 afterAll(async()=>{
  const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
@@ -50,7 +51,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const q=await quoteFor(c.customerId,e.enquiryId,"stencils",{feasibilityId:f.feasibilityId});
   await approve(q.quoteId,q.quoteVersionId);
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  const item=(await items(order.orderId))[0];
+  const item=await firstItem(order.orderId);
   await expect(transitionOrderItem({orderItemId:item.id,toStage:"design_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
   await confirmStencilPayment({orderItemId:item.id,reference:"TEST-PAID",notes:"Test attestation only.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await transitionOrderItem({orderItemId:item.id,toStage:"design_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()});
@@ -73,7 +74,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const c=await customer("Motor Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:2},12);await approve(q.quoteId,q.quoteVersionId);
   const first=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const second=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  expect(second.orderId).toBe(first.orderId);const item=(await items(first.orderId))[0];
+  expect(second.orderId).toBe(first.orderId);const item=await firstItem(first.orderId);
   const change=await createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{hp:1.5},reason:"Customer approved a different motor rating.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await decideItemChangeRequest({changeRequestId:change.changeRequestId,decision:"approved",method:"phone",notes:"Customer confirmed change.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect((await db.collection("orderItems").doc(item.id).get()).get("specifications")).toEqual({hp:1.5});
