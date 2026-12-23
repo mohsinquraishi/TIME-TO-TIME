@@ -80,7 +80,7 @@ export async function linkEnquiryCustomer(input:{enquiryId:string;customerId:str
 export async function assignEnquiry(input:{enquiryId:string;assignedAdminUid:string|null}&Actor){
  assertRecordId(input.enquiryId);const db=getAdminDb(),ref=db.collection("enquiries").doc(input.enquiryId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`enquiry.assign:${input.enquiryId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{assignedAdminUid:input.assignedAdminUid},execute:async tx=>{
-  const reads=[tx.get(ref),...(input.assignedAdminUid?[tx.get(db.collection("admins").doc(input.assignedAdminUid))]:[])];const docs=await Promise.all(reads);const enquiry=docs[0];if(!enquiry.exists)throw new ApiError("NOT_FOUND");if(input.assignedAdminUid){const admin=docs[1];if(!admin?.exists||admin.get("active")!==true||admin.get("role")!=="admin")throw new ApiError("VALIDATION_FAILED");}
+  const reads=[tx.get(ref),...(input.assignedAdminUid?[tx.get(db.collection("admins").doc(input.assignedAdminUid))]:[])];const docs=await Promise.all(reads);const enquiry=docs[0];if(!enquiry||!enquiry.exists)throw new ApiError("NOT_FOUND");if(input.assignedAdminUid){const admin=docs[1];if(!admin?.exists||admin.get("active")!==true||admin.get("role")!=="admin")throw new ApiError("VALIDATION_FAILED");}
   tx.update(ref,{assignedAdminUid:input.assignedAdminUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
   appendEvent(tx,{entityType:"enquiry",entityId:ref.id,action:"enquiry.assigned",summary:"Enquiry assignment updated",actorUid:input.actorUid,requestId:input.requestId});
   return{enquiryId:ref.id,assignedAdminUid:input.assignedAdminUid};
