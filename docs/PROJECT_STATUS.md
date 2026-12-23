@@ -2,7 +2,7 @@
 
 **Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–8 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
-**Last updated:** 22 December 2026  
+**Last updated:** 23 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
 **Current phase:** Phase 9 — public website and enquiries. Phases 0–8 are accepted and closed for their documented acceptance scopes.
 
@@ -17,7 +17,7 @@ This document distinguishes merged source, authored tests and verified execution
 - Phase 8 file ownership and shared-file reopening evidence are recorded in `docs/FILE_OWNERSHIP.md` and `docs/FILE_FREEZE_REGISTER.md`. Phase 8 is accepted and frozen.
 - Seven moderate audit findings remain in development-only Firebase CLI transitive dependencies; production dependency audit passed. No forced breaking downgrade was applied.
 - No live Firebase Console settings, real admin identities, production resources, Storage bucket, billing or region changes were made. Production setup remains owner-controlled; attachment binary upload/download remains Phase 13/15.
-- **Next sequential phase: Phase 9 — public website and enquiries.** Begin with its requirements, architecture, public data boundary, security and acceptance criteria. No Phase 9 implementation has started.
+- **Next sequential phase: Phase 9 — public website and enquiries.** Phase 9 architecture and acceptance criteria are now defined on the active Phase 9 branch; implementation and verification are in progress.
 
 ## Phase 9 — public website and enquiries (planning baseline complete; implementation in progress)
 
@@ -32,8 +32,8 @@ This document distinguishes merged source, authored tests and verified execution
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
-- Phase 0 merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent changes on `main` in this closeout were documentation-only status corrections.
-- Main contains the approved planning/documentation baseline, accepted Phase 4 frontend source tree, Phase 5 generic server foundation and Phase 7 authentication/security foundation. Phase 8 persistence adapters and later business modules remain unimplemented.
+- Phase 0 transition merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent accepted implementation phases are recorded by their respective PRs and CI evidence above.
+- Main contains the approved planning baseline and accepted Phase 4 frontend, Phase 5 server foundation, Phase 7 authentication/security and Phase 8 shared business platform. Phase 9 public website implementation is active on `phase-9/public-website-enquiries` and is not yet merged. Phases 10–13 remain later work.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
