@@ -206,3 +206,5 @@ Use these labels consistently:
 - Routine library/version choices may be made during implementation after compatibility review.
 - Any change to confirmed business workflows, customer access, two-admin scope, financial/tax behaviour, permanent region, billing, security boundary or data-retention policy requires explicit owner/professional approval as appropriate.
 - Every material decision change must update this register, MASTER_PROJECT_PLAN.md and affected detailed documents.
+
+| D-169 | The public form displays a factual data-use note: submitted contact details are recorded as an enquiry for the team to review/respond. Do not invent retention, third-party sharing, legal rights or privacy-policy claims; a formal privacy notice requires owner/legal review before public launch. | Accepted safe-copy boundary; formal notice remains a release gate. |
