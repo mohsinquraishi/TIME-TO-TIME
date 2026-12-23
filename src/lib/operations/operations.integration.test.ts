@@ -30,10 +30,10 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
  });
  it("paginates CRM lists with bounded stable cursors and filters",async()=>{
   const c=await customer("Pagination Customer");
-  await enquiry(c.customerId,"motor_covers");await enquiry(c.customerId,"stencils");await enquiry(c.customerId,"chimneys");
-  const first=await listOperations("enquiries",{pageSize:"2",cursor:null,status:"new"});
+  const created=await Promise.all([enquiry(c.customerId,"motor_covers"),enquiry(c.customerId,"stencils"),enquiry(c.customerId,"chimneys")]);for(const entry of created)await transitionEnquiry({enquiryId:entry.enquiryId,toStatus:"requirements_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const first=await listOperations("enquiries",{pageSize:"2",cursor:null,status:"requirements_pending"});
   expect(first.items).toHaveLength(2);expect(first.nextCursor).toBeTruthy();
-  const second=await listOperations("enquiries",{pageSize:"2",cursor:first.nextCursor,status:"new"});
+  const second=await listOperations("enquiries",{pageSize:"2",cursor:first.nextCursor,status:"requirements_pending"});
   expect(second.items).toHaveLength(1);
   expect(new Set([...first.items,...second.items].map(item=>item.id)).size).toBe(3);
  });
