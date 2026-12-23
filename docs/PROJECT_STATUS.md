@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–8 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–9 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 23 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 9 — public website and enquiries. Phases 0–8 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 10 — CRM, quotations, orders and production. Phases 0–9 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes merged source, authored tests and verified execution.
 
@@ -17,23 +17,27 @@ This document distinguishes merged source, authored tests and verified execution
 - Phase 8 file ownership and shared-file reopening evidence are recorded in `docs/FILE_OWNERSHIP.md` and `docs/FILE_FREEZE_REGISTER.md`. Phase 8 is accepted and frozen.
 - Seven moderate audit findings remain in development-only Firebase CLI transitive dependencies; production dependency audit passed. No forced breaking downgrade was applied.
 - No live Firebase Console settings, real admin identities, production resources, Storage bucket, billing or region changes were made. Production setup remains owner-controlled; attachment binary upload/download remains Phase 13/15.
-- **Next sequential phase: Phase 9 — public website and enquiries.** Phase 9 architecture and acceptance criteria are now defined on the active Phase 9 branch; implementation and verification are in progress.
+- **Next sequential phase: Phase 10 — CRM, quotations, orders and production.** Phase 9 is accepted and frozen; Phase 10 planning/implementation has not started.
 
-## Phase 9 — public website and enquiries (planning baseline complete; implementation in progress)
+## Phase 9 — public website and enquiries (accepted and merged)
 
-- Phase 9 branch: `phase-9/public-website-enquiries`, created from verified `main` SHA `f2a4e8c349e8fd45e607239aa49be86ffbc1a823`.
-- Defined `docs/PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md` and `docs/PHASE_9_ACCEPTANCE.md`; recorded delegated technical decisions D-162–D-168.
-- Public scope: Home, Products, Stencils, Motor Covers, Chimneys, Gallery and Contact; verified product facts only; no ecommerce, customer login or unapproved contact/media.
-- Website submissions will enter the existing Phase 8 `enquiries` collection through a separate public server command, source forced to Website, without creating customers, quotes, orders or payments.
-- Public intake is designed fail-closed: exact Origin, bounded JSON, strict validation, idempotency, honeypot, minimum dwell and HMAC durable rate limit using a client IP resolved from a verified trusted proxy chain.
-- Owner gates: original logo and product photographs, phone/WhatsApp, address/map; production proxy topology, HMAC secret and Firestore TTL configuration. Until supplied/configured, those elements are not published and the public intake endpoint will fail closed.
-- No Phase 9 implementation or production deployment has been accepted yet. Current work is on the Phase 9 branch; merge and acceptance remain gated on CI and review.
+- Phase 9 implementation merged to canonical `main` through [PR #27](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/27) as squash commit `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a` on 23 December 2026.
+- PR-head CI [#51351801895](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51351801895) passed on `6ee53a9c49d6b538001578872db69f644a5bf5de`; post-merge main CI [#51352324740](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51352324740) passed on the merge commit.
+- Both runs passed 65 unit/component tests, 15 Playwright browser tests and 30 Auth/Firestore emulator tests. Clean `npm ci`, ESLint, strict TypeScript, production build, high/critical full-tree dependency audit, production dependency audit at moderate severity, tracked-file credential scan and server/client boundary checks passed.
+- Implemented responsive public home, product catalogue, three product detail pages, gallery empty state, contact/enquiry form and public robots policy. Public product facts are sourced from one typed catalogue; no prices, unapproved media, logo recreation, phone/WhatsApp, address or unsupported claims are published.
+- Public enquiry intake uses same-origin bounded JSON, strict validation, production trusted-proxy address resolution, HMAC rate limiting, idempotency, minimum-dwell/honeypot checks and atomic enquiry/activity/audit writes. Website submissions appear in the protected admin enquiry list/detail. No customer, quote, order, payment or admin assignment is created.
+- Firestore default-deny rules remain unchanged. TTL policies are declared in the index manifest; production intake remains disabled until TTL activation is verified and `PUBLIC_ENQUIRY_TTL_READY=true`. Proxy topology, direct-origin restriction and HMAC secret remain deployment gates.
+- Seven moderate findings remain in development-only Firebase CLI transitive dependencies; production dependency audit passed. No new dependencies were added.
+- No live Firebase resources, production secrets, real admin identities, billing, region, customer data or Storage bucket were provisioned or changed.
+- Phase 9 ownership and freeze records are complete. The phase is accepted and frozen for repository scope. Full screen-reader/assistive-technology, 200% zoom and real-device QA remain Phase 14 release gates.
+- Owner-controlled logo/photos/contact details/address/domain and legal privacy notice remain publication gates; no production deployment is claimed.
+- **Next sequential phase: Phase 10 — CRM, quotations, orders and production.** No Phase 10 implementation has started.
 
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
 - Phase 0 transition merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent accepted implementation phases are recorded by their respective PRs and CI evidence above.
-- Main contains the approved planning baseline and accepted Phase 4 frontend, Phase 5 server foundation, Phase 7 authentication/security and Phase 8 shared business platform. Phase 9 public website implementation is active on `phase-9/public-website-enquiries` and is not yet merged. Phases 10–13 remain later work.
+- Main contains the approved planning baseline and accepted Phase 4 frontend, Phase 5 server foundation, Phase 7 authentication/security, Phase 8 shared business platform and Phase 9 public website/enquiry intake. Phase 9 merged through PR #27; Phase 10 is the current phase. Phases 10–13 remain unimplemented.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
