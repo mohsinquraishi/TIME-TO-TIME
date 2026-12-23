@@ -10,6 +10,13 @@ describe("public enquiry runtime configuration", () => {
     expect(() => getPublicEnquiryRuntimeConfig({ NODE_ENV: "production" })).toThrow();
     expect(() => getPublicEnquiryRuntimeConfig({
       NODE_ENV: "production", PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS: "0",
+      PUBLIC_ENQUIRY_RATE_LIMIT_SECRET: "a".repeat(40), PUBLIC_ENQUIRY_TTL_READY: "true",
+    })).toThrow();
+  });
+
+  it("fails closed until production TTL policies are verified active", () => {
+    expect(() => getPublicEnquiryRuntimeConfig({
+      NODE_ENV: "production", PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS: "2",
       PUBLIC_ENQUIRY_RATE_LIMIT_SECRET: "a".repeat(40),
     })).toThrow();
   });
@@ -17,7 +24,7 @@ describe("public enquiry runtime configuration", () => {
   it("accepts valid production configuration", () => {
     expect(getPublicEnquiryRuntimeConfig({
       NODE_ENV: "production", PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS: "2",
-      PUBLIC_ENQUIRY_RATE_LIMIT_SECRET: "a".repeat(40),
+      PUBLIC_ENQUIRY_RATE_LIMIT_SECRET: "a".repeat(40), PUBLIC_ENQUIRY_TTL_READY: "true",
     })).toEqual({ trustedProxyHops: 2, rateLimitSecret: "a".repeat(40) });
   });
 });
