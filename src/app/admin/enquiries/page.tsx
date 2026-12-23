@@ -37,7 +37,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
             </li>;
           })}
         </ul> : <p className={styles.empty}>No enquiries recorded yet.</p>}
-        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries?cursor=${encodeURIComponent(result.nextCursor)}`}>Next page</Link></p> : null}
+        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries?${status ? `status=${encodeURIComponent(status)}&` : ""}cursor=${encodeURIComponent(result.nextCursor)}`}>Next page</Link></p> : null}
       </section>
     </AdminShell>
   );
