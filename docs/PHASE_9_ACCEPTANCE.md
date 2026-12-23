@@ -31,7 +31,7 @@
 | P9-PROD-03 | Motor-cover page lists only 0.5, 1, 1.5 and 2 HP | Browser/content test | Pending |
 | P9-PROD-04 | Chimney page states site measurement and Hyderabad-only scope | Browser/content test | Pending |
 | P9-PROD-05 | Website enquiry is recorded in the existing admin enquiry workflow as Website | Emulator persistence test and protected admin list/detail browser check | Pending |
-| P9-PROD-06 | Submission creates no customer, quote, order, payment or assignment | Emulator collection assertions | Pending |
+| P9-PROD-06 | Submission creates no customer, quote, order, payment or assignment | Emulator customer-count assertion, absent assignment/foreign-key assertions and service write-set review | Pending |
 | P9-PROD-07 | Unapproved phone, WhatsApp, address, logo and product images are not published | Static content/media review | Pending |
 | P9-PROD-08 | Gallery provides a clear empty state until approved photos are available | Browser/content test | Pending |
 | P9-PROD-09 | Form explains the actual enquiry-recording purpose without unsupported legal/privacy promises | Content review and browser assertion | Pending |
