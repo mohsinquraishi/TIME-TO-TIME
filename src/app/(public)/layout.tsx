@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <PublicPage>
-      <a className={styles.skipLink} href="#main-content">Skip to main content</a>
+    <>
+      <div className={styles.skipContainer}><a className={styles.skipLink} href="#main-content">Skip to main content</a></div>
       <PublicHeader />
       {children}
       <PublicFooter />
-    </PublicPage>
+    </>
   );
 }
