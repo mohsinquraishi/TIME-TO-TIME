@@ -53,8 +53,13 @@ export async function transitionEnquiry(input:{enquiryId:string;toStatus:string;
  assertRecordId(input.enquiryId);const db=getAdminDb(),ref=db.collection("enquiries").doc(input.enquiryId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`enquiry.transition:${input.enquiryId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{toStatus:input.toStatus,reason:input.reason??null},execute:async tx=>{
   const snap=await tx.get(ref);if(!snap.exists)throw new ApiError("NOT_FOUND");const from=String(snap.get("status")??"new");
-  if(!canTransitionEnquiry(from as never,input.toStatus as never))throw new ApiError("CONFLICT");
+  if(input.toStatus==="converted_to_order"||!canTransitionEnquiry(from as never,input.toStatus as never))throw new ApiError("CONFLICT");
   if(input.toStatus==="not_proceeding"&&!input.reason?.trim())throw new ApiError("VALIDATION_FAILED");
+  if(input.toStatus==="quotation_sent"||input.toStatus==="approved"){
+   const quotes=await tx.get(db.collection("quotes").where("enquiryId","==",input.enquiryId).limit(50));
+   const required=input.toStatus==="approved"?["approved","converted"]:["issued","approved","converted"];
+   if(!quotes.docs.some(quote=>required.includes(String(quote.get("status")))))throw new ApiError("CONFLICT");
+  }
   tx.update(ref,{status:input.toStatus,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,...(input.toStatus==="not_proceeding"?{closureReason:input.reason,closedAt:FieldValue.serverTimestamp(),closedBy:input.actorUid}:{})});
   appendEvent(tx,{entityType:"enquiry",entityId:ref.id,action:"enquiry.status_changed",summary:`Enquiry status changed to ${input.toStatus}`,actorUid:input.actorUid,requestId:input.requestId,eventCollection:"enquiryStatusEvents",eventData:{fromStatus:from,toStatus:input.toStatus,reason:input.reason??null}});
   return{enquiryId:ref.id,fromStatus:from,toStatus:input.toStatus};
