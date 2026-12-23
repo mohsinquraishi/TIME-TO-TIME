@@ -9,7 +9,7 @@ export default function MotorCoversPage() {
   return (
     
       <main id="main-content" className={styles.main}>
-        <PageIntro eyebrow="Products / Motor covers" title="GI-sheet motor covers" description="Time To Time makes GI-sheet motor covers for the following confirmed motor sizes." />
+        <PageIntro eyebrow="Products / Motor covers" title="GI-sheet motor covers" description="Time To Time makes GI-sheet motor covers for the following motor sizes." />
         <div className={styles.contentGrid}>
           <section className={styles.contentPanel}>
             <h2>Motor sizes</h2>
