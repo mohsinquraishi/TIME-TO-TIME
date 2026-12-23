@@ -326,6 +326,10 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 - Phase 4 public route group/layout/page and skip-link stylesheet were reopened to replace the internal development preview with the public site while preserving the skip link; admin routes remain separate.
 - Phase 4 unit test harness `vitest.config.mjs` was reopened only to add source alias and the existing test-only `server-only` shim; test isolation and suite selection remain unchanged.
 - Phase 4/7 browser/emulator harnesses were reopened only to add public route and isolated public-enquiry tests; demo-project guards and default suite separation remain unchanged.
+- `src/app/(public)/layout.tsx`, `page.tsx` and `public.module.css` (Phase 4) were reopened to replace the internal preview with the public site and preserve the accessible skip link.
+- `src/server/http/errors.ts` (Phase 5) was reopened only to map a safe `SERVICE_UNAVAILABLE` response for unconfigured public intake.
+- `firestore.indexes.json` (Phase 6) was reopened only for TTL policies on public rate-limit/idempotency records; `firestore.rules` stayed default-deny.
+- `vitest.config.mjs` (Phase 4) and `.env.example` (Phase 5) were reopened for the unit-test alias and documented blank runtime settings; no secret values were added.
 
 ### Shared-file reopening details
 
@@ -337,3 +341,5 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 - No dependency manifests, lockfile, Firebase project configuration, Firestore Rules, Storage Rules, live Firebase settings or production resources were changed by Phase 8.
 
 **Phase 8 ownership status:** Accepted and frozen after PR #26 merge `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef` and post-merge main CI #51089968164. Shared-file reopenings are closed with regression evidence. Reopen only for a demonstrated defect or approved requirement/architecture change.
+
+**Phase 9 ownership status:** Accepted and frozen after PR #27 merge `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a` and post-merge main CI #51352324740. All Phase 9 shared-file reopenings are closed with regression evidence. Reopen only for a demonstrated defect or approved requirement/architecture change.
