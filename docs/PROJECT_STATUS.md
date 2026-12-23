@@ -19,6 +19,16 @@ This document distinguishes merged source, authored tests and verified execution
 - No live Firebase Console settings, real admin identities, production resources, Storage bucket, billing or region changes were made. Production setup remains owner-controlled; attachment binary upload/download remains Phase 13/15.
 - **Next sequential phase: Phase 9 — public website and enquiries.** Begin with its requirements, architecture, public data boundary, security and acceptance criteria. No Phase 9 implementation has started.
 
+## Phase 9 — public website and enquiries (planning baseline complete; implementation in progress)
+
+- Phase 9 branch: `phase-9/public-website-enquiries`, created from verified `main` SHA `f2a4e8c349e8fd45e607239aa49be86ffbc1a823`.
+- Defined `docs/PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md` and `docs/PHASE_9_ACCEPTANCE.md`; recorded delegated technical decisions D-162–D-168.
+- Public scope: Home, Products, Stencils, Motor Covers, Chimneys, Gallery and Contact; verified product facts only; no ecommerce, customer login or unapproved contact/media.
+- Website submissions will enter the existing Phase 8 `enquiries` collection through a separate public server command, source forced to Website, without creating customers, quotes, orders or payments.
+- Public intake is designed fail-closed: exact Origin, bounded JSON, strict validation, idempotency, honeypot, minimum dwell and HMAC durable rate limit using a client IP resolved from a verified trusted proxy chain.
+- Owner gates: original logo and product photographs, phone/WhatsApp, address/map; production proxy topology, HMAC secret and Firestore TTL configuration. Until supplied/configured, those elements are not published and the public intake endpoint will fail closed.
+- No Phase 9 implementation or production deployment has been accepted yet. Current work is on the Phase 9 branch; merge and acceptance remain gated on CI and review.
+
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
