@@ -13,7 +13,10 @@ const categories: ReadonlyArray<{ value: Category; label: string }> = [
 ];
 
 function createIdempotencyKey(): string {
-  return globalThis.crypto.randomUUID();
+  if (typeof globalThis.crypto?.randomUUID === "function") return globalThis.crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
 }
 
 export function EnquiryForm({ initialCategory }: Props) {
@@ -53,14 +56,14 @@ export function EnquiryForm({ initialCategory }: Props) {
       formStartedAt: startedAt.current ?? Date.now(),
     };
     const serialized = JSON.stringify(payload);
-    if (!pending.current || pending.current.payload !== serialized) {
-      pending.current = { payload: serialized, key: createIdempotencyKey() };
-    }
 
     setBusy(true);
     setError(null);
     setSuccess(false);
     try {
+      if (!pending.current || pending.current.payload !== serialized) {
+        pending.current = { payload: serialized, key: createIdempotencyKey() };
+      }
       const response = await fetch("/api/public/enquiries", {
         method: "POST",
         headers: {
@@ -91,7 +94,7 @@ export function EnquiryForm({ initialCategory }: Props) {
   }
 
   return (
-    <form className={styles.form} onSubmit={submit} noValidate={false}>
+    <form className={styles.form} onSubmit={submit} aria-busy={busy}>
       <p className={styles.requiredNote}>Fields marked required must be completed.</p>
       <div className={styles.fields}>
         <label className={styles.field}>
@@ -112,8 +115,9 @@ export function EnquiryForm({ initialCategory }: Props) {
         </label>
       </div>
 
-      <fieldset className={styles.fieldset}>
+      <fieldset className={styles.fieldset} aria-describedby="product-categories-hint" aria-required="true">
         <legend>What would you like to enquire about? <span aria-hidden="true">*</span></legend>
+        <p id="product-categories-hint" className={styles.hint}>Choose at least one product category.</p>
         <div className={styles.categoryList}>
           {categories.map((category) => (
             <label className={styles.category} key={category.value}>
@@ -132,8 +136,8 @@ export function EnquiryForm({ initialCategory }: Props) {
 
       <label className={styles.field}>
         <span>Tell us about your requirements <span aria-hidden="true">*</span></span>
-        <textarea name="message" rows={5} maxLength={3000} required />
-        <span className={styles.hint}>Include the size, quantity or other details you already know. You can discuss feasibility with the business.</span>
+        <textarea id="enquiry-message" name="message" rows={5} maxLength={3000} required aria-describedby="enquiry-message-hint" />
+        <span id="enquiry-message-hint" className={styles.hint}>Include the size, quantity or other details you already know. You can discuss feasibility with the business.</span>
       </label>
 
       <div className={styles.honeypot} aria-hidden="true">
