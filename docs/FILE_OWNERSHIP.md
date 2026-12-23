@@ -314,7 +314,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `src/app/robots.ts` | 9 | Index public content; disallow admin/API. No canonical URL or sitemap until domain approval. |
 | `src/app/admin/enquiries/[enquiryId]/page.tsx`, `src/app/admin/enquiries/page.tsx` | 8 (Phase 9 minimal integration reopening) | Render Website source and safe public contact snapshot fields in the protected admin UI; preserve Phase 7 page guard and Phase 8 service boundaries. |
 | `src/server/http/errors.ts` | 5 (Phase 9 minimal shared response reopening) | Add safe 503 Service Unavailable mapping for fail-closed missing proxy/secret config; preserve existing error contract. |
-| `firestore.indexes.json` | 6 (Phase 9 TTL policy reopening) | Add TTL field override for `publicRateLimits.expiresAt`; no query index unless query requires it. |
+| `firestore.indexes.json` | 6 (Phase 9 TTL policy reopening) | Add TTL field overrides for `publicRateLimits.expiresAt` and `publicEnquiryIdempotency.expiresAt`; no query index is needed. |
 | `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | 7 / 4 respectively (Phase 9 test expansion) | Include isolated public-enquiry emulator and public route/browser coverage without changing existing test isolation. |
 | `docs/PHASE_9_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md`, `README.md` | 9 (README owner 0) | Phase scope, decisions, evidence, status and acceptance. |
 
