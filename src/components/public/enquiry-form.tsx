@@ -72,7 +72,7 @@ export function EnquiryForm({ initialCategory }: Props) {
         },
         body: serialized,
         cache: "no-store",
-        credentials: "same-origin",
+        credentials: "omit",
       });
       const body = await response.json() as {
         data?: { accepted?: boolean };
