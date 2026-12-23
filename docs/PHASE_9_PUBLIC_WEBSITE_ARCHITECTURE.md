@@ -1,6 +1,6 @@
 # Time To Time — Phase 9 Public Website and Enquiries Architecture
 
-**Status:** Proposed implementation blueprint; owner-delegated technical decisions recorded in `docs/DECISIONS.md`  
+**Status:** Accepted and merged through PR #27 (`6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`); owner-delegated technical decisions recorded in `docs/DECISIONS.md`  
 **Phase:** 9 — Public website and enquiries  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Base:** `main` at `f2a4e8c349e8fd45e607239aa49be86ffbc1a823`  
