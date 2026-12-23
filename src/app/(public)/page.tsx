@@ -15,7 +15,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>GI-sheet products · Hyderabad, Telangana</p>
           <h1 id="home-title">GI-sheet stencils, motor covers and custom chimneys.</h1>
           <p className={styles.heroText}>
-            Time To Time manufactures GI-sheet products in Hyderabad. Explore the confirmed product categories
+            Time To Time manufactures GI-sheet products in Hyderabad. Explore the product categories
             or send an enquiry about your requirements.
           </p>
           <div className={styles.actions}>
