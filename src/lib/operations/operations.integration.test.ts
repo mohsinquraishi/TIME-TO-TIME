@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { createCustomer,createEnquiry } from "@/lib/platform/service";
-import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest } from "./service";
+import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
 async function customer(name:string){return createCustomer({data:{customerType:"individual",displayName:name,primaryPhone:"+91 90000 00001"},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
@@ -15,6 +15,20 @@ afterAll(async()=>{
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
 });
 describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
+ it("enforces enquiry lifecycle against issued and approved quotation state",async()=>{
+  const c=await customer("Enquiry Lifecycle Customer"),e=await enquiry(c.customerId,"motor_covers");
+  await transitionEnquiry({enquiryId:e.enquiryId,toStatus:"contacted",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionEnquiry({enquiryId:e.enquiryId,toStatus:"quotation_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await expect(transitionEnquiry({enquiryId:e.enquiryId,toStatus:"approved",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+  const q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});await issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionEnquiry({enquiryId:e.enquiryId,toStatus:"quotation_sent",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionEnquiry({enquiryId:e.enquiryId,toStatus:"awaiting_customer_decision",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await decideQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,decision:"approved",method:"phone",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionEnquiry({enquiryId:e.enquiryId,toStatus:"approved",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("status")).toBe("converted_to_order");
+  expect(order.orderId).toBeTruthy();
+ });
  it("revises quotations without changing issued/decided version content",async()=>{
   const c=await customer("Quote Revision Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});
   await issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
