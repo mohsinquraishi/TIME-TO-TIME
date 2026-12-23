@@ -134,6 +134,92 @@ export async function issueQuote(input:{quoteId:string;quoteVersionId:string}&Ac
 }
 
 
+export async function decideQuote(input:{quoteId:string;quoteVersionId:string;decision:"approved"|"rejected";method:string;notes?:string;evidenceReference?:string}&Actor){
+ assertRecordId(input.quoteId);assertRecordId(input.quoteVersionId);const db=getAdminDb(),quoteRef=db.collection("quotes").doc(input.quoteId),versionRef=db.collection("quoteVersions").doc(input.quoteVersionId),decisionRef=db.collection("quoteApprovals").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`quote.decision:${input.quoteVersionId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{decision:input.decision,method:input.method,notes:input.notes??null,evidenceReference:input.evidenceReference??null},execute:async tx=>{
+  const [quote,version]=await Promise.all([tx.get(quoteRef),tx.get(versionRef)]);if(!quote.exists||!version.exists||version.get("quoteId")!==quoteRef.id)throw new ApiError("NOT_FOUND");if(version.get("state")!=="issued"||quote.get("latestVersionId")!==versionRef.id)throw new ApiError("CONFLICT");
+  const validUntil=version.get("validUntil") as string|null;const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(validUntil&&validUntil<today)throw new ApiError("CONFLICT");
+  tx.create(decisionRef,{quoteId:quoteRef.id,quoteVersionId:versionRef.id,decision:input.decision,method:input.method,notes:input.notes??null,evidenceReference:input.evidenceReference??null,recordedAt:FieldValue.serverTimestamp(),recordedBy:input.actorUid,schemaVersion:1});
+  tx.update(versionRef,{state:input.decision,decisionRecordId:decisionRef.id});tx.update(quoteRef,{status:input.decision,approvedVersionId:input.decision==="approved"?versionRef.id:FieldValue.delete(),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"quote",entityId:quoteRef.id,action:`quote.${input.decision}`,summary:`Quotation version ${version.get("versionNumber")} ${input.decision}`,actorUid:input.actorUid,requestId:input.requestId});
+  return{quoteId:quoteRef.id,quoteVersionId:versionRef.id,decisionRecordId:decisionRef.id};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function convertApprovedQuote(input:{quoteId:string;quoteVersionId:string;orderNotes?:string}&Actor){
+ assertRecordId(input.quoteId);assertRecordId(input.quoteVersionId);const db=getAdminDb(),quoteRef=db.collection("quotes").doc(input.quoteId),versionRef=db.collection("quoteVersions").doc(input.quoteVersionId),orderRef=db.collection("orders").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`quote.convert:${input.quoteVersionId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{quoteVersionId:input.quoteVersionId,orderNotes:input.orderNotes??null},execute:async tx=>{
+  const [quote,version]=await Promise.all([tx.get(quoteRef),tx.get(versionRef)]);if(!quote.exists||!version.exists||version.get("quoteId")!==quoteRef.id)throw new ApiError("NOT_FOUND");
+  const existing=quote.get("convertedOrderId");if(existing)return{orderId:String(existing)};
+  if(quote.get("latestVersionId")!==versionRef.id||quote.get("approvedVersionId")!==versionRef.id||version.get("state")!=="approved")throw new ApiError("CONFLICT");
+  const lines=version.get("lines") as Array<Record<string,unknown>>;if(!Array.isArray(lines)||!lines.length||lines.length>50)throw new ApiError("VALIDATION_FAILED");
+  const enquiryId=quote.get("enquiryId");const enquiryRef=typeof enquiryId==="string"?db.collection("enquiries").doc(enquiryId):null;const enquiry=enquiryRef?await tx.get(enquiryRef):null;
+  const measurements=await Promise.all(lines.map(line=>{const specs=(line.specifications&&typeof line.specifications==="object"?line.specifications:{}) as Record<string,unknown>;return line.productCategory==="chimneys"&&specs.measurementVersionId?tx.get(db.collection("chimneyMeasurementVersions").doc(String(specs.measurementVersionId))):Promise.resolve(null);}));
+  const feasibility=await Promise.all(lines.map(line=>{const specs=(line.specifications&&typeof line.specifications==="object"?line.specifications:{}) as Record<string,unknown>;return line.productCategory==="stencils"&&specs.feasibilityId?tx.get(db.collection("stencilFeasibility").doc(String(specs.feasibilityId))):Promise.resolve(null);}));
+  for(let i=0;i<lines.length;i++){const line=lines[i],specs=(line.specifications&&typeof line.specifications==="object"?line.specifications:{}) as Record<string,unknown>;if(line.productCategory==="motor_covers"&&(typeof specs.hp!=="number"||!isAllowedMotorCoverHp(specs.hp)))throw new ApiError("VALIDATION_FAILED");if(line.productCategory==="stencils"){const check=feasibility[i];if(!check?.exists||check.get("outcome")==="not_feasible"||check.get("enquiryId")!==enquiryId||enquiry?.get("latestStencilFeasibilityId")!==check.id)throw new ApiError("VALIDATION_FAILED");}if(line.productCategory==="chimneys"){const check=measurements[i];if(!check?.exists||check.get("status")!=="completed"||check.get("customerId")!==quote.get("customerId")||check.get("enquiryId")!==enquiryId||!isHyderabadCity(String(check.get("siteCity")??"")))throw new ApiError("VALIDATION_FAILED");}}
+  const itemRefs=lines.map(()=>db.collection("orderItems").doc());
+  tx.create(orderRef,{quoteId:quoteRef.id,quoteVersionId:versionRef.id,customerId:quote.get("customerId"),enquiryId:enquiryId??null,customerSnapshot:version.get("customerSnapshot"),currencyCode:version.get("currencyCode"),currencyPrecision:version.get("currencyPrecision"),quoteTotalMinor:version.get("totalMinor"),status:"in_progress",notes:input.orderNotes??null,createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,schemaVersion:1});
+  for(let i=0;i<lines.length;i++){const line=lines[i],category=String(line.productCategory) as ProductCategory;const specs=(line.specifications&&typeof line.specifications==="object"?line.specifications:{}) as Record<string,unknown>;const initialStage=category==="stencils"?"quotation_approval":category==="motor_covers"?"order_confirmed":"measured";tx.create(itemRefs[i],{orderId:orderRef.id,quoteLineIndex:i,productCategory:category,description:line.description,quantity:line.quantity,unit:line.unit,specifications:specs,stage:initialStage,orderedQuantity:line.quantity,cancelledQuantity:0,fulfilledQuantity:0,specVersion:1,approvedQuoteVersionId:versionRef.id,...(category==="chimneys"?{measurementVersionId:specs.measurementVersionId}:{}),createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,schemaVersion:1});}
+  tx.update(quoteRef,{status:"converted",convertedOrderId:orderRef.id,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  if(enquiry?.exists&&enquiry.get("status")==="approved")tx.update(enquiryRef!,{status:"converted_to_order",updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"order",entityId:orderRef.id,action:"order.created_from_quote",summary:"Approved quotation converted to order",actorUid:input.actorUid,requestId:input.requestId});
+  return{orderId:orderRef.id,quoteId:quoteRef.id,quoteVersionId:versionRef.id};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function recordChimneyMeasurement(input:z.infer<typeof schema.chimneyMeasurementSchema>&Actor){
+ const db=getAdminDb();if(!isHyderabadCity(input.siteCity))throw new ApiError("VALIDATION_FAILED");const visitDate=ensureDate(input.visitAt);if(visitDate.getTime()>Date.now())throw new ApiError("VALIDATION_FAILED");const customerRef=db.collection("customers").doc(input.customerId);const headId=input.orderItemId?`item_${input.orderItemId}`:`enquiry_${input.enquiryId}`;const headRef=db.collection("chimneyMeasurementHeads").doc(headId),versionRef=db.collection("chimneyMeasurementVersions").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`chimney.measurement:${headId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:input,execute:async tx=>{
+  const [head,item,enquiry,customer]=await Promise.all([tx.get(headRef),input.orderItemId?tx.get(db.collection("orderItems").doc(input.orderItemId)):Promise.resolve(null),input.enquiryId?tx.get(db.collection("enquiries").doc(input.enquiryId)):Promise.resolve(null),tx.get(customerRef)]);
+  if(!customer.exists||customer.get("status")!=="active")throw new ApiError("NOT_FOUND");
+  if(input.orderItemId&&(!item?.exists||item?.get("productCategory")!=="chimneys"||!["measurement_pending","measured"].includes(String(item?.get("stage")))))throw new ApiError("NOT_FOUND");
+  if(input.enquiryId&&(!enquiry?.exists||!(enquiry?.get("productCategories") as string[]??[]).includes("chimneys")||(enquiry?.get("customerId")&&enquiry?.get("customerId")!==input.customerId)))throw new ApiError("NOT_FOUND");
+  if(item?.exists){const order=await tx.get(db.collection("orders").doc(String(item.get("orderId"))));if(!order.exists||order.get("customerId")!==input.customerId)throw new ApiError("VALIDATION_FAILED");}
+  const versionNumber=Number(head.get("latestVersionNumber")??0)+1;
+  tx.create(versionRef,{measurementKey:headId,versionNumber,customerId:input.customerId,enquiryId:input.enquiryId??null,orderItemId:input.orderItemId??null,siteCity:input.siteCity,siteAddress:input.siteAddress,visitAt:Timestamp.fromDate(visitDate),unit:input.unit,measurements:input.measurements,notes:input.notes??null,status:"completed",recordedAt:FieldValue.serverTimestamp(),recordedBy:input.actorUid,schemaVersion:1});
+  tx.set(headRef,{latestVersionNumber:versionNumber,latestVersionId:versionRef.id,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid},{merge:true});
+  if(item?.exists){tx.update(item.ref,{measurementVersionId:versionRef.id,stage:"measured",updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});appendEvent(tx,{entityType:"orderItem",entityId:item.id,action:"chimney.measurement_completed",summary:"Chimney site measurement completed",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{toStage:"measured",measurementVersionId:versionRef.id}});}
+  appendEvent(tx,{entityType:"customer",entityId:input.customerId,action:"chimney.measurement_recorded",summary:"Chimney site measurement recorded",actorUid:input.actorUid,requestId:input.requestId});
+  return{measurementVersionId:versionRef.id,versionNumber};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function confirmStencilPayment(input:{orderItemId:string;reference:string;notes?:string}&Actor){
+ assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId);
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`stencil.payment-attestation:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{reference:input.reference,notes:input.notes??null},execute:async tx=>{
+  const item=await tx.get(ref);if(!item.exists||item.get("productCategory")!=="stencils")throw new ApiError("NOT_FOUND");if(item.get("stage")!=="quotation_approval"||!item.get("approvedQuoteVersionId"))throw new ApiError("CONFLICT");
+  const version=await tx.get(db.collection("quoteVersions").doc(String(item.get("approvedQuoteVersionId"))));if(!version.exists||version.get("state")!=="approved")throw new ApiError("CONFLICT");
+  tx.update(ref,{paymentConfirmedAt:FieldValue.serverTimestamp(),paymentConfirmedBy:input.actorUid,paymentConfirmationReference:input.reference,paymentConfirmationNotes:input.notes??null,stage:"payment_confirmation",updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"orderItem",entityId:ref.id,action:"stencil.payment_attested",summary:"Administrator recorded payment confirmation (not a finance ledger entry)",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{toStage:"payment_confirmation"}});
+  return{orderItemId:ref.id,paymentConfirmed:true};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function transitionOrderItem(input:{orderItemId:string;toStage:string;reason?:string}&Actor){
+ assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId);
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.stage:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{toStage:input.toStage,reason:input.reason??null},execute:async tx=>{
+  const item=await tx.get(ref);if(!item.exists)throw new ApiError("NOT_FOUND");const category=String(item.get("productCategory")) as ProductCategory;const from=String(item.get("stage"));
+  if(!canTransitionItem(category,from,input.toStage)||input.toStage==="payment_confirmation"||input.toStage==="ready"||input.toStage==="ready_for_collection"||input.toStage==="ready_for_delivery"||input.toStage==="completed")throw new ApiError("CONFLICT");
+  if(category==="stencils"&&input.toStage==="designing"&&!canStartStencilDesign({approvedQuoteVersionId:String(item.get("approvedQuoteVersionId")??"")||null,paymentConfirmedAt:item.get("paymentConfirmedAt")}))throw new ApiError("CONFLICT");
+  if(category==="chimneys"&&input.toStage==="manufacturing"){const id=String(item.get("measurementVersionId")??"");const measurement=id?await tx.get(db.collection("chimneyMeasurementVersions").doc(id)):null;if(!measurement?.exists||measurement.get("status")!=="completed"||!isHyderabadCity(String(measurement.get("siteCity")??"")))throw new ApiError("CONFLICT");}
+  tx.update(ref,{stage:input.toStage,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"orderItem",entityId:ref.id,action:"orderItem.stage_changed",summary:`Production stage changed to ${input.toStage}`,actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{fromStage:from,toStage:input.toStage,reason:input.reason??null}});
+  return{orderItemId:ref.id,fromStage:from,toStage:input.toStage};
+ }});return{...result.value,replayed:result.replayed};
+}
+
+export async function recordQualityCheck(input:{orderItemId:string;result:"passed"|"failed";findings:string}&Actor){
+ assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId),qualityRef=db.collection("qualityChecks").doc();
+ const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`orderItem.quality:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{result:input.result,findings:input.findings},execute:async tx=>{
+  const item=await tx.get(ref);if(!item.exists||item.get("stage")!=="quality_check")throw new ApiError("CONFLICT");const category=String(item.get("productCategory")) as ProductCategory;
+  const next=input.result==="passed"?(category==="stencils"?"ready":category==="motor_covers"?"ready_for_collection":"ready_for_delivery"):(category==="stencils"?"manufacturing":category==="motor_covers"?"manufacturing_preparation":"manufacturing");
+  tx.create(qualityRef,{orderItemId:ref.id,result:input.result,findings:input.findings,checkedAt:FieldValue.serverTimestamp(),checkedBy:input.actorUid,schemaVersion:1});
+  tx.update(ref,{stage:next,lastQualityCheckId:qualityRef.id,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+  appendEvent(tx,{entityType:"orderItem",entityId:ref.id,action:input.result==="passed"?"quality.passed":"quality.failed",summary:input.result==="passed"?"Quality check passed":"Quality check failed; item returned for rework",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{fromStage:"quality_check",toStage:next,qualityCheckId:qualityRef.id,findings:input.findings}});
+  return{orderItemId:ref.id,qualityCheckId:qualityRef.id,nextStage:next};
+ }});return{...result.value,replayed:result.replayed};
+}
+
 export async function recordMotorTransport(input:{orderItemId:string;provider:"porter"|"other";customerPaid:true;reference?:string;notes?:string}&Actor){
  assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`motor.transport:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{provider:input.provider,customerPaid:input.customerPaid,reference:input.reference??null,notes:input.notes??null},execute:async tx=>{
