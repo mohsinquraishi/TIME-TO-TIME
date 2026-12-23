@@ -27,7 +27,7 @@ export default async function AdminHomePage({ searchParams }: PageProps) {
     <AdminShell active="dashboard">
       <p className={styles.eyebrow}>Workspace overview</p>
       <h1 className={styles.heading}>Dashboard</h1>
-      <p className={styles.description}>Manage customer records and enquiries from one protected workspace.</p>
+      <p className={styles.description}>Manage customers, enquiries, quotations, orders and production from one protected workspace.</p>
       <section className={styles.section} aria-labelledby="follow-up-queue-heading">
         <div className={styles.sectionHeading}><h2 id="follow-up-queue-heading">Upcoming and overdue follow-ups</h2><span className={styles.meta}>Next 7 days · India time</span></div>
         {followUps.items.length ? <ul className={styles.list}>{followUps.items.map((item) => {
@@ -47,11 +47,14 @@ export default async function AdminHomePage({ searchParams }: PageProps) {
         </section>
         <section className={styles.card}>
           <h2>Enquiries</h2>
-          <p>Record incoming requirements and keep communication history.</p>
+          <p>Record incoming requirements, progress enquiries and keep communication history.</p>
           <Link href="/admin/enquiries">Open enquiries</Link>
         </section>
+        <section className={styles.card}><h2>Quotations</h2><p>Create versioned quotations and record exact-version customer decisions.</p><Link href="/admin/quotes">Open quotations</Link></section>
+        <section className={styles.card}><h2>Orders</h2><p>Convert approved quotations into traceable orders and fulfilments.</p><Link href="/admin/orders">Open orders</Link></section>
+        <section className={styles.card}><h2>Production</h2><p>Track product-specific stages, quality checks and rework.</p><Link href="/admin/production">Open production</Link></section>
       </div>
-      <p className={styles.note}>Only Phase 8 modules are enabled. Quotations, orders, finance, media and DTP will be introduced in their approved phases.</p>
+      <p className={styles.note}>Phase 10 adds quotations, orders and production. Finance, inventory, complaints, media and DTP remain in later phases.</p>
     </AdminShell>
   );
 }
