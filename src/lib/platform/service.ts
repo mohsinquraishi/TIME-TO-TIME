@@ -115,7 +115,7 @@ export async function createCustomer(input: {
         customerType: payload.customerType,
         displayName: payload.displayName,
         normalizedName: normalizeName(payload.displayName),
-        ...(payload.businessName ? { businessName: payload.businessName } : {}),
+        ...(payload.businessName ? { businessName: payload.businessName, normalizedBusinessName: normalizeName(payload.businessName) } : {}),
         ...(payload.primaryPhone ? { primaryPhone: payload.primaryPhone, normalizedPhone: normalizePhone(payload.primaryPhone) } : {}),
         ...(payload.email ? { email: payload.email } : {}),
         status: "active",
@@ -160,7 +160,7 @@ export async function updateCustomer(input: {
         patch.displayName = input.data.displayName;
         patch.normalizedName = normalizeName(input.data.displayName);
       }
-      if (input.data.businessName !== undefined) patch.businessName = input.data.businessName || FieldValue.delete();
+      if (input.data.businessName !== undefined) { patch.businessName = input.data.businessName || FieldValue.delete(); patch.normalizedBusinessName = input.data.businessName ? normalizeName(input.data.businessName) : FieldValue.delete(); }
       if (input.data.primaryPhone !== undefined) {
         patch.primaryPhone = input.data.primaryPhone;
         patch.normalizedPhone = normalizePhone(input.data.primaryPhone);
