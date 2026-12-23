@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { createCustomer,createEnquiry,createLocation,updateCustomer } from "@/lib/platform/service";
-import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry } from "./service";
+import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry,listOperations,findCustomerDuplicates } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
 async function customer(name:string){return createCustomer({data:{customerType:"individual",displayName:name,primaryPhone:"+91 90000 00001"},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
@@ -27,6 +27,24 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect(snapshot.location?.contactName).toBe("Factory Contact");expect(snapshot.location?.addressLine1).toBe("Test Road");
   const savedOrder=await db.collection("orders").doc(order.orderId).get();
   expect((savedOrder.get("customerSnapshot") as {location?:{contactName?:string}}).location?.contactName).toBe("Factory Contact");
+ });
+ it("paginates CRM lists with bounded stable cursors and filters",async()=>{
+  const c=await customer("Pagination Customer");
+  await enquiry(c.customerId,"motor_covers");await enquiry(c.customerId,"stencils");await enquiry(c.customerId,"chimneys");
+  const first=await listOperations("enquiries",{pageSize:"2",cursor:null,status:"new"});
+  expect(first.items).toHaveLength(2);expect(first.nextCursor).toBeTruthy();
+  const second=await listOperations("enquiries",{pageSize:"2",cursor:first.nextCursor,status:"new"});
+  expect(second.items).toHaveLength(1);
+  expect(new Set([...first.items,...second.items].map(item=>item.id)).size).toBe(3);
+ });
+ it("surfaces exact normalized business-name matches without auto-merging unrelated customers",async()=>{
+  const source=await createCustomer({data:{customerType:"individual",displayName:"Person One",primaryPhone:"+91 90000 00101",businessName:"Example Fabrication"},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const match=await createCustomer({data:{customerType:"individual",displayName:"Person Two",primaryPhone:"+91 90000 00102",businessName:"Example Fabrication"},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const unrelated=await createCustomer({data:{customerType:"individual",displayName:"Unrelated",primaryPhone:"+91 90000 00103",businessName:"Different Works"},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const candidates=await findCustomerDuplicates(source.customerId);
+  expect(candidates.candidates.find(item=>item.id===match.customerId)?.reasons).toContain("business_name");
+  expect(candidates.candidates.some(item=>item.id===unrelated.customerId)).toBe(false);
+  expect((await db.collection("customers").doc(source.customerId).get()).get("status")).toBe("active");
  });
  it("stores a site-specific contact on a customer location",async()=>{
   const c=await customer("Location Contact Customer");
