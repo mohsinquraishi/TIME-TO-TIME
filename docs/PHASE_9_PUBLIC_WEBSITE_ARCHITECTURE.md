@@ -99,7 +99,7 @@ The route returns 503 and does not write if the trusted proxy configuration or H
 - Respect reduced-motion preferences; no essential content in animation or carousels.
 - Product cards and gallery empty state remain understandable without imagery.
 - Form values remain available after recoverable server/network errors; submit button has a clear busy/disabled state.
-- Target WCAG 2.2 AA, including keyboard operation, focus visibility, contrast, zoom/reflow and accessible names.
+- Target WCAG 2.2 AA, including keyboard operation, focus visibility, contrast, zoom/reflow and accessible names. Public form input and selectable category boundaries use a darker neutral border so non-text control boundaries exceed 3:1 contrast; the green primary action and secondary text also exceed 4.5:1 against their surfaces.
 
 ## 9. Phase 9 scope exclusions
 
