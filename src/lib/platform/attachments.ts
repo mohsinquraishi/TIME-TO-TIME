@@ -41,6 +41,7 @@ export async function registerPrivateAttachmentMetadataInTransaction(
   const parentCollection = input.ownerType === "customer" ? "customers" : "enquiries";
   const parent = await transaction.get(getAdminDb().collection(parentCollection).doc(input.ownerId));
   if (!parent.exists) throw new ApiError("NOT_FOUND");
+  if (input.ownerType === "customer" && parent.get("status") !== "active") throw new ApiError("CONFLICT");
   const ref = getAdminDb().collection("attachmentMetadata").doc();
   transaction.create(ref, {
     ownerType: input.ownerType,
