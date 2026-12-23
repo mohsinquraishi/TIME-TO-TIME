@@ -1,3 +1,5 @@
+import "server-only";
+
 import { isIP } from "node:net";
 
 function normalizeAddress(address: string): string {
