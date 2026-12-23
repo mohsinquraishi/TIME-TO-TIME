@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <PageIntro eyebrow="Gallery" title="Product gallery" description="A place to view approved photographs of Time To Time products." />
         <section className={styles.emptyGallery} aria-labelledby="gallery-empty-heading">
@@ -17,6 +17,6 @@ export default function GalleryPage() {
           <p><Link href="/products">Explore the product categories</Link> or <Link href="/contact">send an enquiry</Link>.</p>
         </section>
       </main>
-    </PublicPage>
+    
   );
 }
