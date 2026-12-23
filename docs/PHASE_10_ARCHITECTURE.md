@@ -43,8 +43,8 @@ All records are private. Firestore access is server-only through Node.js route h
 
 - Extend existing `customers` documents without rewriting Phase 8 fields.
 - Duplicate candidates are advisory only, based on exact normalized phone and/or normalized name + business name. Never auto-merge or auto-link.
-- Merge preview lists bounded references and counts. Merge is explicit, idempotent and auditable. Preserve source customer as an immutable `merged` tombstone with `mergedIntoCustomerId`; never delete it or reuse its ID.
-- Merge only when the related-record set is within a documented safe transaction bound (maximum 100 related references and Firestore transaction write budget). If larger or an unsupported reference type exists, refuse with a clear conflict and require a reviewed migration; do not partially merge.
+- Duplicate candidates show exact match reasons; merge itself is explicit, idempotent and auditable. The transaction re-reads and repoints known related records. Preserve source customer as a `merged` tombstone with `mergedIntoCustomerId`; ordinary customer mutations are blocked. Never delete it or reuse its ID.
+- Merge only when the related-record set is within a documented safe transaction bound (maximum 100 related references and Firestore transaction write budget). If larger than 100, or if private attachment metadata still points to the source (its storage object path cannot be safely rewritten in this phase), refuse with a conflict and require a reviewed migration; do not partially merge. Any newly introduced customer-owned collection must be added to the merge registry and tests before it can be used.
 - Historical enquiry/order/measurement/quote snapshots remain unchanged. Current customer foreign keys are repointed only for known supported collections in the same transaction.
 
 ### 4.2 Enquiries
@@ -91,7 +91,7 @@ Draft edits are allowed only before issue. Issuing freezes the version. Any revi
 - Category-specific transition graphs are enforced server-side. Every transition is an append-only `orderItemEvents` record with actor, timestamp, from/to stage, reason and request ID.
 - Stencils: `requirements_received → feasibility_checking → quotation_approval → payment_confirmation → design_pending → designing → design_approval (when required) → manufacturing → quality_check → ready → completed`. Design start guard checks approved quote version and payment attestation.
 - Motor covers: `order_confirmed → manufacturing_preparation → quality_check → ready_for_collection → delivery_arranged (only when applicable) → completed`.
-- Chimneys: `measurement_pending → measured → quotation_approval → manufacturing → quality_check → ready_for_delivery → completed`; manufacturing requires measurement version.
+- Chimneys: `measurement_pending → measured → manufacturing → quality_check → ready_for_delivery → completed`; quote approval occurs before order conversion, and manufacturing rechecks that the attached completed Hyderabad measurement version is still current.
 - A failed quality check requires failure reason and creates rework path; it cannot advance to ready. Rework returns to manufacturing/preparation stage with history. Passed checks require inspector, timestamp and recorded result.
 - Fulfilment events are immutable. Each event contains item quantities, method (collection/delivery), date, destination/recipient, admin and optional proof metadata. Transaction checks active quantity and previously fulfilled quantity before write. Partial fulfilment leaves item/order incomplete. No quantity can be fulfilled twice or above ordered less cancelled.
 
@@ -110,7 +110,7 @@ Every mutation: authenticated active admin, exact trusted Origin, CSRF, bounded 
 
 ## 6. Query/index plan
 
-Add only indexes required by shipped screens/queries: enquiry status/assignee/createdAt; customer duplicate lookup normalizedPhone/normalizedName; quotes customer/enquiry/status/updatedAt; quote versions by quoteId/version; orders customer/status/createdAt; orderItems orderId/category/stage; measurements orderItemId/visitAt; fulfilments orderId/fulfilledAt; item events orderItemId/occurredAt. Confirm exact Firestore composite definitions against emulator tests and query plans. Emulator does not prove production index deployment.
+Add only indexes required by shipped screens/queries: quote status/updatedAt; order status/updatedAt; enquiry status/updatedAt; quote versions quoteId/versionNumber; quote approvals quoteId/recordedAt; order items orderId/createdAt; fulfilments orderId/fulfilledAt; order-item events entityId/occurredAt; enquiry status events entityId/occurredAt; chimney measurement versions enquiryId/versionNumber; order-item change requests orderItemId/requestedAt and orderItemId/status; quote enquiryId/status; attachment metadata ownerType/ownerId. Single-field duplicate lookups use Firestore automatic indexes. Confirm exact definitions against emulator tests and query plans. Emulator does not prove production index deployment.
 
 ## 7. UX and admin navigation
 
@@ -152,7 +152,7 @@ No invented price, currency, discount, validity, product dimensions, tolerances,
 - D-176: motor-cover transport for quantities above 10 is optional and manually recorded at customer expense; no Porter integration or availability promise.
 - D-177: fulfilment is immutable, quantity-based and transactionally bounded by ordered less cancelled less already fulfilled.
 - D-178: customer merge is explicit, previewed, audited and bounded to at most 100 related references per transaction; larger merges are blocked for reviewed migration.
-- D-179: human-readable quote/order reference numbering and quote validity/legal text have no defaults until owner approval; customer numbering follows the explicit project requirement and server-side counter.
+- D-179: human-readable customer/quote/order reference numbering, quote validity and legal text have no defaults until owner approval; use internal Firestore IDs only.
 - D-180: category-specific stage transitions and quality rework are enforced server-side; no client-set aggregate status.
 - D-181: no business-specific dimensional/tolerance/checklist defaults are invented; chimney measurement values and stencil feasibility evidence are entered by admins.
 - D-182: production and fulfilment are distinct; partial fulfilment is recorded independently and does not complete unfinished items/orders.
