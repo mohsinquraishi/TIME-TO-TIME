@@ -1,4 +1,4 @@
-import { PageIntro, ProductEnquiryLink, ProductFacts, PublicPage, publicStyles as styles } from "@/components/public/site";
+import { PageIntro, ProductEnquiryLink, ProductFacts,publicStyles as styles } from "@/components/public/site";
 
 export const metadata = {
   title: "GI-sheet motor covers",
