@@ -1,5 +1,5 @@
 import "server-only";
-import { FieldPath, FieldValue, Timestamp, type DocumentData, type Query, type QueryDocumentSnapshot } from "firebase-admin/firestore";
+import { FieldPath, FieldValue, Timestamp, type DocumentData, type Query, type QueryDocumentSnapshot, type DocumentSnapshot } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
@@ -12,14 +12,14 @@ type Actor = { actorUid:string; requestId:string; idempotencyKey:string };
 type QuoteInput = z.infer<typeof schema.quoteCreateSchema>;
 function appendEvent(tx:import("firebase-admin/firestore").Transaction,input:{entityType:string;entityId:string;action:string;summary:string;actorUid:string;requestId:string;eventCollection?:string;eventData?:Record<string,unknown>}){
  const db=getAdminDb();const activity=db.collection("activityEvents").doc();tx.create(activity,{entityType:input.entityType,entityId:input.entityId,action:input.action,summary:input.summary,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),schemaVersion:1});
- const audit=db.collection("auditEvents").doc();tx.create(audit,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),schemaVersion:1});
+ appendAuditEventInTransaction(tx,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId});
  if(input.eventCollection){const event=db.collection(input.eventCollection).doc();tx.create(event,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),...(input.eventData??{}),schemaVersion:1});}
 }
 function asPlain(doc:QueryDocumentSnapshot<DocumentData>){return{id:doc.id,...doc.data()};}
 function currentYearIndia(){return Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric"}).format(new Date()));}
 function ensureDate(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw new ApiError("VALIDATION_FAILED");return date;}
 function assertAmountTotals(data:QuoteInput){try{return calculateQuoteTotals(data.lines,data.additionalChargesMinor,data.overallDiscountMinor);}catch{throw new ApiError("VALIDATION_FAILED");}}
-function snapshotCustomer(doc:FirebaseFirestore.DocumentSnapshot){return{id:doc.id,customerType:doc.get("customerType"),displayName:doc.get("displayName"),businessName:doc.get("businessName")??null,primaryPhone:doc.get("primaryPhone")??null,email:doc.get("email")??null};}
+function snapshotCustomer(doc:DocumentSnapshot){return{id:doc.id,customerType:doc.get("customerType"),displayName:doc.get("displayName"),businessName:doc.get("businessName")??null,primaryPhone:doc.get("primaryPhone")??null,email:doc.get("email")??null};}
 
 export async function findCustomerDuplicates(customerId:string){
  assertRecordId(customerId);const db=getAdminDb();const customer=await db.collection("customers").doc(customerId).get();if(!customer.exists)throw new ApiError("NOT_FOUND");
