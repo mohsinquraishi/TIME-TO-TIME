@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageIntro,publicStyles as styles } from "@/components/public/site";
+import { PageIntro, publicStyles as styles } from "@/components/public/site";
 
 export const metadata = {
   title: "Gallery",
