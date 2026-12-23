@@ -65,7 +65,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const q=await quoteFor(c.customerId,e.enquiryId,"chimneys",{measurementVersionId:m.measurementVersionId});
   await approve(q.quoteId,q.quoteVersionId);
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  const item=(await items(order.orderId))[0];expect(item.get("stage")).toBe("measured");
+  const item=await firstItem(order.orderId);expect(item.get("stage")).toBe("measured");
   await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect((await db.collection("orderItems").doc(item.id).get()).get("stage")).toBe("manufacturing");
   await expect(recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Mumbai",siteAddress:"Outside area",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Test",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
