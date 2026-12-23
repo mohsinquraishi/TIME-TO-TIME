@@ -1,0 +1,28 @@
+import { PageIntro, ProductEnquiryLink, ProductFacts, PublicPage, publicStyles as styles } from "@/components/public/site";
+
+export const metadata = {
+  title: "GI-sheet motor covers",
+  description: "GI-sheet motor covers for 0.5 HP, 1 HP, 1.5 HP and 2 HP motor sizes.",
+};
+
+export default function MotorCoversPage() {
+  return (
+    <PublicPage>
+      <main id="main-content" className={styles.main}>
+        <PageIntro eyebrow="Products / Motor covers" title="GI-sheet motor covers" description="Time To Time makes GI-sheet motor covers for the following confirmed motor sizes." />
+        <div className={styles.contentGrid}>
+          <section className={styles.contentPanel}>
+            <h2>Motor sizes</h2>
+            <ProductFacts facts={["0.5 HP", "1 HP", "1.5 HP", "2 HP"]} />
+            <p>Contact the business with the motor size and quantity you need to discuss the requirements.</p>
+          </section>
+          <aside className={styles.contentPanel}>
+            <h2>Ask about motor covers</h2>
+            <p>Share the motor size and quantity in an enquiry.</p>
+            <ProductEnquiryLink href="/contact?product=motor-covers">Enquire about motor covers</ProductEnquiryLink>
+          </aside>
+        </div>
+      </main>
+    </PublicPage>
+  );
+}
