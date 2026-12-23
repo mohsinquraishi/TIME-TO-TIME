@@ -67,6 +67,7 @@ The rate-limit key is HMAC-SHA256 of the resolved address with a server-only `PU
 - `APP_ORIGIN`: existing exact public origin configuration.
 - `PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS`: integer 1–5, set only after verifying the actual production ingress/proxy chain and preventing direct untrusted access to the origin.
 - `PUBLIC_ENQUIRY_RATE_LIMIT_SECRET`: server-only secret, minimum 32 characters, supplied via the approved secret manager at deployment; never committed or exposed to the browser.
+- `PUBLIC_ENQUIRY_TTL_READY=true`: production-only readiness flag set only after both Firestore TTL policies are verified `ACTIVE`; otherwise public intake returns 503. TTL deletion is cleanup, while application expiry checks preserve correctness.
 
 The route returns 503 and does not write if the trusted proxy configuration or HMAC secret is unavailable. This allows the code and tests to be delivered without pretending the unverified production hosting topology is ready.
 
