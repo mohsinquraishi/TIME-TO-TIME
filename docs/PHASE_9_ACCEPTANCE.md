@@ -14,7 +14,7 @@
 | P9-ENG-03 | Public POST is same-origin, JSON-only and bounded to 8 KiB | Route tests for missing/wrong Origin, content type and oversized body | Pending |
 | P9-ENG-04 | Public schema rejects unknown/invalid fields and enforces contact/category/message requirements | Zod unit and route tests | Pending |
 | P9-ENG-05 | Trusted client address is selected only from a configured proxy chain | Parser tests for forged prefix, hop count, invalid IP, missing config and malformed chain | Pending |
-| P9-ENG-06 | Per-client rate limiting is durable and atomic, with no raw IP persisted | Emulator tests at limit boundary and persisted document inspection | Pending |
+| P9-ENG-06 | Per-client rate limiting is durable and atomic, with no raw IP persisted | Concurrent and boundary emulator tests plus persisted document inspection | Pending |
 | P9-ENG-07 | Public idempotency prevents duplicate writes and rejects key/payload mismatch | Emulator replay/conflict tests | Pending |
 | P9-ENG-08 | Enquiry, activity and audit commit atomically with server-derived source/status/actor | Emulator transaction tests | Pending |
 | P9-ENG-09 | No public API exposes private enquiry records; Firestore Rules remain default-deny | Route inventory, Rules emulator tests and changed-file review | Pending |
