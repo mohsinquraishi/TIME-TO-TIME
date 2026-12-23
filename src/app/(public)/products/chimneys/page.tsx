@@ -6,14 +6,16 @@ export const metadata = {
 };
 
 export default function ChimneysPage() {
+  const product = getPublicProduct("chimneys");
+  if (!product) notFound();
   return (
     
       <main id="main-content" className={styles.main}>
-        <PageIntro eyebrow="Products / Chimneys" title="Custom GI-sheet chimneys" description="Time To Time makes custom GI-sheet chimneys. A site measurement is required before a quotation can be prepared." />
+        <PageIntro eyebrow="Products / Chimneys" title={product.name} description="Time To Time makes custom GI-sheet chimneys. A site measurement is required before a quotation can be prepared." />
         <div className={styles.contentGrid}>
           <section className={styles.contentPanel}>
             <h2>Before you enquire</h2>
-            <ProductFacts facts={["Custom GI-sheet chimney requirements.", "A site measurement is required.", "Chimney service is available in Hyderabad only."]} />
+            <ProductFacts facts={product.facts} />
           </section>
           <aside className={styles.contentPanel}>
             <h2>Request a chimney discussion</h2>
