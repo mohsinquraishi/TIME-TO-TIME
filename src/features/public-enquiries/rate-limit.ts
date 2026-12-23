@@ -1,3 +1,5 @@
+import "server-only";
+
 import { createHmac } from "node:crypto";
 
 export const PUBLIC_ENQUIRY_RATE_LIMIT = 5;
