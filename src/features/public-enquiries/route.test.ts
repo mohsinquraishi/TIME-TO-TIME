@@ -15,6 +15,7 @@ function configureEnv() {
   process.env.APP_ORIGIN = "https://time-to-time.example";
   delete process.env.PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS;
   delete process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET;
+  delete process.env.PUBLIC_ENQUIRY_TTL_READY;
 }
 
 afterEach(() => {
