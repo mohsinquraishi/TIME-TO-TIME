@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { POST } from "@/app/api/public/enquiries/route";
 
+const mutableEnv = process.env as Record<string, string | undefined>;
+
 const originalEnv = {
   projectId: process.env.FIREBASE_PROJECT_ID,
   appOrigin: process.env.APP_ORIGIN,
@@ -29,8 +31,8 @@ afterEach(() => {
   else process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET = originalEnv.secret;
   if (originalEnv.ttlReady === undefined) delete process.env.PUBLIC_ENQUIRY_TTL_READY;
   else process.env.PUBLIC_ENQUIRY_TTL_READY = originalEnv.ttlReady;
-  if (originalEnv.nodeEnv === undefined) delete process.env.NODE_ENV;
-  else process.env.NODE_ENV = originalEnv.nodeEnv;
+  if (originalEnv.nodeEnv === undefined) delete mutableEnv.NODE_ENV;
+  else mutableEnv.NODE_ENV = originalEnv.nodeEnv;
 });
 
 function request(headers: HeadersInit = {}, body = "{}") {
@@ -54,7 +56,7 @@ describe("public enquiry HTTP boundary", () => {
 
   it("fails closed when a trusted client address is unavailable", async () => {
     configureEnv();
-    process.env.NODE_ENV = "production";
+    mutableEnv.NODE_ENV = "production";
     process.env.PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS = "1";
     process.env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET = "production-test-secret-with-more-than-32-characters";
     process.env.PUBLIC_ENQUIRY_TTL_READY = "true";
