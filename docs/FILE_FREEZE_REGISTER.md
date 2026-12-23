@@ -1,8 +1,8 @@
 # Time To Time — File Freeze and Hold Register
 
-**Status:** Active freeze register; Phase 7 accepted and merged  
+**Status:** Active freeze register; Phases 0–8 accepted and merged; Phase 9 in progress  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
-**Last reviewed:** 22 December 2026
+**Last reviewed:** 23 December 2026
 
 ## Meaning of statuses
 
@@ -21,7 +21,7 @@ A file is not marked fully implementation-frozen merely because it exists. Freez
 | `.firebaserc` | Frozen constraint | Canonical Firebase project mapping; do not substitute another project |
 | `.gitignore` | Hold for maintenance | Preserve secret/dependency/local-tool exclusions; change only with repository hygiene review |
 | `firestore.rules` | Frozen safe baseline | Default-deny client access remains until feature-specific rules are designed and emulator-tested |
-| `firestore.indexes.json` | Hold / currently empty | Add only indexes justified by approved implemented query patterns |
+| `firestore.indexes.json` | Phase 6-owned manifest; Phase 8 query indexes and Phase 9 TTL field overrides recorded; production deployment pending | Add only query-backed indexes and explicitly approved TTL fields; do not claim production readiness before deployment verification |
 | Existing logo and green identity | Frozen brand constraint | Preserve existing brand; visual treatment may be refined without replacing identity |
 | Firebase Authentication selection | Frozen technology decision | Selected identity provider; detailed implementation remains Phase 7 |
 | Cloud Firestore selection | Frozen technology decision | Primary database; cloud provisioning is a separate approval gate |
