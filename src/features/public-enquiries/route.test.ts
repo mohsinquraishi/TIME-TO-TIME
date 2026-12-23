@@ -29,11 +29,11 @@ afterEach(() => {
   else process.env.NODE_ENV = originalEnv.nodeEnv;
 });
 
-function request(headers: HeadersInit = {}) {
+function request(headers: HeadersInit = {}, body = "{}") {
   return new Request("https://time-to-time.example/api/public/enquiries", {
     method: "POST",
     headers,
-    body: "{}",
+    body,
   });
 }
 
@@ -59,6 +59,27 @@ describe("public enquiry HTTP boundary", () => {
     expect(response.status).toBe(503);
     await expect(response.json()).resolves.toMatchObject({
       error: { code: "SERVICE_UNAVAILABLE" },
+    });
+  });
+
+  it("rejects honeypot and too-fast submissions before persistence", async () => {
+    configureEnv();
+    const payload = {
+      contactName: "Test Contact",
+      contactPhone: "+91 98765 43210",
+      productCategories: ["stencils"],
+      message: "Please discuss a stencil.",
+      formStartedAt: Date.now(),
+      website: "filled-by-bot",
+    };
+    const response = await POST(request({
+      origin: "https://time-to-time.example",
+      "x-forwarded-for": "198.51.100.9",
+      "content-type": "application/json",
+    }, JSON.stringify(payload)));
+    expect(response.status).toBe(422);
+    await expect(response.json()).resolves.toMatchObject({
+      error: { code: "VALIDATION_FAILED" },
     });
   });
 
