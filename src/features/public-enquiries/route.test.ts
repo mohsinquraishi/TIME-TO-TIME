@@ -73,21 +73,30 @@ describe("public enquiry HTTP boundary", () => {
 
   it("rejects honeypot and too-fast submissions before persistence", async () => {
     configureEnv();
-    const payload = {
+    const headers = {
+      origin: "https://time-to-time.example",
+      "x-forwarded-for": "198.51.100.9",
+      "content-type": "application/json",
+    };
+    const basePayload = {
       contactName: "Test Contact",
       contactPhone: "+91 98765 43210",
       productCategories: ["stencils"],
       message: "Please discuss a stencil.",
-      formStartedAt: Date.now(),
-      website: "filled-by-bot",
     };
-    const response = await POST(request({
-      origin: "https://time-to-time.example",
-      "x-forwarded-for": "198.51.100.9",
-      "content-type": "application/json",
-    }, JSON.stringify(payload)));
-    expect(response.status).toBe(422);
-    await expect(response.json()).resolves.toMatchObject({
+    const honeypot = await POST(request(headers, JSON.stringify({
+      ...basePayload, formStartedAt: Date.now() - 5_000, website: "filled-by-bot",
+    })));
+    expect(honeypot.status).toBe(422);
+    await expect(honeypot.json()).resolves.toMatchObject({
+      error: { code: "VALIDATION_FAILED" },
+    });
+
+    const tooFast = await POST(request(headers, JSON.stringify({
+      ...basePayload, formStartedAt: Date.now(), website: "",
+    })));
+    expect(tooFast.status).toBe(422);
+    await expect(tooFast.json()).resolves.toMatchObject({
       error: { code: "VALIDATION_FAILED" },
     });
   });
