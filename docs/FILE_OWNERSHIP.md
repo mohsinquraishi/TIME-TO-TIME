@@ -305,6 +305,28 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `e2e/smoke.spec.ts` | 4 (Phase 8 regression addition) | Adds anonymous redirect checks for protected customer/enquiry pages; existing public and login smoke coverage retained. |
 | `docs/PHASE_8_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `README.md` | 8 (README owner 0) | Scope, evidence and current phase status; update after merge and post-merge CI. |
 
+## Phase 9 path-level ownership (active branch)
+
+| Path / group | Primary owner | Boundary |
+|---|---:|---|
+| `src/app/(public)/**`, `src/components/public/**`, `src/features/public-catalogue/**`, `src/features/public-enquiries/**` | 9 | Public routes, static verified product content, accessible navigation/gallery/form; no admin or Firebase client access. |
+| `src/app/api/public/enquiries/route.ts`, `src/lib/public-enquiries/**` | 9 | Anonymous intake route, strict schema, trusted-proxy resolver, anti-abuse/idempotency and server-only persistence command. |
+| `src/app/robots.ts` | 9 | Index public content; disallow admin/API. No canonical URL or sitemap until domain approval. |
+| `.env.example` | 5 (Phase 9 runtime configuration reopening) | Document trusted proxy hops, HMAC secret and TTL readiness variables only; no real secret values. |
+| `src/app/admin/enquiries/[enquiryId]/page.tsx`, `src/app/admin/enquiries/page.tsx` | 8 (Phase 9 minimal integration reopening) | Render Website source and safe public contact snapshot fields in the protected admin UI; preserve Phase 7 page guard and Phase 8 service boundaries. |
+| `src/server/http/errors.ts` | 5 (Phase 9 minimal shared response reopening) | Add safe 503 Service Unavailable mapping for fail-closed missing proxy/secret config; preserve existing error contract. |
+| `firestore.indexes.json` | 6 (Phase 9 TTL policy reopening) | Add TTL field overrides for `publicRateLimits.expiresAt` and `publicEnquiryIdempotency.expiresAt`; no query index is needed. |
+| `vitest.config.mjs`, `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | 4 / 7 / 4 respectively (Phase 9 test expansion) | Resolve `@` and test-only `server-only` shim for public route/unit tests; include isolated public-enquiry emulator and public route/browser coverage without changing test isolation. |
+| `docs/PHASE_9_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md`, `README.md` | 9 (README owner 0) | Phase scope, decisions, evidence, status and acceptance. |
+
+### Phase 9 shared-file reopening rationale
+- Phase 8 admin enquiry detail/list pages are reopened only to make website-origin contact snapshot fields visible to administrators; no new admin workflow is introduced.
+- Phase 5 API error contract is reopened only to return a safe 503 when trusted proxy/secret configuration is missing; existing error codes and safe response shape remain unchanged.
+- Phase 6 index manifest is reopened only to declare TTL for public rate-limit windows; it does not enable public Firestore access.
+- Phase 4 public route group/layout/page and skip-link stylesheet were reopened to replace the internal development preview with the public site while preserving the skip link; admin routes remain separate.
+- Phase 4 unit test harness `vitest.config.mjs` was reopened only to add source alias and the existing test-only `server-only` shim; test isolation and suite selection remain unchanged.
+- Phase 4/7 browser/emulator harnesses were reopened only to add public route and isolated public-enquiry tests; demo-project guards and default suite separation remain unchanged.
+
 ### Shared-file reopening details
 
 - `src/server/http/handler.ts` (Phase 5) and `src/lib/auth/with-admin-api.ts` (Phase 7) were reopened minimally to forward Next.js dynamic route context to guarded handlers. The authorization sequence and HTTP response contract remain unchanged; `src/server/http/http.test.ts` verifies context forwarding.

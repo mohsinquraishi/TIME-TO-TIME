@@ -159,6 +159,15 @@ Use these labels consistently:
 | D-160 | Rescheduling a follow-up is append-only: mark the prior record `rescheduled`, link `rescheduledToId`, and create a new scheduled record with `rescheduledFromId`; never overwrite dueAt or erase history. | Accepted under owner delegation; transaction and lineage tests required. |
 | D-161 | Follow-up reminders are in-app dashboard/detail queue items only in Phase 8; do not send automatic WhatsApp, SMS, email or external notifications. | Accepted; external messaging remains out of scope and requires later explicit approval. |
 
+| D-162 | Phase 9 public catalogue content is typed and source-controlled; no public CMS or dynamic publication workflow is introduced. Publish only the three confirmed product categories and facts. | Accepted under owner delegation; content invariant tests required. |
+| D-163 | Until owner-approved assets/details are supplied, do not publish a recreated logo, stock/AI/placeholder product images, phone/WhatsApp links, address or map. Render the business name as plain text (not a logo) and show an honest gallery empty state; the enquiry form is the available contact route. | Accepted safe publication boundary; logo/photos/contact details remain blocked by D-302–D-304. |
+| D-164 | Public website enquiries use a separate server-only intake command that writes the existing Phase 8 `enquiries` collection with source forced to `website`, status `new` and actor sentinel `public:website`. Do not create customer, quote, order, payment or assignment records automatically. | Accepted under owner delegation; emulator tests verify data contract and atomic audit/activity. |
+| D-165 | Public intake requires exact same-origin Origin, JSON-only bounded body, strict validation, durable idempotency, honeypot and minimum dwell heuristic. Use durable per-client 5 submissions / 15-minute rate limit with HMAC address digest; never persist raw IP or request body in logs. | Accepted security default; tests required. |
+| D-166 | Client IP is resolved only from the explicitly configured trusted proxy chain; configure `PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS` only after production ingress topology and direct-origin access are verified. Production fails closed with 503 if configuration/address is unavailable or malformed; non-production alone may use a loopback fallback. Never trust arbitrary XFF/forwarded values. | Accepted fail-closed approach; production proxy topology remains Phase 15 gate. |
+| D-167 | HMAC rate-limit secret is server-only `PUBLIC_ENQUIRY_RATE_LIMIT_SECRET` (minimum 32 characters); rate-limit records use TTL expiry. Do not commit the secret. Configure secret and Firestore TTL only during approved deployment; production intake remains disabled until TTL policies are verified active and `PUBLIC_ENQUIRY_TTL_READY=true`. | Accepted security/privacy control; live secret/TTL deployment remains Phase 15 gate. |
+| D-168 | Phase 9 does not add external analytics, tracking, CAPTCHA provider, remote fonts/images, public Firestore rules, file upload, customer login or order checkout. | Accepted scope boundary; any addition requires a later reviewed decision. |
+
+
 ## Verified repository/environment facts
 
 | ID | Fact | Evidence / limitation |
@@ -197,3 +206,5 @@ Use these labels consistently:
 - Routine library/version choices may be made during implementation after compatibility review.
 - Any change to confirmed business workflows, customer access, two-admin scope, financial/tax behaviour, permanent region, billing, security boundary or data-retention policy requires explicit owner/professional approval as appropriate.
 - Every material decision change must update this register, MASTER_PROJECT_PLAN.md and affected detailed documents.
+
+| D-169 | The public form displays a factual data-use note: submitted contact details are recorded as an enquiry for the team to review/respond. Do not invent retention, third-party sharing, legal rights or privacy-policy claims; a formal privacy notice requires owner/legal review before public launch. | Accepted safe-copy boundary; formal notice remains a release gate. |

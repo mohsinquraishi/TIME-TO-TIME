@@ -84,6 +84,18 @@ describe("server HTTP foundation", () => {
       .rejects.toMatchObject({ code: "VALIDATION_FAILED", status: 422 });
   });
 
+  it("maps unavailable configuration to a safe 503 response", async () => {
+    const response = toApiErrorResponse(new ApiError("SERVICE_UNAVAILABLE"), "request-503");
+    expect(response.status).toBe(503);
+    await expect(response.json()).resolves.toMatchObject({
+      error: {
+        code: "SERVICE_UNAVAILABLE",
+        message: "Enquiry submission is temporarily unavailable. Please try again later.",
+        requestId: "request-503",
+      },
+    });
+  });
+
   it("maps unexpected exceptions to a generic response", async () => {
     const response = toApiErrorResponse(new Error("private database password"), "request-1");
     const body = await response.json() as { error: { code: string; message: string; requestId: string } };

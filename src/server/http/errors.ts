@@ -13,6 +13,7 @@ export const API_ERROR_STATUS = {
   NOT_FOUND: 404,
   CONFLICT: 409,
   RATE_LIMITED: 429,
+  SERVICE_UNAVAILABLE: 503,
   INTERNAL_ERROR: 500,
 } as const;
 
@@ -29,6 +30,7 @@ const DEFAULT_MESSAGES: Record<ApiErrorCode, string> = {
   NOT_FOUND: "The requested resource was not found.",
   CONFLICT: "The request conflicts with the current resource state.",
   RATE_LIMITED: "Too many requests. Please try again later.",
+  SERVICE_UNAVAILABLE: "Enquiry submission is temporarily unavailable. Please try again later.",
   INTERNAL_ERROR: "An unexpected error occurred.",
 };
 

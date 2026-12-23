@@ -18,7 +18,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
     <AdminShell active="enquiries">
       <p className={styles.eyebrow}>Customer conversations</p>
       <h1 className={styles.heading}>Enquiries</h1>
-      <p className={styles.description}>Record WhatsApp, phone, walk-in, website-origin and other enquiries. Public website intake will be added in Phase 9.</p>
+      <p className={styles.description}>Record WhatsApp, phone, walk-in, website-origin and other enquiries. Website submissions appear here alongside enquiries recorded by the administrators.</p>
       <section className={styles.section} aria-labelledby="create-enquiry-heading">
         <h2 id="create-enquiry-heading">Record enquiry</h2>
         <EnquiryCreateForm />
@@ -29,7 +29,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
           {result.items.map((enquiry) => {
             const contact = enquiry.contactSnapshot as { name?: string | null; phone?: string | null } | undefined;
             return <li className={styles.listItem} key={enquiry.id}>
-              <div><Link href={`/admin/enquiries/${encodeURIComponent(enquiry.id)}`}>{contact?.name || contact?.phone || "Unidentified contact"}</Link><div className={styles.meta}>{String(enquiry.source)} · {String(enquiry.status)}</div></div>
+              <div><Link href={`/admin/enquiries/${encodeURIComponent(enquiry.id)}`}>{contact?.name || contact?.phone || "Unidentified contact"}</Link><div className={styles.meta}>{(enquiry.source === "website" ? "Website" : String(enquiry.source))} · {String(enquiry.status)}</div></div>
               <span className={styles.meta}>{Array.isArray(enquiry.productCategories) ? enquiry.productCategories.map(String).join(", ") : ""}</span>
             </li>;
           })}
