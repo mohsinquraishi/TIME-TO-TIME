@@ -116,7 +116,7 @@ export async function reviseQuote(input:{quoteId:string;data:z.infer<typeof sche
   const previousId=String(quote.get("latestVersionId"));const previousRef=db.collection("quoteVersions").doc(previousId);const previous=await tx.get(previousRef);
   if(!previous.exists||previous.get("state")==="draft")throw new ApiError("CONFLICT");
   const number=Number(quote.get("latestVersionNumber"))+1;
-  tx.create(versionRef,{quoteId:quoteRef.id,versionNumber:number,state:"draft",currencyCode:input.data.currencyCode,currencyPrecision:input.data.currencyPrecision,lines:input.data.lines,additionalChargesMinor:input.data.additionalChargesMinor,overallDiscountMinor:input.data.overallDiscountMinor,...totals,validUntil:input.data.validUntil??null,terms:input.data.terms??null,customerSnapshot:previous.get("customerSnapshot"),enquiryId:quote.get("enquiryId")??null,previousVersionId:previous.id,revisionReason:input.data.reason,createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,schemaVersion:1});
+  tx.create(versionRef,{quoteId:quoteRef.id,versionNumber:number,state:"draft",currencyCode:input.data.currencyCode,currencyPrecision:input.data.currencyPrecision,lines:input.data.lines,additionalChargesMinor:input.data.additionalChargesMinor,...totals,validUntil:input.data.validUntil??null,terms:input.data.terms??null,customerSnapshot:previous.get("customerSnapshot"),enquiryId:quote.get("enquiryId")??null,previousVersionId:previous.id,revisionReason:input.data.reason,createdAt:FieldValue.serverTimestamp(),createdBy:input.actorUid,schemaVersion:1});
   tx.update(quoteRef,{latestVersionId:versionRef.id,latestVersionNumber:number,status:"draft",approvedVersionId:FieldValue.delete(),updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
   appendEvent(tx,{entityType:"quote",entityId:quoteRef.id,action:"quote.revised",summary:`Quotation revised to version ${number}`,actorUid:input.actorUid,requestId:input.requestId});
   return{quoteId:quoteRef.id,quoteVersionId:versionRef.id,versionNumber:number};
@@ -284,7 +284,7 @@ export async function getOrderDetail(orderId:string){
   Promise.all(items.docs.map(item=>db.collection("orderItemEvents").where("entityId","==",item.id).orderBy("occurredAt","desc").limit(25).get())),
   Promise.all(items.docs.map(item=>db.collection("orderItemChangeRequests").where("orderItemId","==",item.id).orderBy("requestedAt","desc").limit(20).get())),
  ]);
- return{order:asPlain(order),items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index]?.docs.map(asPlain)??[],changeRequests:changeRequests[index]?.docs.map(asPlain)??[]})),fulfilments:fulfilments.docs.map(asPlain)};
+ return{order:asPlain(order),items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index]?.docs.map(asPlain)??[],changeRequests:changeRequests[index]?.docs.map(asPlain)??[]} as Record<string,unknown>&{id:string})),fulfilments:fulfilments.docs.map(asPlain)};
 }
 
 export async function listEnquiryStatusHistory(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("enquiryStatusEvents").where("entityId","==",enquiryId).orderBy("occurredAt","desc").limit(50).get();return snap.docs.map(asPlain);}
