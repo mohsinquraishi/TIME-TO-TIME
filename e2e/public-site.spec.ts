@@ -69,6 +69,7 @@ test("contact form preselects the product, preserves values after failure and su
   const chimney = page.getByRole("checkbox", { name: /Custom GI-sheet chimneys/ });
   await expect(chimney).toBeChecked();
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.getByText(/Your details are recorded as an enquiry/)).toBeVisible();
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
 
