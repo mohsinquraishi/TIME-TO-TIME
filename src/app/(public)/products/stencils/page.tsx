@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function StencilsPage() {
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <PageIntro eyebrow="Products / Stencils" title="GI-sheet stencils" description="Time To Time makes GI-sheet stencils. Share the size and design requirements you have in mind so the business can discuss feasibility." />
         <div className={styles.contentGrid}>
@@ -23,6 +23,6 @@ export default function StencilsPage() {
           </aside>
         </div>
       </main>
-    </PublicPage>
+    
   );
 }
