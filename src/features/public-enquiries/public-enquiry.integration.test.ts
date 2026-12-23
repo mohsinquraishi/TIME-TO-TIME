@@ -98,10 +98,11 @@ describe("Phase 9 public enquiry persistence (Auth + Firestore emulators)", () =
     expect((await db.collection("customers").get()).size).toBe(customersBefore);
 
     const rateDocs = await db.collection("publicRateLimits").where("addressDigest", "==", addressDigest).get();
-    expect(rateDocs).toHaveLength;
     expect(rateDocs.size).toBe(1);
-    expect(rateDocs.docs[0]!.data()).not.toHaveProperty("clientAddress");
-    expect(rateDocs.docs[0]!.data()).not.toHaveProperty("ipAddress");
+    const rateDoc = rateDocs.docs[0];
+    if (!rateDoc) throw new Error("Expected a public rate-limit record.");
+    expect(rateDoc.data()).not.toHaveProperty("clientAddress");
+    expect(rateDoc.data()).not.toHaveProperty("ipAddress");
 
     const [activity, audit] = await Promise.all([
       db.collection("activityEvents").where("entityId", "==", record.id).get(),
