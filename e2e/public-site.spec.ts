@@ -127,8 +127,8 @@ test("public navigation works with touch input on a narrow viewport", async ({ b
     await page.goto("/");
     const productsLink = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Products" });
     const bounds = await productsLink.boundingBox();
-    expect(bounds).not.toBeNull();
-    await page.touchscreen.tap(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2);
+    if (!bounds) throw new Error("Products navigation link is not visible.");
+    await page.touchscreen.tap(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
     await expect(page).toHaveURL(/\/products$/);
     await expect(page.getByRole("heading", { level: 1, name: "GI-sheet product categories" })).toBeVisible();
   } finally {
