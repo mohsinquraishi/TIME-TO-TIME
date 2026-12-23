@@ -16,11 +16,12 @@ export function getPublicEnquiryRuntimeConfig(
   const rawHops = env.PUBLIC_ENQUIRY_TRUSTED_PROXY_HOPS;
   const trustedProxyHops = rawHops === undefined && !production ? 0 : Number(rawHops);
   const rateLimitSecret = env.PUBLIC_ENQUIRY_RATE_LIMIT_SECRET ?? (!production ? LOCAL_RATE_LIMIT_SECRET : "");
+  const ttlReady = !production || env.PUBLIC_ENQUIRY_TTL_READY === "true";
 
   if (!Number.isSafeInteger(trustedProxyHops) || trustedProxyHops < (production ? 1 : 0) || trustedProxyHops > 5) {
     throw new ApiError("SERVICE_UNAVAILABLE");
   }
-  if (rateLimitSecret.length < 32) throw new ApiError("SERVICE_UNAVAILABLE");
+  if (rateLimitSecret.length < 32 || !ttlReady) throw new ApiError("SERVICE_UNAVAILABLE");
 
   return { trustedProxyHops, rateLimitSecret };
 }
