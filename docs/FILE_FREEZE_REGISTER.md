@@ -209,7 +209,7 @@ Phase 7 repository security foundation is accepted and frozen. No real admin ide
 | `src/components/admin/operations-forms.tsx` | Phase 10 reusable progressive forms | Preserve labels, keyboard operation, inline errors and stable retry keys. |
 | `src/components/admin/admin-shell.tsx`, `src/app/admin/page.tsx` | Phase 8 shared files reopened for Phase 10 navigation | Freeze after Phase 10 acceptance; preserve authentication/layout. |
 | `src/app/admin/customers/**`, `src/app/admin/enquiries/**` | Phase 8/9 screens reopened for CRM and product workflows | Keep existing contact/communication/activity/follow-up histories and page guards. |
-| `src/lib/platform/schemas.ts`, `service.ts`, `src/components/admin/admin-forms.tsx` | Phase 8 customer/location files reopened for location contact and 2027 customer number | Additive changes only; customer numbers start no earlier than 2027; test default-location and idempotency regressions. |
+| `src/lib/platform/schemas.ts`, `service.ts`, `src/components/admin/admin-forms.tsx` | Phase 8 customer/location files reopened for location contact and 2027 customer number | Additive changes only; no human-readable customer number is activated; test default-location and idempotency regressions. |
 | `firestore.indexes.json` | Phase 6 manifest reopened for exact Phase 10 query indexes | Never claim production index readiness from emulator CI alone. |
 | `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | Phase 7/4 test files reopened | Preserve demo-only emulator guard and existing browser coverage. |
 
