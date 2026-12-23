@@ -40,7 +40,7 @@
 
 | ID | Criterion | Required evidence | Status |
 |---|---|---|---|
-| P9-UX-01 | Navigation works with keyboard, touch and mobile menu | Playwright keyboard/mobile viewport tests | Pending |
+| P9-UX-01 | Navigation works with keyboard, touch and narrow-screen layout | Playwright keyboard, touch and mobile viewport tests | Pending |
 | P9-UX-02 | All public routes are responsive at narrow, tablet and desktop widths | Playwright viewport tests; no horizontal overflow | Pending |
 | P9-UX-03 | Form labels, required fields, hints, errors and success announcement are accessible | Testing Library and Playwright accessibility assertions | Pending |
 | P9-UX-04 | Recoverable failure preserves user input; busy state prevents accidental double submit | Browser tests with intercepted failure/retry | Pending |
