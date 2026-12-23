@@ -12,7 +12,7 @@ async function quoteFor(customerId:string,enquiryId:string,category:"stencils"|"
 async function items(orderId:string){return (await db.collection("orderItems").where("orderId","==",orderId).get()).docs;}
 async function firstItem(orderId:string){const found=await items(orderId);const item=found[0];if(!item)throw new Error("Expected an order item.");return item;}
 afterAll(async()=>{
- const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["communications","createdBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
+ const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["communications","createdBy"],["attachmentMetadata","uploadedBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
 });
 describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
@@ -128,6 +128,12 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("customerId")).toBe(target.customerId);
   const old=await db.collection("customers").doc(source.customerId).get();
   expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);await expect(updateCustomer({customerId:source.customerId,data:{displayName:"Attempted edit"},actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+ });
+ it("blocks customer merge while private attachment paths still belong to the source",async()=>{
+  const source=await customer("Attachment Source"),target=await customer("Attachment Target");
+  await db.collection("attachmentMetadata").add({ownerType:"customer",ownerId:source.customerId,uploadedBy:actorUid,storageObjectPath:"private/customer/source/object",status:"private"});
+  await expect(mergeCustomerRecords({sourceCustomerId:source.customerId,targetCustomerId:target.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+  expect((await db.collection("customers").doc(source.customerId).get()).get("status")).toBe("active");
  });
  it("refuses customer merges that exceed the bounded related-record cap without partial writes",async()=>{
   const source=await customer("Merge Cap Source"),target=await customer("Merge Cap Target");
