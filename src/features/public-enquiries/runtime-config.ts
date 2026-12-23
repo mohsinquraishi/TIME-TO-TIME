@@ -1,3 +1,5 @@
+import "server-only";
+
 import { ApiError } from "@/server/http/errors";
 
 export type PublicEnquiryRuntimeConfig = Readonly<{
