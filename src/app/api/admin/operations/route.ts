@@ -1,4 +1,5 @@
 import { withAdminApi } from "@/lib/auth/with-admin-api";
+import { ApiError } from "@/server/http/errors";
 import { readIdempotencyKey } from "@/lib/platform/common";
 import { readJsonBody } from "@/server/http/json";
 import { jsonSuccess } from "@/server/http/handler";
@@ -6,14 +7,14 @@ import { operationsCommandSchema } from "@/lib/operations/schemas";
 import {
  assignEnquiry, cancelOrderItem, confirmStencilPayment, convertApprovedQuote, createQuote, createStencilFeasibility,
  decideQuote, findCustomerDuplicates, issueQuote, linkEnquiryCustomer, listOperations, mergeCustomerRecords,
- recordChimneyMeasurement, recordFulfilment, recordQualityCheck, reviseQuote, transitionEnquiry, transitionOrderItem,
+ recordChimneyMeasurement, recordFulfilment, recordQualityCheck, recordMotorTransport, createItemChangeRequest, decideItemChangeRequest, reviseQuote, transitionEnquiry, transitionOrderItem,
 } from "@/lib/operations/service";
 export const runtime="nodejs";
 
 export const GET=withAdminApi(async(request,context)=>{
  const url=new URL(request.url);const resource=url.searchParams.get("resource");
- if(resource==="duplicates"){const customerId=url.searchParams.get("customerId");if(!customerId)throw new Error("Customer ID is required.");return jsonSuccess(await findCustomerDuplicates(customerId),context);}
- if(resource!=="quotes"&&resource!=="orders"&&resource!=="production"&&resource!=="enquiries")throw new Error("Invalid operations resource.");
+ if(resource==="duplicates"){const customerId=url.searchParams.get("customerId");if(!customerId)throw new ApiError("INVALID_REQUEST");return jsonSuccess(await findCustomerDuplicates(customerId),context);}
+ if(resource!=="quotes"&&resource!=="orders"&&resource!=="production"&&resource!=="enquiries")throw new ApiError("INVALID_REQUEST");
  return jsonSuccess(await listOperations(resource,{pageSize:url.searchParams.get("pageSize"),cursor:url.searchParams.get("cursor"),status:url.searchParams.get("status")}),context);
 });
 
@@ -37,6 +38,9 @@ export const POST=withAdminApi(async(request,context,admin)=>{
   case "item.quality":result=await recordQualityCheck({...command,...actor});break;
   case "item.cancel":result=await cancelOrderItem({...command,...actor});break;
   case "fulfilment.create":result=await recordFulfilment({...command.data,...actor});break;
+  case "motor.transport":result=await recordMotorTransport({...command,...actor});break;
+  case "item.changeRequest":result=await createItemChangeRequest({...command,...actor});break;
+  case "item.changeDecision":result=await decideItemChangeRequest({...command,...actor});break;
  }
  return jsonSuccess(result,context,("replayed" in result&&result.replayed===true)?200:201);
 });
