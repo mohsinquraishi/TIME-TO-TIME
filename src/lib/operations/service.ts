@@ -4,7 +4,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
 import { assertRecordId, parsePageSize, runIdempotentTransaction } from "@/lib/platform/common";
-import { canStartStencilDesign, canTransitionEnquiry, canTransitionItem, calculateQuoteTotals, isAllowedMotorCoverHp, isHyderabadCity, remainingToFulfil, type ProductCategory } from "./domain";
+import { canStartStencilDesign, canTransitionEnquiry, canTransitionItem, calculateQuoteTotals, isAllowedMotorCoverHp, isBulkMotorTransportEligible, isHyderabadCity, remainingToFulfil, type ProductCategory } from "./domain";
 import type { z } from "zod";
 import * as schema from "./schemas";
 
@@ -230,7 +230,7 @@ export async function recordQualityCheck(input:{orderItemId:string;result:"passe
 export async function recordMotorTransport(input:{orderItemId:string;provider:"porter"|"other";customerPaid:true;reference?:string|undefined;notes?:string|undefined}&Actor){
  assertRecordId(input.orderItemId);const db=getAdminDb(),ref=db.collection("orderItems").doc(input.orderItemId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`motor.transport:${input.orderItemId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{provider:input.provider,customerPaid:input.customerPaid,reference:input.reference??null,notes:input.notes??null},execute:async tx=>{
-  const item=await tx.get(ref);if(!item.exists||item.get("productCategory")!=="motor_covers")throw new ApiError("NOT_FOUND");if(Number(item.get("orderedQuantity"))<=10||item.get("stage")!=="ready_for_collection")throw new ApiError("CONFLICT");
+  const item=await tx.get(ref);if(!item.exists||item.get("productCategory")!=="motor_covers")throw new ApiError("NOT_FOUND");if(!isBulkMotorTransportEligible(Number(item.get("orderedQuantity")))||item.get("stage")!=="ready_for_collection")throw new ApiError("CONFLICT");
   tx.update(ref,{stage:"delivery_arranged",transportArrangement:{provider:input.provider,customerPaid:true,reference:input.reference??null,notes:input.notes??null,recordedAt:FieldValue.serverTimestamp(),recordedBy:input.actorUid},updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
   appendEvent(tx,{entityType:"orderItem",entityId:ref.id,action:"motor.transport_arranged",summary:"Customer-paid bulk transport manually recorded",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{provider:input.provider,customerPaid:true}});
   return{orderItemId:ref.id,stage:"delivery_arranged"};
