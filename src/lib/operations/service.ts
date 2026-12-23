@@ -27,6 +27,7 @@ export async function findCustomerDuplicates(customerId:string){
  const [phoneMatches,nameMatches,businessMatches]=await Promise.all([
   phone?db.collection("customers").where("normalizedPhone","==",phone).limit(11).get():Promise.resolve(null),
   name?db.collection("customers").where("normalizedName","==",name).limit(11).get():Promise.resolve(null),
+  businessName?db.collection("customers").where("normalizedBusinessName","==",businessName).limit(11).get():Promise.resolve(null),
  ]);
  const map=new Map<string,{id:string;displayName:string;primaryPhone:string|null;reasons:string[]}>();
  for(const [reason,snap] of [["phone",phoneMatches],["name",nameMatches],["business_name",businessMatches]] as const){for(const doc of snap?.docs??[]){if(doc.id===customerId||doc.get("status")==="merged")continue;const current=map.get(doc.id)??{id:doc.id,displayName:String(doc.get("displayName")??""),primaryPhone:(doc.get("primaryPhone") as string|null)??null,reasons:[]};current.reasons.push(reason);map.set(doc.id,current);}}
