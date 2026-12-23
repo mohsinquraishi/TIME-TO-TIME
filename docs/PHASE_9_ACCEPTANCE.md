@@ -34,6 +34,7 @@
 | P9-PROD-06 | Submission creates no customer, quote, order, payment or assignment | Emulator collection assertions | Pending |
 | P9-PROD-07 | Unapproved phone, WhatsApp, address, logo and product images are not published | Static content/media review | Pending |
 | P9-PROD-08 | Gallery provides a clear empty state until approved photos are available | Browser/content test | Pending |
+| P9-PROD-09 | Form explains the actual enquiry-recording purpose without unsupported legal/privacy promises | Content review and browser assertion | Pending |
 
 ## 3. Experience acceptance
 
@@ -45,6 +46,7 @@
 | P9-UX-04 | Recoverable failure preserves user input; busy state prevents accidental double submit | Browser tests with intercepted failure/retry | Pending |
 | P9-UX-05 | Focus, contrast, zoom/reflow and reduced-motion behaviour meet WCAG 2.2 AA target | Automated checks plus manual checklist; do not claim full certification from automation alone | Pending |
 | P9-UX-06 | No essential information depends on photos, colour or animation | Content and keyboard review | Pending |
+| P9-UX-07 | Form includes a concise data-use note and warning not to submit sensitive identity/payment details | Browser/content test | Pending |
 
 ## 4. Required verification commands
 
