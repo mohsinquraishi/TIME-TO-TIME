@@ -1,7 +1,7 @@
 # Time To Time — Phase-Based Backlog
 
 **Status:** Reorganised under the owner-approved roadmap; item-level implementation status remains subject to verification  
-**Last updated:** 22 December 2026  
+**Last updated:** 23 December 2026  
 **Rule:** A backlog item is not complete until its owning phase acceptance evidence is recorded.
 
 ## Phase 0 — Repository transition and audit
@@ -133,16 +133,20 @@
 ## Phase 9 — Public website and enquiry intake
 - [x] Audit the merged Phase 4–8 route, data, server, auth and design foundations before implementation.
 - [x] Define public routes, content source, product facts, public/private data boundary and enquiry command contract.
-- [x] Record delegated decisions D-162–D-168; keep unapproved assets/contact details and deployment-specific ingress/secret/TTL as explicit gates.
+- [x] Record delegated decisions D-162–D-169; keep unapproved assets/contact details and deployment-specific ingress/secret/TTL as explicit gates.
 - [x] Define Engineering, Product and Experience acceptance criteria and verification matrix.
-- [ ] Implement responsive home, product index and three product detail pages.
-- [ ] Implement gallery route with approved-media-only publication and honest empty state until assets are approved.
-- [ ] Implement accessible contact/enquiry form and clear validation, busy, success and recoverable error states.
-- [ ] Implement server-only public intake into Phase 8 enquiries, forced website source, server actor, atomic activity/audit and idempotency.
-- [ ] Implement same-origin, bounded JSON, trusted-proxy client IP resolution, HMAC durable rate limit, honeypot and minimum-dwell controls.
-- [ ] Show website-submitted contact details in protected admin enquiry detail without exposing private data publicly.
-- [ ] Add public route, schema, rate-limit, emulator and browser regression tests; preserve Firestore default-deny.
-- [ ] Pass all Phase 9 CI gates, review changed-file ownership, merge to canonical main and verify post-merge CI.
+- [x] Implement responsive home, product index and three product detail pages using one typed public catalogue.
+- [x] Implement gallery route with an honest empty state until approved assets are available.
+- [x] Implement accessible contact/enquiry form with category preselection, data-use note, validation, busy, success and recoverable error states.
+- [x] Implement server-only public intake into Phase 8 enquiries, forced Website source, public actor, atomic activity/audit and durable idempotency.
+- [x] Implement same-origin, bounded JSON, strict validation, trusted-proxy client IP resolution, HMAC durable rate limit, honeypot and minimum-dwell controls.
+- [x] Require verified production trusted-proxy, server-only HMAC secret and Firestore TTL readiness before enabling intake.
+- [x] Show website-submitted contact details in protected admin enquiry list/detail without exposing private data publicly.
+- [x] Add public route, schema, catalogue, rate-limit, emulator and browser regression tests; preserve Firestore default-deny.
+- [x] Pass PR-head CI #51351801895: 65 unit/component, 15 Playwright and 30 Auth/Firestore emulator tests; lint, strict typecheck, production build, clean install, dependency audit gates, credential scan and server/client boundary checks passed.
+- [x] Merge PR #27 to canonical main as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; post-merge main CI #51352324740 passed.
+- [x] Complete Phase 9 acceptance, ownership and freeze records.
+
 ## Phase 10 — CRM, quotations, orders and production
 - [ ] Record all WhatsApp, phone, walk-in and website enquiries/orders.
 - [ ] Extend Phase 8 customer records with duplicate review/merge, advanced CRM and customer linking controls.
