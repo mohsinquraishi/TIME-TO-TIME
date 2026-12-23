@@ -134,11 +134,11 @@ export function EnquiryForm({ initialCategory }: Props) {
         </div>
       </fieldset>
 
-      <label className={styles.field}>
-        <span>Tell us about your requirements <span aria-hidden="true">*</span></span>
+      <div className={styles.field}>
+        <label htmlFor="enquiry-message">Tell us about your requirements <span aria-hidden="true">*</span></label>
         <textarea id="enquiry-message" name="message" rows={5} maxLength={3000} required aria-describedby="enquiry-message-hint" />
         <span id="enquiry-message-hint" className={styles.hint}>Include the size, quantity or other details you already know. You can discuss feasibility with the business.</span>
-      </label>
+      </div>
 
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>
