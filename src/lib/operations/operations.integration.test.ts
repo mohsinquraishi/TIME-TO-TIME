@@ -12,7 +12,7 @@ async function quoteFor(customerId:string,enquiryId:string,category:"stencils"|"
 async function items(orderId:string){return (await db.collection("orderItems").where("orderId","==",orderId).get()).docs;}
 async function firstItem(orderId:string){const found=await items(orderId);const item=found[0];if(!item)throw new Error("Expected an order item.");return item;}
 afterAll(async()=>{
- const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
+ const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["communications","createdBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
 });
 describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
@@ -35,6 +35,16 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("status")).toBe("converted_to_order");
   expect(order.orderId).toBeTruthy();
+ });
+ it("allows only one concurrent customer decision for an issued quote version",async()=>{
+  const c=await customer("Concurrent Decision Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});
+  await issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const results=await Promise.allSettled([
+   decideQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,decision:"approved",method:"phone",actorUid,requestId:randomUUID(),idempotencyKey:key()}),
+   decideQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,decision:"rejected",method:"phone",actorUid,requestId:randomUUID(),idempotencyKey:key()}),
+  ]);
+  expect(results.filter(result=>result.status==="fulfilled")).toHaveLength(1);
+  expect(results.filter(result=>result.status==="rejected")).toHaveLength(1);
  });
  it("revises quotations without changing issued/decided version content",async()=>{
   const c=await customer("Quote Revision Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});
@@ -59,6 +69,13 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const saved=await db.collection("orderItems").doc(item.id).get();
   expect(saved.get("stage")).toBe("designing");expect(saved.get("paymentConfirmationReference")).toBe("TEST-PAID");
  });
+ it("rejects a stale chimney measurement version when a newer site visit is recorded",async()=>{
+  const c=await customer("Stale Measurement Customer"),e=await enquiry(c.customerId,"chimneys");
+  const m1=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Site address",visitAt:new Date(Date.now()-7200000).toISOString(),unit:"mm",measurements:[{label:"Length",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Site address",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Length",value:110}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const q=await quoteFor(c.customerId,e.enquiryId,"chimneys",{measurementVersionId:m1.measurementVersionId});
+  await expect(issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+ });
  it("requires a completed Hyderabad measurement version before chimney quote issue and manufacture",async()=>{
   const c=await customer("Chimney Customer"),e=await enquiry(c.customerId,"chimneys");
   const m=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Test address only",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Test measurement",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
@@ -72,8 +89,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
  });
  it("converts one approved motor-cover quote once and enforces quality, bulk transport and partial fulfilment",async()=>{
   const c=await customer("Motor Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:2},12);await approve(q.quoteId,q.quoteVersionId);
-  const first=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  const second=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const [first,second]=await Promise.all([convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()}),convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()})]);
   expect(second.orderId).toBe(first.orderId);const item=await firstItem(first.orderId);
   const change=await createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{hp:1.5},reason:"Customer approved a different motor rating.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await decideItemChangeRequest({changeRequestId:change.changeRequestId,decision:"approved",method:"phone",notes:"Customer confirmed change.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
@@ -100,6 +116,13 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("customerId")).toBe(target.customerId);
   const old=await db.collection("customers").doc(source.customerId).get();
   expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);
+ });
+ it("refuses customer merges that exceed the bounded related-record cap without partial writes",async()=>{
+  const source=await customer("Merge Cap Source"),target=await customer("Merge Cap Target");
+  const batchSize=100;for(let offset=0;offset<101;offset+=batchSize){const batch=db.batch();for(let index=offset;index<Math.min(offset+batchSize,101);index++){const ref=db.collection("communications").doc();batch.create(ref,{customerId:source.customerId,createdBy:actorUid,createdAt:new Date(),channel:"phone",direction:"internal",body:"Test fixture"});}await batch.commit();}
+  await expect(mergeCustomerRecords({sourceCustomerId:source.customerId,targetCustomerId:target.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+  expect((await db.collection("customers").doc(source.customerId).get()).get("status")).toBe("active");
+  expect((await db.collection("communications").where("customerId","==",source.customerId).get()).size).toBe(101);
  });
  it("prevents cancellation beyond the remaining active quantity",async()=>{
   const c=await customer("Cancel Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:0.5},5);await approve(q.quoteId,q.quoteVersionId);
