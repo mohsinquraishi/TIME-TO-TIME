@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { createCustomer,createEnquiry,createLocation } from "@/lib/platform/service";
+import { createCustomer,createEnquiry,createLocation,updateCustomer } from "@/lib/platform/service";
 import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
@@ -115,7 +115,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect(result.relatedRecordCount).toBeGreaterThan(0);
   expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("customerId")).toBe(target.customerId);
   const old=await db.collection("customers").doc(source.customerId).get();
-  expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);
+  expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);await expect(updateCustomer({customerId:source.customerId,data:{displayName:"Attempted edit"},actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
  });
  it("refuses customer merges that exceed the bounded related-record cap without partial writes",async()=>{
   const source=await customer("Merge Cap Source"),target=await customer("Merge Cap Target");
