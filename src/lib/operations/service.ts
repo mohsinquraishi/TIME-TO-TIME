@@ -148,8 +148,11 @@ export async function getOrderDetail(orderId:string){
   db.collection("orderItems").where("orderId","==",orderId).orderBy("createdAt","asc").limit(100).get(),
   db.collection("fulfilments").where("orderId","==",orderId).orderBy("fulfilledAt","desc").limit(50).get(),
  ]);
- const histories=await Promise.all(items.docs.map(item=>db.collection("orderItemEvents").where("entityId","==",item.id).orderBy("occurredAt","desc").limit(25).get()));
- return{order:{id:order.id,...order.data()},items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index].docs.map(asPlain)})),fulfilments:fulfilments.docs.map(asPlain)};
+ const [histories,changeRequests]=await Promise.all([
+  Promise.all(items.docs.map(item=>db.collection("orderItemEvents").where("entityId","==",item.id).orderBy("occurredAt","desc").limit(25).get())),
+  Promise.all(items.docs.map(item=>db.collection("orderItemChangeRequests").where("orderItemId","==",item.id).orderBy("requestedAt","desc").limit(20).get())),
+ ]);
+ return{order:{id:order.id,...order.data()},items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index].docs.map(asPlain),changeRequests:changeRequests[index].docs.map(asPlain)})),fulfilments:fulfilments.docs.map(asPlain)};
 }
 
 export async function listEnquiryStatusHistory(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("enquiryStatusEvents").where("entityId","==",enquiryId).orderBy("occurredAt","desc").limit(50).get();return snap.docs.map(asPlain);}
