@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./enquiry-form.module.css";
 
 type Category = "stencils" | "motor_covers" | "chimneys";
@@ -17,7 +17,8 @@ function createIdempotencyKey(): string {
 }
 
 export function EnquiryForm({ initialCategory }: Props) {
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef<number | null>(null);
+  useEffect(() => { startedAt.current = Date.now(); }, []);
   const pending = useRef<{ payload: string; key: string } | null>(null);
   const [selected, setSelected] = useState<Category[]>(initialCategory ? [initialCategory] : []);
   const [busy, setBusy] = useState(false);
@@ -49,7 +50,7 @@ export function EnquiryForm({ initialCategory }: Props) {
       productCategories: selected,
       message: String(values.get("message") ?? ""),
       website: String(values.get("website") ?? ""),
-      formStartedAt: startedAt.current,
+      formStartedAt: startedAt.current ?? Date.now(),
     };
     const serialized = JSON.stringify(payload);
     if (!pending.current || pending.current.payload !== serialized) {
