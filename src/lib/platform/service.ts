@@ -377,7 +377,7 @@ export async function listEnquiries(params: { pageSize: string | null; cursor: s
   const pageSize = parsePageSize(params.pageSize);
   let query: Query<DocumentData> = getAdminDb().collection("enquiries");
   if (params.status) {
-    if (!["new", "in_progress", "waiting_for_customer", "closed", "not_proceeding"].includes(params.status)) {
+    if (!["new", "contacted", "requirements_pending", "feasibility_checking", "quotation_pending", "quotation_sent", "awaiting_customer_decision", "approved", "converted_to_order", "not_proceeding"].includes(params.status)) {
       throw new ApiError("INVALID_REQUEST");
     }
     query = query.where("status", "==", params.status);
