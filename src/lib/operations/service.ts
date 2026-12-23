@@ -40,9 +40,9 @@ export async function mergeCustomerRecords(input:{sourceCustomerId:string;target
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:"customer.merge",idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{sourceCustomerId,targetCustomerId},execute:async tx=>{
   const [source,target]=await Promise.all([tx.get(sourceRef),tx.get(targetRef)]);if(!source.exists||!target.exists)throw new ApiError("NOT_FOUND");if(source.get("status")==="merged"||target.get("status")!=="active")throw new ApiError("CONFLICT");
   const collections=["customerContacts","customerLocations","enquiries","communications","followUps","quotes","orders"] as const;
-  const snapshots=await Promise.all(collections.map(name=>tx.get(db.collection(name).where("customerId","==",sourceCustomerId).limit(101))));
+  const [snapshots,attachments]=await Promise.all([Promise.all(collections.map(name=>tx.get(db.collection(name).where("customerId","==",sourceCustomerId).limit(101)))),tx.get(db.collection("attachmentMetadata").where("ownerType","==","customer").where("ownerId","==",sourceCustomerId).limit(1))]);
   const refs=snapshots.flatMap(s=>s.docs.map(d=>({ref:d.ref,collection:d.ref.parent.id})));
-  if(refs.length>100)throw new ApiError("CONFLICT");
+  if(refs.length>100||!attachments.empty)throw new ApiError("CONFLICT");
   for(const item of refs)tx.update(item.ref,{customerId:targetCustomerId,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,mergedFromCustomerId:sourceCustomerId});
   tx.update(sourceRef,{status:"merged",mergedIntoCustomerId:targetCustomerId,mergedAt:FieldValue.serverTimestamp(),mergedBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
   appendEvent(tx,{entityType:"customer",entityId:targetCustomerId,action:"customer.merged",summary:"Customer records merged",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"customerMergeEvents",eventData:{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length}});
