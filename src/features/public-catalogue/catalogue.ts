@@ -2,7 +2,7 @@ export const PUBLIC_PRODUCTS = [
   {
     slug: "stencils",
     name: "GI-sheet stencils",
-    summary: "GI-sheet stencils in the stated size range.",
+    summary: "GI-sheet stencils in sizes from 0.5 to 24 inches.",
     facts: [
       "Sizes from 0.5 to 24 inches.",
       "Larger sizes may be requested.",
@@ -13,7 +13,7 @@ export const PUBLIC_PRODUCTS = [
   {
     slug: "motor-covers",
     name: "GI-sheet motor covers",
-    summary: "GI-sheet motor covers in the listed motor sizes.",
+    summary: "GI-sheet motor covers for 0.5 HP, 1 HP, 1.5 HP and 2 HP motors.",
     facts: ["0.5 HP", "1 HP", "1.5 HP", "2 HP"],
     enquiryLabel: "Enquire about motor covers",
   },
