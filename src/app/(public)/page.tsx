@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProductCards, } from "@/components/public/site";
+import { ProductCards } from "@/components/public/site";
 import styles from "@/components/public/site.module.css";
 
 export const metadata = {
