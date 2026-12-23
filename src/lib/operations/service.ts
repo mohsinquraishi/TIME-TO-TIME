@@ -23,13 +23,13 @@ function snapshotCustomer(doc:DocumentSnapshot){return{id:doc.id,customerType:do
 
 export async function findCustomerDuplicates(customerId:string){
  assertRecordId(customerId);const db=getAdminDb();const customer=await db.collection("customers").doc(customerId).get();if(!customer.exists)throw new ApiError("NOT_FOUND");
- const phone=String(customer.get("normalizedPhone")??"");const name=String(customer.get("normalizedName")??"");
- const [phoneMatches,nameMatches]=await Promise.all([
+ const phone=String(customer.get("normalizedPhone")??"");const name=String(customer.get("normalizedName")??"");const businessName=String(customer.get("normalizedBusinessName")??"");
+ const [phoneMatches,nameMatches,businessMatches]=await Promise.all([
   phone?db.collection("customers").where("normalizedPhone","==",phone).limit(11).get():Promise.resolve(null),
   name?db.collection("customers").where("normalizedName","==",name).limit(11).get():Promise.resolve(null),
  ]);
  const map=new Map<string,{id:string;displayName:string;primaryPhone:string|null;reasons:string[]}>();
- for(const [reason,snap] of [["phone",phoneMatches],["name",nameMatches]] as const){for(const doc of snap?.docs??[]){if(doc.id===customerId||doc.get("status")==="merged")continue;const current=map.get(doc.id)??{id:doc.id,displayName:String(doc.get("displayName")??""),primaryPhone:(doc.get("primaryPhone") as string|null)??null,reasons:[]};current.reasons.push(reason);map.set(doc.id,current);}}
+ for(const [reason,snap] of [["phone",phoneMatches],["name",nameMatches],["business_name",businessMatches]] as const){for(const doc of snap?.docs??[]){if(doc.id===customerId||doc.get("status")==="merged")continue;const current=map.get(doc.id)??{id:doc.id,displayName:String(doc.get("displayName")??""),primaryPhone:(doc.get("primaryPhone") as string|null)??null,reasons:[]};current.reasons.push(reason);map.set(doc.id,current);}}
  return{sourceCustomerId:customerId,candidates:[...map.values()].slice(0,10)};
 }
 
