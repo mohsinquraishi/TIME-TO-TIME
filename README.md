@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–8 are accepted and merged. Phase 8 [PR #26](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/26) squash-merged as `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef`; final PR-head CI #51089417294 and post-merge main CI #51089968164 passed 37 unit/component, 7 browser and 26 Auth/Firestore emulator tests. Current sequential phase: Phase 9 — public website and enquiries (architecture and acceptance baseline defined; implementation in progress).
+**Project status:** Phases 0–9 are accepted and merged. Phase 9 [PR #27](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/27) squash-merged as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; PR-head CI #51351801895 and post-merge main CI #51352324740 passed 65 unit/component, 15 browser and 30 Auth/Firestore emulator tests. Current sequential phase: Phase 10 — CRM, quotations, orders and production.
 
 ## Current planning documents
 
