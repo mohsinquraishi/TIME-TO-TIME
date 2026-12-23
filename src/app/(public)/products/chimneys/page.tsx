@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function ChimneysPage() {
   return (
-    <PublicPage>
+    
       <main id="main-content" className={styles.main}>
         <PageIntro eyebrow="Products / Chimneys" title="Custom GI-sheet chimneys" description="Time To Time makes custom GI-sheet chimneys. A site measurement is required before a quotation can be prepared." />
         <div className={styles.contentGrid}>
@@ -22,6 +22,6 @@ export default function ChimneysPage() {
           </aside>
         </div>
       </main>
-    </PublicPage>
+    
   );
 }
