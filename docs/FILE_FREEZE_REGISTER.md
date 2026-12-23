@@ -136,6 +136,17 @@ Phase 5 files are frozen after PR #19 merge and successful PR-head/main CI. The 
 Phase 6 acceptance does not freeze implementation adapters or feature data: shared persistence adapters are Phase 8; authentication and rules are Phase 7; feature repositories belong to their feature phases. No cloud resource, backup schedule, TTL policy or production data is created by the Phase 6 architecture work.
 
 
+## Phase 9 public website and enquiries — planning baseline; implementation active
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md`, `docs/PHASE_9_ACCEPTANCE.md` | Planning baseline and acceptance criteria defined on Phase 9 branch | Freeze after Phase 9 acceptance; change only for demonstrated defect or approved requirement/decision change. |
+| `docs/DECISIONS.md` D-162–D-168 | Delegated technical decisions recorded | Preserve confirmed product facts and fail-closed security; owner approval remains required for business/asset/contact/infrastructure gates. |
+| `src/app/(public)/**`, `src/components/public/**`, `src/features/public-catalogue/**`, `src/features/public-enquiries/**` | Phase 9-owned implementation in progress | No unapproved assets/contact, pricing, ecommerce, account or external tracking additions. |
+| `src/app/api/public/enquiries/route.ts`, `src/lib/public-enquiries/**` | Phase 9-owned public intake in progress | Server-only, same-origin, bounded, strict validation, trusted proxy, HMAC rate limit, idempotency, atomic audit/activity; fail closed without verified config. |
+| Admin enquiry list/detail, `src/server/http/errors.ts`, `firestore.indexes.json`, emulator/browser harness | Shared Phase 8/5/6/7/4 files planned for minimal reopen | Reopen only for the recorded integration/test needs; preserve all existing security/data contracts and run full regression. |
+| `firestore.rules`, `package.json`, `package-lock.json`, Firebase project configuration | Frozen / unchanged unless evidence requires otherwise | No public client grants, no new dependencies, no live Firebase or billing changes. |
+
 ## Phase 8 shared business platform — accepted, merged and frozen
 
 | File / item | Status | Change rule |
