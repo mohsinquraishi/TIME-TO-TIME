@@ -12,7 +12,7 @@ export default function StencilsPage() {
         <PageIntro eyebrow="Products / Stencils" title="GI-sheet stencils" description="Time To Time makes GI-sheet stencils. Share the size and design requirements you have in mind so the business can discuss feasibility." />
         <div className={styles.contentGrid}>
           <section className={styles.contentPanel}>
-            <h2>Confirmed stencil information</h2>
+            <h2>Stencil sizes and availability</h2>
             <ProductFacts facts={["Sizes from 0.5 to 24 inches.", "Larger sizes may be requested.", "Available designs are limited."]} />
             <p className={styles.note}>Stencil work is enquiry-led. Requirements, feasibility and quotation are discussed with the business before design work begins. There is no online checkout.</p>
           </section>
