@@ -24,6 +24,7 @@ export const itemChangeRequestSchema=z.object({proposedSpecifications:z.record(z
 export const itemChangeDecisionSchema=z.object({decision:z.enum(["approved","rejected"]),method:z.enum(["in_person","phone","whatsapp","email","written","other"]),notes:note,evidenceReference:z.string().trim().max(500).optional()}).strict();
 export const customerMergeSchema=z.object({sourceCustomerId:id,targetCustomerId:id,confirm:z.literal(true)}).strict();
 
+export const motorTransportSchema=z.object({provider:z.enum(["porter","other"]),customerPaid:z.literal(true),reference:z.string().trim().max(200).optional(),notes:note}).strict();
 export const operationsCommandSchema=z.discriminatedUnion("action",[
  z.object({action:z.literal("enquiry.transition"),enquiryId:id,toStatus:z.enum(ENQUIRY_STATUSES),reason:z.string().trim().min(1).max(1000).optional()}).strict(),
  z.object({action:z.literal("enquiry.linkCustomer"),enquiryId:id,customerId:id}).strict(),
@@ -41,4 +42,7 @@ export const operationsCommandSchema=z.discriminatedUnion("action",[
  z.object({action:z.literal("item.quality"),orderItemId:id,result:z.enum(["passed","failed"]),findings:z.string().trim().min(1).max(3000)}).strict(),
  z.object({action:z.literal("item.cancel"),orderItemId:id,quantity,reason:z.string().trim().min(1).max(1000)}).strict(),
  z.object({action:z.literal("fulfilment.create"),data:fulfilmentSchema}).strict(),
+ z.object({action:z.literal("motor.transport"),orderItemId:id,provider:z.enum(["porter","other"]),customerPaid:z.literal(true),reference:z.string().trim().max(200).optional(),notes:note}).strict(),
+ z.object({action:z.literal("item.changeRequest"),orderItemId:id,proposedSpecifications:z.record(z.string(),z.unknown()),reason:z.string().trim().min(1).max(1000)}).strict(),
+ z.object({action:z.literal("item.changeDecision"),changeRequestId:id,decision:z.enum(["approved","rejected"]),method:z.enum(["in_person","phone","whatsapp","email","written","other"]),notes:note,evidenceReference:z.string().trim().max(500).optional()}).strict(),
 ]);
