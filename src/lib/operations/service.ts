@@ -132,3 +132,21 @@ export async function issueQuote(input:{quoteId:string;quoteVersionId:string}&Ac
  }});return{...result.value,replayed:result.replayed};
 }
 
+
+export async function getQuoteDetail(quoteId:string){
+ assertRecordId(quoteId);const db=getAdminDb();const ref=db.collection("quotes").doc(quoteId);const quote=await ref.get();if(!quote.exists)throw new ApiError("NOT_FOUND");
+ const [versions,decisions]=await Promise.all([
+  db.collection("quoteVersions").where("quoteId","==",quoteId).orderBy("versionNumber","desc").limit(25).get(),
+  db.collection("quoteApprovals").where("quoteId","==",quoteId).orderBy("recordedAt","desc").limit(25).get(),
+ ]);
+ return{quote:{id:quote.id,...quote.data()},versions:versions.docs.map(asPlain),decisions:decisions.docs.map(asPlain)};
+}
+export async function getOrderDetail(orderId:string){
+ assertRecordId(orderId);const db=getAdminDb();const ref=db.collection("orders").doc(orderId);const order=await ref.get();if(!order.exists)throw new ApiError("NOT_FOUND");
+ const [items,fulfilments]=await Promise.all([
+  db.collection("orderItems").where("orderId","==",orderId).orderBy("createdAt","asc").limit(100).get(),
+  db.collection("fulfilments").where("orderId","==",orderId).orderBy("fulfilledAt","desc").limit(50).get(),
+ ]);
+ const histories=await Promise.all(items.docs.map(item=>db.collection("orderItemEvents").where("entityId","==",item.id).orderBy("occurredAt","desc").limit(25).get()));
+ return{order:{id:order.id,...order.data()},items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index].docs.map(asPlain)})),fulfilments:fulfilments.docs.map(asPlain)};
+}
