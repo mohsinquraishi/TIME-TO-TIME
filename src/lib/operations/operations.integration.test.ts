@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { createCustomer,createEnquiry } from "@/lib/platform/service";
+import { createCustomer,createEnquiry,createLocation } from "@/lib/platform/service";
 import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
@@ -15,6 +15,12 @@ afterAll(async()=>{
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
 });
 describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
+ it("stores a site-specific contact on a customer location",async()=>{
+  const c=await customer("Location Contact Customer");
+  const location=await createLocation({customerId:c.customerId,data:{label:"Chimney site",locationType:"site",city:"Hyderabad",contactName:"Site Contact",contactPhone:"+91 90000 00002",contactEmail:"site@example.test",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const saved=await db.collection("customerLocations").doc(location.locationId).get();
+  expect(saved.get("contactName")).toBe("Site Contact");expect(saved.get("contactPhone")).toBe("+91 90000 00002");
+ });
  it("enforces enquiry lifecycle against issued and approved quotation state",async()=>{
   const c=await customer("Enquiry Lifecycle Customer"),e=await enquiry(c.customerId,"motor_covers");
   await transitionEnquiry({enquiryId:e.enquiryId,toStatus:"contacted",actorUid,requestId:randomUUID(),idempotencyKey:key()});
