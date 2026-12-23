@@ -53,7 +53,7 @@ The browser submits JSON to `POST /api/public/enquiries`. The server:
 1. Enforces exact same-origin `Origin` matching configured `APP_ORIGIN`; rejects absent or mismatched origins.
 2. Requires `application/json` and enforces an 8 KiB body limit.
 3. Validates a strict Zod schema; derives `source = website`, status `new`, timestamps, actor and request ID on the server.
-4. Uses a visually hidden honeypot and a minimum form-completion interval as supplementary bot signals. Bot-like submissions receive a generic accepted response and are not persisted.
+4. Uses a visually hidden honeypot and a minimum form-completion interval as supplementary bot signals. Bot-like submissions are rejected with a generic validation response and are not persisted.
 5. Resolves the client address only from a configured trusted proxy chain. The exact trusted hop count is deployment-specific; if it is missing, malformed or insufficient, the endpoint fails closed. Never trust an arbitrary leftmost `X-Forwarded-For` value or a caller-provided IP header.
 6. Applies a durable Firestore transaction rate limit of 5 accepted submissions per client address per 15-minute window. The client address is HMACed with a server-only secret; raw IP addresses are never stored. Idempotent retries do not consume another quota slot.
 7. Uses an idempotency key so a network retry cannot create duplicate enquiries. Reusing a key with a different payload returns conflict.
