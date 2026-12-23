@@ -3,7 +3,7 @@ import { FieldPath, FieldValue, Timestamp, type DocumentData, type Query, type Q
 import { getAdminDb } from "@/lib/firebase/admin";
 import { appendAuditEventInTransaction } from "@/lib/audit/audit-event";
 import { ApiError } from "@/server/http/errors";
-import { allocateReferenceInTransaction, assertRecordId, parsePageSize, runIdempotentTransaction } from "@/lib/platform/common";
+import { assertRecordId, parsePageSize, runIdempotentTransaction } from "@/lib/platform/common";
 import { canStartStencilDesign, canTransitionEnquiry, canTransitionItem, calculateQuoteTotals, isAllowedMotorCoverHp, isHyderabadCity, remainingToFulfil, type ProductCategory } from "./domain";
 import type { z } from "zod";
 import * as schema from "./schemas";
@@ -16,7 +16,6 @@ function appendEvent(tx:import("firebase-admin/firestore").Transaction,input:{en
  if(input.eventCollection){const event=db.collection(input.eventCollection).doc();tx.create(event,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),...(input.eventData??{}),schemaVersion:1});}
 }
 function asPlain(doc:QueryDocumentSnapshot<DocumentData>){return{id:doc.id,...doc.data()};}
-function currentYearIndia(){return Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric"}).format(new Date()));}
 function ensureDate(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw new ApiError("VALIDATION_FAILED");return date;}
 function assertAmountTotals(data:QuoteInput){try{return calculateQuoteTotals(data.lines,data.additionalChargesMinor,data.overallDiscountMinor);}catch{throw new ApiError("VALIDATION_FAILED");}}
 function snapshotCustomer(doc:DocumentSnapshot){return{id:doc.id,customerType:doc.get("customerType"),displayName:doc.get("displayName"),businessName:doc.get("businessName")??null,primaryPhone:doc.get("primaryPhone")??null,email:doc.get("email")??null};}
