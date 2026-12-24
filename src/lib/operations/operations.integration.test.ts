@@ -124,6 +124,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const item=await firstItem(order.orderId);expect(item.get("stage")).toBe("measured");
   await expect(createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{measurementVersionId:"stale-measurement"},reason:"Try to attach a stale measurement.",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+  await expect(recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Wrong enquiry-level remeasurement",visitAt:new Date(Date.now()-1800000).toISOString(),unit:"mm",measurements:[{label:"Test",value:120}],actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
   const updatedMeasurement=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,orderItemId:item.id,siteCity:"Hyderabad",siteAddress:"Updated test site",visitAt:new Date(Date.now()-1800000).toISOString(),unit:"mm",measurements:[{label:"Test measurement",value:110}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const remeasuredItem=await db.collection("orderItems").doc(item.id).get();
   expect(remeasuredItem.get("measurementVersionId")).toBe(updatedMeasurement.measurementVersionId);
