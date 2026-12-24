@@ -1,6 +1,6 @@
 # Time To Time — Phase 7 Security Acceptance
 
-**Status:** Original security foundation accepted and merged — targeted post-acceptance rate-limit concurrency regression fix under PR #29; final verification pending  
+**Status:** Accepted, merged and re-frozen — original PR #25 plus targeted rate-limit concurrency fix PR #29; post-merge main CI passed  
 **Phase:** 7 — Authentication, authorization and security  
 **Owner authority:** Routine technical defaults delegated 22 December 2026; identities and production infrastructure remain owner-controlled
 
@@ -69,6 +69,16 @@ Phase 7 is complete only when server-side authentication and authorization are i
 9. Merge after final PR checks pass; verify post-merge main checks. **Verified: PR #25 merged; main CI run #51055180328 passed.**
 10. Record merge SHA, CI run IDs and test counts after merge. **Verified: merge `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; PR-head run #51054460649; post-merge main run #51055180328; 36 unit/component, 6 Playwright and 12 emulator tests passed.**
 
+## 6A. Post-acceptance concurrency regression follow-up — verified
+
+- A later main-branch CI run exposed an intermittent failure in the durable admin-session exchange rate-limit concurrency test.
+- Root cause: the rate-limit timestamp was captured before the retryable Firestore transaction. A request retried after a later request committed could reuse an older timestamp, move `windowStartedAt` backwards and lose a count.
+- Targeted fix merged through [PR #29](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/29) as `bacb791e35bef038f4421259f2a36d8dfad74bb4`.
+- The transaction now samples time inside each callback attempt and clamps it to the persisted window start. The regression test issues ten concurrent requests, asserts the persisted count is exactly ten and confirms later requests are rejected.
+- PR-head CI [#51592199645](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592199645) and post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed.
+- Post-fix main CI passed 87 unit/component tests, 54 Auth/Firestore emulator tests and 16 Playwright tests. The targeted emulator suite includes the concurrent rate-limit regression test.
+- Reopened Phase 7 files are re-frozen. No rate-limit threshold, admin policy, identity, Firebase Rules or production setting changed.
+
 ## 7. Current decision
 
-**Phase 7 is accepted and closed for the repository security-foundation scope.** PR #25 is merged and post-merge main CI passed. Exact owner/father identities and live Firebase Console settings remain owner-controlled production setup gates before production login; no real identities or live settings were created by this phase.
+**Phase 7 is accepted and closed for the repository security-foundation scope, including the verified PR #29 rate-limit regression fix.** PR #25 and PR #29 are merged; post-merge main CI run #51592493470 passed. Exact owner/father identities and live Firebase Console settings remain owner-controlled production setup gates before production login; no real identities or live settings were created by this phase.
