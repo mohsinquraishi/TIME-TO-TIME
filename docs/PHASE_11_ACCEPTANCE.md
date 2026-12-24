@@ -50,7 +50,7 @@ Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROV
 - Non-tax invoice/receipt fields, invoice eligibility/timing, due dates and correction/cancellation rules.
 - Receipt recognition, payment evidence, advances, unapplied balances, allocations and reversals.
 - Refund eligibility/approval/treatment, expense classifications/payment states and reporting semantics.
-- Owner-approved billing identity, proposed number formats and confirmation of the 1 January 2027 fresh start with zero opening balances.
+- Owner-approved billing identity and confirmation of the 1 January 2027 fresh start with zero opening balances. Number format shape is approved by delegated decision D-318; accountant confirmation of sequence gaps, cancelled numbers and retention remains required before activation.
 
 
 ## 5. Test plan required after approval
