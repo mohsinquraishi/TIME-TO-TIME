@@ -76,6 +76,16 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect(results.filter(result=>result.status==="fulfilled")).toHaveLength(1);
   expect(results.filter(result=>result.status==="rejected")).toHaveLength(1);
  });
+ it("rejects conversion replay when the requested version differs from the converted version",async()=>{
+  const cst=await customer("Exact Conversion Version Customer"),e=await enquiry(cst.customerId,"motor_covers"),q=await quoteFor(cst.customerId,e.enquiryId,"motor_covers",{hp:1});
+  await issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await decideQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,decision:"rejected",method:"phone",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const revision=await reviseQuote({quoteId:q.quoteId,data:{currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:"motor_covers",description:"Approved revision",quantity:1,unit:"piece",unitRateMinor:1200,discountMinor:0,specifications:{hp:1.5}}],additionalChargesMinor:0,overallDiscountMinor:0,reason:"Test exact-version conversion."},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await approve(q.quoteId,revision.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:revision.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect(order.orderId).toBeTruthy();
+  await expect(convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+ });
  it("revises quotations without changing issued/decided version content",async()=>{
   const c=await customer("Quote Revision Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});
   await issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
@@ -113,6 +123,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   await approve(q.quoteId,q.quoteVersionId);
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const item=await firstItem(order.orderId);expect(item.get("stage")).toBe("measured");
+  await expect(createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{measurementVersionId:"stale-measurement"},reason:"Try to attach a stale measurement.",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
   await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await recordQualityCheck({orderItemId:item.id,result:"passed",findings:"Chimney quality check passed.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
@@ -127,6 +138,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const c=await customer("Motor Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:2},12);await approve(q.quoteId,q.quoteVersionId);
   const [first,second]=await Promise.all([convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()}),convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()})]);
   expect(second.orderId).toBe(first.orderId);const item=await firstItem(first.orderId);
+  await expect(createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{hp:3},reason:"Invalid motor rating.",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
   const change=await createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{hp:1.5},reason:"Customer approved a different motor rating.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await decideItemChangeRequest({changeRequestId:change.changeRequestId,decision:"approved",method:"phone",notes:"Customer confirmed change.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect((await db.collection("orderItems").doc(item.id).get()).get("specifications")).toEqual({hp:1.5});
