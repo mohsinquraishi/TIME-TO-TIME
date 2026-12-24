@@ -1,0 +1,139 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  refresh: vi.fn(),
+  submit: vi.fn(),
+  clear: vi.fn(),
+  forPayload: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }) }));
+vi.mock("./admin-form-utils", () => ({
+  submitAdminMutation: mocks.submit,
+  useIdempotencyKey: () => ({ clear: mocks.clear, forPayload: mocks.forPayload }),
+}));
+
+import {
+  ChimneyMeasurementForm,
+  FulfilmentForm,
+  ItemChangeRequestForm,
+  QuoteCreateForm,
+} from "./operations-forms";
+
+describe("Phase 10 operational forms", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.submit.mockResolvedValue(undefined);
+    mocks.forPayload.mockReturnValue("phase10-test-idempotency");
+  });
+
+  it("builds a validated quote payload from structured product fields", async () => {
+    render(
+      <QuoteCreateForm
+        customers={[{ value: "customer-1", label: "Test customer · +91 90000 00000" }]}
+        enquiries={[{ value: "enquiry-1", label: "Test enquiry · new", customerId: "customer-1", status: "new" }]}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText("Customer"), { target: { value: "customer-1" } });
+    fireEvent.change(screen.getByLabelText("Currency code (no default)"), { target: { value: "tst" } });
+    fireEvent.change(screen.getByLabelText("Currency decimal precision"), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText("Product category"), { target: { value: "motor_covers" } });
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "1 HP motor cover" } });
+    fireEvent.change(screen.getByLabelText("Quantity"), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText("Unit"), { target: { value: "piece" } });
+    fireEvent.change(screen.getByLabelText("Unit rate (smallest currency unit)"), { target: { value: "1250" } });
+    fireEvent.change(screen.getByLabelText("Motor power"), { target: { value: "1" } });
+
+    fireEvent.submit(screen.getByRole("form", { name: "Create quotation draft" }));
+
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledTimes(1));
+    const payload = mocks.submit.mock.calls[0]?.[2] as { action: string; data: { currencyCode: string; lines: Array<{ productCategory: string; quantity: number; specifications: { hp: number } }> } };
+    expect(payload.action).toBe("quote.create");
+    expect(payload.data.currencyCode).toBe("TST");
+    expect(payload.data.lines[0]).toMatchObject({ productCategory: "motor_covers", quantity: 2, specifications: { hp: 1 } });
+    expect(mocks.clear).toHaveBeenCalledOnce();
+    expect(await screen.findByText("Quotation draft created.")).toBeVisible();
+  });
+
+  it("keeps quote inputs and reports a recoverable validation error", async () => {
+    render(
+      <QuoteCreateForm
+        customers={[{ value: "customer-1", label: "Test customer" }]}
+        enquiries={[]}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText("Customer"), { target: { value: "customer-1" } });
+    fireEvent.change(screen.getByLabelText("Currency code (no default)"), { target: { value: "TST" } });
+    fireEvent.change(screen.getByLabelText("Currency decimal precision"), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText("Product category"), { target: { value: "motor_covers" } });
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Retained description" } });
+    fireEvent.change(screen.getByLabelText("Quantity"), { target: { value: "1" } });
+    fireEvent.change(screen.getByLabelText("Unit"), { target: { value: "piece" } });
+    fireEvent.change(screen.getByLabelText("Motor power"), { target: { value: "1" } });
+
+    fireEvent.submit(screen.getByRole("form", { name: "Create quotation draft" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("actual agreed unit rate");
+    expect(screen.getByLabelText("Description")).toHaveValue("Retained description");
+    expect(mocks.submit).not.toHaveBeenCalled();
+  });
+
+  it("creates chimney measurement versions from labelled measured rows", async () => {
+    render(<ChimneyMeasurementForm customerId="customer-1" enquiryId="enquiry-1" orderItemId="item-1" />);
+
+    fireEvent.change(screen.getByLabelText("Site address"), { target: { value: "Test site, Hyderabad" } });
+    fireEvent.change(screen.getByLabelText("Actual visit date and time"), { target: { value: "2026-12-24T10:00" } });
+    fireEvent.change(screen.getByLabelText("Measurement unit"), { target: { value: "mm" } });
+    fireEvent.change(screen.getByLabelText("Dimension label"), { target: { value: "Width" } });
+    fireEvent.change(screen.getByLabelText("Measured value"), { target: { value: "1200" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add another measurement" }));
+    expect(screen.getAllByLabelText("Dimension label")).toHaveLength(2);
+
+    fireEvent.submit(screen.getByRole("form", { name: "Record order-item chimney remeasurement" }));
+
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledTimes(1));
+    const payload = mocks.submit.mock.calls[0]?.[2] as { action: string; data: { orderItemId: string; measurements: Array<{ label: string; value: number }> } };
+    expect(payload.action).toBe("chimney.measurement");
+    expect(payload.data.orderItemId).toBe("item-1");
+    expect(payload.data.measurements).toEqual([{ label: "Width", value: 1200 }]);
+  });
+
+  it("requires explicit confirmation before recording fulfilment", async () => {
+    render(<FulfilmentForm orderId="order-1" orderItemId="item-1" />);
+
+    fireEvent.change(screen.getByLabelText("Method"), { target: { value: "collection" } });
+    fireEvent.change(screen.getByLabelText("Actual date and time"), { target: { value: "2026-12-24T10:00" } });
+    fireEvent.change(screen.getByLabelText("Recipient"), { target: { value: "Test recipient" } });
+    fireEvent.change(screen.getByLabelText("Destination"), { target: { value: "Shop collection" } });
+    fireEvent.change(screen.getByLabelText("Quantity fulfilled"), { target: { value: "1" } });
+
+    fireEvent.submit(screen.getByRole("form", { name: "Record collection or delivery" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirm that the collection or delivery has actually taken place");
+    expect(mocks.submit).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /I confirm this collection or delivery has actually taken place/ }));
+    fireEvent.submit(screen.getByRole("form", { name: "Record collection or delivery" }));
+
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledTimes(1));
+    const payload = mocks.submit.mock.calls[0]?.[2] as { action: string; data: { items: Array<{ orderItemId: string; quantity: number }> } };
+    expect(payload.action).toBe("fulfilment.create");
+    expect(payload.data.items).toEqual([{ orderItemId: "item-1", quantity: 1 }]);
+  });
+
+  it("offers product-specific fields for specification change requests", async () => {
+    render(<ItemChangeRequestForm orderItemId="item-1" category="motor_covers" currentSpecifications={{ hp: 1 }} />);
+
+    expect(screen.getByLabelText("Requested motor power")).toHaveValue("1");
+    fireEvent.change(screen.getByLabelText("Requested motor power"), { target: { value: "1.5" } });
+    fireEvent.change(screen.getByLabelText("Reason for change"), { target: { value: "Customer requested the confirmed 1.5 HP variant." } });
+    fireEvent.submit(screen.getByRole("form", { name: "Request order item specification change" }));
+
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledTimes(1));
+    const payload = mocks.submit.mock.calls[0]?.[2] as { action: string; data: { proposedSpecifications: { hp: number } } };
+    expect(payload.action).toBe("item.changeRequest");
+    expect(payload.data.proposedSpecifications.hp).toBe(1.5);
+  });
+});
