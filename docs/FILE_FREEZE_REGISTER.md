@@ -236,3 +236,8 @@ Shared-file reopenings are documented in `docs/FILE_OWNERSHIP.md`. Phase 10 was 
 | `firestore.rules`, Storage Rules, Firebase configuration and production resources | Frozen safe/owner-controlled boundary | No client finance access, rule relaxation, provisioning, billing, region or production data changes in Phase 11 planning. |
 
 No Phase 11 implementation files are frozen because no finance implementation exists. Final acceptance requires accountant-approved configuration, implementation and verified tests.
+
+
+## Documentation reopening — Phase 11 current-scope clarification (24 December 2026)
+
+The owner requested that the deferred future capability be removed from current requirements and Phase 11 workflows. The following planning documents were minimally reopened to remove it from immediate scope while preserving the future-only decision record D-317 in this register: `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/ROADMAP.md`, `docs/QUERY_CATALOGUE.md`, `docs/SECURITY.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/DESIGN_SYSTEM.md`, `docs/PHASE_1_SYSTEM_BLUEPRINT.md`, `docs/PHASE_3_DESIGN_ACCEPTANCE.md`, `docs/PHASE_6_DATABASE_ARCHITECTURE.md`, `docs/PHASE_10_ARCHITECTURE.md`, `docs/BACKLOG.md`, and this register. Changes are documentation-only; no accepted application implementation or financial policy was altered. Re-run repository CI and review the full diff before merge. Phase 11 remains unaccepted until implementation and required professional accounting approvals/tests are complete.
