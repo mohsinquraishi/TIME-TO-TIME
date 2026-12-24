@@ -16,9 +16,15 @@ vi.mock("./admin-form-utils", () => ({
 
 import {
   ChimneyMeasurementForm,
+  CustomerMergeForm,
   FulfilmentForm,
+  ItemCancelForm,
+  ItemChangeDecisionForm,
   ItemChangeRequestForm,
+  QuoteConvertForm,
   QuoteCreateForm,
+  QuoteDecisionForm,
+  QuoteIssueForm,
 } from "./operations-forms";
 
 describe("Phase 10 operational forms", () => {
@@ -129,6 +135,39 @@ describe("Phase 10 operational forms", () => {
     const payload = mocks.submit.mock.calls[0]?.[2] as { action: string; data: { items: Array<{ orderItemId: string; quantity: number }> } };
     expect(payload.action).toBe("fulfilment.create");
     expect(payload.data.items).toEqual([{ orderItemId: "item-1", quantity: 1 }]);
+  });
+
+  it("binds irreversible actions to exact records and requires explicit confirmation", () => {
+    const merge = render(<CustomerMergeForm sourceCustomerId="source-1" targetCustomerId="target-1" />);
+    expect(screen.getByLabelText("Duplicate/source customer ID")).toHaveValue("source-1");
+    expect(screen.getByLabelText("Keep/target customer ID")).toHaveValue("target-1");
+    expect(screen.getByLabelText("Confirm merge")).toBeRequired();
+    merge.unmount();
+
+    const issue = render(<QuoteIssueForm quoteId="quote-1" versionId="version-7" />);
+    expect(screen.getByLabelText("Quote ID")).toHaveValue("quote-1");
+    expect(screen.getByLabelText("Version ID")).toHaveValue("version-7");
+    expect(screen.getByLabelText("Confirm issue")).toBeRequired();
+    issue.unmount();
+
+    const decision = render(<QuoteDecisionForm quoteId="quote-1" versionId="version-7" />);
+    expect(screen.getByLabelText("Quote version ID")).toHaveValue("version-7");
+    expect(screen.getByLabelText("Confirm recorded customer decision")).toBeRequired();
+    decision.unmount();
+
+    const conversion = render(<QuoteConvertForm quoteId="quote-1" versionId="version-7" />);
+    expect(screen.getByLabelText("Approved version ID")).toHaveValue("version-7");
+    expect(screen.getByLabelText("Confirm order creation")).toBeRequired();
+    conversion.unmount();
+
+    const cancellation = render(<ItemCancelForm orderItemId="item-1" />);
+    expect(screen.getByLabelText("Order item ID")).toHaveValue("item-1");
+    expect(screen.getByLabelText("Confirm quantity cancellation")).toBeRequired();
+    cancellation.unmount();
+
+    render(<ItemChangeDecisionForm changeRequestId="change-1" />);
+    expect(screen.getByLabelText("Change request ID")).toHaveValue("change-1");
+    expect(screen.getByLabelText("Confirm specification change decision")).toBeRequired();
   });
 
   it("offers product-specific fields for specification change requests", async () => {
