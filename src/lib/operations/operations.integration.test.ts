@@ -107,6 +107,10 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect((await db.collection("quoteVersions").doc(q.quoteVersionId).get()).get("state")).toBe("superseded");expect((await db.collection("quoteApprovals").where("quoteVersionId","==",q.quoteVersionId).get()).size).toBe(1);
   expect((await db.collection("quotes").doc(q.quoteId).get()).get("latestVersionId")).toBe(revision.quoteVersionId);
  });
+ it("rejects quote lines outside the enquiry's requested product categories",async()=>{
+  const c=await customer("Quote Category Scope Customer"),e=await enquiry(c.customerId,"motor_covers");
+  await expect(createQuote({data:{customerId:c.customerId,enquiryId:e.enquiryId,currencyCode:"TST",currencyPrecision:2,lines:[{productCategory:"stencils",description:"Unrequested stencil",quantity:1,unit:"piece",unitRateMinor:1000,discountMinor:0,specifications:{feasibilityId:"not-used",sizeInches:5}}],additionalChargesMinor:0,overallDiscountMinor:0},actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+ });
  it("requires stencil feasibility, exact quote approval and payment attestation before design",async()=>{
   const c=await customer("Stencil Customer"),e=await enquiry(c.customerId,"stencils");
   const f=await createStencilFeasibility({enquiryId:e.enquiryId,outcome:"feasible",findings:"Requested pattern is feasible.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
