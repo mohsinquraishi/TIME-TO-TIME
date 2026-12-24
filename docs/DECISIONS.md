@@ -111,7 +111,7 @@ Use these labels consistently:
 | D-124 | Use Firestore-generated document IDs as technical identifiers. Human-readable business numbers are separate fields and allocated transactionally; never use them as authorization identifiers. | Accepted under owner delegation; schema and numbering review |
 | D-125 | Preserve historical snapshots and exact-version references. Issued/approved records and event ledgers are corrected through new versions, reversals or adjustments, not silent overwrites. | Accepted under owner delegation; DATA_MODEL_REVIEW §3–6 |
 | D-126 | Store instants as Firestore Timestamp (UTC) and date-only values as ISO YYYY-MM-DD. Asia/Kolkata remains the proposed display/business-day timezone, subject to boundary tests. | Accepted storage convention; timezone proposal D-014 retained |
-| D-127 | Store money as integer minor units plus explicit currency code. Currency exponent and formal finance semantics remain accountant-gated. | Accepted storage convention; D-307 remains blocked; GST deferred under D-317 |
+| D-127 | Store money as integer minor units plus explicit currency code. Currency exponent and formal finance semantics remain accountant-gated. | Accepted storage convention; D-307 remains blocked |
 | D-128 | Store exact quantities as integer value + decimal scale + explicit unit code; precision is defined by the owning product/workflow and must not be invented. | Accepted under owner delegation; PHASE_6_DATABASE_ARCHITECTURE §4.3 |
 | D-129 | Authoritative source records and append-only events are distinct from rebuildable projections; projections require reconciliation and rebuild procedures. | Accepted under owner delegation; data-model review |
 | D-130 | Use bounded server-side Firestore transactions for read-dependent invariants. All reads precede writes; callbacks are deterministic, side-effect-free and safe to rerun. | Accepted under owner delegation; official Firestore transaction guidance reviewed |
@@ -191,7 +191,7 @@ Use these labels consistently:
 | D-304 | Final logo and approved product photographs | Need original approved assets/usage permission |
 | D-305 | Product prices, descriptions, quotation terms and additional specifications | Owner-supplied facts required |
 | D-306 | Chimney measurement checklist, units and quality criteria | Manufacturing-critical; must reflect actual shop process |
-| D-307 | Required non-GST finance configuration: currency/exponent, non-tax document requirements, rounding, receipt/advance/allocation/refund/expense treatment, reporting dates/semantics, numbering and retention | Accountant/owner confirmation required feature by feature. |
+| D-307 | Required finance configuration: currency/exponent, document requirements, rounding, receipt/advance/allocation/refund/expense treatment, reporting dates/semantics, numbering and retention | Accountant/owner confirmation required feature by feature. |
 | D-308 | Any non-zero opening balances | Owner must explicitly override zero-opening baseline |
 | D-309 | Customer record retention/anonymisation policy | Legal/accounting retention review required |
 | D-310 | Permanent Firestore region and default Google Cloud resource-location dependency | Verify live Firestore database list, App Engine/default-resource location dependency, latency, availability, Storage/hosting compatibility and regional pricing; database location cannot be changed after provisioning |
