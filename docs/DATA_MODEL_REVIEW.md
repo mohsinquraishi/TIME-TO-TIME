@@ -85,7 +85,7 @@ Business-number counters are scoped by document type and year. Counter increment
 - Validate that active allocations never exceed the payment amount or the amount available for allocation under the approved accounting model.
 - Validate refund totals against refundable amount and prior refunds.
 - An issued invoice snapshot is immutable. Corrections require accountant-approved document treatment.
-- Do not calculate GST or enable GST invoice issuance until the accountant confirms registration, rates, place-of-supply handling and document requirements.
+- Do not implement formal invoice issuance or tax-dependent calculations until the required professional accounting configuration is approved.
 - Do not enable formal cost valuation or audited profit claims. Operational profit remains an estimate only after cost inputs are verified.
 
 ## 7. Product and production safeguards
@@ -124,7 +124,7 @@ Duplicate prevention is a server workflow, not a uniqueness assumption based onl
 | Business contact/address/assets | Approved phone, WhatsApp, verified shop address/map pin and logo/photos | Public launch content |
 | Product specifications | Verified attributes, dimensions, standards and quality criteria | Detailed production/quality forms |
 | Chimney measurements | Owner defines actual measurement checklist and units | Production-critical chimney form |
-| Finance/tax | Accountant confirms currency, GST status, tax treatment, invoice fields, credit/debit notes and retention | Invoice/tax issuance and formal finance |
+| Finance | Accountant confirms currency, accounting treatment, invoice fields, adjustments and retention | Formal finance issuance |
 | Retention/anonymisation | Retention requirements confirmed | Customer anonymisation/deletion |
 | Hosting/Storage regions | Compatibility, latency, price and residency reviewed | Production deployment |
 

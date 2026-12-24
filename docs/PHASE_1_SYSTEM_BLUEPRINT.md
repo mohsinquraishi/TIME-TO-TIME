@@ -37,7 +37,7 @@ The system must support the real enquiry-to-production-to-fulfilment workflows. 
 
 ### 2.2 Prohibited assumptions
 
-Do not invent or publish prices, product thickness/grade, unconfirmed dimensions/tolerances, lead times, warranty, certifications, testimonials, business history, address, phone/WhatsApp, GSTIN, tax status or other unverified business claims. AI-generated DTP outlines and 3D models are not manufacturing-grade guarantees.
+Do not invent or publish prices, product thickness/grade, unconfirmed dimensions/tolerances, lead times, warranty, certifications, testimonials, business history, address, phone/WhatsApp, tax status or other unverified business claims. AI-generated DTP outlines and 3D models are not manufacturing-grade guarantees.
 
 ### 2.3 Explicit non-goals
 
@@ -193,7 +193,7 @@ No final folder structure, API style, collection schema, index list, library ver
 | Brand and product media | Original logo and approved photographs/usage rights |
 | Product/commercial facts | Owner verifies descriptions, prices, quote terms and any additional specifications |
 | Manufacturing process | Owner supplies chimney measurement checklist, units and quality criteria |
-| Accountant | Confirms currency, GST registration/status, tax rates/treatment, invoice requirements, retention and costing rules |
+| Accountant | Confirms currency, accounting treatment, invoice requirements, retention and costing rules |
 | Firebase region and billing | Permanent-region review, cost/latency/dependency analysis, explicit billing/spend approval |
 | Storage and hosting | Region, pricing, IAM, backup, domain, rollback and production topology review |
 | Porter/transport | Verify availability and terms before any integration; manual delivery recording remains fallback |
@@ -206,7 +206,7 @@ No final folder structure, API style, collection schema, index list, library ver
 | G-02 | Blocked | Owner approves public phone/WhatsApp and verified address/map pin | Public contact/location publication |
 | G-03 | Blocked | Owner supplies approved logo/media and verified product/commercial facts | Public catalogue/gallery and quotation terms |
 | G-04 | Blocked | Owner defines chimney measurement fields/units and quality criteria | Manufacturing-critical forms |
-| G-05 | Blocked | Accountant confirms currency, GST status/treatment, invoice/receipt and retention rules | Formal finance/tax issuance |
+| G-05 | Blocked | Accountant confirms currency, accounting treatment, invoice/receipt and retention rules | Formal finance issuance |
 | G-06 | Blocked | Owner reviews Firestore permanent region, hosting, billing and spend budget | Cloud provisioning and production deployment |
 | G-07 | Blocked | Storage region, access, backup and cost review | Production Storage bucket |
 | G-08 | Proposed | Confirm whether any external transport/Porter integration is worth a later technical/terms review | Integration only; manual workflow remains |
@@ -291,7 +291,7 @@ These gates do not prevent requirements analysis. They prevent dependent publica
 - Application code merge, implementation or production readiness.
 - Final Firestore schema, indexes, API contracts or security implementation.
 - Admin account provisioning, public contact/address publication or product/commercial claims.
-- GST/tax policy, invoice issuance, accounting retention or non-zero opening balances.
+- Tax policy, invoice issuance, accounting retention or non-zero opening balances.
 - Firestore/Storage region selection, billing upgrade, paid resource provisioning or deployment.
 
 **Next phase:** Phase 2 — UI/UX and experience architecture. PR #10 remains a candidate and must be reviewed against this accepted baseline before acceptance.

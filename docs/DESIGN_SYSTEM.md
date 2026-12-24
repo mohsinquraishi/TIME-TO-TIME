@@ -249,7 +249,7 @@ Target WCAG 2.2 AA across all public and admin surfaces.
 - Use direct, plain language and specific action verbs: “Save enquiry”, “Create quote”, “Record payment”. Avoid vague labels such as “Submit” where a more specific verb is possible.
 - Display units with values (mm, inches, HP) and preserve source precision. Do not silently convert or round manufacturing dimensions.
 - Dates and times use the approved application display conventions from Phase 1 proposals only after implementation confirms timezone behaviour. Do not use visual design to establish accounting/tax policy.
-- Currency, invoice labels, tax fields and finance copy remain accountant-gated; do not add ₹, GST labels or tax calculations as confirmed requirements until D-307 is resolved.
+- Currency, invoice labels, tax fields and finance copy remain accountant-gated; do not present unapproved financial rules or tax treatment as confirmed requirements.
 - Do not invent product prices, lead times, warranties, certifications, address, contact details or company history.
 
 ## 11. Design-system implementation handoff

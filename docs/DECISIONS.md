@@ -33,7 +33,7 @@ Use these labels consistently:
 |---|---|---|
 | D-013 | Accept Phase 1 requirements/system blueprint as the planning baseline; do not treat it as implementation, UX, final schema, tax policy, cloud provisioning or release approval. | Accepted under D-012 delegation on 21 December 2026 after cross-document review; PR #12 |
 | D-014 | Keep Asia/Kolkata as the proposed application/reporting timezone pending implementation date-boundary tests; it is not a tax or accounting policy. | Proposed default retained; no change to confirmed business requirements |
-| D-015 | Keep INR as a provisional display/entry proposal only; formal financial documents remain blocked until currency and document rules are confirmed. GST is a separate future capability. | Proposed only; non-GST accountant gate D-307 remains in force; GST deferred under D-317 |
+| D-015 | Keep INR as a provisional display/entry proposal only; formal financial documents remain blocked until currency and document rules are confirmed. | Proposed only; accountant gate D-307 remains in force. |
 
 ## Phase 2 accepted UX decisions
 
@@ -111,7 +111,7 @@ Use these labels consistently:
 | D-124 | Use Firestore-generated document IDs as technical identifiers. Human-readable business numbers are separate fields and allocated transactionally; never use them as authorization identifiers. | Accepted under owner delegation; schema and numbering review |
 | D-125 | Preserve historical snapshots and exact-version references. Issued/approved records and event ledgers are corrected through new versions, reversals or adjustments, not silent overwrites. | Accepted under owner delegation; DATA_MODEL_REVIEW §3–6 |
 | D-126 | Store instants as Firestore Timestamp (UTC) and date-only values as ISO YYYY-MM-DD. Asia/Kolkata remains the proposed display/business-day timezone, subject to boundary tests. | Accepted storage convention; timezone proposal D-014 retained |
-| D-127 | Store money as integer minor units plus explicit currency code. Currency exponent and formal non-GST finance semantics remain accountant-gated; GST is separately deferred. | Accepted storage convention; D-307 remains blocked; GST deferred under D-317 |
+| D-127 | Store money as integer minor units plus explicit currency code. Currency exponent and formal finance semantics remain accountant-gated. | Accepted storage convention; D-307 remains blocked |
 | D-128 | Store exact quantities as integer value + decimal scale + explicit unit code; precision is defined by the owning product/workflow and must not be invented. | Accepted under owner delegation; PHASE_6_DATABASE_ARCHITECTURE §4.3 |
 | D-129 | Authoritative source records and append-only events are distinct from rebuildable projections; projections require reconciliation and rebuild procedures. | Accepted under owner delegation; data-model review |
 | D-130 | Use bounded server-side Firestore transactions for read-dependent invariants. All reads precede writes; callbacks are deterministic, side-effect-free and safe to rerun. | Accepted under owner delegation; official Firestore transaction guidance reviewed |
@@ -191,7 +191,7 @@ Use these labels consistently:
 | D-304 | Final logo and approved product photographs | Need original approved assets/usage permission |
 | D-305 | Product prices, descriptions, quotation terms and additional specifications | Owner-supplied facts required |
 | D-306 | Chimney measurement checklist, units and quality criteria | Manufacturing-critical; must reflect actual shop process |
-| D-307 | Required non-GST finance configuration: currency/exponent, non-tax document requirements, rounding, receipt/advance/allocation/refund/expense treatment, reporting dates/semantics, numbering and retention | Accountant/owner confirmation required feature by feature; GST is separately deferred under D-317 |
+| D-307 | Required finance configuration: currency/exponent, document requirements, rounding, receipt/advance/allocation/refund/expense treatment, reporting dates/semantics, numbering and retention | Accountant/owner confirmation required feature by feature. |
 | D-308 | Any non-zero opening balances | Owner must explicitly override zero-opening baseline |
 | D-309 | Customer record retention/anonymisation policy | Legal/accounting retention review required |
 | D-310 | Permanent Firestore region and default Google Cloud resource-location dependency | Verify live Firestore database list, App Engine/default-resource location dependency, latency, availability, Storage/hosting compatibility and regional pricing; database location cannot be changed after provisioning |
@@ -213,7 +213,7 @@ Use these labels consistently:
 
 | ID | Decision | Status / boundary |
 |---|---|---|
-| D-170 | Phase 10 remains finance-free: quotation values are commercial quote data only; no invoice, receipt, payment allocation, refund, expense, tax, GST or financial reporting is created. | Accepted scope boundary; Phase 11 owns finance. |
+| D-170 | Phase 10 remains finance-free: quotation values are commercial quote data only; no invoice, receipt, payment allocation, refund, expense or financial reporting is created. | Accepted scope boundary; Phase 11 owns finance. |
 | D-171 | Every quote requires an explicit three-letter currency code entered by an admin; no default currency is assumed. Quote amounts use decimal-safe server arithmetic and no tax calculation. | Accepted safe default; no currency default until owner/accountant approval. |
 | D-172 | Issued quote versions and approval/rejection records are immutable; revision creates a new version; every decision identifies the exact version. | Accepted technical integrity control. |
 | D-173 | Conversion from an approved quote version to an order is explicit, idempotent and one-time. | Accepted and verified by concurrent conversion emulator tests. |
@@ -235,7 +235,7 @@ These decisions delegate routine technical implementation within the confirmed p
 | ID | Decision | Status / boundary |
 |---|---|---|
 | D-183 | Phase 11 may complete requirements, architecture, workflow, data-contract, security, query and test planning before accountant confirmation; implementation and final acceptance remain blocked until the written accountant/owner configuration is recorded. | Accepted safe sequencing decision; no finance code or issuance authorized. |
-| D-184 | Do not assume INR, GST registration, GSTIN, rates, HSN/SAC, place-of-supply, CGST/SGST/IGST, tax-inclusive pricing, rounding or legal invoice fields. | Confirmed no-invention constraint; accountant/owner gate. |
+| D-184 | Do not assume INR, tax registration, rates, place-of-supply, tax treatment, tax-inclusive pricing, rounding or legal invoice fields. | Confirmed no-invention constraint; accountant/owner gate. |
 | D-185 | Preserve the 1 January 2027 financial start and zero opening balances; import no 2026 financial/customer/order/dues/expense records unless the owner explicitly changes the policy. | Confirmed baseline; any change requires explicit owner approval and migration design. |
 | D-186 | Finance numbering formats TT/QTN/YYYY/NNN, TT/INV/YYYY/NNN, TT/REC/YYYY/NNN and TT/EXP/YYYY/NNN remain proposed and must not be activated before owner approval and server-side uniqueness controls. | Proposed formats; not activated. |
 | D-187 | Treat issued invoices, recorded payments, allocations, receipts, refunds and adjustments as immutable source records; use linked reversals/adjustments and rebuildable projections. | Proposed Phase 11 integrity baseline, aligned with Phase 6 logical schema; implementation tests required. |

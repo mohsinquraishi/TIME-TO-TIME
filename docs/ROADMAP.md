@@ -134,7 +134,7 @@ A phase is not complete because code exists or screens render. It exits only whe
 - Quotes-to-invoices, receipts, payment allocations and advances.
 - Partial/full payments, balances, dues, refunds and adjustments.
 - Expenses and supplier/payment records.
-- GST and non-GST workflows only after accountant approval.
+- Financial document workflows only after accountant approval.
 - Monthly dashboard from January 2027; invoiced sales separated from collections.
 - PDF/Excel exports and estimated-profit labelling.
 

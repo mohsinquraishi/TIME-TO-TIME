@@ -7,9 +7,9 @@
 
 ## 1. Current decision
 
-Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate requires approved accounting rules, server-side calculations, reconciliation and financial integrity tests. GST is deferred and is not part of the immediate gate. The accountant-dependent facts are not present in the repository and must not be fabricated.
+Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate requires approved accounting rules, server-side calculations, reconciliation and financial integrity tests. The accountant-dependent facts are not present in the repository and must not be fabricated.
 
-**Therefore Phase 11 cannot honestly be marked complete today.** The remaining non-GST financial configuration is still outstanding. No finance implementation, issuance, report calculation, production financial data, Firebase provisioning or release claim is authorized by this planning document.
+**Therefore Phase 11 cannot honestly be marked complete today.** The required financial configuration is still outstanding. No finance implementation, issuance, report calculation, production financial data, Firebase provisioning or release claim is authorized by this planning document.
 
 ## 2. Scope and dependencies
 
@@ -35,7 +35,7 @@ Prerequisites:
 | Finance requirements/workflows | Reviewed architecture and traceable acceptance criteria | Proposed in PHASE_11_ARCHITECTURE.md |
 | Data model and invariants | Reconciled schema, transaction and lifecycle rules | Proposed; based on Phase 6 logical schema |
 | Screen/query plan | Bounded admin screens and query families | Proposed; aligns with QUERY_CATALOGUE.md |
-| Accountant configuration | Dated written confirmation of all required accounting/tax facts | **Blocked — not supplied** |
+| Accountant configuration | Dated written confirmation of all required accounting facts | **Blocked — not supplied** |
 | Owner commercial approvals | Identity, number formats and any opening-balance change | **Blocked — not supplied** |
 | Finance implementation | Server-only services, protected screens, persisted records | Not started; must wait for configuration |
 | Automated finance tests | Unit/component, emulator concurrency, browser and export/reconciliation tests | Not run; implementation is blocked |
@@ -44,7 +44,7 @@ Prerequisites:
 
 ## 4. Owner and accountant configuration checklist
 
-Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) as the decision-collection template. Immediate non-GST requirements include:
+Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) as the decision-collection template. Required financial configuration includes:
 
 - Operating currency, minor-unit precision, rounding examples and reporting timezone/periods.
 - Non-tax invoice/receipt fields, invoice eligibility/timing, due dates and correction/cancellation rules.
@@ -52,7 +52,6 @@ Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROV
 - Refund eligibility/approval/treatment, expense classifications/payment states and reporting semantics.
 - Owner-approved billing identity, proposed number formats and confirmation of the 1 January 2027 fresh start with zero opening balances.
 
-**GST is deliberately deferred.** It is not an immediate prerequisite for work that can safely operate without tax determination. Keep GST disabled and unconfigured until the owner requests it, the accountant supplies written configuration and the owner separately approves activation. Do not assume registration, GSTIN, rates, HSN/SAC, place-of-supply treatment or statutory fields.
 
 ## 5. Test plan required after approval
 
@@ -108,10 +107,3 @@ No tests in this plan are claimed as executed.
 - Once supplied, update this architecture and the decision register, obtain approval of the resulting rules, then implement Phase 11 in a dedicated branch with full tests and PR/CI evidence.
 - If the required accountant confirmation is unavailable, Phase 11 remains blocked; do not skip ahead to Phase 12 or claim completion.
 
-## Owner clarification — GST deferred until needed (24 December 2026)
-
-**Confirmed:** GST-specific functionality and tax-rule configuration are deferred as an optional capability until the business needs to use GST. It must remain disabled/unconfigured until the owner requests activation and the accountant supplies written rules; the owner must approve the activation. No GST status, GSTIN, rates, HSN/SAC, place-of-supply treatment or statutory fields may be assumed.
-
-**Acceptance boundary:** This clarification removes GST activation/configuration as an immediate requirement for work that can safely be delivered without tax determination. It does not authorize GST calculations or GST-bearing invoices, and it does not waive accountant confirmation for other financial rules required by the remaining finance scope (including currency precision, document requirements, allocations, refunds, expenses and accounting dates). Mark each affected feature independently as blocked until its required facts are confirmed. Preserve historical documents and effective-dated configuration when GST is eventually enabled.
-
-GST activation must have its own change-controlled implementation, accountant-reviewed examples, owner approval and regression coverage. This clarification alone does not change Phase 11 implementation status or constitute phase acceptance.

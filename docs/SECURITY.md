@@ -95,7 +95,7 @@ App Check is abuse mitigation, not a replacement for authentication or authoriza
 - Never run external side effects inside retryable Firestore transaction callbacks.
 - Audit sensitive changes and record reasons for cancellations/adjustments.
 
-GST configuration, invoice legal content and tax treatment remain blocked pending accountant verification.
+Invoice legal content and tax treatment remain blocked pending accountant verification.
 
 ## 8. Data minimisation and privacy
 

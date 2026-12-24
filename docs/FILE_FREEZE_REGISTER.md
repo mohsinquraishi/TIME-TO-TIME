@@ -229,10 +229,15 @@ Shared-file reopenings are documented in `docs/FILE_OWNERSHIP.md`. Phase 10 was 
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Planning deliverables merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`; not final phase acceptance | Keep feature-specific non-GST accountant/owner gates explicit; GST is deferred separately. Do not represent planned tests as executed. |
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Planning deliverables merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`; not final phase acceptance | Keep feature-specific accountant/owner gates explicit. Do not represent planned tests as executed. |
 | `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md` | Added through PR #34, squash-merged as `2a16966f8f21e54a02c97e746a6e84a9478ffd8c`; blank approval template only | Clarifies owner/accountant decisions and feature gates. Store completed sensitive approvals in restricted owner-controlled records, not this public repository. |
 | Finance application source, API routes, screens, tests and Firestore indexes | Not created | Do not create until accountant/owner configuration is recorded and architecture/calculation policy is approved. |
 | `docs/DATABASE_SCHEMA.md`, `docs/QUERY_CATALOGUE.md` | Phase 6-owned accepted contracts; consumed by Phase 11 | Reopen minimally only for approved finance-specific schema/query changes; add tests, query-backed indexes and ownership impact record. |
 | `firestore.rules`, Storage Rules, Firebase configuration and production resources | Frozen safe/owner-controlled boundary | No client finance access, rule relaxation, provisioning, billing, region or production data changes in Phase 11 planning. |
 
 No Phase 11 implementation files are frozen because no finance implementation exists. Final acceptance requires accountant-approved configuration, implementation and verified tests.
+
+
+## Documentation reopening — Phase 11 current-scope clarification (24 December 2026)
+
+The owner requested that the deferred future capability be removed from current requirements and Phase 11 workflows. The following planning documents were minimally reopened to remove it from immediate scope while preserving the future-only decision record D-317 in this register: `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/ROADMAP.md`, `docs/QUERY_CATALOGUE.md`, `docs/SECURITY.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/DESIGN_SYSTEM.md`, `docs/PHASE_1_SYSTEM_BLUEPRINT.md`, `docs/PHASE_3_DESIGN_ACCEPTANCE.md`, `docs/PHASE_6_DATABASE_ARCHITECTURE.md`, `docs/PHASE_10_ARCHITECTURE.md`, `docs/BACKLOG.md`, and this register. Changes are documentation-only; no accepted application implementation or financial policy was altered. Re-run repository CI and review the full diff before merge. Phase 11 remains unaccepted until implementation and required professional accounting approvals/tests are complete.

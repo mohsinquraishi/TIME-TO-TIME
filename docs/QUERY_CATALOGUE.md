@@ -103,7 +103,7 @@ Public catalogue/gallery queries should use minimized projections rather than se
 | Expenses | expenses | Date range, optional category/payment status, order by expenseDate descending | Avoid supplier-payment double count |
 | Monthly dashboard | monthlySummaries/{YYYY-MM} | Direct document lookup | Separate invoiced sales and cash collections; profit estimate only |
 
-Do not activate invoice issuance, GST calculations, credit/debit note treatment, formal costing or tax reports until the accountant-approved model is documented.
+Do not activate invoice issuance, formal costing, adjustment treatment or tax reports until the accountant-approved model is documented.
 
 ## 9. Operations, inventory and after-sales (later phase)
 
