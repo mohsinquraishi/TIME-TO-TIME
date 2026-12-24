@@ -7,9 +7,9 @@
 
 ## 1. Current decision
 
-Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate explicitly requires accountant-approved tax/accounting rules, server-side calculations, reconciliation and financial integrity tests. The accountant-dependent facts are not present in the repository and must not be fabricated.
+Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate requires approved accounting rules, server-side calculations, reconciliation and financial integrity tests. GST is deferred and is not part of the immediate gate. The accountant-dependent facts are not present in the repository and must not be fabricated.
 
-**Therefore Phase 11 cannot honestly be marked complete today.** No finance implementation, issuance, tax calculation, report calculation, production financial data, Firebase provisioning or release claim is authorized by this planning document.
+**Therefore Phase 11 cannot honestly be marked complete today.** The remaining non-GST financial configuration is still outstanding. No finance implementation, issuance, report calculation, production financial data, Firebase provisioning or release claim is authorized by this planning document.
 
 ## 2. Scope and dependencies
 
@@ -42,23 +42,17 @@ Prerequisites:
 | CI/merge evidence | PR-head and post-merge main CI on finance implementation | Not applicable |
 | Production activation | Owner-controlled Firebase, admin identities, backup and release gates | Blocked; later phases |
 
-## 4. Accountant configuration checklist
+## 4. Owner and accountant configuration checklist
 
-The accountant must confirm, in writing:
+Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) as the decision-collection template. Immediate non-GST requirements include:
 
-- Currency and minor-unit exponent.
-- GST registration status/effective date and GSTIN only if applicable and owner-verified.
-- Applicable tax/document types, HSN/SAC where required, rates/exemptions/effective dates.
-- Place-of-supply treatment and CGST/SGST/IGST applicability.
-- Tax-inclusive/exclusive pricing, discounts/charges, taxable base and rounding.
-- Invoice issue timing, eligibility, due-date defaults, cancellation and correction process.
-- Advance receipts, unapplied credits, allocation, refunds and adjustments.
-- Expense/payment classification and report inclusion.
-- Reporting period/timezone/date bases and statement/credit-balance semantics.
-- Number series, reset/gap/cancellation rules and document retention.
-- Applicability of e-invoice/e-way bill or other compliance integrations.
+- Operating currency, minor-unit precision, rounding examples and reporting timezone/periods.
+- Non-tax invoice/receipt fields, invoice eligibility/timing, due dates and correction/cancellation rules.
+- Receipt recognition, payment evidence, advances, unapplied balances, allocations and reversals.
+- Refund eligibility/approval/treatment, expense classifications/payment states and reporting semantics.
+- Owner-approved billing identity, proposed number formats and confirmation of the 1 January 2027 fresh start with zero opening balances.
 
-Owner must separately confirm business billing identity, numbering formats and whether the zero opening balance/fresh-start policy changes. Do not request or store passwords, tax portal credentials or other secrets.
+**GST is deliberately deferred.** It is not an immediate prerequisite for work that can safely operate without tax determination. Keep GST disabled and unconfigured until the owner requests it, the accountant supplies written configuration and the owner separately approves activation. Do not assume registration, GSTIN, rates, HSN/SAC, place-of-supply treatment or statutory fields.
 
 ## 5. Test plan required after approval
 
