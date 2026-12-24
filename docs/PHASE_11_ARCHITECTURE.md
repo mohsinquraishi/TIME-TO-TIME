@@ -208,3 +208,15 @@ Owner must separately approve business identity/content, numbering format and an
 ## 11. Out of scope
 
 Phase 11 does not implement suppliers/purchasing/inventory (Phase 12), manufacturing cost capture beyond explicitly approved expense inputs, customer logins, payment gateways, online checkout, automatic bank reconciliation, tax filing, e-invoice/e-way bill integrations, or accounting-software integrations unless separately approved and sequenced.
+
+## Owner clarification: GST is deferred until business need (24 December 2026)
+
+GST is not a launch prerequisite merely to preserve future capability. Treat GST-specific behaviour as an optional capability that remains disabled and unconfigured until the owner decides the business needs to use it. Keep future tax configuration isolated and versioned so enabling it later does not rewrite historical issued documents or silently change existing records.
+
+Until activation is separately approved:
+- Do not infer GST registration, GSTIN, tax rates, HSN/SAC, place-of-supply rules, CGST/SGST/IGST treatment, rounding rules or statutory invoice fields.
+- Do not calculate, display or issue GST amounts or GST-bearing documents.
+- Do not present a non-GST workflow as a legal conclusion that the business is exempt or unregistered; the business/accountant must determine the applicable treatment before formal issuance.
+- When GST becomes needed, require written accountant configuration, owner approval, effective dates, historical-document handling, validation examples and regression tests before enabling the capability.
+
+This owner decision removes GST-specific implementation from the immediate prerequisite list only where the planned feature can safely operate without tax determination. It does not waive accountant confirmation for currency precision, invoice/document requirements, payment allocation, refunds, expenses, accounting dates or other rules necessary to implement and issue the remaining financial records. Until those non-GST rules are confirmed, affected finance implementation remains blocked. See decision D-317.
