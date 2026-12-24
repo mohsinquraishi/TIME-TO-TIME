@@ -238,6 +238,18 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const old=await db.collection("customers").doc(source.customerId).get();
   expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);await expect(updateCustomer({customerId:source.customerId,data:{displayName:"Attempted edit"},actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
  });
+ it("replays a customer merge without duplicating its immutable merge event",async()=>{
+  const source=await customer("Merge Replay Source"),target=await customer("Merge Replay Target");
+  const requestId=randomUUID(),idempotencyKey=key();
+  const input={sourceCustomerId:source.customerId,targetCustomerId:target.customerId,actorUid,requestId,idempotencyKey};
+  const first=await mergeCustomerRecords(input);
+  const replay=await mergeCustomerRecords(input);
+  expect(first.replayed).toBe(false);
+  expect(replay.replayed).toBe(true);
+  expect(replay.sourceCustomerId).toBe(source.customerId);
+  expect(replay.targetCustomerId).toBe(target.customerId);
+  expect((await db.collection("customerMergeEvents").where("sourceCustomerId","==",source.customerId).get()).size).toBe(1);
+ });
  it("preserves the target primary contact and default location when merging",async()=>{
   const source=await customer("Primary Source"),target=await customer("Primary Target");
   const sourceContact=await createContact({customerId:source.customerId,data:{name:"Source Primary",phone:"+91 90000 01001",isPrimary:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
