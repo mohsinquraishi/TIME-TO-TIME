@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { createCustomer,createEnquiry,createLocation,updateCustomer } from "@/lib/platform/service";
+import { createCustomer,createContact,createEnquiry,createLocation,updateCustomer } from "@/lib/platform/service";
 import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry,listOperations,findCustomerDuplicates } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
@@ -152,6 +152,44 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("customerId")).toBe(target.customerId);
   const old=await db.collection("customers").doc(source.customerId).get();
   expect(old.get("status")).toBe("merged");expect(old.get("mergedIntoCustomerId")).toBe(target.customerId);await expect(updateCustomer({customerId:source.customerId,data:{displayName:"Attempted edit"},actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+ });
+ it("preserves the target primary contact and default location when merging",async()=>{
+  const source=await customer("Primary Source"),target=await customer("Primary Target");
+  const sourceContact=await createContact({customerId:source.customerId,data:{name:"Source Primary",phone:"+91 90000 01001",isPrimary:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const targetContact=await createContact({customerId:target.customerId,data:{name:"Target Primary",phone:"+91 90000 01002",isPrimary:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const sourceLocation=await createLocation({customerId:source.customerId,data:{label:"Source default",locationType:"shop",city:"Hyderabad",addressLine1:"Source Road",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const targetLocation=await createLocation({customerId:target.customerId,data:{label:"Target default",locationType:"shop",city:"Hyderabad",addressLine1:"Target Road",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await mergeCustomerRecords({sourceCustomerId:source.customerId,targetCustomerId:target.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const [primaries,defaults,targetDoc,sourceContactDoc,sourceLocationDoc]=await Promise.all([
+   db.collection("customerContacts").where("customerId","==",target.customerId).where("active","==",true).where("isPrimary","==",true).get(),
+   db.collection("customerLocations").where("customerId","==",target.customerId).where("active","==",true).where("isDefault","==",true).get(),
+   db.collection("customers").doc(target.customerId).get(),
+   db.collection("customerContacts").doc(sourceContact.contactId).get(),
+   db.collection("customerLocations").doc(sourceLocation.locationId).get(),
+  ]);
+  expect(primaries.docs.map(doc=>doc.id)).toEqual([targetContact.contactId]);
+  expect(defaults.docs.map(doc=>doc.id)).toEqual([targetLocation.locationId]);
+  expect(targetDoc.get("primaryContactId")).toBe(targetContact.contactId);
+  expect(targetDoc.get("primaryLocationId")).toBe(targetLocation.locationId);
+  expect(sourceContactDoc.get("isPrimary")).toBe(false);
+  expect(sourceLocationDoc.get("isDefault")).toBe(false);
+ });
+ it("adopts the source primary contact and default location when the target has none",async()=>{
+  const source=await customer("Primary Fallback Source"),target=await customer("Primary Fallback Target");
+  const sourceContact=await createContact({customerId:source.customerId,data:{name:"Source Primary",phone:"+91 90000 01101",isPrimary:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const sourceLocation=await createLocation({customerId:source.customerId,data:{label:"Source default",locationType:"site",city:"Hyderabad",addressLine1:"Source Site",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await mergeCustomerRecords({sourceCustomerId:source.customerId,targetCustomerId:target.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const [targetDoc,contactDoc,locationDoc]=await Promise.all([
+   db.collection("customers").doc(target.customerId).get(),
+   db.collection("customerContacts").doc(sourceContact.contactId).get(),
+   db.collection("customerLocations").doc(sourceLocation.locationId).get(),
+  ]);
+  expect(targetDoc.get("primaryContactId")).toBe(sourceContact.contactId);
+  expect(targetDoc.get("primaryLocationId")).toBe(sourceLocation.locationId);
+  expect(contactDoc.get("customerId")).toBe(target.customerId);
+  expect(contactDoc.get("isPrimary")).toBe(true);
+  expect(locationDoc.get("customerId")).toBe(target.customerId);
+  expect(locationDoc.get("isDefault")).toBe(true);
  });
  it("blocks customer merge while private attachment paths still belong to the source",async()=>{
   const source=await customer("Attachment Source"),target=await customer("Attachment Target");
