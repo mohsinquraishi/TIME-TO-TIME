@@ -19,6 +19,42 @@ function asPlain(doc:{id:string;data():DocumentData|undefined}):Record<string,un
 function aggregateOrderStatus(items:Array<{orderedQuantity:number;cancelledQuantity:number;fulfilledQuantity:number}>){if(!items.length)return "in_progress";const resolved=items.every(item=>item.cancelledQuantity+item.fulfilledQuantity>=item.orderedQuantity);if(!resolved)return "in_progress";return items.every(item=>item.cancelledQuantity===item.orderedQuantity&&item.fulfilledQuantity===0)?"cancelled":"completed";}
 function ensureDate(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw new ApiError("VALIDATION_FAILED");return date;}
 function assertAmountTotals(data:Pick<QuoteInput,"lines"|"additionalChargesMinor"|"overallDiscountMinor">){try{return calculateQuoteTotals(data.lines,data.additionalChargesMinor,data.overallDiscountMinor);}catch{throw new ApiError("VALIDATION_FAILED");}}
+async function assertProductSpecifications(tx:import("firebase-admin/firestore").Transaction,db:ReturnType<typeof getAdminDb>,item:DocumentSnapshot,specifications:Record<string,unknown>){
+ const category=String(item.get("productCategory")) as ProductCategory;
+ if(category==="motor_covers"){
+  if(typeof specifications.hp!=="number"||!isAllowedMotorCoverHp(specifications.hp))throw new ApiError("VALIDATION_FAILED");
+  return;
+ }
+ const orderId=String(item.get("orderId")??"");
+ if(!orderId)throw new ApiError("CONFLICT");
+ const order=await tx.get(db.collection("orders").doc(orderId));
+ if(!order.exists)throw new ApiError("NOT_FOUND");
+ if(category==="stencils"){
+  const size=specifications.sizeInches;
+  const feasibilityId=specifications.feasibilityId;
+  if(typeof size!=="number"||!Number.isFinite(size)||size<0.5||(size>24&&specifications.largerSizeRequested!==true)||typeof feasibilityId!=="string")throw new ApiError("VALIDATION_FAILED");
+  const enquiryId=String(order.get("enquiryId")??"");
+  if(!enquiryId)throw new ApiError("CONFLICT");
+  const [enquiry,feasibility]=await Promise.all([
+   tx.get(db.collection("enquiries").doc(enquiryId)),
+   tx.get(db.collection("stencilFeasibility").doc(feasibilityId)),
+  ]);
+  if(!enquiry.exists||!feasibility.exists||feasibility.get("enquiryId")!==enquiryId||enquiry.get("latestStencilFeasibilityId")!==feasibility.id||feasibility.get("outcome")==="not_feasible")throw new ApiError("VALIDATION_FAILED");
+  return;
+ }
+ if(category==="chimneys"){
+  const measurementVersionId=specifications.measurementVersionId;
+  if(typeof measurementVersionId!=="string"||!measurementVersionId)throw new ApiError("VALIDATION_FAILED");
+  const measurement=await tx.get(db.collection("chimneyMeasurementVersions").doc(measurementVersionId));
+  const key=measurement.exists?String(measurement.get("measurementKey")??""):"";
+  const head=key?await tx.get(db.collection("chimneyMeasurementHeads").doc(key)):null;
+  const linkedToItem=measurement.exists&&measurement.get("orderItemId")===item.id;
+  const linkedToEnquiry=measurement.exists&&measurement.get("enquiryId")===order.get("enquiryId");
+  if(!measurement.exists||!head?.exists||head.get("latestVersionId")!==measurement.id||measurement.get("status")!=="completed"||measurement.get("customerId")!==order.get("customerId")||(!linkedToItem&&!linkedToEnquiry)||!isHyderabadCity(String(measurement.get("siteCity")??"")))throw new ApiError("VALIDATION_FAILED");
+  return;
+ }
+ throw new ApiError("VALIDATION_FAILED");
+}
 function snapshotCustomer(doc:DocumentSnapshot,contact:DocumentSnapshot|null,location:DocumentSnapshot|null){return{customer:{id:doc.id,customerType:doc.get("customerType"),displayName:doc.get("displayName"),businessName:doc.get("businessName")??null,primaryPhone:doc.get("primaryPhone")??null,email:doc.get("email")??null},contact:contact?.exists?{id:contact.id,name:contact.get("name"),role:contact.get("role")??null,phone:contact.get("phone")??null,email:contact.get("email")??null}:null,location:location?.exists?{id:location.id,label:location.get("label"),addressLine1:location.get("addressLine1"),addressLine2:location.get("addressLine2")??null,area:location.get("area")??null,city:location.get("city"),state:location.get("state")??null,postalCode:location.get("postalCode")??null,country:location.get("country")??null,contactName:location.get("contactName")??null,contactPhone:location.get("contactPhone")??null,contactEmail:location.get("contactEmail")??null}:null};}
 
 export async function findCustomerDuplicates(customerId:string){
