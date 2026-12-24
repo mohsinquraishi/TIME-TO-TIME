@@ -52,7 +52,7 @@ This matrix connects the agreed business scope to its design documents, delivery
 | FIN-04 | Unallocated advances remain visible | PROJECT_REQUIREMENTS §9 | Finance | 11 | Unallocated amount appears in customer account view |
 | FIN-05 | Receipts evidence payments; do not create duplicate cash entries | PROJECT_REQUIREMENTS §9 | Finance | 11 | Receipt/payment reconciliation test |
 | FIN-06 | Refunds and adjustments preserve original records | PROJECT_REQUIREMENTS §9 | Finance | 11 | Reversal/adjustment trail; refund limit tests |
-| FIN-07 | GST/non-GST workflows with accountant-approved settings | PROJECT_REQUIREMENTS §9 | Finance | 11 | Accountant sign-off and test invoice set required |
+| FIN-07 | Financial document workflows use accountant-approved settings | PROJECT_REQUIREMENTS §9 | Finance | 11 | Accountant sign-off and representative document tests required |
 | FIN-08 | Expenses with category/date/amount/status/method/supplier/description/receipt | PROJECT_REQUIREMENTS §9 | Finance | 11 | Expense validation, report and duplicate cashflow checks |
 | FIN-09 | Customer billed/paid/balance/due/overdue and statements | PROJECT_REQUIREMENTS §9 | Finance | 11 | Reconciliation against source invoices/payments/allocations |
 | RPT-01 | Monthly reports from Jan 2027; invoiced sales separate from cash | PROJECT_REQUIREMENTS §12 | Reports | 11 | Reconcile monthly totals to source records |
@@ -168,5 +168,5 @@ This matrix connects the agreed business scope to its design documents, delivery
 | FIN-06 | Monthly reporting separates invoiced sales, cash collections, dues, refunds, expenses and operational work | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §3.5 | Reporting | 11 | Accountant-approved date bases; report totals reconcile to source records |
 | FIN-07 | Customer statements and PDF/Excel exports are authorized, bounded and reconciled | QUERY_CATALOGUE §8; PHASE_11_ARCHITECTURE §3.5, §5 | Statements/exports | 11 | Access, range/row bounds, export integrity and source-to-output reconciliation tests |
 | FIN-08 | Financial calculations, numbering, allocations, refunds and exports are server-authoritative and audited | SECURITY; DATA-04; PHASE_11_ARCHITECTURE §5 | Finance security | 11 | Active-admin, CSRF/Origin, idempotency, transaction, audit and no-client-authority tests |
-| FIN-09 | GST, tax classification/rates, legal document fields, currency and rounding are not assumed | PHASE_11_ARCHITECTURE §8; DECISIONS D-184 | Accountant gate | 11 | Dated accountant configuration and owner confirmation recorded before implementation |
+| FIN-09 | Tax treatment, legal document fields, currency and rounding are not assumed | PHASE_11_ARCHITECTURE §8; DECISIONS D-184 | Accountant gate | 11 | Dated accountant configuration and owner confirmation recorded before implementation |
 | FIN-10 | Estimated profit is explicitly labelled and only shown with documented cost inputs/methodology | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §3.5 | Management reporting | 11 | Formula/input/period shown; UI and export labelling tests; no audited-profit claim |
