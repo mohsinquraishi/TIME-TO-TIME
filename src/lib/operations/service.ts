@@ -20,16 +20,18 @@ function aggregateOrderStatus(items:Array<{orderedQuantity:number;cancelledQuant
 function ensureDate(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw new ApiError("VALIDATION_FAILED");return date;}
 function assertAmountTotals(data:Pick<QuoteInput,"lines"|"additionalChargesMinor"|"overallDiscountMinor">){try{return calculateQuoteTotals(data.lines,data.additionalChargesMinor,data.overallDiscountMinor);}catch{throw new ApiError("VALIDATION_FAILED");}}
 async function assertQuoteProductPrerequisites(tx:import("firebase-admin/firestore").Transaction,db:ReturnType<typeof getAdminDb>,lines:QuoteInput["lines"],customerId:string,enquiryId:string|undefined){
+ const enquiry=enquiryId?await tx.get(db.collection("enquiries").doc(enquiryId)):null;
+ if(enquiryId&&(!enquiry?.exists||enquiry.get("customerId")!==customerId||["not_proceeding","converted_to_order"].includes(String(enquiry.get("status")))))throw new ApiError("CONFLICT");
+ const requestedCategories=enquiry?.exists?(enquiry.get("productCategories") as string[]??[]):[];
  for(const line of lines){
   const specs=line.specifications??{};
+  if(enquiryId&&!requestedCategories.includes(line.productCategory))throw new ApiError("VALIDATION_FAILED");
+  if(!enquiryId&&line.productCategory!=="motor_covers")throw new ApiError("VALIDATION_FAILED");
   if(line.productCategory==="motor_covers"&&(typeof specs.hp!=="number"||!isAllowedMotorCoverHp(specs.hp)))throw new ApiError("VALIDATION_FAILED");
   if(line.productCategory==="stencils"){
-   if(!enquiryId||typeof specs.feasibilityId!=="string")throw new ApiError("VALIDATION_FAILED");
-   const [enquiry,feasibility]=await Promise.all([
-    tx.get(db.collection("enquiries").doc(enquiryId)),
-    tx.get(db.collection("stencilFeasibility").doc(specs.feasibilityId)),
-   ]);
-   if(!enquiry.exists||!feasibility.exists||feasibility.get("enquiryId")!==enquiryId||enquiry.get("latestStencilFeasibilityId")!==feasibility.id||feasibility.get("outcome")==="not_feasible")throw new ApiError("VALIDATION_FAILED");
+   if(!enquiryId||!enquiry?.exists||typeof specs.feasibilityId!=="string")throw new ApiError("VALIDATION_FAILED");
+   const feasibility=await tx.get(db.collection("stencilFeasibility").doc(specs.feasibilityId));
+   if(!feasibility.exists||feasibility.get("enquiryId")!==enquiryId||enquiry.get("latestStencilFeasibilityId")!==feasibility.id||feasibility.get("outcome")==="not_feasible")throw new ApiError("VALIDATION_FAILED");
   }
   if(line.productCategory==="chimneys"){
    if(!enquiryId||typeof specs.measurementVersionId!=="string")throw new ApiError("VALIDATION_FAILED");
