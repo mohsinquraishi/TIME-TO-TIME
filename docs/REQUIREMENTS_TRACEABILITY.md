@@ -3,7 +3,7 @@
 **Status:** Planning baseline; acceptance tests are to be implemented with each phase  
 **Source of business truth:** PROJECT_REQUIREMENTS.md  
 **Integrated plan:** MASTER_PROJECT_PLAN.md  
-**Last updated:** 21 December 2026
+**Last updated:** 24 December 2026
 
 This matrix connects the agreed business scope to its design documents, delivery phase and evidence required for acceptance. It does not claim any requirement is implemented. Phase assignments have been reconciled to the approved Phase 0 + 15-phase sequence in ROADMAP.md. Phase 0 is transition governance; delivery requirements begin in Phase 1. A requirement may span multiple phases where shared foundations and feature delivery are distinct.
 
