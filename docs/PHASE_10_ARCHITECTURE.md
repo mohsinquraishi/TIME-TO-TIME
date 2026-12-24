@@ -1,9 +1,9 @@
 # Time To Time — Phase 10 CRM, Quotations, Orders and Production Architecture
 
-**Status:** Proposed Phase 10 design; implementation not started
+**Status:** Implementation in progress; verification and acceptance pending
 **Phase:** 10 — CRM, quotations, orders and production
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
-**Base:** `main` at `350d813b7d6ab1b4cadbf657c5aea507b1be689a`
+**Base:** `main` at `beaefafb82335afc1dd7c5f5d47ce333ea820785`
 **Dependencies:** Accepted Phases 1–9; Phase 8 customer/enquiry/audit/idempotency/counter primitives; Phase 7 active-admin authorization; Phase 5 bounded HTTP and validation; Phase 6 Firestore model/index discipline.
 
 ## 1. Phase objective
