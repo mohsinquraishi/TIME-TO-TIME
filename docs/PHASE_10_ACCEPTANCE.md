@@ -86,7 +86,7 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 - Playwright covers admin route protection, login accessibility, keyboard navigation foundations and a 320px narrow viewport.
 - No live admin identities or production Firebase resources were created. Authenticated production workflow smoke tests and full WCAG 2.2 AA review remain release/Phase 14 gates.
 
-**Post-merge verification — passed:** merge commit `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; main CI run [#51590672101](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590672101) passed both jobs.
+**Post-merge verification — passed:** merge commit `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; main CI run [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed both jobs.
 
 Required CI commands include:
 - `npm ci --no-audit --no-fund`
