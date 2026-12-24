@@ -18,7 +18,7 @@
 | If either start date or opening balances change, describe and approve the exact change | |
 | Approve proposed document number formats, or provide alternatives | Approved under delegated owner decision D-318 on 24 December 2026: `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. Format shape only; numbering remains inactive pending accountant-confirmed sequence/cancellation/retention rules and implementation controls. |
 
-Proposed formats (not active until approved): `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`.
+Approved format shapes under D-318 (not active until accountant-controlled sequence, cancellation and retention rules plus server allocation are implemented): `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`.
 
 Owner name/role:  
 Approval date:  
