@@ -148,6 +148,14 @@ Phase 6 acceptance does not freeze implementation adapters or feature data: shar
 | Admin enquiry list/detail, `src/server/http/errors.ts`, `firestore.indexes.json`, `vitest.config.mjs`, `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | Phase 4/5/6/7/8 shared files minimally reopened; Phase 9 regression passed | Frozen after Phase 9 acceptance; reopen only for demonstrated defect or approved change. |
 | `firestore.rules`, `package.json`, `package-lock.json`, Firebase project configuration | Frozen / unchanged unless evidence requires otherwise | No public client grants, no new dependencies, no live Firebase or billing changes. |
 
+## Phase 7 durable session rate-limit concurrency regression — targeted reopening
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `src/lib/security/admin-session-rate-limit.ts` | Phase 7-owned security file reopened for a demonstrated retry-order race | Sample time inside every retryable transaction attempt and prevent window-start rollback; freeze after PR-head and post-merge CI pass. |
+| `src/lib/auth/admin-session.integration.test.ts` | Phase 7-owned emulator test reopened | Exercise ten concurrent requests, assert durable count and subsequent rejection; preserve demo-only emulator guard. |
+| `docs/PHASE_7_SECURITY_ACCEPTANCE.md`, `docs/FILE_OWNERSHIP.md` | Targeted regression follow-up evidence | Record root cause, fix, test and re-freeze only after verification. |
+
 ## Phase 8 shared business platform — accepted, merged and frozen
 
 | File / item | Status | Change rule |
