@@ -140,6 +140,38 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect(fulfilledItem.get("fulfilledQuantity")).toBe(1);
   await expect(recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Mumbai",siteAddress:"Outside area",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Test",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
  });
+ it("tracks a mixed-category multi-item order through independent production and fulfilment",async()=>{
+  const c=await customer("Mixed Category Customer");
+  const e=await createEnquiry({data:{customerId:c.customerId,contactName:"Mixed Contact",contactPhone:"+91 90000 00001",source:"website",productCategories:["stencils","motor_covers","chimneys"],initialRequirements:"Mixed-category integration fixture."},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const feasibility=await createStencilFeasibility({enquiryId:e.enquiryId,outcome:"feasible",findings:"Stencil pattern is feasible.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const measurement=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Mixed order site",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Width",value:1200}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const quote=await createQuote({data:{customerId:c.customerId,enquiryId:e.enquiryId,currencyCode:"TST",currencyPrecision:2,lines:[
+   {productCategory:"stencils",description:"Mixed stencil item",quantity:1,unit:"piece",unitRateMinor:1000,discountMinor:0,specifications:{feasibilityId:feasibility.feasibilityId,sizeInches:5}},
+   {productCategory:"motor_covers",description:"Mixed motor cover",quantity:1,unit:"piece",unitRateMinor:2000,discountMinor:0,specifications:{hp:1}},
+   {productCategory:"chimneys",description:"Mixed custom chimney",quantity:1,unit:"piece",unitRateMinor:3000,discountMinor:0,specifications:{measurementVersionId:measurement.measurementVersionId}},
+  ],additionalChargesMinor:0,overallDiscountMinor:0},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await approve(quote.quoteId,quote.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:quote.quoteId,quoteVersionId:quote.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const savedItems=await items(order.orderId);
+  expect(savedItems).toHaveLength(3);
+  const byCategory=new Map(savedItems.map(item=>[String(item.get("productCategory")),item]));
+  const stencil=byCategory.get("stencils"),motor=byCategory.get("motor_covers"),chimney=byCategory.get("chimneys");
+  if(!stencil||!motor||!chimney)throw new Error("Mixed order is missing a product category.");
+  await confirmStencilPayment({orderItemId:stencil.id,reference:"MIXED-STENCIL-PAID",notes:"Test attestation.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:stencil.id,toStage:"design_pending",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:stencil.id,toStage:"designing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:stencil.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:motor.id,toStage:"manufacturing_preparation",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:chimney.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  for(const item of [stencil,motor,chimney]){
+   await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+   await recordQualityCheck({orderItemId:item.id,result:"passed",findings:"Mixed order quality check passed.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+   await recordFulfilment({orderId:order.orderId,method:"collection",fulfilledAt:new Date(Date.now()-1000).toISOString(),recipient:"Mixed order recipient",destination:"Hyderabad shop collection",items:[{orderItemId:item.id,quantity:1}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  }
+  const [finalOrder,finalItems]=await Promise.all([db.collection("orders").doc(order.orderId).get(),items(order.orderId)]);
+  expect(finalOrder.get("status")).toBe("completed");
+  expect(finalItems.every(item=>item.get("stage")==="completed")).toBe(true);
+ });
  it("converts one approved motor-cover quote once and enforces quality, bulk transport and partial fulfilment",async()=>{
   const c=await customer("Motor Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:2},12);await approve(q.quoteId,q.quoteVersionId);
   const [first,second]=await Promise.all([convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()}),convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()})]);
