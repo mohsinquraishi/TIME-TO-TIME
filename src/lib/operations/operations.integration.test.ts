@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { createCustomer,createContact,createEnquiry,createLocation,updateCustomer } from "@/lib/platform/service";
-import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry,listOperations,findCustomerDuplicates } from "./service";
+import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry,linkEnquiryCustomer,listOperations,findCustomerDuplicates } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
 async function customer(name:string){return createCustomer({data:{customerType:"individual",displayName:name,primaryPhone:"+91 90000 00001"},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
@@ -51,6 +51,17 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const location=await createLocation({customerId:c.customerId,data:{label:"Chimney site",locationType:"site",city:"Hyderabad",contactName:"Site Contact",contactPhone:"+91 90000 00002",contactEmail:"site@example.test",isDefault:true},actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const saved=await db.collection("customerLocations").doc(location.locationId).get();
   expect(saved.get("contactName")).toBe("Site Contact");expect(saved.get("contactPhone")).toBe("+91 90000 00002");
+ });
+ it("links an enquiry once and preserves the customer-link audit",async()=>{
+  const first=await customer("First Link Customer"),second=await customer("Second Link Customer");
+  const e=await createEnquiry({data:{contactName:"Unlinked Contact",contactPhone:"+91 90000 00001",source:"website",productCategories:["motor_covers"],initialRequirements:"Unlinked enquiry fixture."},actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await linkEnquiryCustomer({enquiryId:e.enquiryId,customerId:first.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await expect(linkEnquiryCustomer({enquiryId:e.enquiryId,customerId:second.customerId,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"CONFLICT"});
+  expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("customerId")).toBe(first.customerId);
+  const activity=await db.collection("activityEvents").where("entityId","==",e.enquiryId).get();
+  const linkEvent=activity.docs.find(doc=>doc.get("action")==="enquiry.customer_linked");
+  expect(linkEvent?.get("previousCustomerId")).toBe(null);
+  expect(linkEvent?.get("customerId")).toBe(first.customerId);
  });
  it("enforces enquiry lifecycle against issued and approved quotation state",async()=>{
   const c=await customer("Enquiry Lifecycle Customer"),e=await enquiry(c.customerId,"motor_covers");
