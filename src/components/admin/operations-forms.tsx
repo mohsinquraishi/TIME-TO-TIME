@@ -103,4 +103,36 @@ export function MotorTransportForm({orderItemId}:{orderItemId:string}){return <O
 export function ItemCancelForm({orderItemId}:{orderItemId:string}){return <OperationCommandForm action="item.cancel" title="Cancel item quantity" submitLabel="Record cancellation" fields={[{name:"orderItemId",label:"Order item ID",defaultValue:orderItemId,required:true},{name:"quantity",label:"Quantity",kind:"number",required:true,min:1},{name:"reason",label:"Reason",kind:"textarea",required:true},{name:"confirmCancellation",label:"Confirm quantity cancellation",kind:"confirm",required:true,placeholder:"Type true"}]}/>;}
 export function ItemChangeRequestForm({orderItemId,currentSpecifications}:{orderItemId:string;currentSpecifications:string}){return <OperationCommandForm action="item.changeRequest" title="Request specification change" submitLabel="Submit change request" fields={[{name:"orderItemId",label:"Order item ID",defaultValue:orderItemId,required:true},{name:"proposedSpecifications",label:"Proposed specifications (edit the current values)",kind:"json",required:true,defaultValue:currentSpecifications},{name:"reason",label:"Reason",kind:"textarea",required:true}]}/>;}
 export function ItemChangeDecisionForm({changeRequestId}:{changeRequestId:string}){return <OperationCommandForm action="item.changeDecision" title="Decide specification change" submitLabel="Record customer decision" fields={[{name:"changeRequestId",label:"Change request ID",defaultValue:changeRequestId,required:true},{name:"decision",label:"Decision",kind:"select",required:true,options:[{value:"approved",label:"Approved"},{value:"rejected",label:"Rejected"}]},{name:"confirmDecision",label:"Confirm specification change decision",kind:"confirm",required:true,placeholder:"Type true"},{name:"method",label:"Customer approval method",kind:"select",required:true,options:["in_person","phone","whatsapp","email","written","other"].map(value=>({value,label:value.replaceAll("_"," ")}))},{name:"notes",label:"Notes",kind:"textarea"},{name:"evidenceReference",label:"Evidence reference"}]}/>;}
-export function FulfilmentForm({orderId,orderItemId}:{orderId:string;orderItemId:string}){return <OperationCommandForm action="fulfilment.create" title="Record collection or delivery" submitLabel="Record fulfilment" fields={[{name:"data.orderId",label:"Order ID",defaultValue:orderId,required:true},{name:"data.method",label:"Method",kind:"select",required:true,options:[{value:"collection",label:"Shop collection"},{value:"delivery",label:"Delivery"}]},{name:"data.fulfilledAt",label:"Fulfilled timestamp with timezone",required:true,placeholder:"2027-01-02T12:00:00+05:30"},{name:"data.recipient",label:"Recipient",required:true},{name:"data.destination",label:"Destination",required:true},{name:"data.items",label:"Items (JSON array)",kind:"json",required:true,placeholder:JSON.stringify([{orderItemId,quantity:1}])},{name:"confirmFulfilment",label:"Confirm recorded collection/delivery",kind:"confirm",required:true,placeholder:"Type true"},{name:"data.notes",label:"Notes",kind:"textarea"},{name:"data.proofReference",label:"Proof reference"}]}/>;}
+export function FulfilmentForm({orderId,orderItemId}:{orderId:string;orderItemId:string}){
+ const router=useRouter(),idempotency=useIdempotencyKey();
+ const [method,setMethod]=useState("collection"),[fulfilledAt,setFulfilledAt]=useState(""),[recipient,setRecipient]=useState(""),[destination,setDestination]=useState(""),[quantity,setQuantity]=useState(""),[notes,setNotes]=useState(""),[proofReference,setProofReference]=useState(""),[confirmed,setConfirmed]=useState(false);
+ const [busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null),[success,setSuccess]=useState<string|null>(null);
+ async function submit(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();setBusy(true);setError(null);setSuccess(null);
+  try{
+   const qty=Number(quantity),date=new Date(fulfilledAt);
+   if(!Number.isSafeInteger(qty)||qty<1)throw new Error("Enter a positive whole quantity.");
+   if(!fulfilledAt||!Number.isFinite(date.getTime()))throw new Error("Enter the actual collection or delivery date and time.");
+   if(!recipient.trim()||!destination.trim())throw new Error("Enter the recipient and destination.");
+   if(!confirmed)throw new Error("Confirm that the collection or delivery has actually taken place.");
+   const data={orderId,method,fulfilledAt:date.toISOString(),recipient:recipient.trim(),destination:destination.trim(),items:[{orderItemId,quantity:qty}],...(notes.trim()?{notes:notes.trim()}:{}),...(proofReference.trim()?{proofReference:proofReference.trim()}:{})};
+   const payload={action:"fulfilment.create",data,confirmFulfilment:true};
+   await submitAdminMutation("/api/admin/operations","POST",payload,idempotency.forPayload(payload));idempotency.clear();setSuccess("Fulfilment recorded.");router.refresh();
+  }catch(cause){setError(cause instanceof Error?cause.message:"Fulfilment could not be recorded.");}
+  finally{setBusy(false);}
+ }
+ return <form className={styles.form} onSubmit={submit} aria-label="Record collection or delivery">
+  <h3>Record collection or delivery</h3><div className={styles.grid}>
+   <label className={styles.field}>Method<select value={method} onChange={event=>setMethod(event.target.value)}><option value="collection">Shop collection</option><option value="delivery">Delivery</option></select></label>
+   <label className={styles.field}>Actual date and time<input type="datetime-local" required value={fulfilledAt} onChange={event=>setFulfilledAt(event.target.value)}/></label>
+   <label className={styles.field}>Recipient<input required value={recipient} onChange={event=>setRecipient(event.target.value)} maxLength={200}/></label>
+   <label className={styles.field}>Destination<input required value={destination} onChange={event=>setDestination(event.target.value)} maxLength={500}/></label>
+   <label className={styles.field}>Quantity fulfilled<input type="number" required min={1} step={1} value={quantity} onChange={event=>setQuantity(event.target.value)}/></label>
+   <label className={styles.field}>Proof reference (optional)<input value={proofReference} onChange={event=>setProofReference(event.target.value)} maxLength={500}/></label>
+   <label className={styles.field}>Notes (optional)<textarea value={notes} onChange={event=>setNotes(event.target.value)} maxLength={2000}/></label>
+  </div>
+  <label className={styles.checkbox}><input type="checkbox" required checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/> I confirm this collection or delivery has actually taken place.</label>
+  {error?<p role="alert">{error}</p>:null}{success?<Notice tone="success">{success}</Notice>:null}
+  <Button type="submit" disabled={busy}>{busy?"Saving…":"Record fulfilment"}</Button>
+ </form>;
+}
