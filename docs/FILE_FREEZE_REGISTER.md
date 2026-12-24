@@ -1,8 +1,8 @@
 # Time To Time — File Freeze and Hold Register
 
-**Status:** Active freeze register; Phases 0–9 accepted and merged; Phase 10 is next  
+**Status:** Active freeze register; Phases 0–10 accepted and merged; Phase 11 planning is documented but implementation is blocked  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`  
-**Last reviewed:** 23 December 2026
+**Last reviewed:** 24 December 2026
 
 ## Meaning of statuses
 
@@ -223,3 +223,15 @@ Phase 7 repository security foundation is accepted and frozen. No real admin ide
 | `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | Phase 7/4 test files reopened | Preserve demo-only emulator guard and existing browser coverage. |
 
 Shared-file reopenings are documented in `docs/FILE_OWNERSHIP.md`. Phase 10 was accepted and merged; all Phase 10-owned and reopened shared files are frozen. Any later change requires documented reopening, impact analysis and regression verification.
+
+
+## Phase 11 finance and reporting — planning baseline only; implementation blocked
+
+| File / item | Status | Change rule |
+|---|---|---|
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Proposed planning deliverables on `phase-11/finance-planning`; not final phase acceptance | Keep accountant/owner approval gate explicit. Update only from written approved facts or verified correction; do not represent planned tests as executed. |
+| Finance application source, API routes, screens, tests and Firestore indexes | Not created | Do not create until accountant/owner configuration is recorded and architecture/calculation policy is approved. |
+| `docs/DATABASE_SCHEMA.md`, `docs/QUERY_CATALOGUE.md` | Phase 6-owned accepted contracts; consumed by Phase 11 | Reopen minimally only for approved finance-specific schema/query changes; add tests, query-backed indexes and ownership impact record. |
+| `firestore.rules`, Storage Rules, Firebase configuration and production resources | Frozen safe/owner-controlled boundary | No client finance access, rule relaxation, provisioning, billing, region or production data changes in Phase 11 planning. |
+
+No Phase 11 implementation files are frozen because no finance implementation exists. Final acceptance requires accountant-approved configuration, implementation and verified tests.
