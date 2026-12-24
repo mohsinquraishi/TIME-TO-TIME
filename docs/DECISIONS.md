@@ -228,3 +228,15 @@ Use these labels consistently:
 | D-182 | Production completion and fulfilment are distinct. Partial fulfilment is recorded independently and does not complete unfinished items/orders. | Accepted enforcement of confirmed workflow. |
 
 These decisions delegate routine technical implementation within the confirmed project requirements. They do not approve prices, currency defaults, commercial/legal text, tax, finance, retention, infrastructure, customer consent or unverified manufacturing specifications.
+
+
+## Phase 11 planning decisions (proposed/safe constraints; no finance activation)
+
+| ID | Decision | Status / boundary |
+|---|---|---|
+| D-183 | Phase 11 may complete requirements, architecture, workflow, data-contract, security, query and test planning before accountant confirmation; implementation and final acceptance remain blocked until the written accountant/owner configuration is recorded. | Accepted safe sequencing decision; no finance code or issuance authorized. |
+| D-184 | Do not assume INR, GST registration, GSTIN, rates, HSN/SAC, place-of-supply, CGST/SGST/IGST, tax-inclusive pricing, rounding or legal invoice fields. | Confirmed no-invention constraint; accountant/owner gate. |
+| D-185 | Preserve the 1 January 2027 financial start and zero opening balances; import no 2026 financial/customer/order/dues/expense records unless the owner explicitly changes the policy. | Confirmed baseline; any change requires explicit owner approval and migration design. |
+| D-186 | Finance numbering formats TT/QTN/YYYY/NNN, TT/INV/YYYY/NNN, TT/REC/YYYY/NNN and TT/EXP/YYYY/NNN remain proposed and must not be activated before owner approval and server-side uniqueness controls. | Proposed formats; not activated. |
+| D-187 | Treat issued invoices, recorded payments, allocations, receipts, refunds and adjustments as immutable source records; use linked reversals/adjustments and rebuildable projections. | Proposed Phase 11 integrity baseline, aligned with Phase 6 logical schema; implementation tests required. |
+| D-188 | A receipt evidences an existing payment and never creates a second cash event; invoice sales and cash collections are separate report measures. | Proposed Phase 11 accounting-integrity baseline; accountant must confirm report semantics. |
