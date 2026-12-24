@@ -25,7 +25,7 @@ Deliver the protected operational workflow from customer/enquiry management thro
 
 ## 3. Explicit exclusions and gates
 
-- Invoices, receipts, payment allocations/ledger, refunds, expenses, tax, GST, finance reports and profit calculations are Phase 11. Phase 10 does not calculate tax.
+- Invoices, receipts, payment allocations/ledger, refunds, expenses, finance reports and profit calculations are Phase 11. Phase 10 does not calculate tax.
 - No quote is issued with an assumed currency. Currency is mandatory and explicitly selected/entered by an administrator for each quotation; no default is silently applied. If the owner/accountant later confirms a standard currency, that can become an approved default.
 - Proposed human-readable quotation/order reference formats are not activated without owner approval. Use Firestore technical IDs internally and keep the existing generic counter unused for these documents until the format is approved. No customer-number format has been approved; use internal Firestore IDs only until the owner approves a human-readable format.
 - The stencil payment gate is an operational attestation by an admin that payment has been confirmed outside this module. It stores actor/time/reference/notes, not amount or payment transaction. It must not create a receipt or imply finance reconciliation.
@@ -143,7 +143,7 @@ No invented price, currency, discount, validity, product dimensions, tolerances,
 
 ## 11. Phase 10 decision set
 
-- D-170: keep Phase 10 finance-free; quotes may contain manually entered amounts, but no invoices, receipts, payment ledger, tax or GST.
+- D-170: keep Phase 10 finance-free; quotes may contain manually entered amounts, but no invoices, receipts, payment ledger, tax or finance reports.
 - D-171: quote currency is mandatory per quote and has no default; an admin enters an explicit three-letter code. Do not assume INR or tax treatment.
 - D-172: issued quote versions and approvals are immutable; revisions create new versions; approval must identify exact version.
 - D-173: quote-to-order conversion is explicit, idempotent and one-time per approved version.
