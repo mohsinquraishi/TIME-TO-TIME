@@ -16,7 +16,7 @@
 | Confirm financial start date is 1 January 2027 | |
 | Confirm opening balances are zero | |
 | If either start date or opening balances change, describe and approve the exact change | |
-| Approve proposed document number formats, or provide alternatives | |
+| Approve proposed document number formats, or provide alternatives | Approved under delegated owner decision D-318 on 24 December 2026: `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. Format shape only; numbering remains inactive pending accountant-confirmed sequence/cancellation/retention rules and implementation controls. |
 
 Proposed formats (not active until approved): `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`.
 
