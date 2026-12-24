@@ -4,7 +4,7 @@
 
 **Last updated:** 24 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning/requirements only until accountant confirms currency, GST and tax treatment). Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and post-merge main CI [#51590672101](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590672101) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests.
+**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning/requirements only until accountant confirms currency, GST and tax treatment). Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and final post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. A targeted Phase 7 rate-limit retry race was fixed in PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`) after an intermittent main-run failure; PR-head and post-merge verification passed.
 
 This document distinguishes merged source, authored tests and verified execution.
 
@@ -36,7 +36,7 @@ This document distinguishes merged source, authored tests and verified execution
 ## Phase 10 — CRM, quotations, orders and production (accepted and merged)
 
 - PR [#28](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28) squash-merged to canonical `main` as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9` on 24 December 2026.
-- PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) passed; post-merge main CI [#51590672101](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590672101) passed on the merge commit.
+- PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) passed; post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed after the PR #29 rate-limit concurrency regression fix.
 - Both runs passed clean lockfile installation, high/critical dependency audit, production dependency audit at moderate severity, tracked-file credential scan, ESLint, strict TypeScript, server/client boundary checks, production build, **87 unit/component tests**, **54 Auth/Firestore emulator tests** and **16 Playwright browser tests**.
 - The emulator suite includes 24 Phase 10 CRM/operations integration tests covering duplicate review/merge and replay, enquiry lifecycle, versioned quotes, exact-version decisions, concurrent order conversion, product-specific requirements, production transitions/rework, concurrent partial fulfilment and cancellation.
 - Implemented protected customer/enquiry workflows, advisory duplicate review and bounded merge, explicit enquiry assignment/status transitions, versioned quotes and exact-version approval, explicit idempotent quote-to-order conversion, product-specific item snapshots, stencil feasibility/payment attestation, motor-cover variants/manual bulk transport, Hyderabad chimney measurement versions, guarded production/QC/rework, specification change requests, cancellation and quantity-based fulfilment.
@@ -150,7 +150,7 @@ This document distinguishes merged source, authored tests and verified execution
 
 ## Next sequential action
 
-Begin Phase 8 — shared business platform — with its requirements, architecture, data ownership, security and acceptance criteria. Phase 7 is accepted; do not begin dependent feature work before the Phase 8 design is approved.
+Begin Phase 11 — Finance and reporting — with accountant-led currency, GST and tax confirmation before implementation. Planning and requirements clarification may proceed, but do not implement invoices, receipts, tax, payment allocations or financial reporting until the accountant-approved rules are recorded.
 
 ## Release discipline
 
