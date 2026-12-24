@@ -4,7 +4,7 @@
 
 **Last updated:** 24 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning/requirements only until accountant confirms currency, GST and tax treatment). Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and final post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. A targeted Phase 7 rate-limit retry race was fixed in PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`) after an intermittent main-run failure; PR-head and post-merge verification passed.
+**Current phase:** Phase 11 — Finance and reporting. Planning baseline is documented; implementation and final acceptance remain blocked pending written accountant/owner configuration. Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and final post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. A targeted Phase 7 rate-limit retry race was fixed in PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`) after an intermittent main-run failure; PR-head and post-merge verification passed.
 
 This document distinguishes merged source, authored tests and verified execution.
 
@@ -44,6 +44,16 @@ This document distinguishes merged source, authored tests and verified execution
 - Seven moderate dependency advisories remain in development-only Firebase CLI transitive dependencies; the production dependency audit passed. No breaking forced downgrade was applied.
 - No live Firebase resources, real admin identities, production settings, billing, production customer data, finance ledger or tax rules were provisioned. Full WCAG 2.2 AA and authenticated production smoke tests remain Phase 14/release gates.
 - Phase 10 ownership and freeze records are complete. The next sequential phase is Phase 11 — Finance and reporting, accountant-gated; do not implement GST/tax or financial issuance until professional confirmation is recorded.
+
+## Phase 11 — Finance and reporting (planning baseline; implementation blocked)
+
+- Added [Phase 11 Finance Architecture](PHASE_11_ARCHITECTURE.md) and [Phase 11 Acceptance](PHASE_11_ACCEPTANCE.md) on the dedicated planning branch.
+- Completed the permitted planning scope: finance workflows, source-of-truth model, immutable ledger invariants, server-side security boundaries, screen/query plan, accountant/owner approval checklist, and post-approval verification plan.
+- The acceptance record explicitly marks implementation and final phase acceptance **BLOCKED** until the business accountant supplies written confirmation of currency/minor-unit exponent, GST registration and applicable tax/document treatment, rounding, invoice/advance/refund/expense rules, reporting date bases, numbering/legal-document rules and related requirements.
+- Confirmed fresh-start policy remains 1 January 2027 with zero opening balances unless the owner explicitly changes it. No 2026 ledger/customer/order/dues/expense import is authorized.
+- Currency INR and human-readable finance number formats remain proposals, not activated defaults. No tax status, GSTIN, rates, HSN/SAC, place-of-supply treatment or invoice legal fields are assumed.
+- No finance application code, Firestore collections/indexes/rules, financial records, production Firebase resource, invoice/receipt issuance or tax calculation was created. Tests described in the acceptance document are plans, not executed evidence.
+- Engineering/Product/Experience planning criteria are documented. Implementation, finance integrity tests, accountant sample-document review, reconciliation, and final acceptance remain blocked by the external accounting configuration.
 
 ## Verified repository state
 
@@ -150,7 +160,7 @@ This document distinguishes merged source, authored tests and verified execution
 
 ## Next sequential action
 
-Begin Phase 11 — Finance and reporting — with accountant-led currency, GST and tax confirmation before implementation. Planning and requirements clarification may proceed, but do not implement invoices, receipts, tax, payment allocations or financial reporting until the accountant-approved rules are recorded.
+Phase 11 planning baseline is documented in PHASE_11_ARCHITECTURE.md and PHASE_11_ACCEPTANCE.md. Obtain the accountant's written configuration and owner confirmations before implementation. Do not implement or activate invoice/receipt issuance, tax calculations, allocations, refunds or finance reports until the approved rules are recorded.
 
 ## Release discipline
 
