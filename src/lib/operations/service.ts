@@ -195,6 +195,8 @@ export async function createQuote(input:{data:QuoteInput}&Actor){
   const [customer,enquiry,contact,location]=await Promise.all([tx.get(customerRef),enquiryRef?tx.get(enquiryRef):Promise.resolve(null),contactRef?tx.get(contactRef):Promise.resolve(null),locationRef?tx.get(locationRef):Promise.resolve(null)]);
   if(!customer.exists||customer.get("status")!=="active")throw new ApiError("NOT_FOUND");
   if(enquiryRef&&(!enquiry||!enquiry.exists||enquiry.get("customerId")!==customerRef.id))throw new ApiError("VALIDATION_FAILED");
+  if(enquiry?.exists&&["not_proceeding","converted_to_order"].includes(String(enquiry.get("status"))))throw new ApiError("CONFLICT");
+  await assertQuoteProductPrerequisites(tx,db,input.data.lines,customerRef.id,input.data.enquiryId);
   if(contactRef&&(!contact||!contact.exists||contact.get("customerId")!==customerRef.id||contact.get("active")!==true))throw new ApiError("VALIDATION_FAILED");
   if(locationRef&&(!location||!location.exists||location.get("customerId")!==customerRef.id||location.get("active")!==true))throw new ApiError("VALIDATION_FAILED");
   if(contactRef&&locationRef&&contact&&contact.exists&&contact.get("locationId")&&contact.get("locationId")!==locationRef.id)throw new ApiError("VALIDATION_FAILED");
