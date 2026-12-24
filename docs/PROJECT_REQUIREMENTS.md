@@ -18,7 +18,7 @@ The platform should support customer enquiries through completion and after-sale
 - Customers must not need accounts or logins.
 - Do not build customer self-service order tracking in the initial scope.
 - Do not add online checkout for stencils.
-- Do not publish invented prices, specifications, certifications, warranties, testimonials, business history, contact details, GSTIN, tax status or address.
+- Do not publish invented prices, specifications, certifications, warranties, testimonials, business history, contact details, tax status or address.
 - AI-generated outlines and 3D models are not manufacturing-grade guarantees.
 - Do not claim formal accounting or audited profit reporting.
 
@@ -38,7 +38,7 @@ Material is GI sheet. Do not infer thickness, grade, finish, dimensions beyond t
 - Verified shop address and map pin. Owner's listing for verification: https://share.google/8rsDHVG7ciwbbaQQ5
 - Final logo and approved product photographs.
 - Product-specific descriptions, prices and quotation terms.
-- GST registration and accountant-approved tax configuration.
+- Accountant-approved financial and tax configuration, if applicable to a future feature.
 - Any claims about warranties, certifications, delivery or installation.
 
 English is confirmed as the initial language. Additional languages require confirmation.
@@ -190,7 +190,7 @@ Proposed document numbering:
 
 Never permanently delete issued financial records. Correct errors with auditable reversals/adjustments. A receipt is evidence of payment, not a second payment transaction. Invoice issue is not automatic on quote approval.
 
-Support GST and non-GST document workflows, but GSTIN, registration status, tax rates, place-of-supply treatment, CGST/SGST/IGST, credit/debit notes and legally required invoice content are **blocked pending accountant verification**. Do not enable tax calculations until approved.
+Implement the currently approved financial document workflows only after the accountant confirms currency, required document fields, invoice eligibility/timing, payment and adjustment treatment, reporting rules and retention. Do not infer legal or tax treatment, and do not enable unapproved tax calculations.
 
 Track expenses by category (materials, labour, transport, utilities, rent, tools/equipment, packaging, repairs/maintenance, miscellaneous/custom), date, amount, paid status, method, supplier, description and optional receipt. Avoid double-counting supplier purchase obligations and their payments.
 
