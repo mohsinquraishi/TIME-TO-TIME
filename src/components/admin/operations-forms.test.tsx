@@ -91,6 +91,10 @@ describe("Phase 10 operational forms", () => {
     fireEvent.change(screen.getByLabelText("Measured value"), { target: { value: "1200" } });
     fireEvent.click(screen.getByRole("button", { name: "Add another measurement" }));
     expect(screen.getAllByLabelText("Dimension label")).toHaveLength(2);
+    const dimensionLabels = screen.getAllByLabelText("Dimension label");
+    const measuredValues = screen.getAllByLabelText("Measured value");
+    fireEvent.change(dimensionLabels[1]!, { target: { value: "Height" } });
+    fireEvent.change(measuredValues[1]!, { target: { value: "900" } });
 
     fireEvent.submit(screen.getByRole("form", { name: "Record order-item chimney remeasurement" }));
 
@@ -98,7 +102,7 @@ describe("Phase 10 operational forms", () => {
     const payload = mocks.submit.mock.calls[0]?.[2] as { action: string; data: { orderItemId: string; measurements: Array<{ label: string; value: number }> } };
     expect(payload.action).toBe("chimney.measurement");
     expect(payload.data.orderItemId).toBe("item-1");
-    expect(payload.data.measurements).toEqual([{ label: "Width", value: 1200 }]);
+    expect(payload.data.measurements).toEqual([{ label: "Width", value: 1200 }, { label: "Height", value: 900 }]);
   });
 
   it("requires explicit confirmation before recording fulfilment", async () => {
