@@ -107,7 +107,7 @@ Use root collections for independently queried entities and cross-parent queues.
 
 **Money**
 - Store `amountMinor` as a safe integer and `currencyCode` on every monetary source record.
-- Currency exponent, supported currency, GST, tax rates, place-of-supply and invoice treatment are not inferred here. Accountant confirmation is required before finance issuance.
+- Currency exponent, supported currency, tax treatment and invoice requirements are not inferred here. Accountant confirmation is required before finance issuance.
 - Never calculate authoritative money with JavaScript binary floating-point. Validate integer bounds and use deterministic integer arithmetic.
 - A receipt documents a payment; it must never create a second cash receipt in reporting.
 
