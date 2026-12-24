@@ -43,7 +43,7 @@ This document distinguishes merged source, authored tests and verified execution
 - The Phase 10 operational API is server-only, active-admin guarded, schema-validated, idempotent, transactionally enforced and audited. Firestore client rules remain default-deny.
 - Seven moderate dependency advisories remain in development-only Firebase CLI transitive dependencies; the production dependency audit passed. No breaking forced downgrade was applied.
 - No live Firebase resources, real admin identities, production settings, billing, production customer data, finance ledger or tax rules were provisioned. Full WCAG 2.2 AA and authenticated production smoke tests remain Phase 14/release gates.
-- Phase 10 ownership and freeze records are complete. The next sequential phase is Phase 11 — Finance and reporting, accountant-gated; do not implement GST/tax or financial issuance until professional confirmation is recorded.
+- Phase 10 ownership and freeze records are complete. The next sequential phase is Phase 11 — Finance and reporting, accountant-gated; do not implement tax-dependent features or financial issuance until professional confirmation is recorded.
 
 ## Phase 11 — Finance and reporting (planning baseline; implementation blocked)
 
