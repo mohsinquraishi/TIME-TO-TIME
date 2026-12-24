@@ -18,7 +18,6 @@ Phase 11 may complete requirements analysis, domain boundaries, user journeys, d
 | Financial start | Confirmed | Start on 1 January 2027. Import no 2026 customers, orders, dues, payments or expenses into the new financial ledger. |
 | Opening balances | Confirmed default | Zero unless the owner explicitly changes this before financial activation. |
 | Currency | Blocked | INR is a proposal only; accountant/owner must confirm currency and minor-unit exponent before monetary operations. |
-| Non-GST document workflow | Proposed, accountant-gated | Do not treat a non-GST workflow as a legal conclusion about registration or exemption. Confirm required non-tax document fields and eligibility before formal issuance. |
 | Number formats | Proposed | `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`; owner approval and server allocation required before use. |
 | Two administrators | Confirmed | Exactly two separately provisioned full administrators; actor identity comes from verified server session. |
 | Financial authority | Confirmed | All calculations, issuance, allocations, reversals, numbering and reports are server-authoritative. |
@@ -118,7 +117,7 @@ All money uses integer minor units and an explicit currency code. Never use floa
 - Require CSRF/Origin protection, stable idempotency, transaction read-before-write discipline, safe errors, no-store responses and append-only audit events.
 - Apply least-privilege access to exports and receipt evidence; do not put financial data in public projections, logs, URLs or analytics.
 - Restrict export ranges/row counts, avoid unbounded reads, expire temporary export artifacts under an approved retention policy, and audit generation/download.
-- No retention period, legal-document template, GSTIN or tax field may be guessed. Accountant/legal and owner approval gates remain explicit.
+- No retention period, legal-document template or tax field may be guessed. Accountant/legal and owner approval gates remain explicit.
 - Backup/restore and reconciliation drills remain mandatory before real financial use and are verified in Phase 14/15.
 
 ## 6. Screens and user experience
