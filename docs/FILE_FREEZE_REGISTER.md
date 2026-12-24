@@ -229,7 +229,7 @@ Shared-file reopenings are documented in `docs/FILE_OWNERSHIP.md`. Phase 10 was 
 
 | File / item | Status | Change rule |
 |---|---|---|
-| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Proposed planning deliverables on `phase-11/finance-planning`; not final phase acceptance | Keep accountant/owner approval gate explicit. Update only from written approved facts or verified correction; do not represent planned tests as executed. |
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Planning deliverables merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`; not final phase acceptance | Keep accountant/owner approval gate explicit. Update only from written approved facts or verified correction; do not represent planned tests as executed. |
 | Finance application source, API routes, screens, tests and Firestore indexes | Not created | Do not create until accountant/owner configuration is recorded and architecture/calculation policy is approved. |
 | `docs/DATABASE_SCHEMA.md`, `docs/QUERY_CATALOGUE.md` | Phase 6-owned accepted contracts; consumed by Phase 11 | Reopen minimally only for approved finance-specific schema/query changes; add tests, query-backed indexes and ownership impact record. |
 | `firestore.rules`, Storage Rules, Firebase configuration and production resources | Frozen safe/owner-controlled boundary | No client finance access, rule relaxation, provisioning, billing, region or production data changes in Phase 11 planning. |
