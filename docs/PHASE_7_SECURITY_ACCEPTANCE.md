@@ -1,6 +1,6 @@
 # Time To Time — Phase 7 Security Acceptance
 
-**Status:** Accepted and merged — PR #25 and post-merge main CI passed  
+**Status:** Original security foundation accepted and merged — targeted post-acceptance rate-limit concurrency regression fix under PR #29; final verification pending  
 **Phase:** 7 — Authentication, authorization and security  
 **Owner authority:** Routine technical defaults delegated 22 December 2026; identities and production infrastructure remain owner-controlled
 
