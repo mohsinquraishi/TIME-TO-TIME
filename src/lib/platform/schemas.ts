@@ -45,6 +45,9 @@ export const locationCreateSchema = z.object({
   postalCode: optionalText(20),
   country: optionalText(80),
   landmarkOrDirections: optionalText(300),
+  contactName: optionalText(120),
+  contactPhone: phoneSchema.optional(),
+  contactEmail: z.string().trim().email().max(254).optional().or(z.literal("")),
   isDefault: z.boolean().default(false),
 }).strict().refine((value) => Boolean(value.addressLine1 || value.area || value.city), {
   message: "Provide at least an address line, area or city.",

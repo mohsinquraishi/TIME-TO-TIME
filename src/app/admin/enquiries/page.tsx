@@ -8,12 +8,14 @@ import styles from "../workspace.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Enquiries", robots: { index: false, follow: false } };
 
-type PageProps = { searchParams: Promise<{ cursor?: string }> };
+type PageProps = { searchParams: Promise<{ cursor?: string; status?: string }> };
 
 export default async function EnquiriesPage({ searchParams }: PageProps) {
   await requireAdminPage();
   const params = await searchParams;
-  const result = await listEnquiries({ pageSize: "25", cursor: params.cursor ?? null, status: null });
+  const allowed = ["new","contacted","requirements_pending","feasibility_checking","quotation_pending","quotation_sent","awaiting_customer_decision","approved","converted_to_order","not_proceeding"];
+  const status = allowed.includes(params.status ?? "") ? params.status ?? null : null;
+  const result = await listEnquiries({ pageSize: "25", cursor: params.cursor ?? null, status });
   return (
     <AdminShell active="enquiries">
       <p className={styles.eyebrow}>Customer conversations</p>
@@ -25,6 +27,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
       </section>
       <section className={styles.section} aria-labelledby="enquiry-list-heading">
         <div className={styles.sectionHeading}><h2 id="enquiry-list-heading">Recent enquiries</h2><span className={styles.meta}>{result.items.length} shown</span></div>
+        <form method="get" className={styles.form}><label htmlFor="enquiry-status">Filter by status</label><select id="enquiry-status" name="status" defaultValue={status ?? ""}><option value="">All statuses</option>{allowed.map(value=><option key={value} value={value}>{value.replaceAll("_"," ")}</option>)}</select><button type="submit">Apply filter</button><Link href="/admin/enquiries">Clear</Link></form>
         {result.items.length ? <ul className={styles.list}>
           {result.items.map((enquiry) => {
             const contact = enquiry.contactSnapshot as { name?: string | null; phone?: string | null } | undefined;
@@ -34,7 +37,7 @@ export default async function EnquiriesPage({ searchParams }: PageProps) {
             </li>;
           })}
         </ul> : <p className={styles.empty}>No enquiries recorded yet.</p>}
-        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries?cursor=${encodeURIComponent(result.nextCursor)}`}>Next page</Link></p> : null}
+        {result.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries?${status ? `status=${encodeURIComponent(status)}&` : ""}cursor=${encodeURIComponent(result.nextCursor)}`}>Next page</Link></p> : null}
       </section>
     </AdminShell>
   );

@@ -343,3 +343,26 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 **Phase 8 ownership status:** Accepted and frozen after PR #26 merge `02c8767ff0da7b30686f4f0ab88304a3a2ad80ef` and post-merge main CI #51089968164. Shared-file reopenings are closed with regression evidence. Reopen only for a demonstrated defect or approved requirement/architecture change.
 
 **Phase 9 ownership status:** Accepted and frozen after PR #27 merge `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a` and post-merge main CI #51352324740. All Phase 9 shared-file reopenings are closed with regression evidence. Reopen only for a demonstrated defect or approved requirement/architecture change.
+
+## Phase 10 path-level ownership
+
+| Path / group | Primary owner | Boundary / evidence |
+|---|---:|---|
+| `src/lib/operations/**` | 10 | Server-only CRM/quote/order/production schemas, lifecycle domain rules, transactional services and unit/emulator tests. |
+| `src/app/api/admin/operations/route.ts` | 10 | Guarded operations command/list API; all private mutations use Phase 7 wrapper and Phase 8 idempotency/audit primitives. |
+| `src/app/admin/quotes/**`, `orders/**`, `production/**` | 10 | Protected quote/order/production list and detail screens. |
+| `src/components/admin/operations-forms.tsx` | 10 | Accessible progressive command forms with stable idempotency and inline feedback. |
+| `src/components/admin/admin-shell.tsx`, `src/app/admin/page.tsx` | 8 (Phase 10 navigation reopening) | Adds Quotes, Orders and Production navigation/cards only; preserve Phase 8 authentication and layout contract. |
+| `src/app/admin/customers/**`, `src/app/admin/enquiries/**` | 8/9 (Phase 10 workflow reopening) | Duplicate review/merge, enquiry transitions/assignment, feasibility and measurement workflows; existing private data and history contracts preserved. |
+| `src/lib/platform/schemas.ts`, `service.ts`, `src/components/admin/admin-forms.tsx` | 8 (Phase 10 additive reopening) | Location-specific contact details; existing customer/contact/location API contracts remain backward-compatible. |
+| `firestore.indexes.json` | 6 (Phase 10 query-driven reopening) | Composite indexes only for shipped Phase 10 lists and histories. Emulator coverage does not prove production index deployment. |
+| `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | 7/4 (Phase 10 suite reopening) | Add Phase 10 emulator suite and anonymous redirects; preserve explicit demo-project guard and existing public smoke tests. |
+| `docs/PHASE_10_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` | 10 | Phase 10 architecture, acceptance, decisions and verified progress. |
+
+### Phase 10 shared-file reopening details
+
+- Phase 8 platform schema/service/forms were reopened additively for location contact name/phone/email. Customer references remain internal Firestore IDs; no human-readable customer numbering is activated without owner approval. No pre-2027 customer number is fabricated; no production records are backfilled.
+- Phase 8 admin shell/dashboard and Phase 8/9 customer/enquiry pages were reopened only to expose Phase 10 workflows; page guards and existing communication/activity/follow-up interfaces remain.
+- Phase 6 Firestore index manifest was reopened for quote versions/decisions, order item/fulfilment/event histories, enquiry status history, chimney measurements and pending specification changes.
+- Phase 7 emulator harness and Phase 4 browser smoke test were reopened to include Phase 10 integration coverage and protected route redirects.
+- No Firebase Rules, Storage Rules, package manifests, lockfile, project ID, production region, billing, secrets, live data or production resources changed.

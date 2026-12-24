@@ -4,6 +4,8 @@ import { AdminShell } from "@/components/admin/admin-shell";
 import { ContactCreateForm, LocationCreateForm, CommunicationCreateForm } from "@/components/admin/admin-forms";
 import { getCustomer, listContacts, listLocations, listActivity, listCustomerCommunications } from "@/lib/platform/service";
 import { listPrivateAttachmentMetadata } from "@/lib/platform/attachments";
+import { findCustomerDuplicates } from "@/lib/operations/service";
+import { CustomerMergeForm } from "@/components/admin/operations-forms";
 import styles from "../../workspace.module.css";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +27,7 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
     listCustomerCommunications(customerId, { pageSize: "25", cursor: cursors.communicationsCursor ?? null }),
     listPrivateAttachmentMetadata("customer", customerId, { pageSize: "25", cursor: cursors.attachmentsCursor ?? null }),
   ]);
+  const duplicates = await findCustomerDuplicates(customerId);
   return (
     <AdminShell active="customers">
       <p className={styles.eyebrow}><Link href="/admin/customers">Customers</Link> / Record</p>
@@ -34,7 +37,7 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
         <section className={styles.card}><h2>Customer details</h2>
           <p>{typeof customer.businessName === "string" ? customer.businessName : "No business name recorded"}</p>
           <p>{typeof customer.email === "string" ? customer.email : "No email recorded"}</p>
-          <p className={styles.meta}>Record ID: {customerId}</p>
+          <p className={styles.meta}>Internal record ID: {customerId}</p>
         </section>
         <section className={styles.card}><h2>Activity history</h2>
           {activity.items.length ? <ul className={styles.list}>{activity.items.map((event) => <li key={String(event.id)} className={styles.listItem}><span>{String(event.summary)}</span><span className={styles.meta}>{String(event.occurredAt ?? "")}</span></li>)}</ul> : <p className={styles.empty}>No activity recorded.</p>}
@@ -47,12 +50,14 @@ export default async function CustomerDetailPage({ params, searchParams }: PageP
         {communications.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?communicationsCursor=${encodeURIComponent(communications.nextCursor)}`}>More communications</Link></p> : null}
       </section>
       {activity.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?activityCursor=${encodeURIComponent(activity.nextCursor)}`}>More activity</Link></p> : null}
+      <section className={styles.section}><h2>Possible duplicate records</h2><p className={styles.meta}>Candidates are advisory only. Review both records before any merge. Merging is irreversible and preserves the source as a tombstone.</p>{duplicates.candidates.length?<ul className={styles.list}>{duplicates.candidates.map(candidate=><li className={styles.listItem} key={candidate.id}><div><strong>{candidate.displayName}</strong><div className={styles.meta}>{candidate.primaryPhone??"No phone"} · Match: {candidate.reasons.join(", ")}</div><p className={styles.meta}>Candidate ID: {candidate.id}</p></div><CustomerMergeForm sourceCustomerId={candidate.id} targetCustomerId={customerId}/></li>)}</ul>:<p className={styles.empty}>No exact normalized name or phone matches found.</p>}</section>
+
       <section className={styles.section}><h2>Contacts</h2><ContactCreateForm customerId={customerId} />
         {contacts.items.length ? <ul className={styles.list}>{contacts.items.map((contact) => <li className={styles.listItem} key={String(contact.id)}><div><strong>{String(contact.name)}</strong><div className={styles.meta}>{String(contact.phone)} · {contact.isPrimary ? "Primary" : "Additional"}</div></div></li>)}</ul> : <p className={styles.empty}>No contacts recorded.</p>}
         {contacts.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?contactsCursor=${encodeURIComponent(contacts.nextCursor)}`}>More contacts</Link></p> : null}
       </section>
       <section className={styles.section}><h2>Saved locations</h2><LocationCreateForm customerId={customerId} />
-        {locations.items.length ? <ul className={styles.list}>{locations.items.map((location) => <li className={styles.listItem} key={String(location.id)}><div><strong>{String(location.label)}</strong><div className={styles.meta}>{[location.addressLine1,location.area,location.city,location.state,location.postalCode].filter(Boolean).map(String).join(", ")}</div></div><span className={styles.meta}>{location.isDefault ? "Default" : String(location.locationType)}</span></li>)}</ul> : <p className={styles.empty}>No locations recorded.</p>}
+        {locations.items.length ? <ul className={styles.list}>{locations.items.map((location) => <li className={styles.listItem} key={String(location.id)}><div><strong>{String(location.label)}</strong><div className={styles.meta}>{[location.addressLine1,location.area,location.city,location.state,location.postalCode].filter(Boolean).map(String).join(", ")}<br />{[location.contactName,location.contactPhone,location.contactEmail].filter(Boolean).map(String).join(" · ")}</div></div><span className={styles.meta}>{location.isDefault ? "Default" : String(location.locationType)}</span></li>)}</ul> : <p className={styles.empty}>No locations recorded.</p>}
         {locations.nextCursor ? <p className={styles.meta}><Link href={`/admin/customers/${encodeURIComponent(customerId)}?locationsCursor=${encodeURIComponent(locations.nextCursor)}`}>More locations</Link></p> : null}
       </section>
       <section className={styles.section}><h2>Private attachment metadata</h2>

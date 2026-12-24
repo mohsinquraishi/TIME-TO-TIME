@@ -109,7 +109,7 @@ export async function createCustomer(input: {
         customerType: payload.customerType,
         displayName: payload.displayName,
         normalizedName: normalizeName(payload.displayName),
-        ...(payload.businessName ? { businessName: payload.businessName } : {}),
+        ...(payload.businessName ? { businessName: payload.businessName, normalizedBusinessName: normalizeName(payload.businessName) } : {}),
         ...(payload.primaryPhone ? { primaryPhone: payload.primaryPhone, normalizedPhone: normalizePhone(payload.primaryPhone) } : {}),
         ...(payload.email ? { email: payload.email } : {}),
         status: "active",
@@ -141,6 +141,7 @@ export async function updateCustomer(input: {
     execute: async (transaction) => {
       const snapshot = await transaction.get(ref);
       if (!snapshot.exists) throw new ApiError("NOT_FOUND");
+      if (snapshot.get("status") !== "active") throw new ApiError("CONFLICT");
       const patch: Record<string, unknown> = {
         updatedAt: FieldValue.serverTimestamp(),
         updatedBy: input.actorUid,
@@ -153,7 +154,7 @@ export async function updateCustomer(input: {
         patch.displayName = input.data.displayName;
         patch.normalizedName = normalizeName(input.data.displayName);
       }
-      if (input.data.businessName !== undefined) patch.businessName = input.data.businessName || FieldValue.delete();
+      if (input.data.businessName !== undefined) { patch.businessName = input.data.businessName || FieldValue.delete(); patch.normalizedBusinessName = input.data.businessName ? normalizeName(input.data.businessName) : FieldValue.delete(); }
       if (input.data.primaryPhone !== undefined) {
         patch.primaryPhone = input.data.primaryPhone;
         patch.normalizedPhone = normalizePhone(input.data.primaryPhone);
@@ -376,7 +377,7 @@ export async function listEnquiries(params: { pageSize: string | null; cursor: s
   const pageSize = parsePageSize(params.pageSize);
   let query: Query<DocumentData> = getAdminDb().collection("enquiries");
   if (params.status) {
-    if (!["new", "in_progress", "waiting_for_customer", "closed", "not_proceeding"].includes(params.status)) {
+    if (!["new", "contacted", "requirements_pending", "feasibility_checking", "quotation_pending", "quotation_sent", "awaiting_customer_decision", "approved", "converted_to_order", "not_proceeding"].includes(params.status)) {
       throw new ApiError("INVALID_REQUEST");
     }
     query = query.where("status", "==", params.status);
@@ -401,6 +402,11 @@ export async function createCommunication(input: {
     execute: async (transaction) => {
       const enquiry = await transaction.get(enquiryRef);
       if (!enquiry.exists) throw new ApiError("NOT_FOUND");
+      const linkedCustomerId = enquiry.get("customerId");
+      if (typeof linkedCustomerId === "string") {
+        const customer = await transaction.get(db.collection("customers").doc(linkedCustomerId));
+        if (!customer.exists || customer.get("status") !== "active") throw new ApiError("CONFLICT");
+      }
       const occurredAt = input.data.occurredAt
         ? Timestamp.fromDate(new Date(input.data.occurredAt))
         : Timestamp.now();

@@ -1,0 +1,8 @@
+import {describe,expect,it} from "vitest";
+import {quoteCreateSchema} from "./schemas";
+const base={customerId:"customer_123",enquiryId:"enquiry_123",currencyCode:"INR",currencyPrecision:2,additionalChargesMinor:0,overallDiscountMinor:0};
+describe("Phase 10 product quotation schema",()=>{
+ it("accepts confirmed stencil sizes from 0.5 through 24 inches",()=>{for(const sizeInches of [0.5,5,24])expect(quoteCreateSchema.safeParse({...base,lines:[{productCategory:"stencils",description:"Stencil",quantity:1,unit:"piece",unitRateMinor:100,discountMinor:0,specifications:{feasibilityId:"feasibility_123",sizeInches}}]}).success).toBe(true);});
+ it("requires an explicit larger-size request above 24 inches",()=>{const line={productCategory:"stencils",description:"Stencil",quantity:1,unit:"piece",unitRateMinor:100,discountMinor:0,specifications:{feasibilityId:"feasibility_123",sizeInches:25}};expect(quoteCreateSchema.safeParse({...base,lines:[line]}).success).toBe(false);expect(quoteCreateSchema.safeParse({...base,lines:[{...line,specifications:{...line.specifications,largerSizeRequested:true}}]}).success).toBe(true);});
+ it("rejects stencil sizes below the confirmed minimum and unsupported motor HP",()=>{expect(quoteCreateSchema.safeParse({...base,lines:[{productCategory:"stencils",description:"Stencil",quantity:1,unit:"piece",unitRateMinor:100,discountMinor:0,specifications:{feasibilityId:"feasibility_123",sizeInches:0.25}}]}).success).toBe(false);expect(quoteCreateSchema.safeParse({...base,lines:[{productCategory:"motor_covers",description:"Cover",quantity:1,unit:"piece",unitRateMinor:100,discountMinor:0,specifications:{hp:3}}]}).success).toBe(false);});
+});

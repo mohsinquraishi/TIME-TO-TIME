@@ -7,6 +7,9 @@ const navigation = [
   { href: "/admin", label: "Dashboard", key: "dashboard" },
   { href: "/admin/customers", label: "Customers", key: "customers" },
   { href: "/admin/enquiries", label: "Enquiries", key: "enquiries" },
+  { href: "/admin/quotes", label: "Quotes", key: "quotes" },
+  { href: "/admin/orders", label: "Orders", key: "orders" },
+  { href: "/admin/production", label: "Production", key: "production" },
 ] as const;
 
 export function AdminShell({ children, active }: { children: ReactNode; active: string }) {
