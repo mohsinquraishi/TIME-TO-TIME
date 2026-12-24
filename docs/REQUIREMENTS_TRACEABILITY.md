@@ -155,3 +155,18 @@ This matrix connects the agreed business scope to its design documents, delivery
 - Do not delete a row when scope is deferred; update its status/phase with a recorded decision.
 - Link implementation PRs and test evidence to the relevant IDs when features are built.
 - A requirement is not complete because it is documented or a screen exists; the acceptance evidence must pass.
+
+## Phase 11 finance requirements
+
+| ID | Requirement / outcome | Source specification | Module | New phase(s) | Acceptance evidence / gate |
+|---|---|---|---|---|---|
+| FIN-01 | Financial operations start 1 January 2027 with zero opening balances by default; no 2026 ledger/customer/order/dues/expense import | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §2, §4 | Finance start policy | 11 | Test date boundary and zero opening state; owner approval required for any exception |
+| FIN-02 | Invoice is issued from an eligible order snapshot and remains immutable; corrections use approved linked documents | DATABASE_SCHEMA §4.1; PHASE_11_ARCHITECTURE §3.1 | Invoicing | 11 | Accountant-approved eligibility/tax rules; immutable snapshot and correction-link tests |
+| FIN-03 | Record each payment once; receipt evidences payment; allocations link payments to invoices and support reversals | DATABASE_SCHEMA §4.2–4.3; PHASE_11_ARCHITECTURE §3.2 | Payments/receipts | 11 | No duplicate cash event; partial/split allocation, reversal and reconciliation tests |
+| FIN-04 | Prevent over-allocation, over-refund and duplicate concurrent financial mutations | DATA-04; PHASE_11_ARCHITECTURE §4 | Financial integrity | 11 | Concurrent emulator tests and stable idempotent replay/conflict tests |
+| FIN-05 | Record expenses with category/date/amount/status/method/supplier/description and optional receipt | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §3.4 | Expenses | 11 | Expense validation, payment-state and duplicate cash-outflow tests; accountant-approved classifications |
+| FIN-06 | Monthly reporting separates invoiced sales, cash collections, dues, refunds, expenses and operational work | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §3.5 | Reporting | 11 | Accountant-approved date bases; report totals reconcile to source records |
+| FIN-07 | Customer statements and PDF/Excel exports are authorized, bounded and reconciled | QUERY_CATALOGUE §8; PHASE_11_ARCHITECTURE §3.5, §5 | Statements/exports | 11 | Access, range/row bounds, export integrity and source-to-output reconciliation tests |
+| FIN-08 | Financial calculations, numbering, allocations, refunds and exports are server-authoritative and audited | SECURITY; DATA-04; PHASE_11_ARCHITECTURE §5 | Finance security | 11 | Active-admin, CSRF/Origin, idempotency, transaction, audit and no-client-authority tests |
+| FIN-09 | GST, tax classification/rates, legal document fields, currency and rounding are not assumed | PHASE_11_ARCHITECTURE §8; DECISIONS D-184 | Accountant gate | 11 | Dated accountant configuration and owner confirmation recorded before implementation |
+| FIN-10 | Estimated profit is explicitly labelled and only shown with documented cost inputs/methodology | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §3.5 | Management reporting | 11 | Formula/input/period shown; UI and export labelling tests; no audited-profit claim |
