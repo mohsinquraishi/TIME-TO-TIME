@@ -69,7 +69,7 @@ No public administrator registration and no customer accounts.
 - Exactly two initial full administrators, separate accounts.
 - Fresh operational start 1 January 2027.
 
-Do not invent prices, thickness/grade, tolerances, lead times, warranty, certification, address, contact details, GSTIN, tax status, testimonials or history.
+Do not invent prices, thickness/grade, tolerances, lead times, warranty, certification, address, contact details, tax status, testimonials or history.
 
 ### 3.2 Confirmed technology
 
@@ -105,7 +105,7 @@ Dependencies and versions must be selected for compatibility at implementation t
 | Brand/media | Approved logo files, product photos and publication rights | Public gallery |
 | Product facts | Verified descriptions, dimensions, prices and terms | Detailed catalogue/quotes |
 | Manufacturing | Owner-defined chimney measurement checklist, units and quality criteria | Production-critical forms |
-| Finance | Accountant-confirmed currency, GST status, tax treatment, invoice/receipt fields and retention | Tax invoice and formal finance enablement |
+| Finance | Accountant-confirmed currency, accounting treatment, invoice/receipt fields and retention | Formal finance enablement |
 | Opening balances | Explicit owner confirmation if not zero | Any opening balance import |
 | Retention | Applicable record retention/anonymisation guidance | Customer anonymisation/deletion |
 | Firestore region | Owner confirmation after permanence/latency/cost review | Database provisioning |
@@ -208,7 +208,7 @@ A manufacturing job cannot start without a completed, versioned measurement reco
 - Refunds and adjustments as separate records.
 - Expenses with category, date, amount, paid status, method, supplier, description and optional receipt.
 - Due/overdue, billed/paid/balance and customer statements.
-- GST/non-GST only after accountant-approved rules.
+- Financial document workflows only after accountant-approved rules.
 - Separate invoiced sales and cash collection reporting.
 - Estimated profit only; no audited-accounting claims.
 
@@ -395,7 +395,7 @@ Existing work is preserved, not automatically accepted: draft PR #8 contains can
 | Billing/hosting choice unresolved | High | No billable provisioning before explicit budget approval |
 | Permanent Firestore region decision | High | Confirm region and resource dependencies before database creation |
 | Admin account identities unavailable | Medium | Build provisioning workflow; do not invent emails |
-| GST/accounting rules unknown | High | Accountant-approved written configuration before finance issuance |
+| Accounting rules unknown | High | Accountant-approved written configuration before finance issuance |
 | Unverified business content/contact/address | High | Keep placeholders/internal until owner approval |
 | Manufacturing measurement/quality criteria unknown | High | Owner defines actual checklist and units before production forms |
 | Data model/index mismatch | Medium | Query-driven implementation, emulator tests, indexes alongside features |
