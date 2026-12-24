@@ -47,7 +47,7 @@ This document distinguishes merged source, authored tests and verified execution
 
 ## Phase 11 — Finance and reporting (planning baseline; implementation blocked)
 
-- Added [Phase 11 Finance Architecture](PHASE_11_ARCHITECTURE.md) and [Phase 11 Acceptance](PHASE_11_ACCEPTANCE.md) on the dedicated planning branch.
+- Added [Phase 11 Finance Architecture](PHASE_11_ARCHITECTURE.md) and [Phase 11 Acceptance](PHASE_11_ACCEPTANCE.md), merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`. Post-merge main CI [#51599311503](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51599311503) passed.
 - Completed the permitted planning scope: finance workflows, source-of-truth model, immutable ledger invariants, server-side security boundaries, screen/query plan, accountant/owner approval checklist, and post-approval verification plan.
 - The acceptance record explicitly marks implementation and final phase acceptance **BLOCKED** until the business accountant supplies written confirmation of currency/minor-unit exponent, GST registration and applicable tax/document treatment, rounding, invoice/advance/refund/expense rules, reporting date bases, numbering/legal-document rules and related requirements.
 - Confirmed fresh-start policy remains 1 January 2027 with zero opening balances unless the owner explicitly changes it. No 2026 ledger/customer/order/dues/expense import is authorized.
