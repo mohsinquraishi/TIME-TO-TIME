@@ -1,6 +1,6 @@
 # Phase 11 — Finance and Reporting Architecture
 
-**Status:** Proposed planning baseline; implementation blocked pending accountant-approved accounting and tax configuration  
+**Status:** Proposed planning baseline; implementation blocked pending required non-GST accounting configuration. GST is deferred as a separate future capability.  
 **Owning phase:** 11 — Finance and reporting  
 **Date:** 24 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
@@ -9,7 +9,7 @@
 
 Define a coherent, auditable finance module integrated with accepted Phase 8 shared platform and Phase 10 quotations/orders/production. This document is an architecture and requirements baseline, not financial implementation, tax advice, an accounting policy, or proof of accountant approval.
 
-Phase 11 may complete requirements analysis, domain boundaries, user journeys, data contracts, security design, query planning and test design. **Do not implement or enable invoice/receipt issuance, tax calculation, tax reporting, accounting classifications, or live financial posting until the business accountant's written configuration is recorded and reviewed.** Do not create financial records or provision production services during this planning stage.
+Phase 11 may complete requirements analysis, domain boundaries, user journeys, data contracts, security design, query planning and test design. **Do not implement or enable invoice/receipt issuance, accounting classifications or live financial posting until the required non-GST accounting configuration is recorded and reviewed.** GST calculations, tax reporting and GST-bearing documents remain disabled under a separate future activation gate. Do not create financial records or provision production services during this planning stage.
 
 ## 2. Confirmed requirements and proposed decisions
 
@@ -18,8 +18,8 @@ Phase 11 may complete requirements analysis, domain boundaries, user journeys, d
 | Financial start | Confirmed | Start on 1 January 2027. Import no 2026 customers, orders, dues, payments or expenses into the new financial ledger. |
 | Opening balances | Confirmed default | Zero unless the owner explicitly changes this before financial activation. |
 | Currency | Blocked | INR is a proposal only; accountant/owner must confirm currency and minor-unit exponent before monetary operations. |
-| GST registration and treatment | Blocked | Do not assume registered/unregistered status, GSTIN, tax rates, place-of-supply treatment, or CGST/SGST/IGST rules. |
-| GST and non-GST documents | Confirmed requirement; rules blocked | Support the appropriate workflow only after accountant approval of status, document fields and tax treatment. |
+| GST capability | Deferred by owner (D-317) | Keep disabled and unconfigured. It is not an immediate prerequisite; activate only after a future owner request, written accountant configuration and owner approval. |
+| Non-GST document workflow | Proposed, accountant-gated | Do not treat a non-GST workflow as a legal conclusion about registration or exemption. Confirm required non-tax document fields and eligibility before formal issuance. |
 | Number formats | Proposed | `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`; owner approval and server allocation required before use. |
 | Two administrators | Confirmed | Exactly two separately provisioned full administrators; actor identity comes from verified server session. |
 | Financial authority | Confirmed | All calculations, issuance, allocations, reversals, numbering and reports are server-authoritative. |
@@ -37,7 +37,7 @@ Phase 11 may complete requirements analysis, domain boundaries, user journeys, d
 5. In one retry-safe transaction, server allocates the unique invoice number, stores an immutable issued invoice snapshot, writes audit/activity history and persists the idempotent result.
 6. Any correction follows the accountant-approved adjustment/credit/debit-note process; an issued invoice is never edited in place.
 
-**Blocked:** Eligibility, advance treatment, invoice timing, tax invoice/bill-of-supply classification, line/discount/charge/tax structure, rounding, cancellation and credit/debit-note treatment require accountant approval.
+**Blocked:** Eligibility, advance treatment, invoice timing, required non-tax document fields, rounding, cancellation and correction treatment require accountant approval. GST classification, tax fields and tax calculations remain outside the current scope and separately deferred.
 
 ### 3.2 Payments, advances and allocations
 
@@ -147,31 +147,26 @@ Consume the Phase 6 query catalogue. Required bounded query families include inv
 
 Use cursor pagination, deterministic sort with unique tie-breakers and server-side date filtering. Add composite indexes only alongside a shipped query and validate them in an approved non-production Firestore database; emulator success alone does not prove production index availability. Do not pre-create speculative indexes.
 
-## 8. Accountant and owner approval checklist — hard implementation gate
+## 8. Owner and accountant approval checklist — feature-specific implementation gates
 
-Obtain a dated, written configuration from the business accountant and record the approving professional's role/name as supplied by the owner. The configuration must resolve:
+Use `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md` to collect dated written decisions. Do not request GST answers now; GST is deferred by D-317. Before non-GST finance implementation, resolve only the facts required for the feature being built:
 
-1. Business legal name and billing identity to print, billing address and any required identifiers.
-2. Currency code and minor-unit exponent; confirm whether INR is the sole operating currency.
-3. GST registration status and effective date; GSTIN only if registered and owner supplies verified value.
-4. Whether GST and non-GST document workflows are both applicable; invoice/bill-of-supply/other document types and mandatory fields.
-5. Applicable product/service classifications, HSN/SAC if required, rates, exemptions and effective dates; do not infer classifications.
-6. Place-of-supply rules and when CGST/SGST/IGST applies for actual business transactions.
-7. Tax-inclusive/exclusive pricing, discounts, additional charges, taxable base and line-vs-document rounding policy.
-8. Invoice timing/eligibility, due-date defaults, validity, cancellations and correction/credit/debit-note process.
-9. Advance receipt, unapplied payment, allocation, refund and adjustment accounting treatment.
-10. Expense categories and which values are cash-paid, accrued/unpaid, recoverable/input tax or excluded from reports.
-11. Reporting period/timezone and date basis for sales, collections, dues, refunds and expenses.
-12. Customer statement semantics and treatment of overpayments/credit balances.
-13. Required receipt/invoice numbering formats, series reset rules, cancellation/gap handling and legal document retention.
-14. Whether e-invoice/e-way bill or other external compliance integrations apply; record applicability without implementing unverified integrations.
+1. Owner billing identity, approved number series and confirmation of the 1 January 2027 fresh start with zero opening balances.
+2. Operating currency code, minor-unit exponent and whether multiple currencies are required.
+3. Rounding examples and timezone/reporting-period boundaries.
+4. Required non-tax invoice/receipt fields, invoice eligibility/timing, due-date rule and cancellation/correction process.
+5. Receipt recognition, evidence, advances/unapplied amounts, allocation and reversal treatment.
+6. Refund eligibility/approval/treatment and adjustment lineage.
+7. Expense date/payment-state/classification and report inclusion.
+8. Statement credit-balance semantics and report date bases/metric definitions.
+9. Retention requirements and any applicable document-control rules.
 
-Owner must separately approve business identity/content, numbering format and any change to the confirmed zero-opening-balance/fresh-start policy. Do not store sensitive accountant credentials or use the accountant as an application admin.
+A feature may proceed only when its own prerequisites are confirmed; unresolved unrelated features need not block it. GST registration, tax types, HSN/SAC, rates, place-of-supply, CGST/SGST/IGST and statutory GST fields belong to a separate future activation gate. Owner must approve that activation after accountant configuration and tests. Never store credentials or use the accountant as an application admin.
 
 ## 9. Dependencies and implementation sequence
 
 1. Phase 10 accepted quotation/order snapshots and customer records — verified prerequisite.
-2. Accountant/owner configuration above — **blocked external dependency**.
+2. Required feature-specific owner/accountant configuration above — **blocked external dependency; GST excluded from the immediate gate**.
 3. Refine and approve Phase 11 domain schemas, calculation policies, statuses and report definitions from the signed configuration.
 4. Implement server-only finance domain services, transaction boundaries, idempotency and counters.
 5. Add Firestore indexes for actual finance screens and validate in approved non-production Firebase.
@@ -214,9 +209,9 @@ Phase 11 does not implement suppliers/purchasing/inventory (Phase 12), manufactu
 GST is not a launch prerequisite merely to preserve future capability. Treat GST-specific behaviour as an optional capability that remains disabled and unconfigured until the owner decides the business needs to use it. Keep future tax configuration isolated and versioned so enabling it later does not rewrite historical issued documents or silently change existing records.
 
 Until activation is separately approved:
-- Do not infer GST registration, GSTIN, tax rates, HSN/SAC, place-of-supply rules, CGST/SGST/IGST treatment, rounding rules or statutory invoice fields.
+- Do not infer GST registration, GSTIN, tax rates, HSN/SAC, place-of-supply rules, CGST/SGST/IGST treatment or statutory invoice fields.
 - Do not calculate, display or issue GST amounts or GST-bearing documents.
-- Do not present a non-GST workflow as a legal conclusion that the business is exempt or unregistered; the business/accountant must determine the applicable treatment before formal issuance.
+- Do not present a non-GST workflow as a legal conclusion that the business is exempt or unregistered; obtain professional advice before formal document issuance.
 - When GST becomes needed, require written accountant configuration, owner approval, effective dates, historical-document handling, validation examples and regression tests before enabling the capability.
 
-This owner decision removes GST-specific implementation from the immediate prerequisite list only where the planned feature can safely operate without tax determination. It does not waive accountant confirmation for currency precision, invoice/document requirements, payment allocation, refunds, expenses, accounting dates or other rules necessary to implement and issue the remaining financial records. Until those non-GST rules are confirmed, affected finance implementation remains blocked. See decision D-317.
+This owner decision removes GST-specific implementation from the immediate prerequisite list. It does not waive accountant confirmation for currency precision, non-tax document requirements, payment allocation, refunds, expenses, accounting dates or other rules necessary for the affected financial features. See decision D-317.
