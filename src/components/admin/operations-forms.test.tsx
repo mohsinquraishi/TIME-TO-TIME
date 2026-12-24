@@ -59,7 +59,8 @@ describe("Phase 10 operational forms", () => {
     expect(await screen.findByText("Quotation draft created.")).toBeVisible();
   });
 
-  it("keeps quote inputs and reports a recoverable validation error", async () => {
+  it("keeps quote inputs and reports a recoverable server error", async () => {
+    mocks.submit.mockRejectedValueOnce(new Error("Server validation rejected quote."));
     render(
       <QuoteCreateForm
         customers={[{ value: "customer-1", label: "Test customer" }]}
@@ -74,13 +75,14 @@ describe("Phase 10 operational forms", () => {
     fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Retained description" } });
     fireEvent.change(screen.getByLabelText("Quantity"), { target: { value: "1" } });
     fireEvent.change(screen.getByLabelText("Unit"), { target: { value: "piece" } });
+    fireEvent.change(screen.getByLabelText("Unit rate (smallest currency unit)"), { target: { value: "1000" } });
     fireEvent.change(screen.getByLabelText("Motor power"), { target: { value: "1" } });
 
     fireEvent.submit(screen.getByRole("form", { name: "Create quotation draft" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("actual agreed unit rate");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Server validation rejected quote.");
     expect(screen.getByLabelText("Description")).toHaveValue("Retained description");
-    expect(mocks.submit).not.toHaveBeenCalled();
+    expect(mocks.submit).toHaveBeenCalledOnce();
   });
 
   it("creates chimney measurement versions from labelled measured rows", async () => {
