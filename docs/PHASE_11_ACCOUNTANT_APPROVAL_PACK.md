@@ -67,19 +67,14 @@ Please provide examples for: partial payment; one payment across multiple invoic
 | Paid, unpaid and part-paid expense treatment | |
 | Expense date versus payment date reporting | |
 | Supplier advances / reimbursements, if applicable | |
-| Recoverable/input tax treatment, if applicable | |
+| Any expense treatment requiring separate professional classification | |
 | Which expense types are excluded from operational cash reports | |
 | Customer statement opening/closing and credit-balance semantics | |
 | Report definitions for billed, collected, due, refunded and expenses | |
 | Whether estimated profit may be shown; approved formula and limitations | |
 
-## 5. GST — deliberately deferred
 
-GST-specific capability is **not required now** and must remain disabled/unconfigured. Leave this section blank unless/until the owner decides GST is needed.
-
-When activation is requested in the future, obtain a separate dated accountant configuration covering registration/effective date, verified GSTIN supplied by the owner if applicable, document types and mandatory fields, classifications, rates/exemptions, place-of-supply treatment, tax-inclusive/exclusive pricing, rounding, historical-document handling and any compliance integrations. No GST calculation or GST-bearing issuance is permitted before that separate approval and tested implementation.
-
-## 6. Feature-by-feature approval and dependency gates
+## 5. Feature-by-feature approval and dependency gates
 
 The implementation team will not infer a blanket approval from this pack. Each feature is enabled only when its required inputs are complete:
 
@@ -92,11 +87,10 @@ The implementation team will not infer a blanket approval from this pack. Each f
 | Refunds/adjustments | Confirmed eligibility, approval authority, limits, lineage and accounting treatment |
 | Expense records/reporting | Currency/precision plus expense date/payment-state and reporting classifications |
 | Customer statements/reports | Confirmed date bases, reporting periods, credit-balance and metric definitions |
-| GST capability | Separate future activation request, accountant configuration, owner approval and regression-tested implementation |
 
 A feature may be implemented only if its dependencies are approved and it can operate without silently assuming an unapproved rule. Otherwise it remains disabled. No placeholder default may be used to issue or post real financial records.
 
-## 7. Confirmation record
+## 6. Confirmation record
 
 Accountant name/role (as supplied by owner):  
 Firm (optional):  
@@ -110,7 +104,7 @@ Owner name/role:
 Approval date:  
 Written approval reference:
 
-## 8. Handling and change control
+## 7. Handling and change control
 
 - Store the completed approval in the project’s restricted owner-controlled records; do not publish personal contact details or sensitive credentials in the public repository.
 - Record approved decisions in the project decision register using only the minimum necessary business facts.
