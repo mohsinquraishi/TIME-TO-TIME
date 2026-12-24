@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 22 December 2026  
+**Last updated:** 24 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -240,6 +240,12 @@ These decisions delegate routine technical implementation within the confirmed p
 | D-186 | Finance numbering formats TT/QTN/YYYY/NNN, TT/INV/YYYY/NNN, TT/REC/YYYY/NNN and TT/EXP/YYYY/NNN remain proposed and must not be activated before owner approval and server-side uniqueness controls. | Proposed formats; not activated. |
 | D-187 | Treat issued invoices, recorded payments, allocations, receipts, refunds and adjustments as immutable source records; use linked reversals/adjustments and rebuildable projections. | Proposed Phase 11 integrity baseline, aligned with Phase 6 logical schema; implementation tests required. |
 | D-188 | A receipt evidences an existing payment and never creates a second cash event; invoice sales and cash collections are separate report measures. | Proposed Phase 11 accounting-integrity baseline; accountant must confirm report semantics. |
+
+## Phase 11 delegated owner decision — finance document formats (24 December 2026)
+
+| ID | Decision | Status / boundary |
+|---|---|---|
+| D-318 | Approve the proposed human-readable formats `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN` and `TT/EXP/YYYY/NNN` under the owner's explicit delegation to resolve routine project decisions. This approves format shape only; it does not activate numbering or approve sequence gaps, reset rules, cancellation handling, retention, legal document fields or accounting treatment. Server-side unique allocation and accountant confirmation of sequence/retention rules remain mandatory before issuance. | Confirmed by delegated project decision, 24 December 2026; implementation remains blocked by D-307 until applicable controls are approved. |
 
 ## Phase 11 owner clarification — GST deferred until needed (24 December 2026)
 
