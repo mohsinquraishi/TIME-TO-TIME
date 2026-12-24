@@ -79,7 +79,7 @@ Excluded:
 |---|---|---|
 | Supply/verify original logo and exact brand colours | Owner | Public brand asset publication; revisit only affected brand tokens if needed |
 | Verify public copy, product photos, phone/WhatsApp, address/map pin | Owner | Phase 9 publication |
-| Approve currency, GST/tax treatment and finance wording | Accountant + owner | Phase 11 finance release |
+| Approve currency, accounting treatment and finance wording | Accountant + owner | Phase 11 finance release |
 | Approve upload types, limits, scanning, access and retention | Security/platform phases | Any upload control or public file intake |
 | Implement and test component behaviour, responsiveness, keyboard and assistive technology | Phase 4 and Phase 14 | Frontend/release acceptance |
 
