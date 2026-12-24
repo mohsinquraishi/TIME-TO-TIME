@@ -114,7 +114,13 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const item=await firstItem(order.orderId);expect(item.get("stage")).toBe("measured");
   await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  expect((await db.collection("orderItems").doc(item.id).get()).get("stage")).toBe("manufacturing");
+  await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await recordQualityCheck({orderItemId:item.id,result:"passed",findings:"Chimney quality check passed.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect((await db.collection("orderItems").doc(item.id).get()).get("stage")).toBe("ready");
+  await recordFulfilment({orderId:order.orderId,method:"collection",fulfilledAt:new Date(Date.now()-1000).toISOString(),recipient:"Test recipient",destination:"Hyderabad shop collection",items:[{orderItemId:item.id,quantity:1}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const fulfilledItem=await db.collection("orderItems").doc(item.id).get();
+  expect(fulfilledItem.get("stage")).toBe("completed");
+  expect(fulfilledItem.get("fulfilledQuantity")).toBe(1);
   await expect(recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Mumbai",siteAddress:"Outside area",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Test",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
  });
  it("converts one approved motor-cover quote once and enforces quality, bulk transport and partial fulfilment",async()=>{
