@@ -220,3 +220,8 @@ Until activation is separately approved:
 - When GST becomes needed, require written accountant configuration, owner approval, effective dates, historical-document handling, validation examples and regression tests before enabling the capability.
 
 This owner decision removes GST-specific implementation from the immediate prerequisite list only where the planned feature can safely operate without tax determination. It does not waive accountant confirmation for currency precision, invoice/document requirements, payment allocation, refunds, expenses, accounting dates or other rules necessary to implement and issue the remaining financial records. Until those non-GST rules are confirmed, affected finance implementation remains blocked. See decision D-317.
+
+
+## Accountant handoff template
+
+Use [PHASE_11_ACCOUNTANT_HANDOFF.md](PHASE_11_ACCOUNTANT_HANDOFF.md) to collect the remaining non-GST accountant decisions and separate owner confirmations. The template explicitly defers GST activation and does not treat GST deferral as a legal tax classification. Unanswered accounting facts remain blockers; do not infer them or begin dependent financial issuance.

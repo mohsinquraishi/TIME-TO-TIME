@@ -388,3 +388,10 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `firestore.rules`, Storage Rules and production configuration | Phase 7 / Phase 15 | No finance changes or production provisioning authorized. Preserve default-deny and owner-controlled deployment boundary. |
 
 No application implementation, finance data, Firestore collection/index/rule or dependency was added in this planning scope.
+
+
+### Phase 11 accountant handoff
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `docs/PHASE_11_ACCOUNTANT_HANDOFF.md` | 11 | Owner-facing template for obtaining dated accountant decisions needed before finance implementation; no assumptions or sensitive credentials. GST activation is explicitly deferred and is not part of the immediate response. |
+
