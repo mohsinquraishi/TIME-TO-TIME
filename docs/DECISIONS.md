@@ -191,7 +191,7 @@ Use these labels consistently:
 | D-304 | Final logo and approved product photographs | Need original approved assets/usage permission |
 | D-305 | Product prices, descriptions, quotation terms and additional specifications | Owner-supplied facts required |
 | D-306 | Chimney measurement checklist, units and quality criteria | Manufacturing-critical; must reflect actual shop process |
-| D-307 | Currency, GST registration/status, rates, place of supply, invoice/credit/debit note requirements and retention | Accountant confirmation required |
+| D-307 | Required non-GST finance configuration: currency/exponent, non-tax document requirements, rounding, receipt/advance/allocation/refund/expense treatment, reporting dates/semantics, numbering and retention | Accountant/owner confirmation required feature by feature; GST is separately deferred under D-317 |
 | D-308 | Any non-zero opening balances | Owner must explicitly override zero-opening baseline |
 | D-309 | Customer record retention/anonymisation policy | Legal/accounting retention review required |
 | D-310 | Permanent Firestore region and default Google Cloud resource-location dependency | Verify live Firestore database list, App Engine/default-resource location dependency, latency, availability, Storage/hosting compatibility and regional pricing; database location cannot be changed after provisioning |
