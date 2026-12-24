@@ -64,7 +64,7 @@ test("anonymous users are redirected before the administrator workspace renders"
 });
 
 test("Phase 8 customer and enquiry pages redirect anonymous visitors", async ({ page }) => {
-  for (const route of ["/admin/customers", "/admin/enquiries", "/admin/quotes", "/admin/orders", "/admin/production"]) {
+  for (const route of ["/admin/customers", "/admin/customers/phase10-protected-check", "/admin/enquiries", "/admin/enquiries/phase10-protected-check", "/admin/quotes", "/admin/quotes/phase10-protected-check", "/admin/orders", "/admin/orders/phase10-protected-check", "/admin/production"]) {
     await page.goto(route);
     await expect(page).toHaveURL(/\/admin\/login$/);
     await expect(page.getByRole("heading", { level: 1, name: "Administrator sign in" })).toBeVisible();
