@@ -35,19 +35,53 @@ export async function findCustomerDuplicates(customerId:string){
 }
 
 export async function mergeCustomerRecords(input:{sourceCustomerId:string;targetCustomerId:string}&Actor){
- const {sourceCustomerId,targetCustomerId}=input;assertRecordId(sourceCustomerId);assertRecordId(targetCustomerId);if(sourceCustomerId===targetCustomerId)throw new ApiError("VALIDATION_FAILED");
- const db=getAdminDb();const sourceRef=db.collection("customers").doc(sourceCustomerId);const targetRef=db.collection("customers").doc(targetCustomerId);
- const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:"customer.merge",idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{sourceCustomerId,targetCustomerId},execute:async tx=>{
-  const [source,target]=await Promise.all([tx.get(sourceRef),tx.get(targetRef)]);if(!source.exists||!target.exists)throw new ApiError("NOT_FOUND");if(source.get("status")==="merged"||target.get("status")!=="active")throw new ApiError("CONFLICT");
-  const collections=["customerContacts","customerLocations","enquiries","communications","followUps","quotes","orders"] as const;
-  const [snapshots,attachments]=await Promise.all([Promise.all(collections.map(name=>tx.get(db.collection(name).where("customerId","==",sourceCustomerId).limit(101)))),tx.get(db.collection("attachmentMetadata").where("ownerType","==","customer").where("ownerId","==",sourceCustomerId).limit(1))]);
-  const refs=snapshots.flatMap(s=>s.docs.map(d=>({ref:d.ref,collection:d.ref.parent.id})));
-  if(refs.length>100||!attachments.empty)throw new ApiError("CONFLICT");
-  for(const item of refs)tx.update(item.ref,{customerId:targetCustomerId,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,mergedFromCustomerId:sourceCustomerId});
-  tx.update(sourceRef,{status:"merged",mergedIntoCustomerId:targetCustomerId,mergedAt:FieldValue.serverTimestamp(),mergedBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
-  appendEvent(tx,{entityType:"customer",entityId:targetCustomerId,action:"customer.merged",summary:"Customer records merged",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"customerMergeEvents",eventData:{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length}});
-  return{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length};
- }});return{...result.value,replayed:result.replayed};
+ const {sourceCustomerId,targetCustomerId}=input;
+ assertRecordId(sourceCustomerId);assertRecordId(targetCustomerId);
+ if(sourceCustomerId===targetCustomerId)throw new ApiError("VALIDATION_FAILED");
+ const db=getAdminDb();
+ const sourceRef=db.collection("customers").doc(sourceCustomerId);
+ const targetRef=db.collection("customers").doc(targetCustomerId);
+ const result=await runIdempotentTransaction({
+  db,actorUid:input.actorUid,operation:"customer.merge",idempotencyKey:input.idempotencyKey,
+  requestId:input.requestId,payload:{sourceCustomerId,targetCustomerId},
+  execute:async tx=>{
+   const [source,target]=await Promise.all([tx.get(sourceRef),tx.get(targetRef)]);
+   if(!source.exists||!target.exists)throw new ApiError("NOT_FOUND");
+   if(source.get("status")==="merged"||target.get("status")!=="active")throw new ApiError("CONFLICT");
+   const collections=["customerContacts","customerLocations","enquiries","communications","followUps","quotes","orders"] as const;
+   const [
+    snapshots,attachments,sourcePrimaryContacts,targetPrimaryContacts,
+    sourceDefaultLocations,targetDefaultLocations,
+   ]=await Promise.all([
+    Promise.all(collections.map(name=>tx.get(db.collection(name).where("customerId","==",sourceCustomerId).limit(101)))),
+    tx.get(db.collection("attachmentMetadata").where("ownerType","==","customer").where("ownerId","==",sourceCustomerId).limit(1)),
+    tx.get(db.collection("customerContacts").where("customerId","==",sourceCustomerId).where("active","==",true).where("isPrimary","==",true).limit(2)),
+    tx.get(db.collection("customerContacts").where("customerId","==",targetCustomerId).where("active","==",true).where("isPrimary","==",true).limit(2)),
+    tx.get(db.collection("customerLocations").where("customerId","==",sourceCustomerId).where("active","==",true).where("isDefault","==",true).limit(2)),
+    tx.get(db.collection("customerLocations").where("customerId","==",targetCustomerId).where("active","==",true).where("isDefault","==",true).limit(2)),
+   ]);
+   const refs=snapshots.flatMap(s=>s.docs.map(d=>({ref:d.ref,collection:d.ref.parent.id})));
+   if(refs.length>100||!attachments.empty||sourcePrimaryContacts.size>1||targetPrimaryContacts.size>1||sourceDefaultLocations.size>1||targetDefaultLocations.size>1)throw new ApiError("CONFLICT");
+   const sourcePrimaryContactId=sourcePrimaryContacts.docs[0]?.id;
+   const targetPrimaryContactId=targetPrimaryContacts.docs[0]?.id;
+   const sourceDefaultLocationId=sourceDefaultLocations.docs[0]?.id;
+   const targetDefaultLocationId=targetDefaultLocations.docs[0]?.id;
+   for(const item of refs){
+    const patch:Record<string,unknown>={customerId:targetCustomerId,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,mergedFromCustomerId:sourceCustomerId};
+    if(item.collection==="customerContacts"&&item.ref.id===sourcePrimaryContactId)patch.isPrimary=!targetPrimaryContactId;
+    if(item.collection==="customerLocations"&&item.ref.id===sourceDefaultLocationId)patch.isDefault=!targetDefaultLocationId;
+    tx.update(item.ref,patch);
+   }
+   const targetPatch:Record<string,unknown>={updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid};
+   targetPatch.primaryContactId=targetPrimaryContactId??sourcePrimaryContactId??FieldValue.delete();
+   targetPatch.primaryLocationId=targetDefaultLocationId??sourceDefaultLocationId??FieldValue.delete();
+   tx.update(targetRef,targetPatch);
+   tx.update(sourceRef,{status:"merged",mergedIntoCustomerId:targetCustomerId,mergedAt:FieldValue.serverTimestamp(),mergedBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
+   appendEvent(tx,{entityType:"customer",entityId:targetCustomerId,action:"customer.merged",summary:"Customer records merged",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"customerMergeEvents",eventData:{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length,primaryContactId:targetPatch.primaryContactId===FieldValue.delete()?null:targetPatch.primaryContactId,primaryLocationId:targetPatch.primaryLocationId===FieldValue.delete()?null:targetPatch.primaryLocationId}});
+   return{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length};
+  },
+ });
+ return{...result.value,replayed:result.replayed};
 }
 
 export async function transitionEnquiry(input:{enquiryId:string;toStatus:string;reason?:string|undefined}&Actor){
