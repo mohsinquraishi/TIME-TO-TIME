@@ -33,7 +33,7 @@ Use these labels consistently:
 |---|---|---|
 | D-013 | Accept Phase 1 requirements/system blueprint as the planning baseline; do not treat it as implementation, UX, final schema, tax policy, cloud provisioning or release approval. | Accepted under D-012 delegation on 21 December 2026 after cross-document review; PR #12 |
 | D-014 | Keep Asia/Kolkata as the proposed application/reporting timezone pending implementation date-boundary tests; it is not a tax or accounting policy. | Proposed default retained; no change to confirmed business requirements |
-| D-015 | Keep INR as a provisional display/entry proposal only; formal financial documents and tax calculations remain blocked until accountant confirmation. | Proposed only; accountant gate D-307 remains in force |
+| D-015 | Keep INR as a provisional display/entry proposal only; formal financial documents remain blocked until currency and document rules are confirmed. GST is a separate future capability. | Proposed only; non-GST accountant gate D-307 remains in force; GST deferred under D-317 |
 
 ## Phase 2 accepted UX decisions
 
