@@ -67,7 +67,7 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 **PR-head verification — passed**
 - PR: [#28 — Phase 10 CRM, quotations, orders and production](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28)
 - Branch head: `0cabfda5a436ba2e71b73a90c98196eab8a47f96` (verification commit; source tree includes code commit `e07a6ae2c9b6e39d6852652fe4717e7e3e3696c8`).
-- CI run: [#51589573979](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51588493794).
+- CI run: [#51589573979](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51589573979).
 - Unit/component: **87 tests passed** across 17 files.
 - Auth/Firestore emulator: **54 tests passed** across 5 files, including 24 Phase 10 CRM/operations integration tests.
 - Playwright Chromium: **16 tests passed**.
