@@ -72,12 +72,12 @@ export async function mergeCustomerRecords(input:{sourceCustomerId:string;target
     if(item.collection==="customerLocations"&&item.ref.id===sourceDefaultLocationId)patch.isDefault=!targetDefaultLocationId;
     tx.update(item.ref,patch);
    }
-   const targetPatch:Record<string,unknown>={updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid};
-   targetPatch.primaryContactId=targetPrimaryContactId??sourcePrimaryContactId??FieldValue.delete();
-   targetPatch.primaryLocationId=targetDefaultLocationId??sourceDefaultLocationId??FieldValue.delete();
+   const nextPrimaryContactId=targetPrimaryContactId??sourcePrimaryContactId??null;
+   const nextPrimaryLocationId=targetDefaultLocationId??sourceDefaultLocationId??null;
+   const targetPatch:Record<string,unknown>={updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid,primaryContactId:nextPrimaryContactId??FieldValue.delete(),primaryLocationId:nextPrimaryLocationId??FieldValue.delete()};
    tx.update(targetRef,targetPatch);
    tx.update(sourceRef,{status:"merged",mergedIntoCustomerId:targetCustomerId,mergedAt:FieldValue.serverTimestamp(),mergedBy:input.actorUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
-   appendEvent(tx,{entityType:"customer",entityId:targetCustomerId,action:"customer.merged",summary:"Customer records merged",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"customerMergeEvents",eventData:{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length,primaryContactId:targetPatch.primaryContactId===FieldValue.delete()?null:targetPatch.primaryContactId,primaryLocationId:targetPatch.primaryLocationId===FieldValue.delete()?null:targetPatch.primaryLocationId}});
+   appendEvent(tx,{entityType:"customer",entityId:targetCustomerId,action:"customer.merged",summary:"Customer records merged",actorUid:input.actorUid,requestId:input.requestId,eventCollection:"customerMergeEvents",eventData:{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length,primaryContactId:nextPrimaryContactId,primaryLocationId:nextPrimaryLocationId}});
    return{sourceCustomerId,targetCustomerId,relatedRecordCount:refs.length};
   },
  });
