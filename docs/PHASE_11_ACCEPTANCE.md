@@ -7,7 +7,7 @@
 
 ## 1. Current decision
 
-Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate explicitly requires accountant-approved tax/accounting rules, server-side calculations, reconciliation and financial integrity tests. The accountant-dependent facts are not present in the repository and must not be fabricated.
+Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate requires approved accounting rules, server-side calculations, reconciliation and financial integrity tests. GST is deferred and is not part of the immediate gate. The accountant-dependent facts are not present in the repository and must not be fabricated.
 
 **Therefore Phase 11 cannot honestly be marked complete today.** The remaining non-GST financial configuration is still outstanding. No finance implementation, issuance, report calculation, production financial data, Firebase provisioning or release claim is authorized by this planning document.
 
