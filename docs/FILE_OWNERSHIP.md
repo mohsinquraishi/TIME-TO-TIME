@@ -390,10 +390,10 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 No application implementation, finance data, Firestore collection/index/rule or dependency was added in this planning scope.
 
 
-### Phase 11 delegated numbering decision reopening — 24 December 2026
+### Phase 11 withdrawal of delegated numbering approval — documentation reopening (24 December 2026)
 
-- Reopened only `docs/DECISIONS.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PHASE_11_ACCEPTANCE.md` and `docs/PROJECT_STATUS.md` to record D-318, the owner-delegated approval of number format shape. No accounting sequence/cancellation/retention rule or live numbering activation is implied.
-- No application source, test code, schemas, indexes, Firestore/Storage rules, dependencies, credentials, financial records or cloud resources changed. Re-freeze these documents after PR merge and successful post-merge CI.
+- Reopened the seven Phase 11/shared governance documents listed in `docs/FILE_FREEZE_REGISTER.md` to record the owner's withdrawal of D-318 under D-319. The four proposed number formats are unapproved and inactive; explicit owner approval is required before implementation/activation.
+- Accountant confirmation of numbering sequence, cancellation, retention and applicable document rules remains a separate requirement. No application source, test code, schemas, indexes, Firestore/Storage rules, dependencies, credentials, financial records or cloud resources changed. Re-freeze after PR merge and successful post-merge CI.
 
 ### Phase 11 scope documentation reopening — 24 December 2026
 
