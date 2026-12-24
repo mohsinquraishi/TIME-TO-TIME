@@ -53,7 +53,7 @@ export default async function EnquiryDetailPage({ params, searchParams }: PagePr
       </section>
       {communications.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries/${encodeURIComponent(enquiryId)}?communicationsCursor=${encodeURIComponent(communications.nextCursor)}`}>More communications</Link></p> : null}
       <section className={styles.section}><h2>Activity history</h2>
-        {activity.items.length ? <ul className={styles.list}>{activity.items.map((event) => <li className={styles.listItem} key={String(event.id)}><span>{String(event.summary)}</span><span className={styles.meta}>{String(event.occurredAt ?? "")}</span></li>)}</ul> : <p className={styles.empty}>No activity recorded.</p>}
+        {activity.items.length ? <ul className={styles.list}>{activity.items.map((event) => <li className={styles.listItem} key={String(event.id)}><span>{String(event.summary)}{event.action==="enquiry.assigned"?` · ${String(event.previousAssignedAdminUid??"Unassigned")} → ${String(event.assignedAdminUid??"Unassigned")}`:event.action==="enquiry.customer_linked"?` · ${String(event.previousCustomerId??"Unlinked")} → ${String(event.customerId)}`:""}</span><span className={styles.meta}>{String(event.actorUid)} · {formatOperationTimestamp(event.occurredAt)}</span></li>)}</ul> : <p className={styles.empty}>No activity recorded.</p>}
         {activity.nextCursor ? <p className={styles.meta}><Link href={`/admin/enquiries/${encodeURIComponent(enquiryId)}?activityCursor=${encodeURIComponent(activity.nextCursor)}`}>More activity</Link></p> : null}
       </section>
       <section className={styles.section}><h2>Private attachment metadata</h2>
