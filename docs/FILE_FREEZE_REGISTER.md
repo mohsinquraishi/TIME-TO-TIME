@@ -202,6 +202,7 @@ Phase 7 repository security foundation is accepted and frozen. No real admin ide
 
 | File / item | Status | Change rule |
 |---|---|---|
+| `.github/workflows/frontend-ci.yml` | Phase 4-owned shared CI file, minimally reopened by Phase 10 | Fixed tracked-file credential scan argument parsing (`git grep -e`) so the regex is actually evaluated; freeze after full CI regression passes. |
 | `docs/PHASE_10_ARCHITECTURE.md`, `docs/PHASE_10_ACCEPTANCE.md` | Proposed scope and acceptance gates recorded; verification pending | Freeze only after accepted PR and post-merge main CI. |
 | `src/lib/operations/**` | Phase 10-owned server schemas, domain rules, transactional services and tests | Every mutation must be idempotent, transactionally guarded, actor-attributed and append-only audited; freeze after acceptance. |
 | `src/app/api/admin/operations/route.ts` | Phase 10 guarded command/list endpoint | Preserve `withAdminApi`, bounded Zod schemas, CSRF/Origin, no-store and stable idempotency; no public exposure. |
