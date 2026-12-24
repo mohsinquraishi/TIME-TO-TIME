@@ -209,22 +209,22 @@ Use these labels consistently:
 
 | D-169 | The public form displays a factual data-use note: submitted contact details are recorded as an enquiry for the team to review/respond. Do not invent retention, third-party sharing, legal rights or privacy-policy claims; a formal privacy notice requires owner/legal review before public launch. | Accepted safe-copy boundary; formal notice remains a release gate. |
 
-## Phase 10 delegated technical decisions (proposed for implementation)
+## Phase 10 delegated technical decisions (accepted for implementation)
 
 | ID | Decision | Status / boundary |
 |---|---|---|
-| D-170 | Phase 10 remains finance-free: quotation values are commercial quote data only; no invoice, receipt, payment allocation, refund, expense, tax, GST or financial reporting is created. | Proposed within roadmap; Phase 11 owns finance. |
-| D-171 | Every quote requires an explicit three-letter currency code entered by an admin; no default currency is assumed. Quote amounts use decimal-safe server arithmetic and no tax calculation. | Proposed safe default; owner/accountant may approve a standard currency later. |
-| D-172 | Issued quote versions and approval/rejection records are immutable; revision creates a new version; every decision identifies the exact version. | Proposed technical integrity control. |
+| D-170 | Phase 10 remains finance-free: quotation values are commercial quote data only; no invoice, receipt, payment allocation, refund, expense, tax, GST or financial reporting is created. | Accepted scope boundary; Phase 11 owns finance. |
+| D-171 | Every quote requires an explicit three-letter currency code entered by an admin; no default currency is assumed. Quote amounts use decimal-safe server arithmetic and no tax calculation. | Accepted safe default; no currency default until owner/accountant approval. |
+| D-172 | Issued quote versions and approval/rejection records are immutable; revision creates a new version; every decision identifies the exact version. | Accepted technical integrity control. |
 | D-173 | Conversion from an approved quote version to an order is explicit, idempotent and one-time. | Proposed technical integrity control. |
-| D-174 | Stencil design cannot start until the exact quote version is approved and an admin records payment confirmation. This is an operational attestation only, not a payment ledger or receipt. | Proposed workflow guard; Phase 11 records actual payments. |
-| D-175 | Chimney manufacturing requires a completed, versioned site measurement whose recorded city is Hyderabad. | Proposed enforcement of confirmed Hyderabad-only workflow; no dimensions/tolerances are invented. |
-| D-176 | Motor-cover transport for orders above 10 units is optional, manually recorded and customer-paid; collection remains normal. No Porter integration or availability promise. | Proposed implementation of confirmed workflow. |
-| D-177 | Fulfilment records are immutable and quantity-based; transactions reject quantities above ordered less cancelled less already fulfilled. | Proposed data-integrity control. |
-| D-178 | Customer merge requires preview and explicit confirmation, is audited and limited to 100 related references in one transaction. Larger or unsupported cases fail closed for reviewed migration. | Proposed safe technical bound; source customer remains a merged tombstone. |
-| D-179 | Human-readable customer, quote and order references, quote validity and legal terms have no defaults until approved. Use internal Firestore IDs only; do not activate any reference counter for business records before owner approval. | Proposed safe default; D-152 governs counter non-activation. |
+| D-174 | Stencil design cannot start until the exact quote version is approved and an admin records payment confirmation. This is an operational attestation only, not a payment ledger or receipt. | Accepted workflow guard; Phase 11 records actual payments. |
+| D-175 | Chimney manufacturing requires a completed, versioned site measurement whose recorded city is Hyderabad. | Accepted enforcement of confirmed Hyderabad-only workflow; no dimensions/tolerances are invented. |
+| D-176 | Motor-cover transport for orders above 10 units is optional, manually recorded and customer-paid; collection remains normal. No Porter integration or availability promise. | Accepted implementation of confirmed workflow. |
+| D-177 | Fulfilment records are immutable and quantity-based; transactions reject quantities above ordered less cancelled less already fulfilled. | Accepted data-integrity control. |
+| D-178 | Customer merge requires preview and explicit confirmation, is audited and limited to 100 related references in one transaction. Larger or unsupported cases fail closed for reviewed migration. | Accepted safe technical bound; source customer remains a merged tombstone. |
+| D-179 | Human-readable customer, quote and order references, quote validity and legal terms have no defaults until approved. Use internal Firestore IDs only; do not activate any reference counter for business records before owner approval. | Accepted safe default; D-152 governs counter non-activation. |
 | D-180 | Product-specific production stage graphs and quality rework are enforced on the server; clients cannot set aggregate order status. | Proposed technical integrity control. |
 | D-181 | No manufacturing dimensions, tolerances, material grades, quality checklist or chimney measurement checklist are invented; admins record actual measured/verified values. | Confirmed constraint from master project scope. |
-| D-182 | Production completion and fulfilment are distinct. Partial fulfilment is recorded independently and does not complete unfinished items/orders. | Proposed enforcement of confirmed workflow. |
+| D-182 | Production completion and fulfilment are distinct. Partial fulfilment is recorded independently and does not complete unfinished items/orders. | Accepted enforcement of confirmed workflow. |
 
 These decisions delegate routine technical implementation within the confirmed project requirements. They do not approve prices, currency defaults, commercial/legal text, tax, finance, retention, infrastructure, customer consent or unverified manufacturing specifications.
