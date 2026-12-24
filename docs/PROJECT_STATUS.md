@@ -1,10 +1,10 @@
 # Time To Time — Project Status
 
-**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–9 are accepted and closed for their documented scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
+**Roadmap:** Owner-approved Phase 0 transition followed by 15 delivery phases (1–15). **Current state:** Phases 0–10 are accepted and closed for their documented repository scopes. Phase 7 merged through PR #25 as `d4a9c5427fba73a7c10c377cd39e31d177d7531e`; post-merge main CI run #51055180328 passed. Phase 4 frontend foundation merged through PR #16 (merge commit `d7568eff95429f5b71bd79de55ec47e57313c62e`); final PR-head CI run #18 and main-branch CI run #19 passed. Phase 3 design-system specification was merged through PR #14 (commit `ed6fc1c8af541ae7aad6d271cc09d9dec23bc604`).
 
 **Last updated:** 24 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 10 — CRM, quotations, orders and production. PR #28 is PR-head verified on the latest branch head `0cabfda5a436ba2e71b73a90c98196eab8a47f96` (CI run [#51589573979](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51589573979) passed: 87 unit/component, 54 emulator and 16 Playwright tests); merge and post-merge main verification are pending. Phases 0–9 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning/requirements only until accountant confirms currency, GST and tax treatment). Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and post-merge main CI [#51590672101](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590672101) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests.
 
 This document distinguishes merged source, authored tests and verified execution.
 
@@ -31,13 +31,25 @@ This document distinguishes merged source, authored tests and verified execution
 - No live Firebase resources, production secrets, real admin identities, billing, region, customer data or Storage bucket were provisioned or changed.
 - Phase 9 ownership and freeze records are complete. The phase is accepted and frozen for repository scope. Full screen-reader/assistive-technology, 200% zoom and real-device QA remain Phase 14 release gates.
 - Owner-controlled logo/photos/contact details/address/domain and legal privacy notice remain publication gates; no production deployment is claimed.
-- **Current phase:** Phase 10 — CRM, quotations, orders and production. Implementation is under PR #28; PR-head verification passed and post-merge verification is pending.
+- **Phase 10:** accepted and merged through PR #28; details and verification are recorded below.
+
+## Phase 10 — CRM, quotations, orders and production (accepted and merged)
+
+- PR [#28](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28) squash-merged to canonical `main` as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9` on 24 December 2026.
+- PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) passed; post-merge main CI [#51590672101](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590672101) passed on the merge commit.
+- Both runs passed clean lockfile installation, high/critical dependency audit, production dependency audit at moderate severity, tracked-file credential scan, ESLint, strict TypeScript, server/client boundary checks, production build, **87 unit/component tests**, **54 Auth/Firestore emulator tests** and **16 Playwright browser tests**.
+- The emulator suite includes 24 Phase 10 CRM/operations integration tests covering duplicate review/merge and replay, enquiry lifecycle, versioned quotes, exact-version decisions, concurrent order conversion, product-specific requirements, production transitions/rework, concurrent partial fulfilment and cancellation.
+- Implemented protected customer/enquiry workflows, advisory duplicate review and bounded merge, explicit enquiry assignment/status transitions, versioned quotes and exact-version approval, explicit idempotent quote-to-order conversion, product-specific item snapshots, stencil feasibility/payment attestation, motor-cover variants/manual bulk transport, Hyderabad chimney measurement versions, guarded production/QC/rework, specification change requests, cancellation and quantity-based fulfilment.
+- The Phase 10 operational API is server-only, active-admin guarded, schema-validated, idempotent, transactionally enforced and audited. Firestore client rules remain default-deny.
+- Seven moderate dependency advisories remain in development-only Firebase CLI transitive dependencies; the production dependency audit passed. No breaking forced downgrade was applied.
+- No live Firebase resources, real admin identities, production settings, billing, production customer data, finance ledger or tax rules were provisioned. Full WCAG 2.2 AA and authenticated production smoke tests remain Phase 14/release gates.
+- Phase 10 ownership and freeze records are complete. The next sequential phase is Phase 11 — Finance and reporting, accountant-gated; do not implement GST/tax or financial issuance until professional confirmation is recorded.
 
 ## Verified repository state
 
 - Canonical repository: [mohsinquraishi/TIME-TO-TIME](https://github.com/mohsinquraishi/TIME-TO-TIME).
 - Phase 0 transition merge commit: `ca7f0f17625735e7018a7bc7852813b61b37dec2`; subsequent accepted implementation phases are recorded by their respective PRs and CI evidence above.
-- Main contains the approved planning baseline and accepted Phase 4 frontend, Phase 5 server foundation, Phase 7 authentication/security, Phase 8 shared business platform and Phase 9 public website/enquiry intake. Phase 9 merged through PR #27; Phase 10 is the current phase. Phase 10 implementation is under review in PR #28; Phases 11–13 remain unimplemented.
+- Main contains accepted Phases 0–10, including the Phase 10 CRM/quotation/order/production foundation. Phase 11 finance/reporting is next and accountant-gated; Phases 12–13 remain unimplemented.
 - Draft PR #8, branch `phase-1/engineering-foundation`, head `6c0e7b79ea4050a13e7cb245685b81034476d23e`, contains the initial Next.js/TypeScript and admin-auth foundation. It is open, unmerged and not production-ready.
 - PR #8 reports 56 changed files. No CI status checks were reported for its head commit; no workflow files appear in its tree.
 - The complete current inventory and static code review are recorded in [TRANSITION_AUDIT.md](TRANSITION_AUDIT.md).
