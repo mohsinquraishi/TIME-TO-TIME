@@ -258,7 +258,7 @@ export async function recordChimneyMeasurement(input:z.infer<typeof schema.chimn
   if(!customer.exists||customer.get("status")!=="active")throw new ApiError("NOT_FOUND");
   if(input.orderItemId&&(!item?.exists||item?.get("productCategory")!=="chimneys"||!["measurement_pending","measured"].includes(String(item?.get("stage")))))throw new ApiError("NOT_FOUND");
   if(input.enquiryId&&(!enquiry?.exists||!(enquiry?.get("productCategories") as string[]??[]).includes("chimneys")||(enquiry?.get("customerId")&&enquiry?.get("customerId")!==input.customerId)))throw new ApiError("NOT_FOUND");
-  if(item?.exists){const order=await tx.get(db.collection("orders").doc(String(item.get("orderId"))));if(!order.exists||order.get("customerId")!==input.customerId)throw new ApiError("VALIDATION_FAILED");}
+  if(item?.exists){const order=await tx.get(db.collection("orders").doc(String(item.get("orderId"))));if(!order.exists||order.get("customerId")!==input.customerId||(input.enquiryId&&order.get("enquiryId")!==input.enquiryId))throw new ApiError("VALIDATION_FAILED");}
   const versionNumber=Number(head.get("latestVersionNumber")??0)+1;
   tx.create(versionRef,{measurementKey:headId,versionNumber,customerId:input.customerId,enquiryId:input.enquiryId??null,orderItemId:input.orderItemId??null,siteCity:input.siteCity,siteAddress:input.siteAddress,visitAt:Timestamp.fromDate(visitDate),unit:input.unit,measurements:input.measurements,notes:input.notes??null,status:"completed",recordedAt:FieldValue.serverTimestamp(),recordedBy:input.actorUid,schemaVersion:1});
   tx.set(headRef,{latestVersionNumber:versionNumber,latestVersionId:versionRef.id,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid},{merge:true});
