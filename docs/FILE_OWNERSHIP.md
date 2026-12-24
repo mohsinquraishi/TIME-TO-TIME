@@ -361,7 +361,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 
 ### Phase 10 shared-file reopening details
 
-- Phase 8 platform schema/service/forms were reopened additively for location contact name/phone/email and server-side `TT/CUS/YYYY/NNN` allocation from the 1 January 2027 business start. No pre-2027 customer number is fabricated; no production records are backfilled.
+- Phase 8 platform schema/service/forms were reopened additively for location contact name/phone/email. Customer references remain internal Firestore IDs; no human-readable customer numbering is activated without owner approval. No pre-2027 customer number is fabricated; no production records are backfilled.
 - Phase 8 admin shell/dashboard and Phase 8/9 customer/enquiry pages were reopened only to expose Phase 10 workflows; page guards and existing communication/activity/follow-up interfaces remain.
 - Phase 6 Firestore index manifest was reopened for quote versions/decisions, order item/fulfilment/event histories, enquiry status history, chimney measurements and pending specification changes.
 - Phase 7 emulator harness and Phase 4 browser smoke test were reopened to include Phase 10 integration coverage and protected route redirects.
