@@ -366,7 +366,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `vitest.emulator.config.mts`, `e2e/smoke.spec.ts` | 7/4 (Phase 10 suite reopening) | Add Phase 10 emulator suite and anonymous redirects; preserve explicit demo-project guard and existing public smoke tests. |
 | `docs/PHASE_10_*`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` | 10 | Phase 10 architecture, acceptance, decisions and verified progress. |
 
-**Phase 10 acceptance:** accepted and merged to canonical `main` as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`. PR-head CI #51590359182 and post-merge main CI #51590672101 passed. Phase 10-owned files are frozen; shared Phase 4/6/7/8/9 files reopened for this phase have been re-frozen after regression verification. Any future change requires an explicit reopening record and impact analysis.
+**Phase 10 acceptance:** accepted and merged to canonical `main` as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`. PR-head CI #51590359182 and final post-merge main CI #51592493470 passed after the targeted Phase 7 rate-limit fix in PR #29. Phase 10-owned files are frozen; shared Phase 4/6/7/8/9 files reopened for this phase have been re-frozen after regression verification. Any future change requires an explicit reopening record and impact analysis.
 
 ### Phase 10 shared-file reopening details
 
