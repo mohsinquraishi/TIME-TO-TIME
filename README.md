@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–9 are accepted and merged. Phase 9 [PR #27](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/27) squash-merged as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; PR-head CI #51351801895 and post-merge main CI #51352324740 passed 65 unit/component, 15 browser and 30 Auth/Firestore emulator tests. Current sequential phase: Phase 10 — CRM, quotations, orders and production.
+**Project status:** Phases 0–10 are accepted and merged. Phase 10 [PR #28](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28) squash-merged as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI #51590359182 and post-merge main CI #51590672101 passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. Current sequential phase: Phase 11 — Finance and reporting (accountant-gated; no tax/finance implementation until professional confirmation).
 
 ## Current planning documents
 
@@ -26,6 +26,8 @@ Business website and operations platform for Time To Time, a GI-sheet manufactur
 - [Phase 8 acceptance criteria](docs/PHASE_8_ACCEPTANCE.md)
 - [Phase 9 public website architecture](docs/PHASE_9_PUBLIC_WEBSITE_ARCHITECTURE.md)
 - [Phase 9 acceptance criteria](docs/PHASE_9_ACCEPTANCE.md)
+- [Phase 10 CRM/quotations/orders/production architecture](docs/PHASE_10_ARCHITECTURE.md)
+- [Phase 10 acceptance and verification](docs/PHASE_10_ACCEPTANCE.md)
 
 ## Confirmed products
 
