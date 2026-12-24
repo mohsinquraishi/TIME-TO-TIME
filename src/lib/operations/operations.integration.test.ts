@@ -113,8 +113,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const c=await customer("Stale Measurement Customer"),e=await enquiry(c.customerId,"chimneys");
   const m1=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Site address",visitAt:new Date(Date.now()-7200000).toISOString(),unit:"mm",measurements:[{label:"Length",value:100}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,siteCity:"Hyderabad",siteAddress:"Site address",visitAt:new Date(Date.now()-3600000).toISOString(),unit:"mm",measurements:[{label:"Length",value:110}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
-  const q=await quoteFor(c.customerId,e.enquiryId,"chimneys",{measurementVersionId:m1.measurementVersionId});
-  await expect(issueQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+  await expect(quoteFor(c.customerId,e.enquiryId,"chimneys",{measurementVersionId:m1.measurementVersionId})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
  });
  it("requires a completed Hyderabad measurement version before chimney quote issue and manufacture",async()=>{
   const c=await customer("Chimney Customer"),e=await enquiry(c.customerId,"chimneys");
