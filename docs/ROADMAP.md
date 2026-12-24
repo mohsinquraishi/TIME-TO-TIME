@@ -128,6 +128,8 @@ A phase is not complete because code exists or screens render. It exits only whe
 
 **Exit gate:** Each product workflow is tested end-to-end; order, quote, production and fulfilment states remain distinct and auditable.
 
+**Status:** Accepted and merged through PR #28; PR-head CI #51590359182 and post-merge main CI #51590672101 passed. Phase 10 is frozen for repository scope. Full authenticated production smoke tests and WCAG 2.2 AA remain Phase 14/release gates.
+
 ### Phase 11 — Finance and reporting
 - Quotes-to-invoices, receipts, payment allocations and advances.
 - Partial/full payments, balances, dues, refunds and adjustments.
