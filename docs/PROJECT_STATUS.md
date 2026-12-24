@@ -58,10 +58,11 @@ This document distinguishes merged source, authored tests and verified execution
 - Removed the deferred capability from current-scope documentation in [PR #36](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/36), merged as `9210d84d778203a1af6d5656f27f8f6d6c45a55f`. PR-head and post-merge main CI run [#51608945654](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51608945654) passed both Auth/Firestore emulator security and lint/type/unit/build/browser-smoke jobs. The future-only owner decision remains in D-317; Phase 11 implementation and final acceptance remain blocked by required accountant/owner financial configuration.
 - Engineering/Product/Experience planning criteria are documented. Implementation, finance integrity tests, accountant sample-document review, reconciliation and final acceptance remain blocked by the remaining external financial configuration.
 
-### Phase 11 delegated owner decision — 24 December 2026
+### Phase 11 document-number format approval withdrawn — 24 December 2026
 
-- Recorded D-318: approved the proposed quote, invoice, receipt and expense number format shapes under the owner's explicit delegation. This removes only the owner format-shape decision; it does not activate numbering or approve accountant-controlled sequence, cancellation, retention or document rules.
-- Updated the Phase 11 architecture, accountant/owner approval pack and acceptance checklist to reflect the decision. Finance implementation remains blocked by the outstanding accountant configuration and owner billing identity; no financial code or records were created.
+- The owner withdrew the delegated approval recorded as D-318. D-318 is retained as historical audit context but is marked withdrawn and superseded by D-319.
+- All four proposed finance document-number formats are again **Proposed — not owner-approved and not active**. Explicit owner approval is required before implementation/activation; accountant-controlled sequence, cancellation, retention and applicable document rules remain separate gates.
+- The Phase 11 architecture, accountant/owner approval pack, acceptance checklist and governance records were updated. No finance application code, schema, financial records or numbering activation was introduced.
 
 ## Verified repository state
 

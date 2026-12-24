@@ -18,7 +18,7 @@ Phase 11 may complete requirements analysis, domain boundaries, user journeys, d
 | Financial start | Confirmed | Start on 1 January 2027. Import no 2026 customers, orders, dues, payments or expenses into the new financial ledger. |
 | Opening balances | Confirmed default | Zero unless the owner explicitly changes this before financial activation. |
 | Currency | Blocked | INR is a proposal only; accountant/owner must confirm currency and minor-unit exponent before monetary operations. |
-| Number formats | Confirmed format shape; not activated | `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`; owner-delegated approval recorded as D-318. Server allocation, accountant confirmation of sequence gaps/cancellations/retention and applicable document rules remain required before use. |
+| Number formats | Proposed; not owner-approved; not activated | Proposed shapes: `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. D-318 was withdrawn by the owner under D-319. Obtain explicit owner approval before implementation/activation; accountant confirmation of sequence gaps, cancellations, retention and applicable document rules remains separately required. |
 | Two administrators | Confirmed | Exactly two separately provisioned full administrators; actor identity comes from verified server session. |
 | Financial authority | Confirmed | All calculations, issuance, allocations, reversals, numbering and reports are server-authoritative. |
 | Audit | Confirmed | Preserve append-only history; corrections are linked reversals/adjustments, never silent edits/deletes. |

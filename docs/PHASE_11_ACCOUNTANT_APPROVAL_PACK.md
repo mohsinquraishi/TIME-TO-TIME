@@ -16,9 +16,9 @@
 | Confirm financial start date is 1 January 2027 | |
 | Confirm opening balances are zero | |
 | If either start date or opening balances change, describe and approve the exact change | |
-| Approve proposed document number formats, or provide alternatives | Approved under delegated owner decision D-318 on 24 December 2026: `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. Format shape only; numbering remains inactive pending accountant-confirmed sequence/cancellation/retention rules and implementation controls. |
+| Approve proposed document number formats, or provide alternatives | **Not approved.** D-318 was withdrawn by the owner under D-319 on 24 December 2026. Review the proposed shapes below and record explicit owner approval or alternatives here. |
 
-Approved format shapes under D-318 (not active until accountant-controlled sequence, cancellation and retention rules plus server allocation are implemented): `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`.
+Proposed format shapes only — **not owner-approved and not active** (D-319): `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. Obtain explicit owner approval before implementation or activation. Accountant confirmation of sequence gaps, cancellations and retention remains a separate requirement.
 
 Owner name/role:  
 Approval date:  

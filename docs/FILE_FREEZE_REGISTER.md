@@ -238,9 +238,9 @@ Shared-file reopenings are documented in `docs/FILE_OWNERSHIP.md`. Phase 10 was 
 No Phase 11 implementation files are frozen because no finance implementation exists. Final acceptance requires accountant-approved configuration, implementation and verified tests.
 
 
-## Phase 11 delegated numbering decision documentation reopening — 24 December 2026
+## Phase 11 withdrawal of delegated numbering approval — documentation reopening (24 December 2026)
 
-The owner delegated routine project decisions to the project assistant. D-318 therefore approves the proposed quote/invoice/receipt/expense number format shapes only. The following Phase 11-owned documents were minimally reopened: `docs/DECISIONS.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PHASE_11_ACCEPTANCE.md` and `docs/PROJECT_STATUS.md`. No numbering is activated; accountant confirmation of sequence gaps, cancelled numbers, retention and applicable document rules remains mandatory. No application code, tests, schemas, indexes, rules, dependencies, financial records, credentials or cloud resources changed. Re-freeze after PR merge and successful post-merge CI.
+The owner withdrew the delegated format-shape approval recorded as D-318; D-319 supersedes it. The proposed quote/invoice/receipt/expense formats are not owner-approved and must not be implemented or activated as approved. The following Phase 11-owned documents were reopened: `docs/DECISIONS.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PROJECT_STATUS.md`, `docs/FILE_FREEZE_REGISTER.md` and `docs/FILE_OWNERSHIP.md`. No application code, tests, schemas, indexes, rules, dependencies, financial records, credentials or cloud resources changed. Re-freeze after PR merge and successful post-merge CI.
 
 ## Documentation reopening — Phase 11 current-scope clarification (24 December 2026)
 
