@@ -359,7 +359,7 @@ export async function decideItemChangeRequest(input:{changeRequestId:string;deci
   const proposedSpecifications=request.get("proposedSpecifications") as Record<string,unknown>;
   if(input.decision==="approved")await assertProductSpecifications(tx,db,item,proposedSpecifications);
   tx.create(decisionRef,{changeRequestId:requestRef.id,orderItemId:itemRef.id,decision:input.decision,method:input.method,notes:input.notes??null,evidenceReference:input.evidenceReference??null,decidedAt:FieldValue.serverTimestamp(),decidedBy:input.actorUid,schemaVersion:1});
-  tx.update(requestRef,{status:input.decision,decisionRecordId:decisionRef.id});
+  tx.update(requestRef,{status:input.decision,decisionRecordId:decisionRef.id,decidedAt:FieldValue.serverTimestamp(),decidedBy:input.actorUid,decisionMethod:input.method,decisionNotes:input.notes??null,decisionEvidenceReference:input.evidenceReference??null});
   if(input.decision==="approved"){const patch:Record<string,unknown>={specifications:proposedSpecifications,specVersion:Number(item.get("specVersion")??1)+1,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid};if(item.get("productCategory")==="chimneys")patch.measurementVersionId=proposedSpecifications.measurementVersionId;tx.update(itemRef,patch);}
   appendEvent(tx,{entityType:"orderItem",entityId:itemRef.id,action:`orderItem.change_${input.decision}`,summary:`Specification change ${input.decision}`,actorUid:input.actorUid,requestId:input.requestId,eventCollection:"orderItemEvents",eventData:{changeRequestId:requestRef.id,decision:input.decision,decisionRecordId:decisionRef.id}});
   return{changeRequestId:requestRef.id,decisionRecordId:decisionRef.id};
