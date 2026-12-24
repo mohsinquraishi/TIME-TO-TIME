@@ -19,6 +19,27 @@ function asPlain(doc:{id:string;data():DocumentData|undefined}):Record<string,un
 function aggregateOrderStatus(items:Array<{orderedQuantity:number;cancelledQuantity:number;fulfilledQuantity:number}>){if(!items.length)return "in_progress";const resolved=items.every(item=>item.cancelledQuantity+item.fulfilledQuantity>=item.orderedQuantity);if(!resolved)return "in_progress";return items.every(item=>item.cancelledQuantity===item.orderedQuantity&&item.fulfilledQuantity===0)?"cancelled":"completed";}
 function ensureDate(value:string){const date=new Date(value);if(!Number.isFinite(date.getTime()))throw new ApiError("VALIDATION_FAILED");return date;}
 function assertAmountTotals(data:Pick<QuoteInput,"lines"|"additionalChargesMinor"|"overallDiscountMinor">){try{return calculateQuoteTotals(data.lines,data.additionalChargesMinor,data.overallDiscountMinor);}catch{throw new ApiError("VALIDATION_FAILED");}}
+async function assertQuoteProductPrerequisites(tx:import("firebase-admin/firestore").Transaction,db:ReturnType<typeof getAdminDb>,lines:QuoteInput["lines"],customerId:string,enquiryId:string|undefined){
+ for(const line of lines){
+  const specs=line.specifications??{};
+  if(line.productCategory==="motor_covers"&&(typeof specs.hp!=="number"||!isAllowedMotorCoverHp(specs.hp)))throw new ApiError("VALIDATION_FAILED");
+  if(line.productCategory==="stencils"){
+   if(!enquiryId||typeof specs.feasibilityId!=="string")throw new ApiError("VALIDATION_FAILED");
+   const [enquiry,feasibility]=await Promise.all([
+    tx.get(db.collection("enquiries").doc(enquiryId)),
+    tx.get(db.collection("stencilFeasibility").doc(specs.feasibilityId)),
+   ]);
+   if(!enquiry.exists||!feasibility.exists||feasibility.get("enquiryId")!==enquiryId||enquiry.get("latestStencilFeasibilityId")!==feasibility.id||feasibility.get("outcome")==="not_feasible")throw new ApiError("VALIDATION_FAILED");
+  }
+  if(line.productCategory==="chimneys"){
+   if(!enquiryId||typeof specs.measurementVersionId!=="string")throw new ApiError("VALIDATION_FAILED");
+   const measurement=await tx.get(db.collection("chimneyMeasurementVersions").doc(specs.measurementVersionId));
+   const key=measurement.exists?String(measurement.get("measurementKey")??""):"";
+   const head=key?await tx.get(db.collection("chimneyMeasurementHeads").doc(key)):null;
+   if(!measurement.exists||!head?.exists||head.get("latestVersionId")!==measurement.id||measurement.get("status")!=="completed"||measurement.get("customerId")!==customerId||measurement.get("enquiryId")!==enquiryId||!isHyderabadCity(String(measurement.get("siteCity")??"")))throw new ApiError("VALIDATION_FAILED");
+  }
+ }
+}
 async function assertProductSpecifications(tx:import("firebase-admin/firestore").Transaction,db:ReturnType<typeof getAdminDb>,item:DocumentSnapshot,specifications:Record<string,unknown>){
  const category=String(item.get("productCategory")) as ProductCategory;
  if(category==="motor_covers"){
