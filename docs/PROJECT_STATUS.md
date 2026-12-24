@@ -49,11 +49,12 @@ This document distinguishes merged source, authored tests and verified execution
 
 - Added [Phase 11 Finance Architecture](PHASE_11_ARCHITECTURE.md) and [Phase 11 Acceptance](PHASE_11_ACCEPTANCE.md), merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`. Post-merge main CI [#51599311503](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51599311503) passed.
 - Completed the permitted planning scope: finance workflows, source-of-truth model, immutable ledger invariants, server-side security boundaries, screen/query plan, accountant/owner approval checklist, and post-approval verification plan.
-- The acceptance record explicitly marks implementation and final phase acceptance **BLOCKED** until the business accountant supplies written confirmation of currency/minor-unit exponent, GST registration and applicable tax/document treatment, rounding, invoice/advance/refund/expense rules, reporting date bases, numbering/legal-document rules and related requirements.
+- The acceptance record marks implementation and final phase acceptance **BLOCKED** pending the remaining owner/accountant financial configuration. GST-specific configuration is deferred and is not an immediate prerequisite; see decision D-317 and the approval pack.
 - Confirmed fresh-start policy remains 1 January 2027 with zero opening balances unless the owner explicitly changes it. No 2026 ledger/customer/order/dues/expense import is authorized.
-- Currency INR and human-readable finance number formats remain proposals, not activated defaults. No tax status, GSTIN, rates, HSN/SAC, place-of-supply treatment or invoice legal fields are assumed.
+- Currency, minor-unit precision, rounding and finance document-number formats remain unapproved until confirmed. No tax status, GSTIN, rates, HSN/SAC, place-of-supply treatment or invoice legal fields are assumed.
 - No finance application code, Firestore collections/indexes/rules, financial records, production Firebase resource, invoice/receipt issuance or tax calculation was created. Tests described in the acceptance document are plans, not executed evidence.
-- Engineering/Product/Experience planning criteria are documented. Implementation, finance integrity tests, accountant sample-document review, reconciliation, and final acceptance remain blocked by the external accounting configuration.
+- Added [Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) through [PR #34](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/34), merged as `2a16966f8f21e54a02c97e746a6e84a9478ffd8c`. PR-head security-emulator checks passed; post-merge main CI is tracked separately. The pack separates owner and accountant decisions, defines feature-specific gates and keeps GST deferred.
+- Engineering/Product/Experience planning criteria are documented. Implementation, finance integrity tests, accountant sample-document review, reconciliation and final acceptance remain blocked by the remaining external financial configuration.
 
 ## Verified repository state
 
@@ -160,7 +161,7 @@ This document distinguishes merged source, authored tests and verified execution
 
 ## Next sequential action
 
-Phase 11 planning baseline is documented in PHASE_11_ARCHITECTURE.md and PHASE_11_ACCEPTANCE.md. Obtain the accountant's written configuration and owner confirmations before implementation. Do not implement or activate invoice/receipt issuance, tax calculations, allocations, refunds or finance reports until the approved rules are recorded.
+Phase 11 planning baseline and the owner/accountant approval pack are documented in PHASE_11_ARCHITECTURE.md, PHASE_11_ACCEPTANCE.md and PHASE_11_ACCOUNTANT_APPROVAL_PACK.md. Obtain required written confirmations feature by feature before implementation. GST activation is a separate future gate; do not implement GST calculations or GST-bearing documents without that approval.
 
 ## Release discipline
 
