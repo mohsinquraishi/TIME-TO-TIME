@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { afterAll,describe,expect,it } from "vitest";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { createCustomer,createContact,createEnquiry,createLocation,updateCustomer } from "@/lib/platform/service";
-import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry,linkEnquiryCustomer,listOperations,findCustomerDuplicates } from "./service";
+import { createStencilFeasibility,createQuote,issueQuote,decideQuote,reviseQuote,convertApprovedQuote,confirmStencilPayment,transitionOrderItem,recordChimneyMeasurement,recordQualityCheck,recordMotorTransport,recordFulfilment,mergeCustomerRecords,cancelOrderItem,createItemChangeRequest,decideItemChangeRequest,transitionEnquiry,linkEnquiryCustomer,assignEnquiry,listAssignableAdmins,listOperations,findCustomerDuplicates } from "./service";
 const db=getAdminDb(),actorUid="phase10-"+randomUUID();
 const key=()=> "phase10-"+randomUUID();
 async function customer(name:string){return createCustomer({data:{customerType:"individual",displayName:name,primaryPhone:"+91 90000 00001"},actorUid,requestId:randomUUID(),idempotencyKey:key()});}
@@ -12,7 +12,7 @@ async function quoteFor(customerId:string,enquiryId:string,category:"stencils"|"
 async function items(orderId:string){return (await db.collection("orderItems").where("orderId","==",orderId).get()).docs;}
 async function firstItem(orderId:string){const found=await items(orderId);const item=found[0];if(!item)throw new Error("Expected an order item.");return item;}
 afterAll(async()=>{
- const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["communications","createdBy"],["attachmentMetadata","uploadedBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
+ const cleanup:[string,string][]=[["customers","createdBy"],["customerContacts","createdBy"],["customerLocations","createdBy"],["enquiries","createdBy"],["communications","createdBy"],["attachmentMetadata","uploadedBy"],["admins","createdBy"],["quotes","createdBy"],["quoteVersions","createdBy"],["quoteApprovals","recordedBy"],["orders","createdBy"],["orderItems","createdBy"],["orderItemEvents","actorUid"],["orderItemCancellations","cancelledBy"],["orderItemChangeRequests","requestedBy"],["orderItemChangeDecisions","decidedBy"],["fulfilments","recordedBy"],["qualityChecks","checkedBy"],["stencilFeasibility","createdBy"],["chimneyMeasurementVersions","recordedBy"],["chimneyMeasurementHeads","updatedBy"],["customerMergeEvents","actorUid"],["enquiryStatusEvents","actorUid"],["activityEvents","actorUid"],["auditEvents","actorUid"],["idempotencyRecords","actorUid"]];
  for(const [collection,field] of cleanup){try{const snap=await db.collection(collection).where(field,"==",actorUid).get();for(let i=0;i<snap.docs.length;i+=400){const batch=db.batch();snap.docs.slice(i,i+400).forEach(doc=>batch.delete(doc.ref));await batch.commit();}}catch{/* cleanup must not hide test results */}}
 });
 describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulators)",()=>{
@@ -62,6 +62,26 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const linkEvent=activity.docs.find(doc=>doc.get("action")==="enquiry.customer_linked");
   expect(linkEvent?.get("previousCustomerId")).toBe(null);
   expect(linkEvent?.get("customerId")).toBe(first.customerId);
+ });
+ it("assigns enquiries only to active admins and preserves assignment history",async()=>{
+  const c=await customer("Assignment History Customer"),e=await enquiry(c.customerId,"motor_covers");
+  const firstAdmin=db.collection("admins").doc(randomUUID()),secondAdmin=db.collection("admins").doc(randomUUID()),inactiveAdmin=db.collection("admins").doc(randomUUID());
+  await Promise.all([
+   firstAdmin.set({active:true,role:"admin",email:"first-admin@example.invalid",createdBy:actorUid}),
+   secondAdmin.set({active:true,role:"admin",email:"second-admin@example.invalid",createdBy:actorUid}),
+   inactiveAdmin.set({active:false,role:"admin",email:"inactive-admin@example.invalid",createdBy:actorUid}),
+  ]);
+  await assignEnquiry({enquiryId:e.enquiryId,assignedAdminUid:firstAdmin.id,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await assignEnquiry({enquiryId:e.enquiryId,assignedAdminUid:secondAdmin.id,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await expect(assignEnquiry({enquiryId:e.enquiryId,assignedAdminUid:inactiveAdmin.id,actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+  const [activity,admins]=await Promise.all([db.collection("activityEvents").where("entityId","==",e.enquiryId).get(),listAssignableAdmins()]);
+  const assignments=activity.docs.filter(doc=>doc.get("action")==="enquiry.assigned").sort((a,b)=>a.get("occurredAt").toMillis()-b.get("occurredAt").toMillis());
+  expect(assignments).toHaveLength(2);
+  expect(assignments[0]?.get("previousAssignedAdminUid")).toBe(null);
+  expect(assignments[0]?.get("assignedAdminUid")).toBe(firstAdmin.id);
+  expect(assignments[1]?.get("previousAssignedAdminUid")).toBe(firstAdmin.id);
+  expect(assignments[1]?.get("assignedAdminUid")).toBe(secondAdmin.id);
+  expect(admins.map(admin=>admin.id)).toEqual(expect.arrayContaining([firstAdmin.id,secondAdmin.id]));
  });
  it("enforces enquiry lifecycle against issued and approved quotation state",async()=>{
   const c=await customer("Enquiry Lifecycle Customer"),e=await enquiry(c.customerId,"motor_covers");
