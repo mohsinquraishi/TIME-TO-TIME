@@ -388,3 +388,10 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 | `firestore.rules`, Storage Rules and production configuration | Phase 7 / Phase 15 | No finance changes or production provisioning authorized. Preserve default-deny and owner-controlled deployment boundary. |
 
 No application implementation, finance data, Firestore collection/index/rule or dependency was added in this planning scope.
+
+
+### Phase 11 scope documentation reopening — 24 December 2026
+
+- Owner-directed cleanup removed the deferred future capability from current product requirements, Phase 11 workflows, architecture, acceptance criteria and approval checklist. Its future-only record remains in `docs/DECISIONS.md` D-317.
+- Minimal documentation-only reopening touched `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/ROADMAP.md`, `docs/QUERY_CATALOGUE.md`, `docs/SECURITY.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/DESIGN_SYSTEM.md`, `docs/PHASE_1_SYSTEM_BLUEPRINT.md`, `docs/PHASE_3_DESIGN_ACCEPTANCE.md`, `docs/PHASE_6_DATABASE_ARCHITECTURE.md`, `docs/PHASE_10_ARCHITECTURE.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` and `docs/FILE_FREEZE_REGISTER.md`.
+- No application source, test code, schemas, indexes, Firestore/Storage rules, dependencies, credentials, financial records or cloud resources changed. CI and diff review are required before re-freezing.
