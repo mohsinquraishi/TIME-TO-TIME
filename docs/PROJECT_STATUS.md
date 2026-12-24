@@ -4,7 +4,7 @@
 
 **Last updated:** 24 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 10 — CRM, quotations, orders and production. PR #28 is PR-head verified on the latest branch head `5fac37660baf4a3f1a7d6ab7d92a3abb9be15dba` (CI run [#51588493794](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51588493794) passed: 87 unit/component, 53 emulator and 16 Playwright tests); merge and post-merge main verification are pending. Phases 0–9 are accepted and closed for their documented acceptance scopes.
+**Current phase:** Phase 10 — CRM, quotations, orders and production. PR #28 is PR-head verified on the latest branch head `0cabfda5a436ba2e71b73a90c98196eab8a47f96` (CI run [#51589573979](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51588493794) passed: 87 unit/component, 54 emulator and 16 Playwright tests); merge and post-merge main verification are pending. Phases 0–9 are accepted and closed for their documented acceptance scopes.
 
 This document distinguishes merged source, authored tests and verified execution.
 

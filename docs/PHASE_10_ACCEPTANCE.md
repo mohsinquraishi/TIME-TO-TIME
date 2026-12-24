@@ -66,10 +66,10 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 
 **PR-head verification — passed**
 - PR: [#28 — Phase 10 CRM, quotations, orders and production](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28)
-- Branch head: `5fac37660baf4a3f1a7d6ab7d92a3abb9be15dba` (verification commit; source tree includes code commit `5e6a642a3c83816ab2c0ce375112a48780138350`).
-- CI run: [#51588493794](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51588493794).
+- Branch head: `0cabfda5a436ba2e71b73a90c98196eab8a47f96` (verification commit; source tree includes code commit `e07a6ae2c9b6e39d6852652fe4717e7e3e3696c8`).
+- CI run: [#51589573979](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51588493794).
 - Unit/component: **87 tests passed** across 17 files.
-- Auth/Firestore emulator: **53 tests passed** across 5 files, including 23 Phase 10 CRM/operations integration tests.
+- Auth/Firestore emulator: **54 tests passed** across 5 files, including 24 Phase 10 CRM/operations integration tests.
 - Playwright Chromium: **16 tests passed**.
 - Clean lockfile install, ESLint, strict TypeScript, server/client import-boundary check and production build passed.
 - High/critical dependency audit passed; production dependency audit found no moderate-or-higher vulnerabilities.
@@ -79,6 +79,7 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 **Experience verification notes**
 - Ten component tests cover structured quotation creation, retained form state after a server error, multi-row chimney measurements, fulfilment confirmation, product-specific specification changes and exact-context confirmations for merge, issue, decision, conversion and cancellation.
 - A concurrency integration test proves competing partial fulfilment attempts cannot over-fulfil an item, and that cancellation of the remaining quantity preserves the completed order/item state.
+- A customer-merge replay integration test verifies an idempotent retry returns the original result and creates no duplicate merge event.
 - Shared admin form markup was corrected so inline validation errors are associated with fields without changing their accessible names; chimney stage definitions now match the persisted item-stage model.
 - Playwright covers admin route protection, login accessibility, keyboard navigation foundations and a 320px narrow viewport.
 - No live admin identities or production Firebase resources were created. Authenticated production workflow smoke tests and full WCAG 2.2 AA review remain release/Phase 14 gates.
