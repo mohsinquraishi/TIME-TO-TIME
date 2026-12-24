@@ -32,7 +32,7 @@ Phase 11 may complete requirements analysis, domain boundaries, user journeys, d
 
 1. Admin opens an eligible order and reviews its approved commercial snapshot.
 2. Admin selects eligible items/quantities and confirms customer billing snapshot and invoice date/due date.
-3. Server validates order eligibility, remaining uninvoiced quantities/amounts, currency consistency, approved tax configuration and numbering configuration.
+3. Server validates order eligibility, remaining uninvoiced quantities/amounts, currency consistency, approved non-tax document configuration and numbering configuration.
 4. Server calculates totals using integer minor units and the approved rounding policy; browser-supplied totals are ignored.
 5. In one retry-safe transaction, server allocates the unique invoice number, stores an immutable issued invoice snapshot, writes audit/activity history and persists the idempotent result.
 6. Any correction follows the accountant-approved adjustment/credit/debit-note process; an issued invoice is never edited in place.
