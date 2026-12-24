@@ -11,8 +11,6 @@ export async function consumeAdminSessionRateLimit(uid: string): Promise<RateLim
   if (!uid || uid.length > 128) throw new TypeError("Invalid administrator UID");
   const db = getAdminDb();
   const ref = db.collection("securityRateLimits").doc(`admin-session-${uid}`);
-  const nowMs = Date.now();
-
   return db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(ref);
     let current: { windowStartedAtMs: number; count: number } | undefined;
@@ -24,6 +22,10 @@ export async function consumeAdminSessionRateLimit(uid: string): Promise<RateLim
       }
       current = { windowStartedAtMs: windowStartedAt.toMillis(), count };
     }
+    // Sample time inside the retryable transaction callback. A transaction may
+    // retry after a later request has committed; a timestamp captured before
+    // the first attempt could then move the window backwards and lose counts.
+    const nowMs = Math.max(Date.now(), current?.windowStartedAtMs ?? 0);
     const decision = evaluateRateLimit(current, nowMs, MAX_REQUESTS, WINDOW_MS);
     if (decision.allowed) {
       transaction.set(ref, {
