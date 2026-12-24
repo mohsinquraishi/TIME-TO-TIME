@@ -147,23 +147,25 @@
 - [x] Merge PR #27 to canonical main as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; post-merge main CI #51352324740 passed.
 - [x] Complete Phase 9 acceptance, ownership and freeze records.
 
+**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning only until accountant confirms currency, GST and tax treatment). Phase 10 is accepted and frozen.
+
 ## Phase 10 — CRM, quotations, orders and production
 - [x] Audit Phase 8/9 customer, enquiry, admin, persistence, audit and security contracts before extension.
 - [x] Define Phase 10 architecture, domain boundaries, lifecycle invariants, API families and Engineering/Product/Experience acceptance.
 - [x] Record delegated technical decisions D-170–D-182; keep currency defaults, commercial terms, manufacturing facts and finance/tax outside assumptions.
-- [ ] Implement explicit customer duplicate review and bounded, auditable merge.
-- [ ] Implement enquiry linking, assignment, status transition graph and closure reasons with append-only history.
-- [ ] Implement versioned quotations, manual currency entry, decimal-safe line/discount/charge arithmetic, issue/expiry and exact-version approval/rejection.
-- [ ] Implement explicit idempotent approved-quote-to-order conversion with immutable customer/specification snapshots.
-- [ ] Implement mixed-category order items, cancellation and versioned specification change requests.
-- [ ] Implement stencil feasibility and approval/payment-attestation gate before design.
-- [ ] Implement motor-cover HP validation, collection default and manual customer-paid bulk transport recording above 10 units.
-- [ ] Implement Hyderabad chimney site visits and immutable versioned measurements; gate manufacturing on completed measurement.
-- [ ] Implement product-specific production transitions, actor/reason history, quality checks and rework.
-- [ ] Implement transaction-safe partial fulfilment and prevent over-fulfilment under concurrent requests.
-- [ ] Add protected CRM, Quotes, Orders and Production screens and responsive progressive forms.
-- [ ] Add unit, Auth/Firestore emulator and browser regression tests for every workflow and invariant.
-- [ ] Complete Phase 10 ownership/freeze records, PR review, merge and post-merge main CI.
+- [x] Implement explicit customer duplicate review and bounded, auditable merge.
+- [x] Implement enquiry linking, assignment, status transition graph and closure reasons with append-only history.
+- [x] Implement versioned quotations, manual currency entry, decimal-safe line/discount/charge arithmetic, issue/expiry and exact-version approval/rejection.
+- [x] Implement explicit idempotent approved-quote-to-order conversion with immutable customer/specification snapshots.
+- [x] Implement mixed-category order items, cancellation and versioned specification change requests.
+- [x] Implement stencil feasibility and approval/payment-attestation gate before design.
+- [x] Implement motor-cover HP validation, collection default and manual customer-paid bulk transport recording above 10 units.
+- [x] Implement Hyderabad chimney site visits and immutable versioned measurements; gate manufacturing on completed measurement.
+- [x] Implement product-specific production transitions, actor/reason history, quality checks and rework.
+- [x] Implement transaction-safe partial fulfilment and prevent over-fulfilment under concurrent requests.
+- [x] Add protected CRM, Quotes, Orders and Production screens and responsive progressive forms.
+- [x] Add unit, Auth/Firestore emulator and browser regression tests for every workflow and invariant.
+- [x] Complete Phase 10 ownership/freeze records, PR #28 squash merge and successful post-merge main CI.
 
 ## Phase 11 — Finance and reporting (accountant-gated)
 - [ ] Confirm currency, GST registration/status and tax treatment with accountant.
