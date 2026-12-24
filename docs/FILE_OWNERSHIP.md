@@ -381,7 +381,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 
 | File / group | Primary owner | Current status / change rule |
 |---|---|---|
-| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Phase 11 | Planning baseline proposed on `phase-11/finance-planning`; do not mark implementation accepted. Reopen for accountant/owner-approved configuration or demonstrated architecture defect; preserve the external approval gate. |
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Phase 11 | Planning baseline merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`; do not mark implementation accepted. Reopen for accountant/owner-approved configuration or demonstrated architecture defect; preserve the external approval gate. |
 | `src/lib/finance/**`, finance API routes, admin finance screens and finance-specific tests | Phase 11 | Not created. Before implementation, map exact paths, schemas, queries, ownership and dependencies from the approved accountant configuration. |
 | `docs/DATABASE_SCHEMA.md`, `docs/QUERY_CATALOGUE.md`, `firestore.indexes.json` | Phase 6 contract owner; Phase 11 consumer | No Phase 11 change yet. Any future schema/query/index amendment requires a documented minimal reopening, actual shipped query, migration/security review and regression validation. |
 | `src/lib/auth/**`, `src/lib/audit/**`, shared idempotency/counters and admin shell | Existing Phase 7/8/5 owners | Consume stable contracts. Reopen only for demonstrated finance integration need; document impact and run full shared regression. |
