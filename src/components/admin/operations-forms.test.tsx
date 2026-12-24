@@ -170,6 +170,69 @@ describe("Phase 10 operational forms", () => {
     expect(screen.getByLabelText("Confirm specification change decision")).toBeRequired();
   });
 
+  it("requires explicit confirmation and exact IDs before issuing a quotation version", async () => {
+    render(<QuoteIssueForm quoteId="quote-123" versionId="version-7" />);
+    expect(screen.getByLabelText("Quote ID")).toHaveValue("quote-123");
+    expect(screen.getByLabelText("Version ID")).toHaveValue("version-7");
+    fireEvent.submit(screen.getByRole("form", { name: "Issue quotation version" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirm issue is required.");
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("Confirm issue"), { target: { value: "true" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Issue quotation version" }));
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledOnce());
+    expect(mocks.submit.mock.calls[0]?.[2]).toMatchObject({ action: "quote.issue", quoteId: "quote-123", quoteVersionId: "version-7", confirmIssue: true });
+  });
+
+  it("requires an explicit decision confirmation for the exact quotation version", async () => {
+    render(<QuoteDecisionForm quoteId="quote-456" versionId="version-9" />);
+    fireEvent.change(screen.getByLabelText("Decision"), { target: { value: "approved" } });
+    fireEvent.change(screen.getByLabelText("Approval method"), { target: { value: "phone" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Record customer decision for exact version" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirm recorded customer decision is required.");
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("Confirm recorded customer decision"), { target: { value: "true" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Record customer decision for exact version" }));
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledOnce());
+    expect(mocks.submit.mock.calls[0]?.[2]).toMatchObject({ action: "quote.decision", quoteId: "quote-456", quoteVersionId: "version-9", decision: "approved", confirmDecision: true, method: "phone" });
+  });
+
+  it("requires confirmation before creating an order from the approved quote version", async () => {
+    render(<QuoteConvertForm quoteId="quote-789" versionId="version-11" />);
+    fireEvent.submit(screen.getByRole("form", { name: "Convert approved quote to order" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirm order creation is required.");
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("Confirm order creation"), { target: { value: "true" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Convert approved quote to order" }));
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledOnce());
+    expect(mocks.submit.mock.calls[0]?.[2]).toMatchObject({ action: "quote.convert", quoteId: "quote-789", quoteVersionId: "version-11", confirmConversion: true });
+  });
+
+  it("requires confirmation and a reason before cancelling an item quantity", async () => {
+    render(<ItemCancelForm orderItemId="item-22" />);
+    fireEvent.change(screen.getByLabelText("Quantity"), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Customer requested cancellation." } });
+    fireEvent.submit(screen.getByRole("form", { name: "Cancel item quantity" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirm quantity cancellation is required.");
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("Confirm quantity cancellation"), { target: { value: "true" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Cancel item quantity" }));
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledOnce());
+    expect(mocks.submit.mock.calls[0]?.[2]).toMatchObject({ action: "item.cancel", orderItemId: "item-22", quantity: 2, reason: "Customer requested cancellation.", confirmCancellation: true });
+  });
+
+  it("requires confirmation of both customer records before a duplicate merge", async () => {
+    render(<CustomerMergeForm sourceCustomerId="source-1" targetCustomerId="target-2" />);
+    expect(screen.getByLabelText("Duplicate/source customer ID")).toHaveValue("source-1");
+    expect(screen.getByLabelText("Keep/target customer ID")).toHaveValue("target-2");
+    fireEvent.submit(screen.getByRole("form", { name: "Merge duplicate customer" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirm merge is required.");
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("Confirm merge"), { target: { value: "true" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Merge duplicate customer" }));
+    await waitFor(() => expect(mocks.submit).toHaveBeenCalledOnce());
+    expect(mocks.submit.mock.calls[0]?.[2]).toMatchObject({ action: "customer.merge", sourceCustomerId: "source-1", targetCustomerId: "target-2", confirm: true });
+  });
+
   it("offers product-specific fields for specification change requests", async () => {
     render(<ItemChangeRequestForm orderItemId="item-1" category="motor_covers" currentSpecifications={{ hp: 1 }} />);
 
