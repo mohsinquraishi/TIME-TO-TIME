@@ -165,3 +165,7 @@ Phase 11 planning baseline is documented in PHASE_11_ARCHITECTURE.md and PHASE_1
 ## Release discipline
 
 Defer launch if any mandatory security, data integrity, finance, accessibility, recovery or owner-acceptance gate remains incomplete.
+
+## Owner clarification — GST deferred until needed (24 December 2026)
+
+The owner has confirmed that GST-specific functionality and tax-rule configuration should be deferred as an optional capability until the business needs to use GST (decision D-317). Keep future GST support architecturally extensible, disabled and unconfigured until written accountant rules and owner approval are provided. Do not assume GST registration, GSTIN, rates, HSN/SAC, place-of-supply treatment or statutory invoice fields. This removes GST activation as an immediate prerequisite only for work that can safely proceed without tax determination; it does not waive accountant approval for other financial rules required by finance features. GST calculations and GST-bearing document issuance remain blocked until the separate activation gate passes. Phase 11 remains planning-only until its remaining required financial rules are confirmed; this clarification is not phase acceptance.

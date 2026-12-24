@@ -240,3 +240,9 @@ These decisions delegate routine technical implementation within the confirmed p
 | D-186 | Finance numbering formats TT/QTN/YYYY/NNN, TT/INV/YYYY/NNN, TT/REC/YYYY/NNN and TT/EXP/YYYY/NNN remain proposed and must not be activated before owner approval and server-side uniqueness controls. | Proposed formats; not activated. |
 | D-187 | Treat issued invoices, recorded payments, allocations, receipts, refunds and adjustments as immutable source records; use linked reversals/adjustments and rebuildable projections. | Proposed Phase 11 integrity baseline, aligned with Phase 6 logical schema; implementation tests required. |
 | D-188 | A receipt evidences an existing payment and never creates a second cash event; invoice sales and cash collections are separate report measures. | Proposed Phase 11 accounting-integrity baseline; accountant must confirm report semantics. |
+
+## Phase 11 owner clarification — GST deferred until needed (24 December 2026)
+
+| ID | Decision | Status / boundary |
+|---|---|---|
+| D-317 | Defer GST-specific functionality and tax-rule configuration as an optional, separately activatable capability until the business actually needs to use GST. Keep the architecture extensible for later enablement. Do not assume GST registration, GSTIN, tax rates, HSN/SAC, place-of-supply treatment or legal invoice fields. When activation is requested, obtain the accountant's written rules and owner approval, configure and test them before issuing any GST-bearing document. | Confirmed owner direction, 24 December 2026. This defers GST-specific functionality; it does not approve tax calculations or override accountant approval for any financial rule needed by the currently scoped finance features. |

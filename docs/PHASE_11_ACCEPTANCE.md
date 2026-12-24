@@ -113,3 +113,11 @@ No tests in this plan are claimed as executed.
 - Do not proceed to financial code until the accountant configuration and owner-controlled facts are recorded.
 - Once supplied, update this architecture and the decision register, obtain approval of the resulting rules, then implement Phase 11 in a dedicated branch with full tests and PR/CI evidence.
 - If the required accountant confirmation is unavailable, Phase 11 remains blocked; do not skip ahead to Phase 12 or claim completion.
+
+## Owner clarification — GST deferred until needed (24 December 2026)
+
+**Confirmed:** GST-specific functionality and tax-rule configuration are deferred as an optional capability until the business needs to use GST. It must remain disabled/unconfigured until the owner requests activation and the accountant supplies written rules; the owner must approve the activation. No GST status, GSTIN, rates, HSN/SAC, place-of-supply treatment or statutory fields may be assumed.
+
+**Acceptance boundary:** This clarification removes GST activation/configuration as an immediate requirement for work that can safely be delivered without tax determination. It does not authorize GST calculations or GST-bearing invoices, and it does not waive accountant confirmation for other financial rules required by the remaining finance scope (including currency precision, document requirements, allocations, refunds, expenses and accounting dates). Mark each affected feature independently as blocked until its required facts are confirmed. Preserve historical documents and effective-dated configuration when GST is eventually enabled.
+
+GST activation must have its own change-controlled implementation, accountant-reviewed examples, owner approval and regression coverage. This clarification alone does not change Phase 11 implementation status or constitute phase acceptance.
