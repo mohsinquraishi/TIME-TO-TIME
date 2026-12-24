@@ -7,7 +7,7 @@
 
 Reduce avoidable rework by assigning every file or file group one primary owner phase. Other phases should consume stable interfaces rather than repeatedly rewriting shared files.
 
-This register defines intended ownership. It does not claim that proposed directories or files already exist. Exact path-level assignments must be completed against the implementation tree when Phase 0 audit is refreshed and Phase 4 frontend / Phase 5 backend architecture are approved.
+This register distinguishes existing tracked files from planned file groups. Path-level ownership has been refreshed through Phase 9; each future phase must add exact paths before implementation and record shared-file reopenings before changing accepted files.
 
 ## Ownership principles
 
@@ -287,7 +287,7 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 - `package.json`/lock and `.github/workflows/frontend-ci.yml` were minimally reopened for exact Firebase dependencies, reproducible lock and read-only emulator CI job. Preserve Phase 4 lint/type/build/browser checks and read-only permissions; PR-head and post-merge main CI passed clean npm ci, audits, credential-pattern scan, emulator, unit and browser tests.
 - `src/components/ui/primitives.tsx` was minimally reopened to fix an accessible-name separator regression exposed by Phase 7 CI (`Phone numberRequired` → `Phone number Required`). This is a whitespace-only correction to the Phase 4-owned shared TextField; 36 unit/component tests and all 6 Playwright tests passed on PR-head and post-merge main CI; file re-frozen.
 - `e2e/smoke.spec.ts` was minimally reopened after Phase 7 Playwright CI showed its homepage test was still looking for administrator login fields on the public root route. Those stale focus assertions were removed; dedicated skip-link and `/admin/login` tests remain. All 6 Playwright tests passed on PR-head and post-merge main CI; file re-frozen.
-- `.github/workflows/frontend-ci.yml` was minimally reopened again to add a tracked-file credential-pattern scan to the validate job. Phase 10 corrected the scan invocation to pass the leading-hyphen regex with `git grep -e`; without `-e`, Git treated the pattern as an option and the scanner did not execute. PR-head CI run #51586362809 passed; post-merge main CI remains required. The scan complements targeted changed-file review and does not replace GitHub Secret Protection or a full history-aware secret scanner.
+- `.github/workflows/frontend-ci.yml` was minimally reopened again to add a tracked-file credential-pattern scan to the validate job. It passed on PR-head and post-merge main CI. It complements targeted changed-file review and does not replace GitHub Secret Protection or a full history-aware secret scanner.
 
 
 ## Phase 8 path-level ownership and shared-file reopening record
