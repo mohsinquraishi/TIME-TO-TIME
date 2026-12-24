@@ -10,8 +10,8 @@ import * as schema from "./schemas";
 
 type Actor = { actorUid:string; requestId:string; idempotencyKey:string };
 type QuoteInput = z.infer<typeof schema.quoteCreateSchema>;
-function appendEvent(tx:import("firebase-admin/firestore").Transaction,input:{entityType:string;entityId:string;action:string;summary:string;actorUid:string;requestId:string;eventCollection?:string;eventData?:Record<string,unknown>}){
- const db=getAdminDb();const activity=db.collection("activityEvents").doc();tx.create(activity,{entityType:input.entityType,entityId:input.entityId,action:input.action,summary:input.summary,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),schemaVersion:1});
+function appendEvent(tx:import("firebase-admin/firestore").Transaction,input:{entityType:string;entityId:string;action:string;summary:string;actorUid:string;requestId:string;eventCollection?:string;eventData?:Record<string,unknown>;activityData?:Record<string,unknown>}){
+ const db=getAdminDb();const activity=db.collection("activityEvents").doc();tx.create(activity,{entityType:input.entityType,entityId:input.entityId,action:input.action,summary:input.summary,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),...(input.activityData??{}),schemaVersion:1});
  appendAuditEventInTransaction(tx,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId});
  if(input.eventCollection){const event=db.collection(input.eventCollection).doc();tx.create(event,{entityType:input.entityType,entityId:input.entityId,action:input.action,actorUid:input.actorUid,requestId:input.requestId,occurredAt:FieldValue.serverTimestamp(),...(input.eventData??{}),schemaVersion:1});}
 }
@@ -161,9 +161,9 @@ export async function transitionEnquiry(input:{enquiryId:string;toStatus:string;
 export async function linkEnquiryCustomer(input:{enquiryId:string;customerId:string}&Actor){
  assertRecordId(input.enquiryId);assertRecordId(input.customerId);const db=getAdminDb(),enquiryRef=db.collection("enquiries").doc(input.enquiryId),customerRef=db.collection("customers").doc(input.customerId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`enquiry.linkCustomer:${input.enquiryId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{customerId:input.customerId},execute:async tx=>{
-  const [enquiry,customer]=await Promise.all([tx.get(enquiryRef),tx.get(customerRef)]);if(!enquiry.exists||!customer.exists)throw new ApiError("NOT_FOUND");if(customer.get("status")!=="active")throw new ApiError("CONFLICT");
+  const [enquiry,customer]=await Promise.all([tx.get(enquiryRef),tx.get(customerRef)]);if(!enquiry.exists||!customer.exists)throw new ApiError("NOT_FOUND");if(customer.get("status")!=="active")throw new ApiError("CONFLICT");const previousCustomerId=enquiry.get("customerId")??null;if(previousCustomerId&&previousCustomerId!==customerRef.id)throw new ApiError("CONFLICT");
   tx.update(enquiryRef,{customerId:customerRef.id,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
-  appendEvent(tx,{entityType:"enquiry",entityId:enquiryRef.id,action:"enquiry.customer_linked",summary:"Enquiry linked to customer",actorUid:input.actorUid,requestId:input.requestId});
+  appendEvent(tx,{entityType:"enquiry",entityId:enquiryRef.id,action:"enquiry.customer_linked",summary:"Enquiry linked to customer",actorUid:input.actorUid,requestId:input.requestId,activityData:{previousCustomerId,customerId:customerRef.id}});
   return{enquiryId:enquiryRef.id,customerId:customerRef.id};
  }});return{...result.value,replayed:result.replayed};
 }
@@ -171,9 +171,9 @@ export async function linkEnquiryCustomer(input:{enquiryId:string;customerId:str
 export async function assignEnquiry(input:{enquiryId:string;assignedAdminUid:string|null}&Actor){
  assertRecordId(input.enquiryId);const db=getAdminDb(),ref=db.collection("enquiries").doc(input.enquiryId);
  const result=await runIdempotentTransaction({db,actorUid:input.actorUid,operation:`enquiry.assign:${input.enquiryId}`,idempotencyKey:input.idempotencyKey,requestId:input.requestId,payload:{assignedAdminUid:input.assignedAdminUid},execute:async tx=>{
-  const reads=[tx.get(ref),...(input.assignedAdminUid?[tx.get(db.collection("admins").doc(input.assignedAdminUid))]:[])];const docs=await Promise.all(reads);const enquiry=docs[0];if(!enquiry||!enquiry.exists)throw new ApiError("NOT_FOUND");if(input.assignedAdminUid){const admin=docs[1];if(!admin?.exists||admin.get("active")!==true||admin.get("role")!=="admin")throw new ApiError("VALIDATION_FAILED");}
+  const reads=[tx.get(ref),...(input.assignedAdminUid?[tx.get(db.collection("admins").doc(input.assignedAdminUid))]:[])];const docs=await Promise.all(reads);const enquiry=docs[0];if(!enquiry||!enquiry.exists)throw new ApiError("NOT_FOUND");if(input.assignedAdminUid){const admin=docs[1];if(!admin?.exists||admin.get("active")!==true||admin.get("role")!=="admin")throw new ApiError("VALIDATION_FAILED");}const previousAssignedAdminUid=enquiry.get("assignedAdminUid")??null;
   tx.update(ref,{assignedAdminUid:input.assignedAdminUid,updatedAt:FieldValue.serverTimestamp(),updatedBy:input.actorUid});
-  appendEvent(tx,{entityType:"enquiry",entityId:ref.id,action:"enquiry.assigned",summary:"Enquiry assignment updated",actorUid:input.actorUid,requestId:input.requestId});
+  appendEvent(tx,{entityType:"enquiry",entityId:ref.id,action:"enquiry.assigned",summary:"Enquiry assignment updated",actorUid:input.actorUid,requestId:input.requestId,activityData:{previousAssignedAdminUid,assignedAdminUid:input.assignedAdminUid}});
   return{enquiryId:ref.id,assignedAdminUid:input.assignedAdminUid};
  }});return{...result.value,replayed:result.replayed};
 }
