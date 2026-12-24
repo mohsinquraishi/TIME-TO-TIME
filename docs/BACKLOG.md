@@ -1,7 +1,7 @@
 # Time To Time — Phase-Based Backlog
 
 **Status:** Reorganised under the owner-approved roadmap; item-level implementation status remains subject to verification  
-**Last updated:** 23 December 2026  
+**Last updated:** 24 December 2026  
 **Rule:** A backlog item is not complete until its owning phase acceptance evidence is recorded.
 
 ## Phase 0 — Repository transition and audit
@@ -168,13 +168,21 @@
 - [x] Complete Phase 10 ownership/freeze records, PR #28 squash merge and successful post-merge main CI.
 
 ## Phase 11 — Finance and reporting (accountant-gated)
-- [ ] Confirm currency, GST registration/status and tax treatment with accountant.
-- [ ] Implement server-controlled invoices, receipts, payment allocations and numbering.
-- [ ] Implement partial/full payments, advances, balances, refunds and adjustments.
-- [ ] Implement expenses and statements.
-- [ ] Implement monthly reports from January 2027, separating invoiced sales from collections.
-- [ ] Verify PDF/Excel exports and financial reconciliation.
-- [ ] Keep profit clearly labelled as an estimate.
+- [x] Define finance scope, workflows, source-of-truth records, immutability and financial invariants in PHASE_11_ARCHITECTURE.md.
+- [x] Define invoice, payment/advance, allocation/reversal, receipt, refund, adjustment and expense lifecycle requirements.
+- [x] Define monthly reporting, customer statements, invoiced-sales vs cash-collections separation, export boundaries and estimated-profit labelling.
+- [x] Define server-only authorization, transaction/idempotency, audit, reconciliation, pagination and privacy requirements.
+- [x] Define post-approval unit, emulator, concurrency, browser, export and reconciliation test plan in PHASE_11_ACCEPTANCE.md.
+- [x] Preserve January 2027 fresh start and zero opening balances; explicitly prohibit 2026 financial imports by default.
+- [ ] Obtain dated accountant confirmation for currency/exponent, GST registration/treatment, document fields, rates/classification where applicable, place of supply, rounding, advances, refunds, expenses, report semantics and retention/number series.
+- [ ] Obtain owner confirmation for billing identity, proposed number formats and any change to zero opening balances.
+- [ ] Refine and approve final accounting domain schemas/calculation policies from the written professional configuration.
+- [ ] Implement server-controlled invoices, receipts, payment allocations and numbering only after the external gate.
+- [ ] Implement partial/full payments, advances, balances, refunds and adjustments with concurrency/idempotency tests.
+- [ ] Implement expenses, statements, monthly reports and reconciled PDF/Excel exports.
+- [ ] Complete PR-head and post-merge CI, accountant sample-document review, reconciliation and Phase 11 acceptance.
+
+**Current disposition:** Planning deliverables are proposed and documented. Implementation and phase acceptance remain BLOCKED by the accountant/owner configuration; do not skip to Phase 12.
 
 ## Phase 12 — Operational expansion
 - [ ] Implement suppliers, purchasing and goods receipt.

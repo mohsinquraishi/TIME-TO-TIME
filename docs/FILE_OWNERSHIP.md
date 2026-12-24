@@ -7,7 +7,7 @@
 
 Reduce avoidable rework by assigning every file or file group one primary owner phase. Other phases should consume stable interfaces rather than repeatedly rewriting shared files.
 
-This register distinguishes existing tracked files from planned file groups. Path-level ownership has been refreshed through Phase 9; each future phase must add exact paths before implementation and record shared-file reopenings before changing accepted files.
+This register distinguishes existing tracked files from planned file groups. Path-level ownership has been refreshed through Phase 10. Phase 11 planning documents now have explicit ownership; implementation paths must be added before finance coding and shared-file reopenings recorded before changing accepted files.
 
 ## Ownership principles
 
@@ -375,3 +375,16 @@ Phase 7 design and source are merged to canonical `main` through PR #25 as `d4a9
 - Phase 6 Firestore index manifest was reopened for quote versions/decisions, order item/fulfilment/event histories, enquiry status history, chimney measurements and pending specification changes.
 - Phase 7 emulator harness and Phase 4 browser smoke test were reopened to include Phase 10 integration coverage and protected route redirects.
 - No Firebase Rules, Storage Rules, package manifests, lockfile, project ID, production region, billing, secrets, live data or production resources changed.
+
+
+## Phase 11 — finance planning ownership (implementation not started)
+
+| File / group | Primary owner | Current status / change rule |
+|---|---|---|
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md` | Phase 11 | Planning baseline proposed on `phase-11/finance-planning`; do not mark implementation accepted. Reopen for accountant/owner-approved configuration or demonstrated architecture defect; preserve the external approval gate. |
+| `src/lib/finance/**`, finance API routes, admin finance screens and finance-specific tests | Phase 11 | Not created. Before implementation, map exact paths, schemas, queries, ownership and dependencies from the approved accountant configuration. |
+| `docs/DATABASE_SCHEMA.md`, `docs/QUERY_CATALOGUE.md`, `firestore.indexes.json` | Phase 6 contract owner; Phase 11 consumer | No Phase 11 change yet. Any future schema/query/index amendment requires a documented minimal reopening, actual shipped query, migration/security review and regression validation. |
+| `src/lib/auth/**`, `src/lib/audit/**`, shared idempotency/counters and admin shell | Existing Phase 7/8/5 owners | Consume stable contracts. Reopen only for demonstrated finance integration need; document impact and run full shared regression. |
+| `firestore.rules`, Storage Rules and production configuration | Phase 7 / Phase 15 | No finance changes or production provisioning authorized. Preserve default-deny and owner-controlled deployment boundary. |
+
+No application implementation, finance data, Firestore collection/index/rule or dependency was added in this planning scope.
