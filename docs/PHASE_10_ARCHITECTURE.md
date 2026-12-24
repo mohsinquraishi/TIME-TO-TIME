@@ -1,9 +1,9 @@
 # Time To Time — Phase 10 CRM, Quotations, Orders and Production Architecture
 
-**Status:** Implementation in progress; verification and acceptance pending
+**Status:** Accepted and merged to canonical main for repository scope
 **Phase:** 10 — CRM, quotations, orders and production
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
-**Base:** `main` at `beaefafb82335afc1dd7c5f5d47ce333ea820785`
+**Base:** `main` at `beaefafb82335afc1dd7c5f5d47ce333ea820785`; merged as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`
 **Dependencies:** Accepted Phases 1–9; Phase 8 customer/enquiry/audit/idempotency/counter primitives; Phase 7 active-admin authorization; Phase 5 bounded HTTP and validation; Phase 6 Firestore model/index discipline.
 
 ## 1. Phase objective
@@ -161,4 +161,4 @@ No invented price, currency, discount, validity, product dimensions, tolerances,
 
 ## 12. Acceptance boundary
 
-Phase 10 is accepted only after repository implementation, tests and documentation pass on PR head and post-merge main. Owner-controlled currency/default, legal terms, quote/order human reference formats, payment attestation policy, actual manufacturing checklists and production deployment remain explicit gates where applicable; the system must be safe and usable without inventing them.
+Phase 10 is accepted for repository scope: implementation, tests and documentation passed on PR head and post-merge main. Owner-controlled currency/default, legal terms, quote/order human reference formats, payment attestation policy, actual manufacturing checklists and production deployment remain explicit gates where applicable; the system must be safe and usable without inventing them.
