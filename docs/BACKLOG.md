@@ -147,7 +147,7 @@
 - [x] Merge PR #27 to canonical main as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; post-merge main CI #51352324740 passed.
 - [x] Complete Phase 9 acceptance, ownership and freeze records.
 
-**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning only until accountant confirms currency, GST and tax treatment). Phase 10 is accepted and frozen.
+**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning only until required non-GST accountant/owner financial rules are confirmed; GST deferred). Phase 10 is accepted and frozen.
 
 ## Phase 10 — CRM, quotations, orders and production
 - [x] Audit Phase 8/9 customer, enquiry, admin, persistence, audit and security contracts before extension.
@@ -174,7 +174,7 @@
 - [x] Define server-only authorization, transaction/idempotency, audit, reconciliation, pagination and privacy requirements.
 - [x] Define post-approval unit, emulator, concurrency, browser, export and reconciliation test plan in PHASE_11_ACCEPTANCE.md.
 - [x] Preserve January 2027 fresh start and zero opening balances; explicitly prohibit 2026 financial imports by default.
-- [ ] Obtain dated accountant confirmation for currency/exponent, GST registration/treatment, document fields, rates/classification where applicable, place of supply, rounding, advances, refunds, expenses, report semantics and retention/number series.
+- [ ] Obtain dated accountant confirmation for currency/exponent, non-tax document fields, rounding, receipts/advances/allocations, refunds, expenses, report semantics and retention/number series. GST is excluded from this immediate gate and requires separate future activation approval.
 - [ ] Obtain owner confirmation for billing identity, proposed number formats and any change to zero opening balances.
 - [ ] Refine and approve final accounting domain schemas/calculation policies from the written professional configuration.
 - [ ] Implement server-controlled invoices, receipts, payment allocations and numbering only after the external gate.
@@ -222,7 +222,7 @@
 - **High:** PR #8 has no verified clean install/lockfile, lint, type-check, unit run, production build, emulator run or Playwright evidence.
 - **High:** PR #8 is a draft and currently reported non-mergeable; it must not be merged as-is.
 - **Resolved:** PR #10's UX proposal was reviewed, superseded by Phase 2 PR #13 and closed without merging stale Phase 1 status changes.
-- **Blocked:** exact admin identities, public contact details, shop address/map pin, product commercial details, chimney measurement/quality standards, GST/tax setup, retention, permanent cloud region and billing budget.
+- **Blocked:** exact admin identities, public contact details, shop address/map pin, product commercial details, chimney measurement/quality standards, future GST activation if requested, retention, permanent cloud region and billing budget.
 - **Unverified:** local checkout synchronization and live Firebase Console/cloud resource state.
 
 ## Backlog rules
