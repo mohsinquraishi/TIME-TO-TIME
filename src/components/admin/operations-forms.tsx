@@ -138,7 +138,7 @@ export function ItemChangeRequestForm({orderItemId,currentSpecifications}:{order
 export function ItemChangeDecisionForm({changeRequestId}:{changeRequestId:string}){return <OperationCommandForm action="item.changeDecision" title="Decide specification change" submitLabel="Record customer decision" fields={[{name:"changeRequestId",label:"Change request ID",defaultValue:changeRequestId,required:true},{name:"decision",label:"Decision",kind:"select",required:true,options:[{value:"approved",label:"Approved"},{value:"rejected",label:"Rejected"}]},{name:"confirmDecision",label:"Confirm specification change decision",kind:"confirm",required:true,placeholder:"Type true"},{name:"method",label:"Customer approval method",kind:"select",required:true,options:["in_person","phone","whatsapp","email","written","other"].map(value=>({value,label:value.replaceAll("_"," ")}))},{name:"notes",label:"Notes",kind:"textarea"},{name:"evidenceReference",label:"Evidence reference"}]}/>;}
 export function FulfilmentForm({orderId,orderItemId}:{orderId:string;orderItemId:string}){
  const router=useRouter(),idempotency=useIdempotencyKey();
- const [method,setMethod]=useState("collection"),[fulfilledAt,setFulfilledAt]=useState(""),[recipient,setRecipient]=useState(""),[destination,setDestination]=useState(""),[quantity,setQuantity]=useState(""),[notes,setNotes]=useState(""),[proofReference,setProofReference]=useState(""),[confirmed,setConfirmed]=useState(false);
+ const [method,setMethod]=useState(""),[fulfilledAt,setFulfilledAt]=useState(""),[recipient,setRecipient]=useState(""),[destination,setDestination]=useState(""),[quantity,setQuantity]=useState(""),[notes,setNotes]=useState(""),[proofReference,setProofReference]=useState(""),[confirmed,setConfirmed]=useState(false);
  const [busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null),[success,setSuccess]=useState<string|null>(null);
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();setBusy(true);setError(null);setSuccess(null);
@@ -146,6 +146,7 @@ export function FulfilmentForm({orderId,orderItemId}:{orderId:string;orderItemId
    const qty=Number(quantity),date=new Date(fulfilledAt);
    if(!Number.isSafeInteger(qty)||qty<1)throw new Error("Enter a positive whole quantity.");
    if(!fulfilledAt||!Number.isFinite(date.getTime()))throw new Error("Enter the actual collection or delivery date and time.");
+   if(!method)throw new Error("Choose collection or delivery.");
    if(!recipient.trim()||!destination.trim())throw new Error("Enter the recipient and destination.");
    if(!confirmed)throw new Error("Confirm that the collection or delivery has actually taken place.");
    const data={orderId,method,fulfilledAt:date.toISOString(),recipient:recipient.trim(),destination:destination.trim(),items:[{orderItemId,quantity:qty}],...(notes.trim()?{notes:notes.trim()}:{}),...(proofReference.trim()?{proofReference:proofReference.trim()}:{})};
@@ -156,7 +157,7 @@ export function FulfilmentForm({orderId,orderItemId}:{orderId:string;orderItemId
  }
  return <form className={styles.form} onSubmit={submit} aria-label="Record collection or delivery">
   <h3>Record collection or delivery</h3><div className={styles.grid}>
-   <label className={styles.field}>Method<select value={method} onChange={event=>setMethod(event.target.value)}><option value="collection">Shop collection</option><option value="delivery">Delivery</option></select></label>
+   <label className={styles.field}>Method<select required value={method} onChange={event=>setMethod(event.target.value)}><option value="">Choose method…</option><option value="collection">Shop collection</option><option value="delivery">Delivery</option></select></label>
    <label className={styles.field}>Actual date and time<input type="datetime-local" required value={fulfilledAt} onChange={event=>setFulfilledAt(event.target.value)}/></label>
    <label className={styles.field}>Recipient<input required value={recipient} onChange={event=>setRecipient(event.target.value)} maxLength={200}/></label>
    <label className={styles.field}>Destination<input required value={destination} onChange={event=>setDestination(event.target.value)} maxLength={500}/></label>
