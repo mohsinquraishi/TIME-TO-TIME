@@ -65,6 +65,7 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   expect((await db.collection("enquiries").doc(e.enquiryId).get()).get("status")).toBe("converted_to_order");
   expect(order.orderId).toBeTruthy();
+  await expect(quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1})).rejects.toMatchObject({code:"CONFLICT"});
  });
  it("allows only one concurrent customer decision for an issued quote version",async()=>{
   const c=await customer("Concurrent Decision Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1});
