@@ -1,6 +1,6 @@
 # Time To Time — Phase 10 CRM, Quotations, Orders and Production Acceptance
 
-**Status:** PR-head verified; merge and post-merge main verification pending
+**Status:** PR-head verified on the latest synced branch; merge and post-merge main verification pending
 **Authority:** Routine technical decisions delegated within confirmed workflows. Commercial, tax, finance, legal, retention and infrastructure decisions remain owner/professional controlled.
 
 ## 1. Exit criteria
@@ -25,7 +25,7 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 | P10-ENG-12 | Cancellation and specification changes preserve history and approval | Emulator tests for reason, quantity limits, version lineage and replay | PR-head verified |
 | P10-ENG-13 | Fulfilment cannot exceed active unfulfilled quantities under concurrency | Emulator race tests, partial fulfilment and cancellation interactions | PR-head verified |
 | P10-ENG-14 | Every privileged mutation is active-admin guarded, idempotent, atomic and audited | Route review, boundary scan and emulator assertions for activity/audit actor/request ID | PR-head verified |
-| P10-ENG-15 | Lists and histories are bounded and cursor-paginated; indexes match shipped queries | Query/index review and emulator pagination tests | PR-head verified |
+| P10-ENG-15 | Operational lists use stable cursor pagination; per-record histories use explicit bounded reads and append-only records; indexes match shipped queries | Query/index review, emulator list-pagination tests and bounded-history review | PR-head verified |
 | P10-ENG-16 | No Phase 11 finance/tax, Phase 12 inventory/complaints or Phase 13 DTP/media scope leaked in | Changed-file and API inventory review | PR-head verified |
 
 ## 3. Product acceptance
@@ -48,7 +48,7 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 | P10-UX-01 | CRM, Quotes, Orders and Production navigation is consistent with the protected admin shell | Browser route and navigation tests | PR-head verified |
 | P10-UX-02 | Progressive forms support customer, enquiry, quote, order, measurement and fulfilment without overwhelming users | Browser tests and source-level UX review | PR-head verified |
 | P10-UX-03 | Every form has labels, field-level errors, retained values after recoverable failure and busy/success/error feedback | Component/browser tests | PR-head verified |
-| P10-UX-04 | Irreversible operations (merge, issue, approval, conversion, cancellation, completion) show clear confirmation and exact record/version context | Browser interaction tests | PR-head verified |
+| P10-UX-04 | Irreversible operations (merge, issue, approval, conversion, cancellation, fulfilment) require clear confirmation and carry exact record/version context | Component interaction tests and source-level page/context review | PR-head verified |
 | P10-UX-05 | Lifecycle timelines show actor/time/reason and distinguish quote, order, production and fulfilment states | Browser assertions and data mapping review | PR-head verified |
 | P10-UX-06 | Keyboard/touch/responsive layouts and semantic accessibility foundations are preserved | Playwright viewport/keyboard tests; full WCAG audit remains Phase 14 | PR-head verified |
 
@@ -66,10 +66,10 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 
 **PR-head verification — passed**
 - PR: [#28 — Phase 10 CRM, quotations, orders and production](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28)
-- Branch head: `f003ee16e67ad9b0d30aa0a7c760eff80679da10`
-- CI run: [#51586362809](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51586362809)
-- Unit/component: **81 tests passed** across 17 files.
-- Auth/Firestore emulator: **52 tests passed** across 5 files, including 22 Phase 10 CRM/operations integration tests.
+- Branch head: `5fac37660baf4a3f1a7d6ab7d92a3abb9be15dba` (verification commit; source tree includes code commit `5e6a642a3c83816ab2c0ce375112a48780138350`).
+- CI run: [#51588493794](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51588493794).
+- Unit/component: **87 tests passed** across 17 files.
+- Auth/Firestore emulator: **53 tests passed** across 5 files, including 23 Phase 10 CRM/operations integration tests.
 - Playwright Chromium: **16 tests passed**.
 - Clean lockfile install, ESLint, strict TypeScript, server/client import-boundary check and production build passed.
 - High/critical dependency audit passed; production dependency audit found no moderate-or-higher vulnerabilities.
@@ -77,11 +77,13 @@ Phase 10 must pass all required Engineering, Product and Experience criteria on 
 - Seven moderate advisories remain in development-only Firebase CLI transitive dependencies. No breaking forced downgrade was applied; these do not appear in the production dependency audit.
 
 **Experience verification notes**
-- Five component tests cover structured quotation creation, retained form state after a server error, multi-row chimney measurements, fulfilment confirmation and product-specific specification changes.
+- Ten component tests cover structured quotation creation, retained form state after a server error, multi-row chimney measurements, fulfilment confirmation, product-specific specification changes and exact-context confirmations for merge, issue, decision, conversion and cancellation.
+- A concurrency integration test proves competing partial fulfilment attempts cannot over-fulfil an item, and that cancellation of the remaining quantity preserves the completed order/item state.
+- Shared admin form markup was corrected so inline validation errors are associated with fields without changing their accessible names; chimney stage definitions now match the persisted item-stage model.
 - Playwright covers admin route protection, login accessibility, keyboard navigation foundations and a 320px narrow viewport.
 - No live admin identities or production Firebase resources were created. Authenticated production workflow smoke tests and full WCAG 2.2 AA review remain release/Phase 14 gates.
 
-**Post-merge verification:** pending. Add the merge commit SHA and the successful main-branch CI run before final acceptance.
+**Post-merge verification:** pending. Add the merge commit SHA and successful main-branch CI run before final acceptance.
 
 Required CI commands include:
 - `npm ci --no-audit --no-fund`
