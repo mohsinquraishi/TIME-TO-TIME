@@ -401,7 +401,7 @@ export async function getOrderDetail(orderId:string){
  return{order:asPlain(order),items:items.docs.map((item,index)=>({...asPlain(item),events:histories[index]?.docs.map(asPlain)??[],changeRequests:changeRequests[index]?.docs.map(asPlain)??[]} as Record<string,unknown>&{id:string})),fulfilments:fulfilments.docs.map(asPlain)};
 }
 
-export async function listAssignableAdmins(){const snapshot=await getAdminDb().collection("admins").where("active","==",true).limit(5).get();return snapshot.docs.filter(doc=>doc.get("role")==="admin").map(doc=>({id:doc.id,email:String(doc.get("email")??""),displayName:String(doc.get("displayName")??"")}));}
+export async function listAssignableAdmins(){const snapshot=await getAdminDb().collection("admins").where("active","==",true).get();return snapshot.docs.filter(doc=>doc.get("role")==="admin").map(doc=>({id:doc.id,email:String(doc.get("email")??""),displayName:String(doc.get("displayName")??"")}));}
 export async function listEnquiryStatusHistory(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("enquiryStatusEvents").where("entityId","==",enquiryId).orderBy("occurredAt","desc").limit(50).get();return snap.docs.map(asPlain);}
 export async function listChimneyMeasurementsForEnquiry(enquiryId:string){assertRecordId(enquiryId);const snap=await getAdminDb().collection("chimneyMeasurementVersions").where("enquiryId","==",enquiryId).orderBy("versionNumber","desc").limit(25).get();return snap.docs.map(asPlain);}export async function recordFulfilment(input:z.infer<typeof schema.fulfilmentSchema>&Actor){
  const fulfilledDate=ensureDate(input.fulfilledAt);if(fulfilledDate.getTime()>Date.now())throw new ApiError("VALIDATION_FAILED");
