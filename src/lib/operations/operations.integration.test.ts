@@ -289,6 +289,40 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   expect((await db.collection("customers").doc(source.customerId).get()).get("status")).toBe("active");
   expect((await db.collection("communications").where("customerId","==",source.customerId).get()).size).toBe(101);
  });
+ it("serializes concurrent partial fulfilment and preserves the cancellation remainder",async()=>{
+  const c=await customer("Concurrent Fulfilment Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:1},5);
+  await approve(q.quoteId,q.quoteVersionId);
+  const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  const item=await firstItem(order.orderId);
+  await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing_preparation",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  await recordQualityCheck({orderItemId:item.id,result:"passed",findings:"Concurrent fulfilment fixture passed.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+
+  const fulfilment=(requestId:string)=>recordFulfilment({
+   orderId:order.orderId,method:"collection",fulfilledAt:new Date(Date.now()-60_000).toISOString(),
+   recipient:"Test recipient",destination:"Shop collection",items:[{orderItemId:item.id,quantity:4}],
+   actorUid,requestId,idempotencyKey:key(),
+  });
+  const attempts=await Promise.allSettled([fulfilment(randomUUID()),fulfilment(randomUUID())]);
+  expect(attempts.filter(result=>result.status==="fulfilled")).toHaveLength(1);
+  expect(attempts.filter(result=>result.status==="rejected")).toHaveLength(1);
+  let savedItem=await db.collection("orderItems").doc(item.id).get();
+  expect(savedItem.get("fulfilledQuantity")).toBe(4);
+  expect(savedItem.get("cancelledQuantity")).toBe(0);
+
+  await cancelOrderItem({orderItemId:item.id,quantity:1,reason:"Customer cancelled the remaining unit after partial collection.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  savedItem=await db.collection("orderItems").doc(item.id).get();
+  expect(savedItem.get("fulfilledQuantity")).toBe(4);
+  expect(savedItem.get("cancelledQuantity")).toBe(1);
+  expect(savedItem.get("stage")).toBe("completed");
+  const savedOrder=await db.collection("orders").doc(order.orderId).get();
+  expect(savedOrder.get("status")).toBe("completed");
+  await expect(recordFulfilment({
+   orderId:order.orderId,method:"collection",fulfilledAt:new Date(Date.now()-60_000).toISOString(),
+   recipient:"Test recipient",destination:"Shop collection",items:[{orderItemId:item.id,quantity:1}],
+   actorUid,requestId:randomUUID(),idempotencyKey:key(),
+  })).rejects.toMatchObject({code:"CONFLICT"});
+ });
  it("prevents cancellation beyond the remaining active quantity",async()=>{
   const c=await customer("Cancel Customer"),e=await enquiry(c.customerId,"motor_covers"),q=await quoteFor(c.customerId,e.enquiryId,"motor_covers",{hp:0.5},5);await approve(q.quoteId,q.quoteVersionId);
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});const item=await firstItem(order.orderId);
