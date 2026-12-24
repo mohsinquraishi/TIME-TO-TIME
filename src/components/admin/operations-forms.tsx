@@ -19,8 +19,8 @@ export function EnquiryTransitionForm({enquiryId,currentStatus}:{enquiryId:strin
 export function EnquiryAssignForm({enquiryId}:{enquiryId:string}){return <OperationCommandForm action="enquiry.assign" title="Assign enquiry" submitLabel="Save assignment" fields={[{name:"enquiryId",label:"Enquiry ID",defaultValue:enquiryId,required:true},{name:"assignedAdminUid",label:"Active administrator UID (blank is not supported)",required:true}]}/>;}
 export function EnquiryLinkCustomerForm({enquiryId}:{enquiryId:string}){return <OperationCommandForm action="enquiry.linkCustomer" title="Link to existing customer" submitLabel="Link customer" fields={[{name:"enquiryId",label:"Enquiry ID",defaultValue:enquiryId,required:true},{name:"customerId",label:"Customer ID",required:true}]}/>;}
 export function CustomerMergeForm({sourceCustomerId,targetCustomerId}:{sourceCustomerId:string;targetCustomerId:string}){return <OperationCommandForm action="customer.merge" title="Merge duplicate customer" submitLabel="Confirm merge" fields={[{name:"sourceCustomerId",label:"Duplicate/source customer ID",defaultValue:sourceCustomerId,required:true},{name:"targetCustomerId",label:"Keep/target customer ID",defaultValue:targetCustomerId,required:true},{name:"confirm",label:"Confirm merge",kind:"confirm",required:true,placeholder:"Type true"}]}/>;}
-type QuoteDraftLine={productCategory:"stencils"|"motor_covers"|"chimneys";description:string;quantity:string;unit:string;unitRateMinor:string;discountMinor:string;hp:string;feasibilityId:string;sizeInches:string;largerSizeRequested:boolean;measurementVersionId:string};
-function newQuoteDraftLine():QuoteDraftLine{return{productCategory:"motor_covers",description:"",quantity:"",unit:"piece",unitRateMinor:"",discountMinor:"0",hp:"",feasibilityId:"",sizeInches:"",largerSizeRequested:false,measurementVersionId:""};}
+type QuoteDraftLine={productCategory:""|"stencils"|"motor_covers"|"chimneys";description:string;quantity:string;unit:string;unitRateMinor:string;discountMinor:string;hp:string;feasibilityId:string;sizeInches:string;largerSizeRequested:boolean;measurementVersionId:string};
+function newQuoteDraftLine():QuoteDraftLine{return{productCategory:"",description:"",quantity:"",unit:"",unitRateMinor:"",discountMinor:"0",hp:"",feasibilityId:"",sizeInches:"",largerSizeRequested:false,measurementVersionId:""};}
 export function QuoteCreateForm({customers,enquiries}:{customers:Array<{value:string;label:string}>;enquiries:Array<{value:string;label:string;customerId:string|null;status:string}>}){
  const router=useRouter(),idempotency=useIdempotencyKey();
  const [customerId,setCustomerId]=useState(""),[enquiryId,setEnquiryId]=useState(""),[contactId,setContactId]=useState(""),[locationId,setLocationId]=useState("");
@@ -36,7 +36,7 @@ export function QuoteCreateForm({customers,enquiries}:{customers:Array<{value:st
    const precision=Number(currencyPrecision);if(![0,2,3].includes(precision))throw new Error("Choose the currency decimal precision.");
    if(!lines.length)throw new Error("Add at least one quotation item.");
    const parsedLines=lines.map((line,index)=>{
-    if(!line.description.trim()||!line.unit.trim())throw new Error(`Complete the description and unit for item ${index+1}.`);
+    if(!line.productCategory)throw new Error(`Choose a product category for item ${index+1}.`);if(!line.description.trim()||!line.unit.trim())throw new Error(`Complete the description and unit for item ${index+1}.`);
     const quantity=Number(line.quantity),unitRateMinor=Number(line.unitRateMinor),discountMinor=line.discountMinor.trim()?Number(line.discountMinor):0;
     if(!Number.isSafeInteger(quantity)||quantity<1)throw new Error(`Item ${index+1}: quantity must be a positive whole number.`);
     if(!Number.isSafeInteger(unitRateMinor)||unitRateMinor<0)throw new Error(`Item ${index+1}: enter the actual agreed unit rate in minor units.`);
@@ -46,9 +46,9 @@ export function QuoteCreateForm({customers,enquiries}:{customers:Array<{value:st
      const hp=Number(line.hp);if(![0.5,1,1.5,2].includes(hp))throw new Error(`Item ${index+1}: choose 0.5, 1, 1.5 or 2 HP.`);specifications.hp=hp;
     }else if(line.productCategory==="stencils"){
      const sizeInches=Number(line.sizeInches);if(!line.feasibilityId.trim()||!Number.isFinite(sizeInches)||sizeInches<0.5||(sizeInches>24&&!line.largerSizeRequested))throw new Error(`Item ${index+1}: enter the current feasibility ID and a valid stencil size; sizes above 24 inches must be marked as a larger-size request.`);specifications.feasibilityId=line.feasibilityId.trim();specifications.sizeInches=sizeInches;if(line.largerSizeRequested)specifications.largerSizeRequested=true;
-    }else{
+    }else if(line.productCategory==="chimneys"){
      if(!line.measurementVersionId.trim())throw new Error(`Item ${index+1}: enter the completed Hyderabad chimney measurement version ID.`);specifications.measurementVersionId=line.measurementVersionId.trim();
-    }
+    }else{throw new Error(`Item ${index+1}: choose a valid product category.`);}
     return{productCategory:line.productCategory,description:line.description.trim(),quantity,unit:line.unit.trim(),unitRateMinor,discountMinor,specifications};
    });
    if(parsedLines.some(line=>line.productCategory!=="motor_covers")&&!enquiryId)throw new Error("Select the linked enquiry for stencil and chimney quotations.");
@@ -69,7 +69,7 @@ export function QuoteCreateForm({customers,enquiries}:{customers:Array<{value:st
    <label className={styles.field}>Currency decimal precision<select required value={currencyPrecision} onChange={event=>setCurrencyPrecision(event.target.value)}><option value="">Select precision…</option><option value="0">0 decimals</option><option value="2">2 decimals</option><option value="3">3 decimals</option></select></label>
   </div>
   <section aria-label="Quotation items"><h4>Quotation items</h4>{lines.map((line,index)=><fieldset className={styles.form} key={index}><legend>Item {index+1}</legend><div className={styles.grid}>
-   <label className={styles.field}>Product category<select value={line.productCategory} onChange={event=>updateLine(index,{productCategory:event.target.value as QuoteDraftLine["productCategory"]})}><option value="motor_covers">Motor cover</option><option value="stencils">GI-sheet stencil</option><option value="chimneys">Custom chimney</option></select></label>
+   <label className={styles.field}>Product category<select value={line.productCategory} onChange={event=>updateLine(index,{productCategory:event.target.value as QuoteDraftLine["productCategory"]})}><option value="">Select category…</option><option value="motor_covers">Motor cover</option><option value="stencils">GI-sheet stencil</option><option value="chimneys">Custom chimney</option></select></label>
    <label className={styles.field}>Description<input required value={line.description} onChange={event=>updateLine(index,{description:event.target.value})} maxLength={500}/></label>
    <label className={styles.field}>Quantity<input type="number" min={1} step={1} required value={line.quantity} onChange={event=>updateLine(index,{quantity:event.target.value})}/></label>
    <label className={styles.field}>Unit<input required value={line.unit} onChange={event=>updateLine(index,{unit:event.target.value})} maxLength={40} placeholder="piece, set, etc."/></label>
