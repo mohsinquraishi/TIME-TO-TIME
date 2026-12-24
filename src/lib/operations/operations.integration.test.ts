@@ -124,6 +124,8 @@ describe("Phase 10 CRM, quotation, order and production (Auth + Firestore emulat
   const order=await convertApprovedQuote({quoteId:q.quoteId,quoteVersionId:q.quoteVersionId,actorUid,requestId:randomUUID(),idempotencyKey:key()});
   const item=await firstItem(order.orderId);expect(item.get("stage")).toBe("measured");
   await expect(createItemChangeRequest({orderItemId:item.id,proposedSpecifications:{measurementVersionId:"stale-measurement"},reason:"Try to attach a stale measurement.",actorUid,requestId:randomUUID(),idempotencyKey:key()})).rejects.toMatchObject({code:"VALIDATION_FAILED"});
+  const updatedMeasurement=await recordChimneyMeasurement({customerId:c.customerId,enquiryId:e.enquiryId,orderItemId:item.id,siteCity:"Hyderabad",siteAddress:"Updated test site",visitAt:new Date(Date.now()-1800000).toISOString(),unit:"mm",measurements:[{label:"Test measurement",value:110}],actorUid,requestId:randomUUID(),idempotencyKey:key()});
+  expect((await db.collection("orderItems").doc(item.id).get()).get("measurementVersionId")).toBe(updatedMeasurement.measurementVersionId);
   await transitionOrderItem({orderItemId:item.id,toStage:"manufacturing",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await transitionOrderItem({orderItemId:item.id,toStage:"quality_check",actorUid,requestId:randomUUID(),idempotencyKey:key()});
   await recordQualityCheck({orderItemId:item.id,result:"passed",findings:"Chimney quality check passed.",actorUid,requestId:randomUUID(),idempotencyKey:key()});
