@@ -121,3 +121,8 @@ No tests in this plan are claimed as executed.
 **Acceptance boundary:** This clarification removes GST activation/configuration as an immediate requirement for work that can safely be delivered without tax determination. It does not authorize GST calculations or GST-bearing invoices, and it does not waive accountant confirmation for other financial rules required by the remaining finance scope (including currency precision, document requirements, allocations, refunds, expenses and accounting dates). Mark each affected feature independently as blocked until its required facts are confirmed. Preserve historical documents and effective-dated configuration when GST is eventually enabled.
 
 GST activation must have its own change-controlled implementation, accountant-reviewed examples, owner approval and regression coverage. This clarification alone does not change Phase 11 implementation status or constitute phase acceptance.
+
+
+## Accountant handoff template
+
+Use [PHASE_11_ACCOUNTANT_HANDOFF.md](PHASE_11_ACCOUNTANT_HANDOFF.md) to collect the remaining non-GST accountant decisions and separate owner confirmations. The template explicitly defers GST activation and does not treat GST deferral as a legal tax classification. Unanswered accounting facts remain blockers; do not infer them or begin dependent financial issuance.
