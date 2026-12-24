@@ -199,14 +199,13 @@ describe("administrator session lifecycle (Auth + Firestore emulators)", () => {
 
   it("enforces the durable session exchange limit under concurrent requests", async () => {
     const user = await createUser(`rate-limit-${suffix}@example.test`, true);
-    const decisions = [];
-    for (let round = 0; round < 5; round += 1) {
-      decisions.push(...await Promise.all([
-        consumeAdminSessionRateLimit(user.uid),
-        consumeAdminSessionRateLimit(user.uid),
-      ]));
-    }
+    const decisions = await Promise.all(
+      Array.from({ length: 10 }, () => consumeAdminSessionRateLimit(user.uid)),
+    );
     expect(decisions.filter((decision) => decision.allowed)).toHaveLength(10);
+    const savedLimit = await db.collection("securityRateLimits").doc(`admin-session-${user.uid}`).get();
+    expect(savedLimit.get("count")).toBe(10);
+    expect((await consumeAdminSessionRateLimit(user.uid)).allowed).toBe(false);
     expect((await consumeAdminSessionRateLimit(user.uid)).allowed).toBe(false);
   });
 
