@@ -157,7 +157,7 @@ No invented price, currency, discount, validity, product dimensions, tolerances,
 - D-181: no business-specific dimensional/tolerance/checklist defaults are invented; chimney measurement values and stencil feasibility evidence are entered by admins.
 - D-182: production and fulfilment are distinct; partial fulfilment is recorded independently and does not complete unfinished items/orders.
 
-**All decisions above are proposed technical defaults within existing confirmed business workflows. They do not approve unverified business facts, tax, finance, retention, infrastructure or commercial terms.**
+**D-170–D-182 are accepted technical implementation decisions under the owner's delegation for routine Phase 10 work.** They do not approve unverified business facts, tax, finance, retention, infrastructure, commercial terms, customer-facing legal text or manufacturing specifications.
 
 ## 12. Acceptance boundary
 
