@@ -248,6 +248,13 @@ Phase 5 was accepted and merged through PR #19 at `f370cada41620cd5328673e1b9bcf
 | `firestore.rules` | 7 | Phase 6 preserves default-deny; Phase 7 owns all rule changes and emulator security tests |
 
 
+### Phase 7 post-acceptance security regression reopening — 24 December 2026
+
+- Reopened `src/lib/security/admin-session-rate-limit.ts` and `src/lib/auth/admin-session.integration.test.ts` to fix a retry-order race in the durable session exchange limiter.
+- Root cause: `nowMs` was captured before entering Firestore's retryable transaction. If an earlier request retried after a later request committed, the stale timestamp could be earlier than `windowStartedAt`; the rate-limit core then reset the window and lost a count.
+- Fix: sample time inside each transaction callback attempt and clamp it to at least the persisted window start. The emulator regression test now runs ten concurrent requests, asserts the durable count is exactly ten, and verifies subsequent requests are rejected.
+- This is a targeted security-defect reopening, not a scope or policy change. Re-freeze both files after PR-head and post-merge main CI pass.
+
 ## Phase 8 shared business platform ownership
 
 | File / group | Primary owner | Boundary |
