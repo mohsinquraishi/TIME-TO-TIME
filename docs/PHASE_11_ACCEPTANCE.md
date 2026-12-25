@@ -107,3 +107,31 @@ No tests in this plan are claimed as executed.
 - Once supplied, update this architecture and the decision register, obtain approval of the resulting rules, then implement Phase 11 in a dedicated branch with full tests and PR/CI evidence.
 - If the required accountant confirmation is unavailable, Phase 11 remains blocked; do not skip ahead to Phase 12 or claim completion.
 
+
+
+## 8. Readiness audit refresh — 25 December 2026
+
+The repository-level readiness audit is recorded in [PHASE_11_READINESS_AUDIT.md](PHASE_11_READINESS_AUDIT.md). It confirms that the main source tree has no finance implementation and that the existing accountant/owner approval pack remains blank.
+
+The audit separates confirmed owner constraints from unresolved accounting facts and establishes feature-specific implementation gates. Confirmed constraints include the 1 January 2027 financial start, zero opening balances unless explicitly changed, no 2026 ledger imports, deferred GST-specific functionality, server-authoritative financial operations and append-only financial history. The proposed document-number formats remain unapproved under D-319.
+
+### Updated phase work status
+
+| Workstream | Status |
+|---|---|
+| Requirements/architecture/readiness audit | **Complete for planning scope** |
+| Technical security/data-integrity guardrails | **Defined from accepted platform contracts** |
+| Currency configuration and rounding | **Blocked — accountant/owner** |
+| Invoice and receipt issuance | **Blocked — owner/accountant** |
+| Payments, allocations and refunds | **Blocked — accountant** |
+| Expenses and reporting semantics | **Blocked — accountant** |
+| Finance implementation and tests | **Not started; dependent gates unresolved** |
+| Final Phase 11 acceptance | **Blocked** |
+
+A feature may proceed once its own prerequisites are confirmed; unrelated unanswered items do not create a blanket dependency. Shared currency, precision and date rules must be confirmed before the monetary workflows that depend on them. No placeholder values may be used to make a workflow appear complete.
+
+### Acceptance evidence boundary
+
+The successful main-branch CI run validates the repository state at its commit; it is not evidence of finance implementation or finance tests. The audit is documentation-only. No financial calculation, issuance, ledger mutation, export reconciliation, non-production Firestore index validation or accountant sample-document review has been executed.
+
+**Phase 11 is not accepted.** The next implementation action is to obtain the outstanding answers in `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, record the approved effective-dated configuration in a restricted owner-controlled record, then implement and test each enabled feature in the sequence in the readiness audit.

@@ -400,3 +400,12 @@ No application implementation, finance data, Firestore collection/index/rule or 
 - Owner-directed cleanup removed the deferred future capability from current product requirements, Phase 11 workflows, architecture, acceptance criteria and approval checklist. Its future-only record remains in `docs/DECISIONS.md` D-317.
 - Minimal documentation-only reopening touched `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/ROADMAP.md`, `docs/QUERY_CATALOGUE.md`, `docs/SECURITY.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/DESIGN_SYSTEM.md`, `docs/PHASE_1_SYSTEM_BLUEPRINT.md`, `docs/PHASE_3_DESIGN_ACCEPTANCE.md`, `docs/PHASE_6_DATABASE_ARCHITECTURE.md`, `docs/PHASE_10_ARCHITECTURE.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` and `docs/FILE_FREEZE_REGISTER.md`.
 - No application source, test code, schemas, indexes, Firestore/Storage rules, dependencies, credentials, financial records or cloud resources changed. PR #36 merged as `9210d84d778203a1af6d5656f27f8f6d6c45a55f`; PR-head and post-merge main CI run #51608945654 passed both required jobs. Re-frozen for this documentation-only scope.
+
+
+### Phase 11 readiness audit — 25 December 2026
+
+| File / group | Primary owner | Boundary |
+|---|---:|---|
+| `docs/PHASE_11_READINESS_AUDIT.md` | 11 | Repository inventory, confirmed facts, unresolved owner/accountant gates, technical guardrails and feature implementation sequence. Documentation only; not finance policy or acceptance evidence. |
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PROJECT_STATUS.md`, `README.md` | 11 / project governance | Reopened minimally to link the readiness audit and clarify feature-specific blockers; no earlier phase implementation changed. |
+| `docs/FILE_OWNERSHIP.md`, `docs/FILE_FREEZE_REGISTER.md` | Project governance | Reopened to record the Phase 11 audit file and this minimal documentation change. |

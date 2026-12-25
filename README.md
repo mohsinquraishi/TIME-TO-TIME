@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–10 are accepted and merged. Phase 11 finance planning documents are merged through [PR #30](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/30) as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`; post-merge main CI #51599311503 passed. Implementation remains blocked pending required accountant/owner financial rules. Phase 10 [PR #28](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28) squash-merged as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI #51590359182 and final post-merge main CI #51592493470 passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. The follow-up Phase 7 rate-limit race fix is PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`), also verified on PR head and main. Current sequential phase: Phase 11 — Finance and reporting (accountant-gated; no tax/finance implementation until professional confirmation).
+**Project status:** Phases 0–10 are accepted and merged. Phase 11 finance planning documents are merged; the 25 December 2026 [readiness audit](docs/PHASE_11_READINESS_AUDIT.md) confirms no finance implementation exists yet and maps feature-specific accountant/owner gates. Implementation and final acceptance remain blocked until the relevant financial facts are confirmed. Phase 10 [PR #28](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28) squash-merged as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI #51590359182 and final post-merge main CI #51592493470 passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. The follow-up Phase 7 rate-limit race fix is PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`), also verified on PR head and main. Current sequential phase: Phase 11 — Finance and reporting (accountant-gated; no tax/finance implementation until professional confirmation).
 
 ## Current planning documents
 
@@ -28,6 +28,7 @@ Business website and operations platform for Time To Time, a GI-sheet manufactur
 - [Phase 9 acceptance criteria](docs/PHASE_9_ACCEPTANCE.md)
 - [Phase 10 CRM/quotations/orders/production architecture](docs/PHASE_10_ARCHITECTURE.md)
 - [Phase 10 acceptance and verification](docs/PHASE_10_ACCEPTANCE.md)
+- [Phase 11 readiness audit](docs/PHASE_11_READINESS_AUDIT.md) — repository inventory, feature-specific gates and implementation sequence
 - [Phase 11 finance architecture](docs/PHASE_11_ARCHITECTURE.md) — proposed planning baseline; accountant-gated
 - [Phase 11 acceptance and verification](docs/PHASE_11_ACCEPTANCE.md) — feature-specific approval and implementation gates
 - [Phase 11 accountant and owner approval pack](docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) — blank decision-collection template
@@ -140,3 +141,8 @@ The Phase 6 logical data model and query contract are accepted architecture base
 ## Owner verification required
 
 Business contact details, verified shop address/map pin, final logo/assets, administrator identities/emails, prices and quotation terms, opening balances if changed, retention requirements, and measurement/quality standards must be confirmed before relevant production use or publication.
+
+
+## Phase 11 readiness audit
+
+The current Phase 11 repository/readiness audit is [docs/PHASE_11_READINESS_AUDIT.md](docs/PHASE_11_READINESS_AUDIT.md). It distinguishes confirmed owner constraints from unresolved accountant/owner configuration and defines feature-specific implementation gates. The audit is complete; finance implementation and Phase 11 acceptance remain blocked until the required facts are recorded. No financial rules or defaults are inferred.
