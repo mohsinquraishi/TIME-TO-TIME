@@ -245,3 +245,16 @@ The owner withdrew the delegated format-shape approval recorded as D-318; D-319 
 ## Documentation reopening — Phase 11 current-scope clarification (24 December 2026)
 
 The owner requested that the deferred future capability be removed from current requirements and Phase 11 workflows. The following planning documents were minimally reopened to remove it from immediate scope while preserving the future-only decision record D-317 in this register: `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/ROADMAP.md`, `docs/QUERY_CATALOGUE.md`, `docs/SECURITY.md`, `docs/DATA_MODEL_REVIEW.md`, `docs/DESIGN_SYSTEM.md`, `docs/PHASE_1_SYSTEM_BLUEPRINT.md`, `docs/PHASE_3_DESIGN_ACCEPTANCE.md`, `docs/PHASE_6_DATABASE_ARCHITECTURE.md`, `docs/PHASE_10_ARCHITECTURE.md`, `docs/BACKLOG.md`, and this register. Changes are documentation-only; no accepted application implementation or financial policy was altered. PR #36 was merged as `9210d84d778203a1af6d5656f27f8f6d6c45a55f`; PR-head and post-merge main CI run #51608945654 passed Auth/Firestore emulator security and lint/type/unit/build/browser-smoke checks. The listed files are re-frozen for this documentation scope. Phase 11 remains unaccepted until implementation and required professional accounting approvals/tests are complete.
+
+
+## Phase 11 readiness audit documentation reopening — 25 December 2026
+
+**Reason:** The owner requested a current Phase 11 audit, edits to the phase records and continued work toward completion. The existing architecture/acceptance records did not clearly distinguish the completed repository audit from the still-blocked financial implementation.
+
+**Files reopened minimally:** `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/FILE_OWNERSHIP.md`, `docs/FILE_FREEZE_REGISTER.md`. Added `docs/PHASE_11_READINESS_AUDIT.md` under Phase 11 ownership.
+
+**Impact and risk:** Documentation-only clarification. No Phase 0–10 application code, accepted schemas, query catalogue, Firestore rules/indexes, dependencies, financial records, credentials, billing, Firebase resources or production settings changed. The audit explicitly preserves D-319 and all accountant/owner gates.
+
+**Regression/verification:** Run the repository CI on the PR head and again after merge. Review links, status consistency, ownership and freeze entries. No finance test is claimed because no finance implementation exists.
+
+**Freeze disposition:** Re-freeze the listed documentation after PR merge and successful post-merge CI. Phase 11 implementation files remain unfrozen/not created. Final Phase 11 acceptance remains blocked pending approved configuration, implementation and evidence.
