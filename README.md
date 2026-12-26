@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–10 are accepted and merged. Phase 11 is the current operational bookkeeping phase; owner-directed scope is documented in [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The owner states the business is not GST-registered and has no accountant; an accountant is not a blanket prerequisite for internal management records. GST/statutory/tax features are excluded. Implementation has not started; currency code and minor-unit exponent require owner confirmation. Main commit `1b6974bd3f02382f08bfcb23baa328302bfb47ca` and CI run [#51765681702](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51765681702) were verified successful on 25 December 2026.
+**Project status:** Phases 0–10 are accepted and merged. Phase 11 is the current operational bookkeeping phase; owner-directed scope is documented in [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The owner states the business is not GST-registered and has no accountant; an accountant is not a blanket prerequisite for internal management records. GST/statutory/tax features are excluded. Implementation has not started; owner confirmed INR only, whole rupees, precision 0 (no paise) on 26 December 2026. Payment-method and reporting date/timezone defaults remain to be confirmed. Main commit `1b6974bd3f02382f08bfcb23baa328302bfb47ca` and CI run [#51765681702](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51765681702) were verified successful on 25 December 2026.
 
 ## Current planning documents
 
@@ -147,4 +147,4 @@ Business contact details, verified shop address/map pin, final logo/assets, admi
 
 ## Phase 11 readiness audit
 
-The current Phase 11 repository/readiness audit is [docs/PHASE_11_READINESS_AUDIT.md](docs/PHASE_11_READINESS_AUDIT.md). Current scope is defined in [docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The absence of an accountant does not block internal management records. Currency code and minor-unit exponent remain owner-confirmation gates; no tax/legal status is inferred.
+The current Phase 11 repository/readiness audit is [docs/PHASE_11_READINESS_AUDIT.md](docs/PHASE_11_READINESS_AUDIT.md). Current scope is defined in [docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The absence of an accountant does not block internal management records. Currency is confirmed as INR only, whole rupees, precision 0; reject fractional rupee inputs. Payment-method and reporting date/timezone defaults remain open; no tax/legal status is inferred.
