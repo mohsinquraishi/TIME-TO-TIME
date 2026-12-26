@@ -172,3 +172,19 @@ This matrix connects the agreed business scope to its design documents, delivery
 | FIN-08 | Financial calculations, numbering, allocations, refunds and exports are server-authoritative and audited | SECURITY; DATA-04; PHASE_11_ARCHITECTURE §5 | Finance security | 11 | Active-admin, CSRF/Origin, idempotency, transaction, audit and no-client-authority tests |
 | FIN-09 | Tax treatment, legal document fields, currency and rounding are not assumed | PHASE_11_ARCHITECTURE §8; DECISIONS D-184 | Accountant gate | 11 | Dated accountant configuration and owner confirmation recorded before implementation |
 | FIN-10 | Estimated profit is explicitly labelled and only shown with documented cost inputs/methodology | PROJECT_REQUIREMENTS; PHASE_11_ARCHITECTURE §3.5 | Management reporting | 11 | Formula/input/period shown; UI and export labelling tests; no audited-profit claim |
+
+
+### Current operational bookkeeping requirements (26 December 2026)
+
+| ID | Requirement / outcome | Source specification | Module | Phase | Acceptance evidence / gate |
+|---|---|---|---|---|---|
+| FIN-11 | Record accepted order value from the immutable Phase 10 commercial snapshot; do not call it invoiced sales | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §3 | Order value | 11 | Source snapshot reference and amount/currency consistency tests |
+| FIN-12 | Record each actual payment once against one order; support partial and full payments | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §4 | Order payments | 11 | Idempotency, concurrency, actor attribution and payment/order reconciliation |
+| FIN-13 | Link refunds to original payment/order; prevent aggregate refunds exceeding the unreversed payment amount | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §4 | Refunds | 11 | Concurrent refund cap, reversal lineage and audit tests |
+| FIN-14 | Record expenses with approved categories, expense date, amount, currency and optional paid-date/method/reference | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §4 | Expenses | 11 | Category/field validation and duplicate cash-outflow prevention |
+| FIN-15 | Derive an operational order balance from order value and linked payment/refund events; do not label it a statutory receivable | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §3–4 | Order balance | 11 | Exact integer arithmetic and source-to-balance reconciliation |
+| FIN-16 | Reports distinguish order value, payments received, refunds, expenses and pending operational work; cash movement is not profit | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §4 | Management reports | 11 | Date-boundary, formula, export and reconciliation tests |
+| FIN-17 | Internal statements/exports are authorized, bounded and explicitly non-statutory | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §5–6 | Statements/exports | 11 | Active-admin, no-store, range/row-bound and label tests |
+| FIN-18 | Currency code and minor-unit exponent are explicit; no implicit INR or precision default | PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE §3, §9 | Monetary configuration | 11 | Reject unconfigured currency/precision; integer-only arithmetic tests |
+
+GST, statutory/tax invoices, formal receipt issuance, tax calculations/filing, formal accounting classifications and audited profit are excluded from current scope. FIN-01 fresh-start policy remains applicable. The older FIN-02–FIN-10 formal-accounting requirements remain deferred until separately requested and reviewed.
