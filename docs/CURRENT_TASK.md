@@ -4,7 +4,7 @@
 **Repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Branch:** `docs/phase-11-operational-bookkeeping-scope`  
 **Current phase:** Phase 11 — Finance and reporting  
-**Status:** Documentation scope clarification in progress; no finance implementation yet.
+**Status:** Documentation scope clarification authored on this branch; awaiting review/CI; no finance implementation yet.
 
 ## Objective
 
@@ -21,19 +21,20 @@ Replace the blanket accountant dependency for ordinary internal bookkeeping with
 
 ## Immediate scope
 
-1. Update Phase 11 architecture, acceptance, readiness, owner decision pack, README, roadmap, status, backlog, decisions, ownership and freeze records.
-2. Add a current task record and keep the historical accountant-gated material clearly superseded for current operational scope.
-3. Ask only for the currency/precision decision required before monetary implementation.
-4. After documentation review, implement in dependency order on a dedicated feature branch; preserve Phase 0–10 frozen implementation.
-5. Run actual repository checks/CI and record exact evidence; no false completion.
+1. Complete the Phase 11 operational scope and reconcile the Phase 11 architecture, acceptance, readiness, owner setup pack, README, roadmap, status, backlog, decisions, ownership and freeze records.
+2. Add current-task continuity and current operational traceability rows; retain older formal-accounting designs as deferred context.
+3. Create a documentation-only PR and verify its CI; do not merge until checks and diff review pass.
+4. Obtain owner confirmation of currency code and minor-unit exponent before monetary implementation.
+5. Implement in dependency order on a dedicated feature branch; preserve Phase 0–10 frozen implementation and run full regression checks.
 
 ## Acceptance for this documentation batch
 
 - One authoritative operational bookkeeping scope exists.
+- Current operational requirements FIN-11–FIN-18 are traceable.
 - All linked Phase 11 documents consistently distinguish current scope from future statutory/tax work.
 - Owner facts are recorded without claiming legal compliance or exemption.
 - Ownership/freeze reopening and current task are recorded.
-- Documentation links and formatting are checked; CI is run on PR head and after merge.
+- Documentation links and formatting are reviewed; PR-head CI is required before merge and post-merge CI after merge.
 - Phase 11 remains unaccepted until implementation and tests pass.
 
 ## Blockers
