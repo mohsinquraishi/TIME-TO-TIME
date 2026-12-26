@@ -147,7 +147,7 @@
 - [x] Merge PR #27 to canonical main as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; post-merge main CI #51352324740 passed.
 - [x] Complete Phase 9 acceptance, ownership and freeze records.
 
-**Current phase:** Phase 11 — Finance and reporting (accountant-gated; planning only until required accountant/owner financial rules are confirmed). Phase 10 is accepted and frozen.
+**Current phase:** Phase 11 — operational bookkeeping. Planning scope is clarified; implementation is not started and requires explicit currency/precision confirmation. Phase 10 is accepted and frozen.
 
 ## Phase 10 — CRM, quotations, orders and production
 - [x] Audit Phase 8/9 customer, enquiry, admin, persistence, audit and security contracts before extension.
@@ -167,22 +167,23 @@
 - [x] Add unit, Auth/Firestore emulator and browser regression tests for every workflow and invariant.
 - [x] Complete Phase 10 ownership/freeze records, PR #28 squash merge and successful post-merge main CI.
 
-## Phase 11 — Finance and reporting (accountant-gated)
-- [x] Define finance scope, workflows, source-of-truth records, immutability and financial invariants in PHASE_11_ARCHITECTURE.md.
-- [x] Define invoice, payment/advance, allocation/reversal, receipt, refund, adjustment and expense lifecycle requirements.
-- [x] Define monthly reporting, customer statements, invoiced-sales vs cash-collections separation, export boundaries and estimated-profit labelling.
-- [x] Define server-only authorization, transaction/idempotency, audit, reconciliation, pagination and privacy requirements.
-- [x] Define post-approval unit, emulator, concurrency, browser, export and reconciliation test plan in PHASE_11_ACCEPTANCE.md.
-- [x] Preserve January 2027 fresh start and zero opening balances; explicitly prohibit 2026 financial imports by default.
-- [ ] Obtain dated accountant confirmation for currency/exponent, document fields, rounding, receipts/advances/allocations, refunds, expenses, report semantics and retention/number series.
-- [ ] Obtain owner confirmation for billing identity, proposed number formats and any change to zero opening balances.
-- [ ] Refine and approve final accounting domain schemas/calculation policies from the written professional configuration.
-- [ ] Implement server-controlled invoices, receipts, payment allocations and numbering only after the external gate.
-- [ ] Implement partial/full payments, advances, balances, refunds and adjustments with concurrency/idempotency tests.
-- [ ] Implement expenses, statements, monthly reports and reconciled PDF/Excel exports.
-- [ ] Complete PR-head and post-merge CI, accountant sample-document review, reconciliation and Phase 11 acceptance.
+## Phase 11 — Finance and reporting (operational bookkeeping)
 
-**Current disposition:** Planning deliverables are proposed and documented. Implementation and phase acceptance remain BLOCKED by the accountant/owner configuration; do not skip to Phase 12.
+- [x] Audit main and verify no finance application source, API, screens, finance tests, collections or indexes exist.
+- [x] Record the owner's statement that the business is not GST-registered and has no accountant; do not infer exemption or legal compliance.
+- [x] Define current internal operational bookkeeping scope and explicit statutory/tax exclusions in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md.
+- [x] Preserve 1 January 2027 fresh start, zero opening balances and no 2026 ledger imports.
+- [x] Preserve Phase 7 server-side authorization, Firestore default-deny, idempotency and append-only audit requirements.
+- [ ] Obtain owner confirmation of currency code and minor-unit exponent; INR remains proposed only.
+- [ ] Confirm operational payment methods and reporting timezone/date-boundary defaults.
+- [ ] Reconcile the Phase 11 data model/query contracts with Phase 6 ownership and document any minimal shared-file reopening.
+- [ ] Implement order-linked payments, partial/full settlement and operational order balances.
+- [ ] Implement linked refunds/reversals and expenses.
+- [ ] Implement protected internal activity statements, management reports and bounded PDF/Excel exports.
+- [ ] Add unit, emulator, concurrency, authorization, responsive/accessibility, export and reconciliation tests.
+- [ ] Complete PR-head and post-merge CI; record Engineering/Product/Experience acceptance and freeze Phase 11 files.
+
+**Current disposition:** Owner-directed scope is clarified; implementation is not started. The absence of an accountant is not a blocker for internal management records. Currency/precision remains the immediate blocker. GST/statutory/tax/accounting features are excluded; do not skip to Phase 12.
 
 ## Phase 12 — Operational expansion
 - [ ] Implement suppliers, purchasing and goods receipt.
