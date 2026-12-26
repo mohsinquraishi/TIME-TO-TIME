@@ -11,7 +11,7 @@ Phase 11 remains the current sequential phase. The owner has clarified that the 
 
 The current scope is the owner-directed [Operational Bookkeeping Scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). It covers accepted-order values, payments received against orders, partial/full payments, linked refunds/reversals, expenses, internal activity statements and bounded management reports/exports. GST functionality, statutory tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit are excluded.
 
-**Phase 11 is not complete.** No finance implementation or finance tests exist yet. Monetary implementation is blocked until currency code and minor-unit exponent are explicitly confirmed. INR is only a proposal. No production financial data, Firebase provisioning or release is authorized by this planning update.
+**Phase 11 is not complete.** No finance implementation or finance tests exist yet. Monetary implementation is no longer blocked on currency: the owner confirmed INR only, whole rupees, precision 0 and no paise on 26 December 2026. No production financial data, Firebase provisioning or release is authorized by this planning update.
 
 ## 2. Scope and dependencies
 
@@ -20,7 +20,7 @@ Current in-scope workflows and terminology are defined in [PHASE_11_OPERATIONAL_
 Prerequisites:
 - Accepted Phase 10 CRM/quotation/order/production records.
 - Accepted Phase 6 money/persistence/idempotency contracts and Phase 7 admin security.
-- Owner confirmation of currency code and minor-unit exponent before monetary persistence.
+- Owner-confirmed currency configuration: INR only, whole rupees, precision 0; reject fractional rupees.
 - Operational date/timezone behaviour and enabled payment methods recorded as owner-approved defaults.
 - Approved non-production Firebase environment for index/runtime validation before production.
 
@@ -33,7 +33,7 @@ An accountant is not a prerequisite for the internal operational records in the 
 | Finance requirements/workflows | Reviewed architecture and traceable acceptance criteria | Proposed in PHASE_11_ARCHITECTURE.md |
 | Data model and invariants | Reconciled schema, transaction and lifecycle rules | Proposed; based on Phase 6 logical schema |
 | Screen/query plan | Bounded admin screens and query families | Proposed; aligns with QUERY_CATALOGUE.md |
-| Owner operational configuration | Currency code and minor-unit exponent confirmation; payment/date defaults | **Blocked — owner confirmation required** |
+| Owner operational configuration | Currency code and minor-unit exponent confirmation; payment/date defaults | **Confirmed — INR only; whole rupees; precision 0** |
 | Owner commercial approvals | Identity, number formats and any opening-balance change | **Blocked — not supplied** |
 | Finance implementation | Server-only services, protected screens, persisted records | Not started; must wait for configuration |
 | Automated finance tests | Unit/component, emulator concurrency, browser and export/reconciliation tests | Not run; implementation is blocked |
@@ -134,11 +134,11 @@ A feature may proceed once its own prerequisites are confirmed; unrelated unansw
 
 The successful main-branch CI run validates the repository state at its commit; it is not evidence of finance implementation or finance tests. The audit is documentation-only. No financial calculation, issuance, ledger mutation, export reconciliation, non-production Firestore index validation or accountant sample-document review has been executed.
 
-**Phase 11 is not accepted.** The next implementation action is to obtain the owner currency/precision confirmation recorded in `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, then implement and test the current operational scope in `PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md`. Accountant review is not required for this scope.
+**Phase 11 is not accepted.** The next implementation action is to confirm payment methods and reporting timezone/date-boundary defaults, reconcile Phase 6 data contracts, then implement and test the current operational scope in `PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md`. Accountant review is not required for this scope.
 
 
 ## 9. Current-scope acceptance authority — 26 December 2026
 
-The owner-directed operational scope document is authoritative over older accountant-dependent test plans in this file. The current test plan must cover integer-only currency-safe arithmetic with explicit configuration, accepted-order payment recording, partial/full payments, refund caps and reversal lineage, expense recording, server authorization, idempotency, concurrency, audit, internal statements, report/export reconciliation, fresh-start enforcement and responsive/accessibility behaviour. It must not test or enable statutory invoices, tax receipts, GST, tax calculations, tax filing or audited profit because those features are excluded.
+The owner-directed operational scope document is authoritative over older accountant-dependent test plans in this file. The current test plan must cover INR whole-rupee integer arithmetic with precision 0 and fractional-rupee rejection, accepted-order payment recording, partial/full payments, refund caps and reversal lineage, expense recording, server authorization, idempotency, concurrency, audit, internal statements, report/export reconciliation, fresh-start enforcement and responsive/accessibility behaviour. It must not test or enable statutory invoices, tax receipts, GST, tax calculations, tax filing or audited profit because those features are excluded.
 
-**Acceptance state:** Planning clarification only. Implementation not started; currency/exponent confirmation is still required; final Phase 11 acceptance remains blocked until code, integration, tests, documentation and CI evidence pass across Engineering, Product and Experience.
+**Acceptance state:** Planning clarification only. Implementation not started; currency configuration is owner-confirmed; final Phase 11 acceptance remains blocked until code, integration, tests, documentation and CI evidence pass across Engineering, Product and Experience.
