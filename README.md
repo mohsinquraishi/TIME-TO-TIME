@@ -3,7 +3,7 @@
 Business website and operations platform for Time To Time, a GI-sheet manufacturing business in Hyderabad, Telangana, India.
 
 **Target launch:** 1 January 2027  
-**Project status:** Phases 0–10 are accepted and merged. Phase 11 finance planning documents are merged; the 25 December 2026 [readiness audit](docs/PHASE_11_READINESS_AUDIT.md) confirms no finance implementation exists yet and maps feature-specific accountant/owner gates. Implementation and final acceptance remain blocked until the relevant financial facts are confirmed. Phase 10 [PR #28](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/28) squash-merged as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI #51590359182 and final post-merge main CI #51592493470 passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. The follow-up Phase 7 rate-limit race fix is PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`), also verified on PR head and main. Current sequential phase: Phase 11 — Finance and reporting (accountant-gated; no tax/finance implementation until professional confirmation).
+**Project status:** Phases 0–10 are accepted and merged. Phase 11 is the current operational bookkeeping phase; owner-directed scope is documented in [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The owner states the business is not GST-registered and has no accountant; an accountant is not a blanket prerequisite for internal management records. GST/statutory/tax features are excluded. Implementation has not started; currency code and minor-unit exponent require owner confirmation. Main commit `1b6974bd3f02382f08bfcb23baa328302bfb47ca` and CI run [#51765681702](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51765681702) were verified successful on 25 December 2026.
 
 ## Current planning documents
 
@@ -28,10 +28,12 @@ Business website and operations platform for Time To Time, a GI-sheet manufactur
 - [Phase 9 acceptance criteria](docs/PHASE_9_ACCEPTANCE.md)
 - [Phase 10 CRM/quotations/orders/production architecture](docs/PHASE_10_ARCHITECTURE.md)
 - [Phase 10 acceptance and verification](docs/PHASE_10_ACCEPTANCE.md)
-- [Phase 11 readiness audit](docs/PHASE_11_READINESS_AUDIT.md) — repository inventory, feature-specific gates and implementation sequence
-- [Phase 11 finance architecture](docs/PHASE_11_ARCHITECTURE.md) — proposed planning baseline; accountant-gated
-- [Phase 11 acceptance and verification](docs/PHASE_11_ACCEPTANCE.md) — feature-specific approval and implementation gates
-- [Phase 11 accountant and owner approval pack](docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) — blank decision-collection template
+- [Phase 11 readiness audit](docs/PHASE_11_READINESS_AUDIT.md) — repository inventory and implementation status
+- [Phase 11 operational bookkeeping scope](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md) — current owner-directed non-statutory scope
+- [Current task](docs/CURRENT_TASK.md) — next execution objective and blockers
+- [Phase 11 finance architecture](docs/PHASE_11_ARCHITECTURE.md) — architecture with current operational scope precedence
+- [Phase 11 acceptance and verification](docs/PHASE_11_ACCEPTANCE.md) — operational bookkeeping acceptance and verification gates
+- [Phase 11 owner operational setup](docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) — currency/precision and operational defaults; future compliance review kept separate
 
 ## Confirmed products
 
@@ -80,7 +82,7 @@ The owner-approved roadmap contains **15 delivery phases (1–15), preceded by P
 8. Shared business platform.
 9. Public website and enquiry intake.
 10. CRM, quotations, orders and production.
-11. Finance and reporting (accountant-gated).
+11. Finance and reporting (internal operational bookkeeping; statutory/tax features excluded).
 12. Operational expansion.
 13. DTP Studio, product media and 3D.
 14. Integrated quality, security and release verification.
@@ -145,4 +147,4 @@ Business contact details, verified shop address/map pin, final logo/assets, admi
 
 ## Phase 11 readiness audit
 
-The current Phase 11 repository/readiness audit is [docs/PHASE_11_READINESS_AUDIT.md](docs/PHASE_11_READINESS_AUDIT.md). It distinguishes confirmed owner constraints from unresolved accountant/owner configuration and defines feature-specific implementation gates. The audit is complete; finance implementation and Phase 11 acceptance remain blocked until the required facts are recorded. No financial rules or defaults are inferred.
+The current Phase 11 repository/readiness audit is [docs/PHASE_11_READINESS_AUDIT.md](docs/PHASE_11_READINESS_AUDIT.md). Current scope is defined in [docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The absence of an accountant does not block internal management records. Currency code and minor-unit exponent remain owner-confirmation gates; no tax/legal status is inferred.
