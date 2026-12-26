@@ -131,14 +131,18 @@ A phase is not complete because code exists or screens render. It exits only whe
 **Status:** Accepted and merged through PR #28; PR-head CI #51590359182 and final post-merge main CI #51592493470 passed after the Phase 7 rate-limit regression fix in PR #29. Phase 10 is frozen for repository scope. Full authenticated production smoke tests and WCAG 2.2 AA remain Phase 14/release gates.
 
 ### Phase 11 — Finance and reporting
-- Quotes-to-invoices, receipts, payment allocations and advances.
-- Partial/full payments, balances, dues, refunds and adjustments.
-- Expenses and supplier/payment records.
-- Financial document workflows only after accountant approval.
-- Monthly dashboard from January 2027; invoiced sales separated from collections.
-- PDF/Excel exports and estimated-profit labelling.
 
-**Exit gate:** Accountant-approved tax/accounting rules, server-side calculations, reconciliation and financial integrity tests pass. No fabricated tax status or opening balances.
+- Internal operational bookkeeping for accepted Phase 10 orders.
+- Record actual payments received against orders, including partial/full payments.
+- Show order value, payments received, refunds and operational order balance.
+- Record linked refunds/reversals and business expenses using approved categories.
+- Provide internal customer/order activity statements and bounded management reports/exports.
+- Clearly separate order value, cash received, refunds, expenses and pending work.
+- Keep GST, statutory tax invoices, formal receipt issuance, tax calculations/filing, formal accounting classifications and audited profit outside current scope.
+
+**Current scope:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The owner states the business is not GST-registered and has no accountant. An accountant is not a blanket prerequisite for internal management records; no tax/legal conclusion is inferred. Currency code and minor-unit exponent require explicit owner confirmation before monetary persistence.
+
+**Exit gate:** Currency/precision are explicitly configured; server-authoritative payment/refund/expense records, audit/reversal history, operational balances, reports and exports reconcile; security, concurrency, accessibility, responsive and CI checks pass across Engineering, Product and Experience. Statutory/tax features remain excluded and cannot be used to block this internal scope.
 
 ### Phase 12 — Operational expansion
 - Suppliers, purchasing and goods receipt.
