@@ -150,6 +150,8 @@
 **Current phase:** Phase 11 — operational bookkeeping. Planning scope is clarified; implementation is not started. Currency is confirmed as INR whole rupees (precision 0); payment-method and reporting date/timezone defaults remain open. Phase 10 is accepted and frozen.
 
 ## Phase 10 — CRM, quotations, orders and production
+
+- [ ] **Owner-approved currency change D-322:** reopen Phase 10 currency-dependent quote/order implementation and tests; remove per-quote currency entry; enforce INR whole-rupee amounts (precision 0); reject fractional values without rounding; verify order snapshots and Phase 11 interoperability; run full Phase 10 regression. Preserve all unrelated accepted Phase 10 behaviour.
 - [x] Audit Phase 8/9 customer, enquiry, admin, persistence, audit and security contracts before extension.
 - [x] Define Phase 10 architecture, domain boundaries, lifecycle invariants, API families and Engineering/Product/Experience acceptance.
 - [x] Record delegated technical decisions D-170–D-182; keep currency defaults, commercial terms, manufacturing facts and finance/tax outside assumptions.
