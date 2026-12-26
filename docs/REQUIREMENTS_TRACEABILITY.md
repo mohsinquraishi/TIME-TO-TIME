@@ -156,7 +156,9 @@ This matrix connects the agreed business scope to its design documents, delivery
 - Link implementation PRs and test evidence to the relevant IDs when features are built.
 - A requirement is not complete because it is documented or a screen exists; the acceptance evidence must pass.
 
-## Phase 11 finance requirements
+## Phase 11 finance requirements — current operational scope precedence
+
+**Current authority:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The older formal-invoice/accountant-gated rows below are retained as historical/deferred traceability and are not current implementation permission. Current acceptance must trace order value, order-linked actual payments, partial/full payments, refunds/reversals, expenses, internal statements, management reports/exports, explicit currency/precision, server security and reconciliation. GST/statutory documents/tax calculations/formal accounting are excluded. Owner-stated no-GST/no-accountant status is not a legal conclusion.
 
 | ID | Requirement / outcome | Source specification | Module | New phase(s) | Acceptance evidence / gate |
 |---|---|---|---|---|---|
