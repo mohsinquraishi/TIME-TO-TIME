@@ -1,6 +1,6 @@
 # Time To Time — Full Project Master Plan
 
-> **Phase 11 current-scope clarification (26 December 2026):** The owner-directed [operational bookkeeping scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md) is authoritative for current implementation. The owner states the business is not GST-registered and has no accountant; internal management records do not require a blanket accountant gate. GST/statutory/tax documents, tax calculations/filing, formal accounting classifications and audited profit are excluded. Earlier accountant-gated formal-finance material is deferred context only. Currency code and minor-unit exponent still require owner confirmation before monetary persistence.
+> **Phase 11 current-scope clarification (26 December 2026):** The owner-directed [operational bookkeeping scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md) is authoritative for current implementation. The owner states the business is not GST-registered and has no accountant; internal management records do not require a blanket accountant gate. GST/statutory/tax documents, tax calculations/filing, formal accounting classifications and audited profit are excluded. Earlier accountant-gated formal-finance material is deferred context only. Currency is owner-confirmed as INR only, whole rupees, precision 0; paise/fractional rupees are unsupported.
 
 
 **Plan status:** Owner-approved business baseline; dependency-driven transition roadmap governs delivery  
@@ -92,7 +92,7 @@ Do not invent prices, thickness/grade, tolerances, lead times, warranty, certifi
 - Sharp/OpenCV candidate for image processing.
 - Server-managed Firebase session cookies and an active-admin Firestore allowlist.
 - Firestore-generated technical IDs; separate human-readable business numbers.
-- Integer minor currency units and explicit quantity units.
+- Whole-rupee INR integer amounts (precision 0) for current Phase 11 operational records; explicit quantity units.
 - Append-only business/audit events and rebuildable projections.
 - Firebase Hosting + Cloud Run in Mumbai is a deployment candidate only, not approved.
 
@@ -298,7 +298,7 @@ Paid totals, outstanding balances, order progress, fulfilment totals, stock bala
 - Firestore document ID is technical identity; business numbers are separate.
 - Persist Firestore Timestamp; serialize API dates as ISO 8601.
 - Use explicit timezone for reporting/display; Asia/Kolkata is proposed.
-- Money uses integer minor units plus currency; INR is a proposed default pending confirmation before document issuance.
+- Current Phase 11 operational money uses INR whole-rupee integer amounts (precision 0); reject fractional rupees. No statutory document issuance is in scope.
 - Quantities include explicit units and precision rules.
 - Durable records carry schemaVersion.
 - Avoid unbounded arrays, oversized documents and binary files in Firestore.
