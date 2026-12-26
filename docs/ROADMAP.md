@@ -140,9 +140,9 @@ A phase is not complete because code exists or screens render. It exits only whe
 - Clearly separate order value, cash received, refunds, expenses and pending work.
 - Keep GST, statutory tax invoices, formal receipt issuance, tax calculations/filing, formal accounting classifications and audited profit outside current scope.
 
-**Current scope:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The owner states the business is not GST-registered and has no accountant. An accountant is not a blanket prerequisite for internal management records; no tax/legal conclusion is inferred. Currency code and minor-unit exponent require explicit owner confirmation before monetary persistence.
+**Current scope:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The owner states the business is not GST-registered and has no accountant. An accountant is not a blanket prerequisite for internal management records; no tax/legal conclusion is inferred. Currency is owner-confirmed as INR only, whole rupees, precision 0; paise/fractional rupees are rejected.
 
-**Exit gate:** Currency/precision are explicitly configured; server-authoritative payment/refund/expense records, audit/reversal history, operational balances, reports and exports reconcile; security, concurrency, accessibility, responsive and CI checks pass across Engineering, Product and Experience. Statutory/tax features remain excluded and cannot be used to block this internal scope.
+**Exit gate:** Whole-rupee INR precision is enforced; server-authoritative payment/refund/expense records, audit/reversal history, operational balances, reports and exports reconcile; security, concurrency, accessibility, responsive and CI checks pass across Engineering, Product and Experience. Statutory/tax features remain excluded and cannot be used to block this internal scope.
 
 ### Phase 12 — Operational expansion
 - Suppliers, purchasing and goods receipt.
