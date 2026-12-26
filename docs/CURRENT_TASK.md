@@ -4,7 +4,7 @@
 **Repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Branch:** `docs/phase-11-operational-bookkeeping-scope`  
 **Current phase:** Phase 11 — Finance and reporting  
-**Status:** Documentation scope clarification submitted as [PR #42](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/42); PR-head CI is running; no finance implementation yet.
+**Status:** PR #42 documentation scope clarification is open as a draft; latest observed PR-head CI run #621 passed both required jobs. No finance implementation yet.
 
 ## Objective
 
@@ -24,7 +24,7 @@ Replace the blanket accountant dependency for ordinary internal bookkeeping with
 1. Complete the Phase 11 operational scope and reconcile the Phase 11 architecture, acceptance, readiness, owner setup pack, README, roadmap, status, backlog, decisions, ownership and freeze records.
 2. Add current-task continuity and current operational traceability rows; retain older formal-accounting designs as deferred context.
 3. Create a documentation-only PR and verify its CI; do not merge until checks and diff review pass.
-4. Obtain owner confirmation of currency code and minor-unit exponent before monetary implementation. PR #42 is documentation-only and must pass both required CI jobs before merge.
+4. Record owner-confirmed currency: INR only, whole rupees, precision 0; reject paise/fractional rupee inputs. PR #42 is documentation-only and its two required CI jobs passed on the latest observed run; complete final diff review and post-merge CI after merge.
 5. Implement in dependency order on a dedicated feature branch; preserve Phase 0–10 frozen implementation and run full regression checks.
 
 ## Acceptance for this documentation batch
