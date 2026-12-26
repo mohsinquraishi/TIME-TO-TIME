@@ -10,7 +10,7 @@ This is the accepted logical model for subsequent implementation phases, not a d
 
 - Firestore document IDs are technical identifiers; business numbers are separate.
 - Persist timestamps as Firestore Timestamp. API payloads use ISO 8601.
-- Money is stored as integer minor units with an explicit currency code. INR is the proposed default; confirm currency with the owner/accountant before issuing financial documents.
+- Project monetary values use INR only and whole-rupee integer amounts (precision 0), confirmed by owner decision D-322. Reject paise/fractional rupees and never silently round. Existing `amountMinor`/`currencyCode` field contracts require a Phase 6 compatibility review before Phase 11 schema implementation; do not infer that the current schema already enforces this decision.
 - Quantities use an integer value plus decimal scale and explicit unit code; product/workflow validation defines permitted precision.
 - Date-only business values use ISO `YYYY-MM-DD`; instants use Firestore Timestamp (UTC).
 - Public product/gallery data is published through minimised projections, separate from private source records.
