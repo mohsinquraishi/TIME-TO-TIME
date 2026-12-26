@@ -63,7 +63,7 @@ Use these labels in the UI and reports:
 
 Phase 10 accepted quote/order snapshots are immutable commercial facts. Phase 11 must not rewrite them. Every payment is a distinct actual receipt event linked to an order. A payment record must not be duplicated by an export or acknowledgement document.
 
-Money remains integer minor units with an explicit currency code. No floating-point arithmetic or implicit currency default is allowed. The currency code and minor-unit exponent must be explicitly configured before real financial values can be persisted. The existing INR proposal is not treated as owner confirmation.
+Money is recorded in Indian rupees (INR) only, as whole rupee amounts. The owner confirmed no paise/fractional rupee support on 26 December 2026. Store amounts as non-negative/positive integer rupee values according to each record's validation; do not store paise, decimal rupees or floating-point money. Reject any fractional rupee input at the API boundary; never silently round it. Currency is fixed to INR for this operational scope, with no multi-currency support or user-selectable currency.
 
 Use server timestamps and preserve the admin-entered business date where relevant. Asia/Kolkata is the current proposed business timezone based on the existing project decision; it must be covered by date-boundary tests and remain visibly configurable rather than embedded in financial calculations.
 
@@ -131,7 +131,7 @@ Use opaque server-generated record IDs for internal payments, refunds and expens
 
 ## 7. Dependencies and implementation sequence
 
-1. Confirm operating currency code and minor-unit exponent; retain no default.
+1. Apply the owner-confirmed INR-only, whole-rupee amount model (precision 0; paise unsupported).
 2. Confirm operational payment methods and date/timezone behaviour.
 3. Reconcile Phase 11 data contracts with Phase 6 schema/query ownership; document minimal reopenings before editing shared files.
 4. Implement currency-safe primitives and order-payment domain services.
@@ -167,7 +167,7 @@ Use opaque server-generated record IDs for internal payments, refunds and expens
 
 ## 9. Remaining gates and limitations
 
-**Blocked before monetary implementation:** owner confirmation of currency code and minor-unit exponent. INR with two decimal places is only a proposal until confirmed. Payment-method options and reporting timezone/date-boundary behaviour also require final operational confirmation or explicit owner-approved defaults.
+**Confirmed:** INR only, whole rupees, precision 0; paise/fractional rupees are not supported. This owner decision removes the currency/precision blocker. Payment-method options and reporting timezone/date-boundary behaviour still require explicit owner confirmation or clearly recorded owner-approved defaults before the dependent workflows are finalized.
 
 **Out of current scope, not a blocker to this operational module:** accountant review, GST functionality, statutory tax invoices, tax calculations, tax filing and formal accounting classifications.
 
