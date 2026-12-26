@@ -147,7 +147,7 @@
 - [x] Merge PR #27 to canonical main as `6201580fb8aef7aac289cfa3d4dd30a5bcb9c56a`; post-merge main CI #51352324740 passed.
 - [x] Complete Phase 9 acceptance, ownership and freeze records.
 
-**Current phase:** Phase 11 — operational bookkeeping. Planning scope is clarified; implementation is not started and requires explicit currency/precision confirmation. Phase 10 is accepted and frozen.
+**Current phase:** Phase 11 — operational bookkeeping. Planning scope is clarified; implementation is not started. Currency is confirmed as INR whole rupees (precision 0); payment-method and reporting date/timezone defaults remain open. Phase 10 is accepted and frozen.
 
 ## Phase 10 — CRM, quotations, orders and production
 - [x] Audit Phase 8/9 customer, enquiry, admin, persistence, audit and security contracts before extension.
@@ -174,7 +174,7 @@
 - [x] Define current internal operational bookkeeping scope and explicit statutory/tax exclusions in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md.
 - [x] Preserve 1 January 2027 fresh start, zero opening balances and no 2026 ledger imports.
 - [x] Preserve Phase 7 server-side authorization, Firestore default-deny, idempotency and append-only audit requirements.
-- [ ] Obtain owner confirmation of currency code and minor-unit exponent; INR remains proposed only.
+- [x] Obtain owner confirmation of currency and precision: INR only, whole rupees, precision 0; paise/fractional rupees unsupported.
 - [ ] Confirm operational payment methods and reporting timezone/date-boundary defaults.
 - [ ] Reconcile the Phase 11 data model/query contracts with Phase 6 ownership and document any minimal shared-file reopening.
 - [ ] Implement order-linked payments, partial/full settlement and operational order balances.
@@ -183,7 +183,7 @@
 - [ ] Add unit, emulator, concurrency, authorization, responsive/accessibility, export and reconciliation tests.
 - [ ] Complete PR-head and post-merge CI; record Engineering/Product/Experience acceptance and freeze Phase 11 files.
 
-**Current disposition:** Owner-directed scope is clarified; implementation is not started. The absence of an accountant is not a blocker for internal management records. Currency/precision remains the immediate blocker. GST/statutory/tax/accounting features are excluded; do not skip to Phase 12.
+**Current disposition:** Owner-directed scope is clarified; implementation is not started. INR whole-rupee currency is confirmed. Remaining setup decisions are payment methods and reporting date/timezone defaults, followed by Phase 6 data-contract reconciliation. GST/statutory/tax/accounting features are excluded; do not skip to Phase 12.
 
 ## Phase 12 — Operational expansion
 - [ ] Implement suppliers, purchasing and goods receipt.
