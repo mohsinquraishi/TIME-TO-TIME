@@ -125,7 +125,7 @@ A quotation may include multiple product categories and item lines. Support quan
 
 Issued quotation versions are immutable. Approval references the exact version. Expired or rejected quotations remain in history. Only an administrator converts an approved quotation into an order.
 
-Proposed numbering: `TT/QTN/YYYY/NNN`. Currency default proposed as INR; confirm before issuing documents. Tax configuration is blocked pending accountant verification.
+Proposed numbering: `TT/QTN/YYYY/NNN`. Owner-confirmed project currency is INR only, whole rupees (precision 0); reject paise/fractional rupee amounts. Tax configuration remains excluded from current Phase 11 scope.
 
 ### 6.2 Orders
 
@@ -178,7 +178,7 @@ Both admins have full operational access. Record the actual actor for every acti
 
 ## 9. Finance and operational bookkeeping
 
-**Current Phase 11 authority:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). Current implementation scope is internal order-payment tracking, partial/full payments, linked refunds/reversals, expenses, internal activity statements and management reports/exports. Do not issue statutory/tax invoices or formal receipts, calculate/file tax, or claim legal/accounting compliance. The owner states the business is not GST-registered and has no accountant; this does not establish exemption or legal status. The absence of an accountant is not a blanket blocker for internal records. Currency code and minor-unit exponent require explicit owner confirmation.
+**Current Phase 11 authority:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). Current implementation scope is internal order-payment tracking, partial/full payments, linked refunds/reversals, expenses, internal activity statements and management reports/exports. Do not issue statutory/tax invoices or formal receipts, calculate/file tax, or claim legal/accounting compliance. The owner states the business is not GST-registered and has no accountant; this does not establish exemption or legal status. The absence of an accountant is not a blanket blocker for internal records. Project currency is owner-confirmed as INR only, whole rupees, precision 0; no paise or fractional rupee values.
 
 The former invoice/advance/allocation/formal-accounting requirements below are deferred and are not current implementation permission unless separately re-approved by the owner with appropriate professional review.
 
