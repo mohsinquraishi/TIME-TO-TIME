@@ -15,7 +15,7 @@ The repository contains a detailed Phase 11 architecture, acceptance plan and ow
 
 The principal gap is not a missing generic coding task. It is missing business/accounting configuration that determines what the system is allowed to record and issue. Implementing money workflows with guessed currency precision, rounding, document fields, receipt recognition, date bases or refund treatment would create unreliable financial records.
 
-**Decision:** finish all safe audit, requirements traceability and technical preparation now. Do not create finance source, schema, indexes, rules or financial records until each feature's own prerequisites are recorded in the existing [Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md). Do not hold unrelated features behind a blanket gate when their own prerequisites can be satisfied independently.
+**Decision:** finish remaining operational setup and Phase 6 data-contract reconciliation before creating finance source, schema, indexes or records. The owner-confirmed INR whole-rupee model is available for implementation. Excluded statutory/formal-accounting features remain separately gated; do not hold current operational work behind those future gates.
 
 ## 2. Verified repository baseline
 
@@ -63,7 +63,7 @@ These require the relevant owner confirmation and/or dated accountant confirmati
 
 The following table describes future formal-accounting capabilities and does not block current internal operational bookkeeping. Current-scope implementation gates are in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md.
 
-A feature can be implemented only after its own required facts are complete and reviewed. A missing invoice rule must not block an otherwise approved expense workflow, but no feature may invent shared currency or date semantics.
+A feature can be implemented once its own required facts are complete and reviewed. Currency is confirmed; payment methods and date/timezone semantics remain separate operational configuration items.
 
 | Feature | Minimum gate before implementation | Current status |
 |---|---|---|
@@ -84,7 +84,7 @@ These are technical constraints already supported by accepted project architectu
 
 1. Keep all privileged finance reads/writes behind Node.js Route Handlers and the existing active-admin authorization guard.
 2. Keep Firestore client access default-deny. Do not add finance access to client rules.
-3. Store monetary values as integer minor units with an explicit currency code. Currency exponent and rounding are configuration, never hard-coded assumptions.
+3. Store current-scope monetary values as whole-rupee INR integers (precision 0). Reject paise/fractional rupee values; never silently round or use floating-point arithmetic.
 4. Make issued documents, payments, allocations, refunds and adjustments immutable source records. Use append-only events and linked reversals.
 5. Keep a receipt document separate from the underlying payment; a receipt must not create a second cash event.
 6. Keep invoiced sales separate from cash collections and use their separately approved date bases.
