@@ -25,7 +25,7 @@ Replace the blanket accountant dependency for ordinary internal bookkeeping with
 2. Add current-task continuity and current operational traceability rows; retain older formal-accounting designs as deferred context.
 3. Create a documentation-only PR and verify its CI; do not merge until checks and diff review pass.
 4. Record owner-confirmed currency: INR only, whole rupees, precision 0; reject paise/fractional rupee inputs. PR #42 is documentation-only and its two required CI jobs passed on the latest observed run; complete final diff review and post-merge CI after merge.
-5. Implement in dependency order on a dedicated feature branch; preserve Phase 0–10 frozen implementation and run full regression checks.
+5. Reconcile D-322 with Phase 10 quote/order currency implementation and Phase 6 `amountMinor` schema semantics through documented minimal reopening; preserve unrelated accepted behaviour and run full regression checks.
 
 ## Acceptance for this documentation batch
 
@@ -33,11 +33,13 @@ Replace the blanket accountant dependency for ordinary internal bookkeeping with
 - Current operational requirements FIN-11–FIN-18 are traceable.
 - All linked Phase 11 documents consistently distinguish current scope from future statutory/tax work.
 - Owner facts are recorded without claiming legal compliance or exemption.
+- D-322 records INR whole rupees project-wide and identifies Phase 10/Phase 6 compatibility work without prematurely editing implementation.
 - Ownership/freeze reopening and current task are recorded.
 - Documentation links and formatting are reviewed; PR-head CI is required before merge and post-merge CI after merge.
 - Phase 11 remains unaccepted until implementation and tests pass.
 
 ## Blockers
 
-- Currency is confirmed: INR only, whole rupees, precision 0; no paise/fractional rupees. Payment methods and reporting timezone/date boundaries remain to be confirmed.
+- Currency is confirmed project-wide: INR only, whole rupees, precision 0; no paise/fractional rupees. Payment methods and reporting timezone/date boundaries remain to be confirmed.
+- Phase 10 currency-dependent code/tests and Phase 6 amount-field semantics need a controlled compatibility review before dependent finance implementation.
 - Production Firebase configuration, real admin identities, backup/restore and release authorization remain owner-controlled later gates.
