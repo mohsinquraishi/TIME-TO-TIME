@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 24 December 2026  
+**Last updated:** 26 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -253,3 +253,12 @@ These decisions delegate routine technical implementation within the confirmed p
 | ID | Decision | Status / boundary |
 |---|---|---|
 | D-317 | Defer GST-specific functionality and tax-rule configuration as an optional, separately activatable capability until the business actually needs to use GST. Keep the architecture extensible for later enablement. Do not assume GST registration, GSTIN, tax rates, HSN/SAC, place-of-supply treatment or legal invoice fields. When activation is requested, obtain the accountant's written rules and owner approval, configure and test them before issuing any GST-bearing document. | Confirmed owner direction, 24 December 2026. This defers GST-specific functionality; it does not approve tax calculations or override accountant approval for any financial rule needed by the currently scoped finance features. |
+
+
+## Phase 11 owner clarification — operational bookkeeping scope (26 December 2026)
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-320 | The owner states Time To Time is a small business, is not GST-registered and has no accountant. The absence of an accountant is not a blanket blocker for internal operational bookkeeping. Current Phase 11 scope is limited to order values, actual order-linked payments (partial/full), refunds/reversals, expenses, internal activity statements and management reports/exports. GST, statutory/tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit remain excluded. This statement is not independent legal/tax verification or an exemption determination. | Confirmed owner statement and scope direction, 26 December 2026. See PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. |
+
+D-320 does not approve a currency or minor-unit exponent. INR remains proposed under D-015. Explicit owner confirmation is required before real monetary persistence. D-319 remains in force; no proposed financial document-number format is approved or active.
