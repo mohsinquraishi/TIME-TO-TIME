@@ -4,7 +4,7 @@
 **Repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Audited ref:** `main` at `d408367967e83ca55f8ae419875c79a85260a7b4`  
 **Phase owner:** 11 — Finance and reporting  
-**Result:** Repository readiness audit complete. Current operational bookkeeping scope is owner-directed; implementation remains blocked pending currency/precision confirmation and engineering verification.  
+**Result:** Repository readiness audit complete. Current operational bookkeeping scope is owner-directed; owner has confirmed INR whole rupees (precision 0). Implementation remains unstarted pending remaining operational configuration, architecture reconciliation and engineering verification.  
 **This is not Phase 11 acceptance or production approval.**
 
 > **Scope update (26 December 2026):** The owner states the business is not GST-registered and has no accountant. See [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). An accountant is not a blanket prerequisite for internal management bookkeeping. GST/statutory/tax features remain excluded. This current scope supersedes the older accountant-gated assumptions below; retain those only as historical/future-only context.
@@ -39,14 +39,14 @@ These facts are already recorded in owner-approved project instructions or the d
 | Exactly two separately provisioned full admins | Confirmed | Use existing Phase 7 active-admin guard; no new roles or customer finance access. |
 | Financial calculations, issuance, allocation, reversal and reporting are server-authoritative | Confirmed architecture/security constraint | Never trust browser totals, actor IDs, timestamps or numbering values. |
 | Financial history is append-only | Confirmed architecture constraint | Correct through linked reversal/adjustment records, not destructive edits. |
-| Money is represented as integer minor units plus explicit currency code | Accepted storage convention; exponent is not set | No floating-point money arithmetic; do not choose a currency/exponent without confirmation. |
+| Money is represented as whole-rupee INR integer amounts | Owner-confirmed; precision 0; no paise/fractional rupees | Reject fractional rupee values; never silently round; no floating-point money arithmetic. |
 | Business expense categories | Confirmed product requirement | Materials, labour, transport, utilities, rent, tools, packaging, repairs, miscellaneous and custom. Accounting/reporting treatment still requires accountant confirmation. |
 
 ## 4. Decisions deliberately not made
 
 The following are not safe technical defaults and are not approved by a general delegation to make routine project decisions:
 
-- INR or any other operating currency; minor-unit exponent; single- versus multi-currency.
+- Owner-confirmed INR only; whole rupees; precision 0; no multi-currency or paise support.
 - Monetary rounding, discounts/charges and calculation examples.
 - Legal/business billing identity, address and document identifiers.
 - Any invoice/receipt/expense number format. D-318 was withdrawn and D-319 requires explicit owner approval. Proposed formats remain inactive.
@@ -67,7 +67,7 @@ A feature can be implemented only after its own required facts are complete and 
 
 | Feature | Minimum gate before implementation | Current status |
 |---|---|---|
-| Currency-aware monetary primitive/configuration | Currency code(s), minor-unit exponent, rounding examples and effective date | **Blocked** |
+| Currency-aware monetary primitive/configuration | INR only; whole rupees; precision 0; fractional input rejection | **Owner configuration confirmed; implementation pending** |
 | Invoice issuance and invoice PDF | Owner-approved billing identity and number series; accountant-approved document type/fields, eligibility/timing, due dates, rounding and correction/cancellation rules | **Blocked** |
 | Payment receipt recording | Currency/precision; accountant-confirmed recognition date, methods/evidence and receipt fields | **Blocked** |
 | Receipt document | Approved receipt content/number series and proof that it evidences an existing payment without creating a second cash event | **Blocked** |
@@ -139,7 +139,7 @@ These are technical constraints already supported by accepted project architectu
 
 ## 10. Historical external inputs and phase status (25 December 2026; superseded for current scope)
 
-The current operational bookkeeping blocker is owner confirmation of currency code and minor-unit exponent. The current owner setup record is [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md). Accountant/professional review is a future gate only if the owner requests excluded statutory/tax/formal-accounting features.
+The current operational setup no longer has a currency blocker; INR whole-rupee configuration is owner-confirmed. The current owner setup record is [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md). Accountant/professional review is a future gate only if the owner requests excluded statutory/tax/formal-accounting features.
 
 **Audit disposition:** the repository/readiness audit is complete. Phase 11 implementation and final acceptance remain **BLOCKED**, not because of an engineering estimate or a missing generic approval, but because the accounting facts listed above are absent. Once answers arrive, implement each feature in dependency order and keep unresolved features disabled. Do not skip Phase 11 or claim it complete until all in-scope features have their required approvals, implementation and verification evidence.
 
@@ -152,6 +152,6 @@ The earlier audit treated accountant answers as a blanket prerequisite for finan
 
 No statutory invoice, tax invoice, formal receipt, tax calculation, tax filing, accounting classification or audited profit feature is included. These are excluded, not silently approximated. Use opaque internal IDs, not the unapproved D-319 number formats. Reports must distinguish order value, actual cash received, refunds, expenses and pending operational work; an operational cash movement summary is not profit.
 
-**Current blocker:** currency code and minor-unit exponent must be explicitly confirmed before real monetary persistence. INR remains proposed only. Operational payment methods and reporting date/timezone behaviour must be recorded before the corresponding workflows are activated. The absence of an accountant is not a blocker for these internal records.
+**Current blocker:** currency is no longer blocked: INR only, whole rupees, precision 0 is owner-confirmed. Operational payment methods and reporting date/timezone behaviour must be recorded before the corresponding workflows are activated. The absence of an accountant is not a blocker for these internal records.
 
 **Implementation remains not started.** No finance source, schema, index, rules, data, Firebase resource or production setting is created by this scope clarification. Phase 11 remains unaccepted until implementation, security, integration, concurrency, reconciliation, accessibility, responsive and CI evidence passes.
