@@ -1,9 +1,11 @@
 # Phase 11 — Finance and Reporting Architecture
 
-**Status:** Proposed planning baseline; implementation blocked pending required accountant/owner financial configuration.  
+**Status:** Planning baseline updated; current operational bookkeeping scope is defined in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. Implementation not started.  
 **Owning phase:** 11 — Finance and reporting  
 **Date:** 24 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
+
+> **Current scope authority (26 December 2026):** Follow [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). This owner-directed operational scope supersedes conflicting accountant-gated formal-accounting workflows below. Older invoice/tax/accounting material is retained as future-only design context, not current implementation permission.
 
 ## 1. Purpose and boundary
 
@@ -17,7 +19,7 @@ Phase 11 may complete requirements analysis, domain boundaries, user journeys, d
 |---|---|---|
 | Financial start | Confirmed | Start on 1 January 2027. Import no 2026 customers, orders, dues, payments or expenses into the new financial ledger. |
 | Opening balances | Confirmed default | Zero unless the owner explicitly changes this before financial activation. |
-| Currency | Blocked | INR is a proposal only; accountant/owner must confirm currency and minor-unit exponent before monetary operations. |
+| Currency | **Confirmed** | INR only; whole rupees; precision 0; paise/fractional rupees unsupported (owner confirmation, 26 December 2026). Reject fractional inputs; never silently round. |
 | Number formats | Proposed; not owner-approved; not activated | Proposed shapes: `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. D-318 was withdrawn by the owner under D-319. Obtain explicit owner approval before implementation/activation; accountant confirmation of sequence gaps, cancellations, retention and applicable document rules remains separately required. |
 | Two administrators | Confirmed | Exactly two separately provisioned full administrators; actor identity comes from verified server session. |
 | Financial authority | Confirmed | All calculations, issuance, allocations, reversals, numbering and reports are server-authoritative. |
@@ -93,7 +95,7 @@ Use the Phase 6 logical schema in `DATABASE_SCHEMA.md` as the starting point; th
 | Monthly/customer summaries | Rebuildable projections only; never authoritative ledger entries. |
 | Number counter/idempotency record | Server-controlled infrastructure; unique allocation and retry-safe result in same transaction as issuance. |
 
-All money uses integer minor units and an explicit currency code. Never use floating-point arithmetic. The currency/exponent, rounding and tax semantics are not active until approved. Quantities retain integer value, decimal scale and unit code from the accepted Phase 6 contract.
+All money in current Phase 11 operational scope uses whole-rupee INR integer amounts (precision 0). Never use floating-point arithmetic, paise or fractional rupee values. Reject fractional inputs at the API boundary; never silently round. No multi-currency support. Statutory/tax semantics remain excluded. Quantities retain integer value, decimal scale and unit code from the accepted Phase 6 contract.
 
 ### Financial invariants
 
@@ -145,7 +147,9 @@ Consume the Phase 6 query catalogue. Required bounded query families include inv
 
 Use cursor pagination, deterministic sort with unique tie-breakers and server-side date filtering. Add composite indexes only alongside a shipped query and validate them in an approved non-production Firestore database; emulator success alone does not prove production index availability. Do not pre-create speculative indexes.
 
-## 8. Owner and accountant approval checklist — feature-specific implementation gates
+## 8. Historical formal-accounting approval checklist — deferred only
+
+This checklist is not a prerequisite for current internal operational bookkeeping. It applies only if the owner later requests statutory documents, GST/tax features or formal accounting.
 
 Use `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md` to collect dated written decisions. Before finance implementation, resolve only the facts required for the feature being built:
 
@@ -161,17 +165,19 @@ Use `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md` to collect dated written decisions. B
 
 A feature may proceed only when its own prerequisites are confirmed; unresolved unrelated features need not block it. Never store credentials or use the accountant as an application admin.
 
-## 9. Dependencies and implementation sequence
+## 9. Historical formal-accounting dependencies — deferred only
+
+The sequence below describes the older formal-accounting design. The current operational implementation sequence in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md takes precedence.
 
 1. Phase 10 accepted quotation/order snapshots and customer records — verified prerequisite.
-2. Required feature-specific owner/accountant configuration above — **blocked external dependency**.
+2. Owner-confirmed INR whole-rupee configuration (precision 0) — **verified owner input**.
 3. Refine and approve Phase 11 domain schemas, calculation policies, statuses and report definitions from the signed configuration.
 4. Implement server-only finance domain services, transaction boundaries, idempotency and counters.
 5. Add Firestore indexes for actual finance screens and validate in approved non-production Firebase.
 6. Add protected UI and accessible workflows; no browser financial authority.
 7. Add emulator concurrency/replay/invariant tests, component/browser tests, export integrity tests and reconciliation rebuild tests.
 8. Run full CI, review changed files/ownership/freeze, merge via PR, then update acceptance evidence.
-9. Production finance activation remains gated by owner-controlled Firebase setup, real admin provisioning, accountant-approved configuration, backups and Phase 14/15 release checks.
+9. Production operational bookkeeping activation remains gated by owner-controlled Firebase setup, real admin provisioning, configured currency, backups and Phase 14/15 release checks. Accountant approval applies only to excluded future formal-accounting features.
 
 ## 10. Three-dimension acceptance criteria
 
@@ -208,6 +214,17 @@ Phase 11 does not implement suppliers/purchasing/inventory (Phase 12), manufactu
 
 The current `main` source tree was audited against this architecture and the owner/accountant approval pack. No finance application source, API, screen, finance-specific test, finance index or finance collection exists yet. Phase 10 commercial quote/order records are not a payment ledger.
 
-The feature-specific gate matrix, confirmed facts, deliberately unresolved decisions, safe technical guardrails and implementation sequence are recorded in [PHASE_11_READINESS_AUDIT.md](PHASE_11_READINESS_AUDIT.md). This audit does not relax any accounting gate. It clarifies that an unrelated feature need not wait for another feature's approval, while shared currency/date configuration must be approved before any dependent monetary operation.
+The feature-specific gate matrix, confirmed facts, deliberately unresolved decisions, safe technical guardrails and implementation sequence are recorded in [PHASE_11_READINESS_AUDIT.md](PHASE_11_READINESS_AUDIT.md). This audit does not relax any accounting gate. It clarifies that an unrelated feature need not wait for another feature's approval, while the confirmed INR whole-rupee configuration applies to all current-scope monetary operations; payment/date settings remain separate gates.
 
-**Disposition:** readiness audit complete; implementation and final acceptance remain blocked feature-by-feature until the relevant owner/accountant decisions are recorded. No finance code, schema, indexes, rules, financial data or Firebase resources are introduced by this documentation change.
+**Historical disposition (25 December 2026):** The prior audit treated accountant/owner answers as feature-specific blockers. The owner-directed operational scope added 26 December 2026 supersedes that blanket dependency for internal bookkeeping. No finance code, schema, indexes, rules, financial data or Firebase resources were introduced by the earlier audit.
+
+
+## 13. Owner-directed current scope — 26 December 2026
+
+The owner states the business is not GST-registered and has no accountant. This does not establish any legal exemption or tax treatment. An accountant is not a prerequisite for internal order-payment tracking and ordinary management cashbook records. GST, statutory tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit/loss are excluded from current Phase 11 scope.
+
+The current in-scope implementation is limited to accepted-order value snapshots, actual payments received against orders (including partial/full payments), linked refunds/reversals, operational expenses, internal customer/order activity statements and bounded internal reports/exports. Use “order value”, “payment received”, “order balance” and “operational cash movement”; do not label these as invoiced sales, statutory receivables, formal receipts or profit. Internal exports must be clearly labelled as management reports, not tax invoices or statutory accounting documents.
+
+The full scope, data requirements, exclusions, security invariants, implementation order and acceptance criteria are authoritative in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. Monetary persistence may use the owner-confirmed INR whole-rupee model (precision 0); reject paise/fractional rupees. Payment methods and reporting timezone/date-boundary defaults remain to be confirmed. Keep D-319 numbering formats inactive; use opaque internal IDs only.
+
+The Phase 6 logical finance schema and query catalogue remain accepted planning contracts, not deployed collections or permission to instantiate excluded invoice/receipt/tax workflows. Any schema/query change must follow documented Phase 6 shared-file reopening and regression controls.

@@ -1,7 +1,7 @@
 # Time To Time — Decision Register
 
 **Status:** Living decision record  
-**Last updated:** 24 December 2026  
+**Last updated:** 26 December 2026  
 **Authority:** Project owner for business/infrastructure gates; accountant for tax/accounting decisions.
 
 Use these labels consistently:
@@ -214,7 +214,7 @@ Use these labels consistently:
 | ID | Decision | Status / boundary |
 |---|---|---|
 | D-170 | Phase 10 remains finance-free: quotation values are commercial quote data only; no invoice, receipt, payment allocation, refund, expense or financial reporting is created. | Accepted scope boundary; Phase 11 owns finance. |
-| D-171 | Every quote requires an explicit three-letter currency code entered by an admin; no default currency is assumed. Quote amounts use decimal-safe server arithmetic and no tax calculation. | Accepted safe default; no currency default until owner/accountant approval. |
+| D-171 | Every quote requires an explicit three-letter currency code entered by an admin; no default currency is assumed. Quote amounts use decimal-safe server arithmetic and no tax calculation. | **Superseded by owner decision D-322:** project-wide currency is INR only, whole rupees, precision 0. Phase 10 compatibility update is required; see backlog and freeze register. |
 | D-172 | Issued quote versions and approval/rejection records are immutable; revision creates a new version; every decision identifies the exact version. | Accepted technical integrity control. |
 | D-173 | Conversion from an approved quote version to an order is explicit, idempotent and one-time. | Accepted and verified by concurrent conversion emulator tests. |
 | D-174 | Stencil design cannot start until the exact quote version is approved and an admin records payment confirmation. This is an operational attestation only, not a payment ledger or receipt. | Accepted workflow guard; Phase 11 records actual payments. |
@@ -253,3 +253,15 @@ These decisions delegate routine technical implementation within the confirmed p
 | ID | Decision | Status / boundary |
 |---|---|---|
 | D-317 | Defer GST-specific functionality and tax-rule configuration as an optional, separately activatable capability until the business actually needs to use GST. Keep the architecture extensible for later enablement. Do not assume GST registration, GSTIN, tax rates, HSN/SAC, place-of-supply treatment or legal invoice fields. When activation is requested, obtain the accountant's written rules and owner approval, configure and test them before issuing any GST-bearing document. | Confirmed owner direction, 24 December 2026. This defers GST-specific functionality; it does not approve tax calculations or override accountant approval for any financial rule needed by the currently scoped finance features. |
+
+
+## Phase 11 owner clarification — operational bookkeeping scope (26 December 2026)
+
+| ID | Decision | Status / evidence |
+|---|---|---|
+| D-320 | The owner states Time To Time is a small business, is not GST-registered and has no accountant. The absence of an accountant is not a blanket blocker for internal operational bookkeeping. Current Phase 11 scope is limited to order values, actual order-linked payments (partial/full), refunds/reversals, expenses, internal activity statements and management reports/exports. GST, statutory/tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit remain excluded. This statement is not independent legal/tax verification or an exemption determination. | Confirmed owner statement and scope direction, 26 December 2026. See PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. |
+
+D-320 does not approve a currency or minor-unit exponent. The owner subsequently confirmed INR only, whole rupees, precision 0 and no paise/fractional rupee amounts under D-321. D-322 extends this currency decision to Phase 10 quotations and order snapshots. D-319 remains in force; no proposed financial document-number format is approved or active.
+
+| D-321 | Use Indian rupees (INR) only for Phase 11 operational bookkeeping, with whole-rupee amounts and zero decimal places. Paise and fractional rupee values are unsupported; reject them at validation boundaries and never silently round. No multi-currency support in the current scope. | Confirmed owner decision, 26 December 2026 (“only rupees”). |
+| D-322 | Apply the owner-confirmed INR-only, whole-rupee (precision 0) rule project-wide to quotations, accepted order snapshots and Phase 11 operational monetary records. Do not offer per-record currency selection or accept paise/fractional rupees. This supersedes D-171's per-quote currency entry rule. Reopen Phase 10 currency-dependent implementation and tests minimally; preserve all unrelated accepted Phase 10 behaviour and run full regression. | Confirmed owner decision, 26 December 2026; implementation compatibility work required and not yet verified. |

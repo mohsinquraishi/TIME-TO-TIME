@@ -4,8 +4,10 @@
 **Repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Audited ref:** `main` at `d408367967e83ca55f8ae419875c79a85260a7b4`  
 **Phase owner:** 11 — Finance and reporting  
-**Result:** Readiness audit complete; finance implementation remains blocked feature-by-feature by missing accountant/owner facts.  
+**Result:** Repository readiness audit complete. Current operational bookkeeping scope is owner-directed; owner has confirmed INR whole rupees (precision 0). Implementation remains unstarted pending remaining operational configuration, architecture reconciliation and engineering verification.  
 **This is not Phase 11 acceptance or production approval.**
+
+> **Scope update (26 December 2026):** The owner states the business is not GST-registered and has no accountant. See [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). An accountant is not a blanket prerequisite for internal management bookkeeping. GST/statutory/tax features remain excluded. This current scope supersedes the older accountant-gated assumptions below; retain those only as historical/future-only context.
 
 ## 1. Executive result
 
@@ -13,7 +15,7 @@ The repository contains a detailed Phase 11 architecture, acceptance plan and ow
 
 The principal gap is not a missing generic coding task. It is missing business/accounting configuration that determines what the system is allowed to record and issue. Implementing money workflows with guessed currency precision, rounding, document fields, receipt recognition, date bases or refund treatment would create unreliable financial records.
 
-**Decision:** finish all safe audit, requirements traceability and technical preparation now. Do not create finance source, schema, indexes, rules or financial records until each feature's own prerequisites are recorded in the existing [Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md). Do not hold unrelated features behind a blanket gate when their own prerequisites can be satisfied independently.
+**Decision:** finish remaining operational setup and Phase 6 data-contract reconciliation before creating finance source, schema, indexes or records. The owner-confirmed INR whole-rupee model is available for implementation. Excluded statutory/formal-accounting features remain separately gated; do not hold current operational work behind those future gates.
 
 ## 2. Verified repository baseline
 
@@ -33,18 +35,18 @@ These facts are already recorded in owner-approved project instructions or the d
 | Financial start date: 1 January 2027 | Confirmed | Financial reporting starts on this date. |
 | Opening balances: zero unless owner changes them explicitly | Confirmed default | Do not import or synthesize opening balances. |
 | No 2026 customers, orders, dues, payments or expenses in the new ledger | Confirmed | No 2026 ledger migration. |
-| GST-specific functionality is deferred until separately requested | Confirmed, D-317 | No GST status, GSTIN, tax rates, tax calculations or GST-bearing documents in current Phase 11 scope. Deferral is not a claim of exemption or non-registration. |
+| GST-specific functionality | Excluded from current scope; owner states the business is not GST-registered | No GST fields, rates, calculations or GST-bearing documents. Owner statement is not independent legal/tax verification or an exemption determination. |
 | Exactly two separately provisioned full admins | Confirmed | Use existing Phase 7 active-admin guard; no new roles or customer finance access. |
 | Financial calculations, issuance, allocation, reversal and reporting are server-authoritative | Confirmed architecture/security constraint | Never trust browser totals, actor IDs, timestamps or numbering values. |
 | Financial history is append-only | Confirmed architecture constraint | Correct through linked reversal/adjustment records, not destructive edits. |
-| Money is represented as integer minor units plus explicit currency code | Accepted storage convention; exponent is not set | No floating-point money arithmetic; do not choose a currency/exponent without confirmation. |
+| Money is represented as whole-rupee INR integer amounts | Owner-confirmed; precision 0; no paise/fractional rupees | Reject fractional rupee values; never silently round; no floating-point money arithmetic. |
 | Business expense categories | Confirmed product requirement | Materials, labour, transport, utilities, rent, tools, packaging, repairs, miscellaneous and custom. Accounting/reporting treatment still requires accountant confirmation. |
 
 ## 4. Decisions deliberately not made
 
 The following are not safe technical defaults and are not approved by a general delegation to make routine project decisions:
 
-- INR or any other operating currency; minor-unit exponent; single- versus multi-currency.
+- Owner-confirmed INR only; whole rupees; precision 0; no multi-currency or paise support.
 - Monetary rounding, discounts/charges and calculation examples.
 - Legal/business billing identity, address and document identifiers.
 - Any invoice/receipt/expense number format. D-318 was withdrawn and D-319 requires explicit owner approval. Proposed formats remain inactive.
@@ -57,13 +59,15 @@ The following are not safe technical defaults and are not approved by a general 
 
 These require the relevant owner confirmation and/or dated accountant confirmation. No answer is inferred from the business being located in India.
 
-## 5. Feature-by-feature implementation gates
+## 5. Historical formal-accounting implementation gates — deferred only
 
-A feature can be implemented only after its own required facts are complete and reviewed. A missing invoice rule must not block an otherwise approved expense workflow, but no feature may invent shared currency or date semantics.
+The following table describes future formal-accounting capabilities and does not block current internal operational bookkeeping. Current-scope implementation gates are in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md.
+
+A feature can be implemented once its own required facts are complete and reviewed. Currency is confirmed; payment methods and date/timezone semantics remain separate operational configuration items.
 
 | Feature | Minimum gate before implementation | Current status |
 |---|---|---|
-| Currency-aware monetary primitive/configuration | Currency code(s), minor-unit exponent, rounding examples and effective date | **Blocked** |
+| Currency-aware monetary primitive/configuration | INR only; whole rupees; precision 0; fractional input rejection | **Owner configuration confirmed; implementation pending** |
 | Invoice issuance and invoice PDF | Owner-approved billing identity and number series; accountant-approved document type/fields, eligibility/timing, due dates, rounding and correction/cancellation rules | **Blocked** |
 | Payment receipt recording | Currency/precision; accountant-confirmed recognition date, methods/evidence and receipt fields | **Blocked** |
 | Receipt document | Approved receipt content/number series and proof that it evidences an existing payment without creating a second cash event | **Blocked** |
@@ -80,7 +84,7 @@ These are technical constraints already supported by accepted project architectu
 
 1. Keep all privileged finance reads/writes behind Node.js Route Handlers and the existing active-admin authorization guard.
 2. Keep Firestore client access default-deny. Do not add finance access to client rules.
-3. Store monetary values as integer minor units with an explicit currency code. Currency exponent and rounding are configuration, never hard-coded assumptions.
+3. Store current-scope monetary values as whole-rupee INR integers (precision 0). Reject paise/fractional rupee values; never silently round or use floating-point arithmetic.
 4. Make issued documents, payments, allocations, refunds and adjustments immutable source records. Use append-only events and linked reversals.
 5. Keep a receipt document separate from the underlying payment; a receipt must not create a second cash event.
 6. Keep invoiced sales separate from cash collections and use their separately approved date bases.
@@ -91,7 +95,7 @@ These are technical constraints already supported by accepted project architectu
 11. Do not create speculative indexes. Add an index only with a shipped query and validate it in an approved non-production Firestore database.
 12. Do not provision Firebase resources, change billing/region, create real admin identities or enable live finance during this phase's code work.
 
-## 7. Work that is safe now — and work that is not
+## 7. Historical audit disposition — safe planning and deferred formal-accounting work
 
 ### Safe and completed by this audit
 
@@ -133,8 +137,21 @@ These are technical constraints already supported by accepted project architectu
 | Product | Actual accountant-approved invoice, receipt, payment, allocation, refund, expense and reporting workflows | Requirements mapped; accountant/owner facts missing |
 | Experience | Protected responsive admin flows, clear monetary states, safe retry/confirmation, accessible screens and reconciled exports | Screen/test requirements identified; UI not started |
 
-## 10. Remaining external inputs and phase status
+## 10. Historical external inputs and phase status (25 December 2026; superseded for current scope)
 
-The only way to remove the accounting blockers is to receive the relevant written decisions from the owner and accountant. The current approval pack is the canonical collection template: [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md).
+The current operational setup no longer has a currency blocker; INR whole-rupee configuration is owner-confirmed. The current owner setup record is [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md). Accountant/professional review is a future gate only if the owner requests excluded statutory/tax/formal-accounting features.
 
 **Audit disposition:** the repository/readiness audit is complete. Phase 11 implementation and final acceptance remain **BLOCKED**, not because of an engineering estimate or a missing generic approval, but because the accounting facts listed above are absent. Once answers arrive, implement each feature in dependency order and keep unresolved features disabled. Do not skip Phase 11 or claim it complete until all in-scope features have their required approvals, implementation and verification evidence.
+
+
+## 11. Owner clarification and revised current-scope disposition — 26 December 2026
+
+The owner clarified that Time To Time is a small business, is not GST-registered and has no accountant. Record this as the owner's current business statement; do not present it as independently verified legal status or an exemption. Do not build GST functionality unless the owner later requests it and the required professional/legal review is completed.
+
+The earlier audit treated accountant answers as a blanket prerequisite for finance. That was too broad for the current product need. The current Phase 11 scope is limited to non-statutory internal management records: accepted-order values, payments received against orders, partial/full payments, refunds/reversals, expenses, internal activity statements and operational reports/exports. The owner-approved fresh-start policy remains 1 January 2027, zero opening balances and no 2026 ledger imports.
+
+No statutory invoice, tax invoice, formal receipt, tax calculation, tax filing, accounting classification or audited profit feature is included. These are excluded, not silently approximated. Use opaque internal IDs, not the unapproved D-319 number formats. Reports must distinguish order value, actual cash received, refunds, expenses and pending operational work; an operational cash movement summary is not profit.
+
+**Current blocker:** currency is no longer blocked: INR only, whole rupees, precision 0 is owner-confirmed. Operational payment methods and reporting date/timezone behaviour must be recorded before the corresponding workflows are activated. The absence of an accountant is not a blocker for these internal records.
+
+**Implementation remains not started.** No finance source, schema, index, rules, data, Firebase resource or production setting is created by this scope clarification. Phase 11 remains unaccepted until implementation, security, integration, concurrency, reconciliation, accessibility, responsive and CI evidence passes.

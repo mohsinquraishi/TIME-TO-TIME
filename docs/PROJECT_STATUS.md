@@ -4,7 +4,7 @@
 
 **Last updated:** 25 December 2026  
 **Target launch:** 1 January 2027 (target only; mandatory release gates take priority)  
-**Current phase:** Phase 11 — Finance and reporting. Readiness audit refreshed 25 December 2026; implementation and final acceptance remain blocked feature-by-feature pending written accountant/owner configuration. Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and final post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. A targeted Phase 7 rate-limit retry race was fixed in PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`) after an intermittent main-run failure; PR-head and post-merge verification passed.
+**Current phase:** Phase 11 — Finance and reporting (operational bookkeeping). Owner scope and currency clarification recorded 26 December 2026; implementation has not started. D-322 confirms project-wide INR only, whole rupees, precision 0. Phase 10 quote/order compatibility and Phase 6 amount-field semantics require controlled review; payment-method and reporting date/timezone defaults remain open. Phase 10 is accepted and merged through PR #28 as `91262d5d61ff761b4d54225b2b4ef2f8ba870dd9`; PR-head CI [#51590359182](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51590359182) and final post-merge main CI [#51592493470](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51592493470) passed 87 unit/component, 54 Auth/Firestore emulator and 16 Playwright tests. A targeted Phase 7 rate-limit retry race was fixed in PR #29 (`bacb791e35bef038f4421259f2a36d8dfad74bb4`) after an intermittent main-run failure; PR-head and post-merge verification passed.
 
 This document distinguishes merged source, authored tests and verified execution.
 
@@ -45,13 +45,13 @@ This document distinguishes merged source, authored tests and verified execution
 - No live Firebase resources, real admin identities, production settings, billing, production customer data, finance ledger or tax rules were provisioned. Full WCAG 2.2 AA and authenticated production smoke tests remain Phase 14/release gates.
 - Phase 10 ownership and freeze records are complete. The next sequential phase is Phase 11 — Finance and reporting, accountant-gated; do not implement tax-dependent features or financial issuance until professional confirmation is recorded.
 
-## Phase 11 — Finance and reporting (planning baseline; implementation blocked)
+## Phase 11 — earlier accountant-dependent planning baseline (historical; superseded for current operational scope)
 
 - Added [Phase 11 Finance Architecture](PHASE_11_ARCHITECTURE.md) and [Phase 11 Acceptance](PHASE_11_ACCEPTANCE.md), merged through PR #30 as `6b0c974aac4ed5958b9b994a239f82aebb1a867a`. Post-merge main CI [#51599311503](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51599311503) passed.
 - Completed the permitted planning scope: finance workflows, source-of-truth model, immutable ledger invariants, server-side security boundaries, screen/query plan, accountant/owner approval checklist, and post-approval verification plan.
 - The acceptance record marks implementation and final phase acceptance **BLOCKED** pending the remaining owner/accountant financial configuration.
 - Confirmed fresh-start policy remains 1 January 2027 with zero opening balances unless the owner explicitly changes it. No 2026 ledger/customer/order/dues/expense import is authorized.
-- Currency, minor-unit precision, rounding and finance document-number formats remain unapproved until confirmed. No unverified tax treatment or invoice legal fields are assumed.
+- INR whole-rupee precision (0 decimals) is owner-confirmed; no paise/fractional rupees. Proposed financial document-number formats remain unapproved and inactive under D-319. No unverified tax treatment or invoice legal fields are assumed.
 - No finance application code, Firestore collections/indexes/rules, financial records, production Firebase resource, invoice/receipt issuance or tax calculation was created. Tests described in the acceptance document are plans, not executed evidence.
 - Added [Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) through [PR #34](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/34), merged as `2a16966f8f21e54a02c97e746a6e84a9478ffd8c`. Both PR-head checks passed; post-merge main CI run [#51606258662](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51606258662) passed both security-emulator and lint/type/unit/build/browser jobs. The pack separates owner and accountant decisions and defines feature-specific gates.
 - Clarified the deferred future capability in [PR #35](https://github.com/mohsinquraishi/TIME-TO-TIME/pull/35), merged as `b1d24d517bcddf7e33e6f6447adde61f1fefe52a`; PR-head and post-merge main CI both passed Auth/Firestore emulator security and lint/type/unit/build/browser smoke jobs.
@@ -186,3 +186,16 @@ Defer launch if any mandatory security, data integrity, finance, accessibility, 
 - PR #33 remains open and is based on a stale main commit. Its shorter accountant handoff duplicates the purpose of the already-merged `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`; do not merge it without reconciling its useful content and updating its base.
 - This audit/documentation update does not add finance code, schema, indexes, rules, financial data, credentials, dependencies or Firebase resources.
 - **Current status:** readiness/planning audit complete; Phase 11 implementation and final acceptance remain blocked feature-by-feature until the relevant owner/accountant facts are supplied. No later phase may begin before Phase 11 acceptance.
+
+
+## Phase 11 — current owner-directed operational bookkeeping scope (26 December 2026)
+
+- The owner states Time To Time is a small business, is not GST-registered and has no accountant. This is an owner-stated business fact for scope; it is not independent legal/tax verification or an exemption determination.
+- The lack of an accountant is not a blanket blocker for internal management bookkeeping. Current scope is defined in [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md).
+- Current in-scope work: accepted-order values, actual payments received against orders (partial/full), linked refunds/reversals, expenses, internal activity statements and bounded management reports/exports.
+- GST features, statutory/tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit are excluded. Internal exports must not claim statutory status.
+- Fresh start remains 1 January 2027, zero opening balances and no 2026 ledger imports.
+- **Current setup gates:** payment methods and reporting timezone/date-boundary defaults remain to be confirmed. INR whole-rupee currency (precision 0) is owner-confirmed. No real finance implementation has started.
+- No finance application source, API, screens, finance-specific tests, collections or indexes were present in the audited main tree. Documentation updates do not constitute implementation.
+- Main at the start of this documentation batch was `1b6974bd3f02382f08bfcb23baa328302bfb47ca`; main CI run [#51765681702](https://github.com/mohsinquraishi/TIME-TO-TIME/actions/runs/51765681702) passed on that exact SHA.
+- Phase 11 remains open and unaccepted until implementation, integration, security, concurrency, reconciliation, accessibility, responsive and CI evidence passes. Do not begin Phase 12 first.

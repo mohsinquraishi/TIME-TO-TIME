@@ -409,3 +409,26 @@ No application implementation, finance data, Firestore collection/index/rule or 
 | `docs/PHASE_11_READINESS_AUDIT.md` | 11 | Repository inventory, confirmed facts, unresolved owner/accountant gates, technical guardrails and feature implementation sequence. Documentation only; not finance policy or acceptance evidence. |
 | `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PROJECT_STATUS.md`, `README.md` | 11 / project governance | Reopened minimally to link the readiness audit and clarify feature-specific blockers; no earlier phase implementation changed. |
 | `docs/FILE_OWNERSHIP.md`, `docs/FILE_FREEZE_REGISTER.md` | Project governance | Reopened to record the Phase 11 audit file and this minimal documentation change. |
+
+
+### Phase 11 operational bookkeeping scope clarification — 26 December 2026
+
+| File / item | Owner | Status / change rule |
+|---|---|---|
+| `docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md` | Phase 11 | New authoritative current-scope specification for internal operational bookkeeping; no statutory/tax feature permission. |
+| `docs/CURRENT_TASK.md` | Project governance / current phase | New continuity record; update after each meaningful Phase 11 batch. |
+| `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_READINESS_AUDIT.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md` | Phase 11 | Reopened minimally to make the owner-directed scope authoritative and separate current work from future professional-compliance gates. Implementation remains unstarted. |
+| `README.md`, `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` | Project governance / Phase 11 | Reopened minimally to reconcile status, scope and dependencies; no Phase 0–10 implementation changed. |
+| `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/QUERY_CATALOGUE.md` | Earlier phase-owned shared planning contracts | Reopen only as needed to align current Phase 11 scope; preserve historical formal-accounting designs as deferred context and document regression/traceability impact. |
+
+**Impact:** Documentation-only scope change. No application source, accepted Phase 0–10 implementation, Phase 6 deployed schema, Firestore rules/indexes, financial data, dependencies, secrets, Firebase resources, billing or production settings changed. Owner confirmed project-wide INR only, whole rupees, precision 0 (no paise) on 26 December 2026. D-322 requires a controlled reopening of Phase 10 currency-dependent code/tests and a Phase 6 schema compatibility review before implementation. Re-freeze documentation only after PR-head and post-merge CI pass.
+
+
+### Earlier-phase planning contract reopening for Phase 11 scope — 26 December 2026
+
+- `docs/PROJECT_REQUIREMENTS.md` (Phase 1 requirements owner): added a current-scope precedence note to the finance section; the older invoice/formal-accounting requirements are explicitly deferred, not deleted.
+- `docs/REQUIREMENTS_TRACEABILITY.md` (project traceability): retained historical FIN-01–FIN-10 rows and added current operational FIN-11–FIN-18 acceptance rows. Current and deferred scope are distinguishable.
+- `docs/MASTER_PROJECT_PLAN.md` (project master-plan owner): added a top-level Phase 11 scope authority note and marked the old Module F formal-accounting design as deferred.
+- `docs/QUERY_CATALOGUE.md` (Phase 6 query-contract owner): added a current-scope precedence note; old invoice/receipt/allocation query ideas remain future-only. No index or query implementation changed.
+
+These are minimal documentation reopenings required to prevent conflicting planning records. No earlier-phase implementation or Phase 6 logical schema was changed. Re-run documentation/CI regression and re-freeze after merge.

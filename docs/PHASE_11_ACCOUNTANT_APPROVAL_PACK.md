@@ -1,113 +1,100 @@
-# Phase 11 — Accountant and Owner Approval Pack
+# Phase 11 — Owner Operational Setup and Future Compliance Gate
 
-**Purpose:** Collect the minimum written business/accounting decisions needed to implement Phase 11 safely.
-**Status:** Blank approval template; no answers or accounting policy are implied.
-**Prepared:** 24 December 2026
+**Purpose:** Record the minimum owner decisions required for the current internal operational bookkeeping scope.  
+**Status:** Owner clarification partly recorded; operational setup remains incomplete. This is not an accountant approval pack.  
+**Updated:** 26 December 2026  
 **Owner:** Time To Time
 
-> Do not treat this template as accounting or tax advice. The accountant should answer only within their professional remit. Mark an item **Not applicable** only with a short reason. Attach dated written advice or examples where useful. Do not include passwords, portal credentials, bank login details or other secrets.
+> The owner states that the business is not GST-registered and has no accountant. An accountant is not required as a blanket prerequisite for ordinary internal order-payment and expense records. This document is not tax/legal advice and does not establish exemption, statutory compliance or the validity of any document.
 
-## 1. Business and fresh-start confirmation (owner)
+## 1. Confirmed owner facts and fresh start
 
-| Item | Owner response |
+| Item | Current status |
 |---|---|
-| Legal/business name to appear on documents | |
-| Billing address and other owner-approved identity fields | |
-| Confirm financial start date is 1 January 2027 | |
-| Confirm opening balances are zero | |
-| If either start date or opening balances change, describe and approve the exact change | |
-| Approve proposed document number formats, or provide alternatives | **Not approved.** D-318 was withdrawn by the owner under D-319 on 24 December 2026. Review the proposed shapes below and record explicit owner approval or alternatives here. |
+| Business is a small business | Owner-stated |
+| GST registration | Owner states the business is not GST-registered; not independently verified |
+| Accountant | Owner states there is no accountant |
+| Operational/financial start | Confirmed: 1 January 2027 |
+| Opening balances | Confirmed default: zero |
+| 2026 import | Not authorized; no 2026 customers/orders/dues/payments/expenses are to be imported |
+| Administrators | Exactly two separately authenticated full admins |
+| GST-specific features | Excluded from current scope; no GST calculations or GST document fields |
 
-Proposed format shapes only — **not owner-approved and not active** (D-319): `TT/QTN/YYYY/NNN`, `TT/INV/YYYY/NNN`, `TT/REC/YYYY/NNN`, `TT/EXP/YYYY/NNN`. Obtain explicit owner approval before implementation or activation. Accountant confirmation of sequence gaps, cancellations and retention remains a separate requirement.
+The GST statement is a product-scope constraint only. Do not infer exemption, tax treatment or legal obligations. If the business circumstances change, the owner must request a separate scope review before GST features are designed or enabled.
 
-Owner name/role:  
-Approval date:  
-Signature or written approval reference:
+## 2. Owner decisions required before monetary implementation
 
-## 2. Core accounting configuration (accountant)
-
-| Decision | Accountant's confirmed answer | Effective date / notes |
+| Decision | Current status | Owner answer |
 |---|---|---|
-| Operating currency code | | |
-| Minor-unit exponent / precision | | |
-| Is more than one currency required? If yes, describe | | |
-| Amount rounding policy and examples | | |
-| Accounting/reporting timezone | | |
-| Reporting period boundaries | | |
-| Date basis for sales, receipts, refunds and expenses | | |
-| Invoice eligibility and issue timing | | |
-| Due-date rule, if any | | |
-| Required non-tax invoice/receipt fields | | |
-| Cancellation/correction process for issued documents | | |
-| Document numbering, sequence gaps and cancelled numbers | | |
-| Required record retention period | | |
+| Operating currency code | **Confirmed: INR only** | Owner: “only rupees” (26 December 2026) |
+| Minor-unit exponent/precision | **Confirmed: 0 decimal places; whole rupees only; paise unsupported** | Owner: “only rupees” (26 December 2026) |
+| Confirm no multi-currency requirement for initial use | Proposed: one currency per order/expense record | |
+| Operational payment methods to enable | Proposed: cash, UPI, bank transfer, other | |
+| Business reporting timezone | Proposed: Asia/Kolkata, consistent with existing project context | |
+| Date basis for payment reports | Proposed: actual received date | |
+| Date basis for expenses | Proposed: expense date; paid-date view separately | |
+| Confirm internal-only terminology and reports | Proposed: order value, payment received, order balance, expense, operational cash movement | |
 
-Please provide at least two representative arithmetic examples, including rounding, with the expected result and explanation.
+Currency and precision are now owner-confirmed: INR only, precision 0, whole rupees. Reject fractional rupee values; do not silently round. Payment methods and reporting timezone/date-boundary behaviour remain to be confirmed before dependent workflows are finalized.
 
-## 3. Payments, advances and allocations (accountant)
+## 3. Current operational records (no accountant approval required)
 
-| Decision | Confirmed rule / Not applicable + reason |
-|---|---|
-| When a receipt is recognised as received | |
-| Whether advances/unapplied receipts are permitted and their treatment | |
-| Allocation rules across invoices | |
-| Treatment of partial payments and overpayments | |
-| Allocation reversal/correction process | |
-| Refund eligibility, approval and recording treatment | |
-| Treatment of payment fees/charges, if applicable | |
-| Required receipt evidence and document fields | |
+The current Phase 11 scope is defined in [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). It covers:
 
-Please provide examples for: partial payment; one payment across multiple invoices; an advance not yet allocated; allocation reversal; partial refund.
+- Accepted order value from the immutable Phase 10 order/quote snapshot.
+- Actual payments received against one order, including partial and full payments.
+- Order balance as an operational calculation, not a statutory receivable.
+- Refund records linked to the original payment/order with reason and immutable history.
+- Expenses using the already-approved business categories, with expense date and optional paid date/method/reference.
+- Internal customer/order activity statements and bounded management reports/exports.
+- Optional operational cash movement (payments actually received minus refunds actually paid minus expenses actually paid), never described as profit.
 
-## 4. Expenses and reporting (accountant)
+Internal exports must be labelled: **“Internal management report — not a tax invoice or statutory accounting document.”**
 
-| Decision | Confirmed rule / Not applicable + reason |
-|---|---|
-| Required expense categories and any accounting distinctions | |
-| Paid, unpaid and part-paid expense treatment | |
-| Expense date versus payment date reporting | |
-| Supplier advances / reimbursements, if applicable | |
-| Any expense treatment requiring separate professional classification | |
-| Which expense types are excluded from operational cash reports | |
-| Customer statement opening/closing and credit-balance semantics | |
-| Report definitions for billed, collected, due, refunded and expenses | |
-| Whether estimated profit may be shown; approved formula and limitations | |
+## 4. Explicit exclusions
 
+Do not implement or issue:
+- GST registration, GSTIN, tax rates/calculations, CGST/SGST/IGST, HSN/SAC, tax returns, e-invoicing or e-way bills.
+- Statutory/tax invoices, formal receipt books or documents claiming legal/accounting validity.
+- Accounting classifications, tax deductibility, audited P&L, tax advice or tax filing.
+- Payment gateways, bank feeds, automatic bank reconciliation or customer accounts.
+- Unapproved numbering formats. D-319 remains in force; use opaque server-generated internal IDs only.
 
-## 5. Feature-by-feature approval and dependency gates
+If the owner later requests any excluded capability, create a separate requirements and professional-review gate. Do not treat the current operational approval as approval for those features.
 
-The implementation team will not infer a blanket approval from this pack. Each feature is enabled only when its required inputs are complete:
+## 5. Operational integrity and security confirmation
 
-| Feature | Minimum prerequisite before implementation/activation |
-|---|---|
-| Currency-aware monetary records | Currency code, precision and rounding examples |
-| Invoice issuance | Owner billing identity/number series plus accountant-approved document fields, eligibility, dates and correction rules |
-| Payment recording | Currency/precision plus confirmed receipt recognition, methods/evidence and date rules |
-| Payment allocation/advances | Payment rules plus confirmed allocation, unapplied balance and reversal treatment |
-| Refunds/adjustments | Confirmed eligibility, approval authority, limits, lineage and accounting treatment |
-| Expense records/reporting | Currency/precision plus expense date/payment-state and reporting classifications |
-| Customer statements/reports | Confirmed date bases, reporting periods, credit-balance and metric definitions |
-
-A feature may be implemented only if its dependencies are approved and it can operate without silently assuming an unapproved rule. Otherwise it remains disabled. No placeholder default may be used to issue or post real financial records.
+The following are engineering constraints, not accounting opinions:
+- Server derives administrator identity, timestamps, amounts and internal IDs.
+- All finance APIs/pages/exports require the existing active-admin guard.
+- Firestore client rules remain default-deny.
+- Whole-rupee integer amounts in INR only; precision 0; reject paise/fractional rupee inputs; no floating-point money arithmetic.
+- Idempotent transaction-safe writes and append-only audit/reversal history.
+- Payments are recorded once and linked to one order in the initial scope; no split/unapplied advances in this release.
+- Refund totals cannot exceed the unreversed original payment.
+- Bounded, authorized, no-store exports; report totals reconcile to source records.
 
 ## 6. Confirmation record
 
-Accountant name/role (as supplied by owner):  
-Firm (optional):  
-Date of written confirmation:  
-Document/email reference or attachment location:  
-Scope of advice and any exclusions:
+Owner confirmation of the currency and precision decision (confirmed 26 December 2026):
 
-Owner confirms that the recorded answers reflect the business's intended use and authorises their use as the Phase 11 requirements baseline.
+- Owner approval reference/date:
+- Currency code: INR only
+- Minor-unit exponent: 0 (whole rupees only; paise unsupported)
+- Operational payment methods:
+- Reporting timezone/date basis:
+- Any limitations or exclusions:
 
-Owner name/role:  
-Approval date:  
-Written approval reference:
+This confirmation authorizes only the internal operational bookkeeping scope. It does not authorize statutory documents, GST, tax calculations, tax filing, production Firebase provisioning or launch.
 
-## 7. Handling and change control
+## 7. Future professional review
 
-- Store the completed approval in the project’s restricted owner-controlled records; do not publish personal contact details or sensitive credentials in the public repository.
-- Record approved decisions in the project decision register using only the minimum necessary business facts.
-- If advice changes, preserve the previous effective-dated configuration and document the impact; never silently rewrite historical issued records.
-- Any uncertain, unanswered or contradictory item remains blocked and is referred back to the accountant/owner.
-- This pack does not authorise production Firebase provisioning, live issuance, tax calculations or launch.
+There is currently no accountant. Do not block internal management records solely for that reason. If the owner later wants statutory invoices, tax calculations, GST features, formal accounting classifications or legal-compliance claims, those features remain blocked until the relevant authoritative professional/legal review and owner approval are obtained.
+
+## 8. Handling and change control
+
+- Do not put passwords, bank login details, payment credentials or sensitive identity documents in this public repository.
+- Keep private business records in restricted owner-controlled storage.
+- Record future scope changes in the decision register with effective date and impact.
+- Preserve historical payment, refund and expense records; corrections are linked reversals/adjustments, never silent deletion.
+- Production use remains gated by Phase 14/15 security, backup/restore, deployment and owner release acceptance.
