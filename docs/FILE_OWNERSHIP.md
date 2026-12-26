@@ -422,3 +422,13 @@ No application implementation, finance data, Firestore collection/index/rule or 
 | `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/QUERY_CATALOGUE.md` | Earlier phase-owned shared planning contracts | Reopen only as needed to align current Phase 11 scope; preserve historical formal-accounting designs as deferred context and document regression/traceability impact. |
 
 **Impact:** Documentation-only scope change. No application source, accepted Phase 0–10 implementation, Phase 6 deployed schema, Firestore rules/indexes, financial data, dependencies, secrets, Firebase resources, billing or production settings changed. Currency/exponent remains blocked. Re-freeze this documentation batch only after PR-head and post-merge CI pass.
+
+
+### Earlier-phase planning contract reopening for Phase 11 scope — 26 December 2026
+
+- `docs/PROJECT_REQUIREMENTS.md` (Phase 1 requirements owner): added a current-scope precedence note to the finance section; the older invoice/formal-accounting requirements are explicitly deferred, not deleted.
+- `docs/REQUIREMENTS_TRACEABILITY.md` (project traceability): retained historical FIN-01–FIN-10 rows and added current operational FIN-11–FIN-18 acceptance rows. Current and deferred scope are distinguishable.
+- `docs/MASTER_PROJECT_PLAN.md` (project master-plan owner): added a top-level Phase 11 scope authority note and marked the old Module F formal-accounting design as deferred.
+- `docs/QUERY_CATALOGUE.md` (Phase 6 query-contract owner): added a current-scope precedence note; old invoice/receipt/allocation query ideas remain future-only. No index or query implementation changed.
+
+These are minimal documentation reopenings required to prevent conflicting planning records. No earlier-phase implementation or Phase 6 logical schema was changed. Re-run documentation/CI regression and re-freeze after merge.
