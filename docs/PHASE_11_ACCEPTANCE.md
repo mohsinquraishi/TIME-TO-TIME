@@ -1,6 +1,6 @@
 # Phase 11 — Finance and Reporting Acceptance
 
-**Status:** Planning scope updated; operational bookkeeping implementation not started; final acceptance BLOCKED pending currency configuration, implementation and verification  
+**Status:** Planning scope updated; operational bookkeeping implementation not started; final acceptance BLOCKED pending remaining operational configuration, implementation and verification  
 **Date:** 24 December 2026  
 **Owning phase:** 11  
 **Architecture:** [PHASE_11_ARCHITECTURE.md](PHASE_11_ARCHITECTURE.md)
@@ -33,7 +33,7 @@ An accountant is not a prerequisite for the internal operational records in the 
 | Finance requirements/workflows | Reviewed architecture and traceable acceptance criteria | Proposed in PHASE_11_ARCHITECTURE.md |
 | Data model and invariants | Reconciled schema, transaction and lifecycle rules | Proposed; based on Phase 6 logical schema |
 | Screen/query plan | Bounded admin screens and query families | Proposed; aligns with QUERY_CATALOGUE.md |
-| Owner operational configuration | Currency code and minor-unit exponent confirmation; payment/date defaults | **Confirmed — INR only; whole rupees; precision 0** |
+| Owner operational configuration | Currency/precision; payment/date defaults | **Currency confirmed — INR only; whole rupees; precision 0; payment/date defaults open** |
 | Owner commercial approvals | Identity, number formats and any opening-balance change | **Blocked — not supplied** |
 | Finance implementation | Server-only services, protected screens, persisted records | Not started; must wait for configuration |
 | Automated finance tests | Unit/component, emulator concurrency, browser and export/reconciliation tests | Not run; implementation is blocked |
@@ -103,7 +103,7 @@ No tests in this plan are claimed as executed.
 ## 7. Scope boundary and next action
 
 - Planning baseline may be reviewed now.
-- Do not proceed to monetary implementation until the owner confirms currency code and minor-unit exponent.
+- Monetary implementation may proceed using confirmed INR whole-rupee integer amounts; finalize payment methods and reporting date/timezone defaults before enabling dependent workflows.
 - Once confirmed, update the decision register and implement the current operational scope in a dedicated branch with full tests and PR/CI evidence.
 - Accountant/professional review remains a separate gate only for future statutory/tax/formal-accounting features; its absence does not block the current internal bookkeeping scope.
 
@@ -121,14 +121,14 @@ The 25 December audit was the prior accountant-dependent planning baseline. Its 
 |---|---|
 | Requirements/architecture/readiness audit | **Complete for planning scope** |
 | Technical security/data-integrity guardrails | **Defined from accepted platform contracts** |
-| Currency code and minor-unit exponent | **Blocked — owner confirmation required** |
+| Currency code and precision | **Confirmed — INR only; whole rupees; precision 0** |
 | Statutory invoice and formal receipt issuance | **Excluded from current scope** |
-| Order-linked payments and refunds | **In current scope; implementation not started; currency gate applies** |
+| Order-linked payments and refunds | **In current scope; implementation not started; operational method/date defaults remain open** |
 | Operational expenses and management reports | **In current scope; implementation not started** |
 | Finance implementation and tests | **Not started; dependent gates unresolved** |
 | Final Phase 11 acceptance | **Blocked** |
 
-A feature may proceed once its own prerequisites are confirmed; unrelated unanswered items do not create a blanket dependency. Currency and precision must be confirmed before monetary workflows. No placeholder values may be used to make a workflow appear complete.
+A feature may proceed once its own prerequisites are confirmed; unrelated unanswered items do not create a blanket dependency. Currency is confirmed as INR whole rupees (precision 0); payment-method and date/timezone defaults remain separate gates. No placeholder values may be used to make a workflow appear complete.
 
 ### Acceptance evidence boundary
 
