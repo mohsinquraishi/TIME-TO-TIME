@@ -26,7 +26,7 @@ Deliver the protected operational workflow from customer/enquiry management thro
 ## 3. Explicit exclusions and gates
 
 - Invoices, receipts, payment allocations/ledger, refunds, expenses, finance reports and profit calculations are Phase 11. Phase 10 does not calculate tax.
-- No quote is issued with an assumed currency. Currency is mandatory and explicitly selected/entered by an administrator for each quotation; no default is silently applied. If the owner/accountant later confirms a standard currency, that can become an approved default.
+- Project currency is fixed to Indian rupees (INR) only under owner decision D-322. Do not ask admins to select or enter a currency per quotation. Quote/order monetary amounts are whole rupees (precision 0); reject paise/fractional rupee input and never silently round.
 - Proposed human-readable quotation/order reference formats are not activated without owner approval. Use Firestore technical IDs internally and keep the existing generic counter unused for these documents until the format is approved. No customer-number format has been approved; use internal Firestore IDs only until the owner approves a human-readable format.
 - The stencil payment gate is an operational attestation by an admin that payment has been confirmed outside this module. It stores actor/time/reference/notes, not amount or payment transaction. It must not create a receipt or imply finance reconciliation.
 - No Porter API, SMS, WhatsApp, email, customer portal, online checkout, external messaging or automated reminders.
@@ -60,11 +60,11 @@ All records are private. Firestore access is server-only through Node.js route h
 
 Use `quotes` as the logical aggregate and `quoteVersions` as immutable version documents. `quoteApprovals` are append-only. A quote root stores customer/enquiry relationship, latest version pointer, state summary and server metadata. Each version stores:
 - version number and state (draft, issued, expired, superseded, rejected, approved);
-- currency code entered by the admin (3-letter uppercase ISO-style code; no default);
+- fixed currency code INR from the owner-approved project configuration; no per-quote currency selector;
 - item lines: product category, description, quantity, unit, unit rate and computed line amount;
 - additional charge lines, item discounts and overall discount with explicit type/value;
 - validity date, terms/notes and immutable customer/contact/location/specification snapshots;
-- server-computed totals using decimal-safe integer arithmetic and explicit precision rules; no tax fields or tax calculations;
+- server-computed totals using safe integer whole-rupee arithmetic (precision 0); reject fractional rupees; no tax fields or tax calculations;
 - issued actor/time and predecessor version pointer.
 
 Draft edits are allowed only before issue. Issuing freezes the version. Any revision creates a new draft version linked to the prior version; never mutate an issued version. Expiry is evaluated at action/read time in Asia/Kolkata; no cron is required. Approval/rejection records exact version ID, decision, method, timestamp, admin, notes and evidence metadata. Approval cannot be applied to another version. Rejection and expiry do not erase history.
@@ -139,12 +139,12 @@ No historical data migration is included. Existing Phase 8/9 records remain read
 
 ## 10. Owner-controlled boundaries
 
-No invented price, currency, discount, validity, product dimensions, tolerances, material, chimney checklist, transport fee, customer consent, legal term, warranty or delivery promise. Admins enter actual quote values/terms. Chimney measured fields are admin-defined per visit; no default engineering tolerance is assumed. Quote approval method and evidence reflect what actually happened. Stencil payment confirmation is an admin attestation only. Quote/order human reference numbering, default currency, quote validity defaults, legal text and production-specific detailed checklists remain configurable/explicit rather than fabricated.
+No invented price, discount, validity, product dimensions, tolerances, material, chimney checklist, transport fee, customer consent, legal term, warranty or delivery promise. Admins enter actual quote values/terms in whole INR rupees. Currency is fixed to INR and is not a per-quote choice. Chimney measured fields are admin-defined per visit; no default engineering tolerance is assumed. Quote approval method and evidence reflect what actually happened. Stencil payment confirmation is an admin attestation only. Quote/order human reference numbering, quote validity defaults, legal text and production-specific detailed checklists remain configurable/explicit rather than fabricated.
 
 ## 11. Phase 10 decision set
 
 - D-170: keep Phase 10 finance-free; quotes may contain manually entered amounts, but no invoices, receipts, payment ledger, tax or finance reports.
-- D-171: quote currency is mandatory per quote and has no default; an admin enters an explicit three-letter code. Do not assume INR or tax treatment.
+- D-171 is superseded by D-322: INR only, whole rupees, precision 0 for quotations and order snapshots; no paise or per-quote currency selection.
 - D-172: issued quote versions and approvals are immutable; revisions create new versions; approval must identify exact version.
 - D-173: quote-to-order conversion is explicit, idempotent and one-time per approved version.
 - D-174: stencil design gate requires exact quote-version approval plus an admin-recorded payment confirmation attestation; attestation is not a finance transaction.
@@ -161,4 +161,4 @@ No invented price, currency, discount, validity, product dimensions, tolerances,
 
 ## 12. Acceptance boundary
 
-Phase 10 is accepted for repository scope: implementation, tests and documentation passed on PR head and post-merge main. Owner-controlled currency/default, legal terms, quote/order human reference formats, payment attestation policy, actual manufacturing checklists and production deployment remain explicit gates where applicable; the system must be safe and usable without inventing them.
+Phase 10 was accepted for its original repository scope. D-322 is a subsequent owner-approved currency requirement change: Phase 10 currency-dependent implementation and tests must be minimally reopened and reverified. Other accepted Phase 10 behaviour remains frozen. Legal terms, quote/order human reference formats, payment attestation policy, actual manufacturing checklists and production deployment remain separate gates.
