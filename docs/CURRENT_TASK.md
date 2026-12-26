@@ -39,6 +39,6 @@ Replace the blanket accountant dependency for ordinary internal bookkeeping with
 
 ## Blockers
 
-- Operating currency and minor-unit exponent are not owner-confirmed; INR/2 decimals remains a proposal.
+- Currency is confirmed: INR only, whole rupees, precision 0; no paise/fractional rupees. Payment methods and reporting timezone/date boundaries remain to be confirmed.
 - Operational payment methods and reporting timezone/date boundaries need confirmation or a clearly recorded owner-approved default.
 - Production Firebase configuration, real admin identities, backup/restore and release authorization remain owner-controlled later gates.
