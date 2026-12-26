@@ -87,7 +87,9 @@ Public catalogue/gallery queries should use minimized projections rather than se
 | Order fulfilments | fulfilments | orderId = id, order by fulfilledAt descending | Each event is separate |
 | Fulfilment item detail | fulfilmentItems | fulfilmentId = id or orderItemId = id | Transaction checks active remaining quantity |
 
-## 8. Finance (accountant-gated)
+## 8. Finance (current Phase 11 operational scope takes precedence)
+
+**Current authority:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). The invoice/receipt/allocation query designs below are historical/future-only planning and must not be implemented as current scope. Current queries should cover order-linked payments, refunds/reversals, expenses, internal customer/order activity and bounded management reports. Do not create indexes until a corresponding current-scope query ships and is validated. The owner states there is no accountant and the business is not GST-registered; this does not establish legal/tax status. Currency/exponent remains owner-confirmation gated.
 
 | Screen / use case | Source | Query shape | Notes |
 |---|---|---|---|
