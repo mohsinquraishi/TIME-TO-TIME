@@ -1,5 +1,8 @@
 # Time To Time — Full Project Master Plan
 
+> **Phase 11 current-scope clarification (26 December 2026):** The owner-directed [operational bookkeeping scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md) is authoritative for current implementation. The owner states the business is not GST-registered and has no accountant; internal management records do not require a blanket accountant gate. GST/statutory/tax documents, tax calculations/filing, formal accounting classifications and audited profit are excluded. Earlier accountant-gated formal-finance material is deferred context only. Currency code and minor-unit exponent still require owner confirmation before monetary persistence.
+
+
 **Plan status:** Owner-approved business baseline; dependency-driven transition roadmap governs delivery  
 **Target launch:** 1 January 2027 (target only; not a promise to bypass release gates)  
 **Business:** Time To Time, Hyderabad, Telangana, India  
@@ -198,7 +201,9 @@ A manufacturing job cannot start without a completed, versioned measurement reco
 - Separate collection/delivery events and recipients/destination snapshots.
 - Remaining quantity validation and order completion calculation.
 
-### Module F — Core finance (accountant-gated)
+### Module F — Core finance (historical formal-accounting design; deferred)
+
+Current Phase 11 implementation is limited to internal operational bookkeeping as defined in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. The invoice numbering, formal receipts, allocations across invoices, accounting and accountant-dependent bullets below are retained as future design context only; they are not current implementation permission.
 - Invoice number TT/INV/YYYY/NNN.
 - Receipt number TT/REC/YYYY/NNN.
 - Expense number TT/EXP/YYYY/NNN.
@@ -366,7 +371,7 @@ The delivery order is:
 8. Shared business platform.
 9. Public website and enquiry intake.
 10. CRM, quotations, orders and production.
-11. Finance and reporting (accountant-gated).
+11. Finance and reporting (internal operational bookkeeping; statutory/tax features excluded; see PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md).
 12. Operational expansion.
 13. DTP Studio, product media and 3D.
 14. Integrated quality, security and release verification.
