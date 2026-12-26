@@ -1,32 +1,30 @@
 # Phase 11 — Finance and Reporting Acceptance
 
-**Status:** Planning deliverables proposed; phase implementation and final acceptance BLOCKED by accountant/owner configuration  
+**Status:** Planning scope updated; operational bookkeeping implementation not started; final acceptance BLOCKED pending currency configuration, implementation and verification  
 **Date:** 24 December 2026  
 **Owning phase:** 11  
 **Architecture:** [PHASE_11_ARCHITECTURE.md](PHASE_11_ARCHITECTURE.md)
 
 ## 1. Current decision
 
-Phase 11 is the current sequential phase. Requirements and architecture planning can be completed now. The roadmap's exit gate requires approved accounting rules, server-side calculations, reconciliation and financial integrity tests. The accountant-dependent facts are not present in the repository and must not be fabricated.
+Phase 11 remains the current sequential phase. The owner has clarified that the business is not GST-registered and has no accountant. Ordinary internal operational bookkeeping does not require an accountant as a blanket prerequisite. This does not authorize tax/legal conclusions or statutory-document issuance.
 
-**Therefore Phase 11 cannot honestly be marked complete today.** The required financial configuration is still outstanding. No finance implementation, issuance, report calculation, production financial data, Firebase provisioning or release claim is authorized by this planning document.
+The current scope is the owner-directed [Operational Bookkeeping Scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). It covers accepted-order values, payments received against orders, partial/full payments, linked refunds/reversals, expenses, internal activity statements and bounded management reports/exports. GST functionality, statutory tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit are excluded.
+
+**Phase 11 is not complete.** No finance implementation or finance tests exist yet. Monetary implementation is blocked until currency code and minor-unit exponent are explicitly confirmed. INR is only a proposal. No production financial data, Firebase provisioning or release is authorized by this planning update.
 
 ## 2. Scope and dependencies
 
-In scope after the external gate:
-- Invoice issuance from eligible approved orders and immutable order/quotation snapshots.
-- Payments, advances, allocations, partial/full settlement and receipts.
-- Refunds, allocation reversals and accountant-approved adjustments.
-- Expenses with categories, supplier snapshots and optional evidence.
-- Customer statements and monthly reports from January 2027.
-- Separate invoiced sales, cash collections, outstanding dues, refunds and expenses.
-- PDF/Excel exports and explicitly estimated profit where cost inputs/methodology permit.
+Current in-scope workflows and terminology are defined in [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md).
 
 Prerequisites:
 - Accepted Phase 10 CRM/quotation/order/production records.
 - Accepted Phase 6 money/persistence/idempotency contracts and Phase 7 admin security.
-- Written accountant configuration and owner confirmations listed in the architecture.
+- Owner confirmation of currency code and minor-unit exponent before monetary persistence.
+- Operational date/timezone behaviour and enabled payment methods recorded as owner-approved defaults.
 - Approved non-production Firebase environment for index/runtime validation before production.
+
+An accountant is not a prerequisite for the internal operational records in the current scope. Statutory, GST and formal accounting features remain excluded and require separate review if requested.
 
 ## 3. Deliverables and current evidence
 
@@ -135,3 +133,10 @@ A feature may proceed once its own prerequisites are confirmed; unrelated unansw
 The successful main-branch CI run validates the repository state at its commit; it is not evidence of finance implementation or finance tests. The audit is documentation-only. No financial calculation, issuance, ledger mutation, export reconciliation, non-production Firestore index validation or accountant sample-document review has been executed.
 
 **Phase 11 is not accepted.** The next implementation action is to obtain the outstanding answers in `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, record the approved effective-dated configuration in a restricted owner-controlled record, then implement and test each enabled feature in the sequence in the readiness audit.
+
+
+## 9. Current-scope acceptance authority — 26 December 2026
+
+The owner-directed operational scope document is authoritative over older accountant-dependent test plans in this file. The current test plan must cover integer-only currency-safe arithmetic with explicit configuration, accepted-order payment recording, partial/full payments, refund caps and reversal lineage, expense recording, server authorization, idempotency, concurrency, audit, internal statements, report/export reconciliation, fresh-start enforcement and responsive/accessibility behaviour. It must not test or enable statutory invoices, tax receipts, GST, tax calculations, tax filing or audited profit because those features are excluded.
+
+**Acceptance state:** Planning clarification only. Implementation not started; currency/exponent confirmation is still required; final Phase 11 acceptance remains blocked until code, integration, tests, documentation and CI evidence pass across Engineering, Product and Experience.
