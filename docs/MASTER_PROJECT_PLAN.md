@@ -1,6 +1,6 @@
 # Time To Time — Full Project Master Plan
 
-> **Phase 11 current-scope clarification (26 December 2026):** The owner-directed [operational bookkeeping scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md) is authoritative for current implementation. The owner states the business is not GST-registered and has no accountant; internal management records do not require a blanket accountant gate. GST/statutory/tax documents, tax calculations/filing, formal accounting classifications and audited profit are excluded. Earlier accountant-gated formal-finance material is deferred context only. Currency is owner-confirmed as INR only, whole rupees, precision 0; paise/fractional rupees are unsupported.
+> **Phase 11 current-scope clarification (26 December 2026):** The owner-directed [operational bookkeeping scope](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md) is authoritative for current implementation. The owner states the business is not GST-registered and has no accountant; internal management records do not require a blanket accountant gate. GST/statutory/tax documents, tax calculations/filing, formal accounting classifications and audited profit are excluded. Earlier accountant-gated formal-finance material is deferred context only. Currency is owner-confirmed project-wide as INR only, whole rupees, precision 0; paise/fractional rupees are unsupported. D-322 requires a controlled Phase 10 currency compatibility reopening.
 
 
 **Plan status:** Owner-approved business baseline; dependency-driven transition roadmap governs delivery  
