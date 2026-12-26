@@ -4,8 +4,10 @@
 **Repository:** `mohsinquraishi/TIME-TO-TIME`  
 **Audited ref:** `main` at `d408367967e83ca55f8ae419875c79a85260a7b4`  
 **Phase owner:** 11 — Finance and reporting  
-**Result:** Readiness audit complete; finance implementation remains blocked feature-by-feature by missing accountant/owner facts.  
+**Result:** Repository readiness audit complete. Current operational bookkeeping scope is owner-directed; implementation remains blocked pending currency/precision confirmation and engineering verification.  
 **This is not Phase 11 acceptance or production approval.**
+
+> **Scope update (26 December 2026):** The owner states the business is not GST-registered and has no accountant. See [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). An accountant is not a blanket prerequisite for internal management bookkeeping. GST/statutory/tax features remain excluded. This current scope supersedes the older accountant-gated assumptions below; retain those only as historical/future-only context.
 
 ## 1. Executive result
 
@@ -138,3 +140,16 @@ These are technical constraints already supported by accepted project architectu
 The only way to remove the accounting blockers is to receive the relevant written decisions from the owner and accountant. The current approval pack is the canonical collection template: [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md).
 
 **Audit disposition:** the repository/readiness audit is complete. Phase 11 implementation and final acceptance remain **BLOCKED**, not because of an engineering estimate or a missing generic approval, but because the accounting facts listed above are absent. Once answers arrive, implement each feature in dependency order and keep unresolved features disabled. Do not skip Phase 11 or claim it complete until all in-scope features have their required approvals, implementation and verification evidence.
+
+
+## 11. Owner clarification and revised current-scope disposition — 26 December 2026
+
+The owner clarified that Time To Time is a small business, is not GST-registered and has no accountant. Record this as the owner's current business statement; do not present it as independently verified legal status or an exemption. Do not build GST functionality unless the owner later requests it and the required professional/legal review is completed.
+
+The earlier audit treated accountant answers as a blanket prerequisite for finance. That was too broad for the current product need. The current Phase 11 scope is limited to non-statutory internal management records: accepted-order values, payments received against orders, partial/full payments, refunds/reversals, expenses, internal activity statements and operational reports/exports. The owner-approved fresh-start policy remains 1 January 2027, zero opening balances and no 2026 ledger imports.
+
+No statutory invoice, tax invoice, formal receipt, tax calculation, tax filing, accounting classification or audited profit feature is included. These are excluded, not silently approximated. Use opaque internal IDs, not the unapproved D-319 number formats. Reports must distinguish order value, actual cash received, refunds, expenses and pending operational work; an operational cash movement summary is not profit.
+
+**Current blocker:** currency code and minor-unit exponent must be explicitly confirmed before real monetary persistence. INR remains proposed only. Operational payment methods and reporting date/timezone behaviour must be recorded before the corresponding workflows are activated. The absence of an accountant is not a blocker for these internal records.
+
+**Implementation remains not started.** No finance source, schema, index, rules, data, Firebase resource or production setting is created by this scope clarification. Phase 11 remains unaccepted until implementation, security, integration, concurrency, reconciliation, accessibility, responsive and CI evidence passes.
