@@ -33,14 +33,16 @@ An accountant is not a prerequisite for the internal operational records in the 
 | Finance requirements/workflows | Reviewed architecture and traceable acceptance criteria | Proposed in PHASE_11_ARCHITECTURE.md |
 | Data model and invariants | Reconciled schema, transaction and lifecycle rules | Proposed; based on Phase 6 logical schema |
 | Screen/query plan | Bounded admin screens and query families | Proposed; aligns with QUERY_CATALOGUE.md |
-| Accountant configuration | Dated written confirmation of all required accounting facts | **Blocked — not supplied** |
+| Owner operational configuration | Currency code and minor-unit exponent confirmation; payment/date defaults | **Blocked — owner confirmation required** |
 | Owner commercial approvals | Identity, number formats and any opening-balance change | **Blocked — not supplied** |
 | Finance implementation | Server-only services, protected screens, persisted records | Not started; must wait for configuration |
 | Automated finance tests | Unit/component, emulator concurrency, browser and export/reconciliation tests | Not run; implementation is blocked |
 | CI/merge evidence | PR-head and post-merge main CI on finance implementation | Not applicable |
 | Production activation | Owner-controlled Firebase, admin identities, backup and release gates | Blocked; later phases |
 
-## 4. Owner and accountant configuration checklist
+## 4. Historical formal-accounting configuration checklist (deferred)
+
+The following items are not prerequisites for the current internal operational bookkeeping scope. They apply only if the owner later requests statutory invoices, formal accounting, GST/tax features or other excluded capabilities.
 
 Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) as the decision-collection template. Required financial configuration includes:
 
@@ -95,15 +97,15 @@ No tests in this plan are claimed as executed.
 | Dimension | Exit condition | Status |
 |---|---|---|
 | Engineering | Server-authoritative calculations, transaction-safe numbering/allocations/refunds, immutable audit history, reconciliation, export integrity and CI pass | Blocked; no implementation |
-| Product | Accountant-approved workflows match actual business accounting, fresh-start policy and quote/order lifecycle | Planning baseline proposed; accountant facts blocked |
+| Product | Current operational workflows match accepted order/payment/expense requirements and fresh-start policy | Scope documented; implementation pending |
 | Experience | Protected, responsive, accessible workflows with understandable states and reliable recovery; Phase 14 manual accessibility gate | Planning baseline proposed; implementation/review not run |
 
 ## 7. Scope boundary and next action
 
 - Planning baseline may be reviewed now.
-- Do not proceed to financial code until the accountant configuration and owner-controlled facts are recorded.
-- Once supplied, update this architecture and the decision register, obtain approval of the resulting rules, then implement Phase 11 in a dedicated branch with full tests and PR/CI evidence.
-- If the required accountant confirmation is unavailable, Phase 11 remains blocked; do not skip ahead to Phase 12 or claim completion.
+- Do not proceed to monetary implementation until the owner confirms currency code and minor-unit exponent.
+- Once confirmed, update the decision register and implement the current operational scope in a dedicated branch with full tests and PR/CI evidence.
+- Accountant/professional review remains a separate gate only for future statutory/tax/formal-accounting features; its absence does not block the current internal bookkeeping scope.
 
 
 
@@ -111,28 +113,28 @@ No tests in this plan are claimed as executed.
 
 The repository-level readiness audit is recorded in [PHASE_11_READINESS_AUDIT.md](PHASE_11_READINESS_AUDIT.md). It confirms that the main source tree has no finance implementation and that the existing accountant/owner approval pack remains blank.
 
-The audit separates confirmed owner constraints from unresolved accounting facts and establishes feature-specific implementation gates. Confirmed constraints include the 1 January 2027 financial start, zero opening balances unless explicitly changed, no 2026 ledger imports, deferred GST-specific functionality, server-authoritative financial operations and append-only financial history. The proposed document-number formats remain unapproved under D-319.
+The 25 December audit was the prior accountant-dependent planning baseline. Its formal-accounting gates are historical/future-only. Current owner-directed scope and the owner's current no-GST/no-accountant statement are recorded in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md and D-320. The 1 January 2027 fresh start, zero opening balances, no 2026 ledger imports, server-authoritative operations and append-only history remain in force. D-319 numbering formats remain unapproved.
 
-### Updated phase work status
+### Historical 25 December phase work status — superseded for current scope
 
 | Workstream | Status |
 |---|---|
 | Requirements/architecture/readiness audit | **Complete for planning scope** |
 | Technical security/data-integrity guardrails | **Defined from accepted platform contracts** |
-| Currency configuration and rounding | **Blocked — accountant/owner** |
-| Invoice and receipt issuance | **Blocked — owner/accountant** |
-| Payments, allocations and refunds | **Blocked — accountant** |
-| Expenses and reporting semantics | **Blocked — accountant** |
+| Currency code and minor-unit exponent | **Blocked — owner confirmation required** |
+| Statutory invoice and formal receipt issuance | **Excluded from current scope** |
+| Order-linked payments and refunds | **In current scope; implementation not started; currency gate applies** |
+| Operational expenses and management reports | **In current scope; implementation not started** |
 | Finance implementation and tests | **Not started; dependent gates unresolved** |
 | Final Phase 11 acceptance | **Blocked** |
 
-A feature may proceed once its own prerequisites are confirmed; unrelated unanswered items do not create a blanket dependency. Shared currency, precision and date rules must be confirmed before the monetary workflows that depend on them. No placeholder values may be used to make a workflow appear complete.
+A feature may proceed once its own prerequisites are confirmed; unrelated unanswered items do not create a blanket dependency. Currency and precision must be confirmed before monetary workflows. No placeholder values may be used to make a workflow appear complete.
 
 ### Acceptance evidence boundary
 
 The successful main-branch CI run validates the repository state at its commit; it is not evidence of finance implementation or finance tests. The audit is documentation-only. No financial calculation, issuance, ledger mutation, export reconciliation, non-production Firestore index validation or accountant sample-document review has been executed.
 
-**Phase 11 is not accepted.** The next implementation action is to obtain the outstanding answers in `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, record the approved effective-dated configuration in a restricted owner-controlled record, then implement and test each enabled feature in the sequence in the readiness audit.
+**Phase 11 is not accepted.** The next implementation action is to obtain the owner currency/precision confirmation recorded in `PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, then implement and test the current operational scope in `PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md`. Accountant review is not required for this scope.
 
 
 ## 9. Current-scope acceptance authority — 26 December 2026
