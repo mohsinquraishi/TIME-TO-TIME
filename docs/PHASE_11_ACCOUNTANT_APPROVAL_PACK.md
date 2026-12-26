@@ -26,8 +26,8 @@ The GST statement is a product-scope constraint only. Do not infer exemption, ta
 
 | Decision | Current status | Owner answer |
 |---|---|---|
-| Operating currency code | Blocked; INR is only a proposal | |
-| Minor-unit exponent/precision | Blocked; do not assume | |
+| Operating currency code | **Confirmed: INR only** | Owner: “only rupees” (26 December 2026) |
+| Minor-unit exponent/precision | **Confirmed: 0 decimal places; whole rupees only; paise unsupported** | Owner: “only rupees” (26 December 2026) |
 | Confirm no multi-currency requirement for initial use | Proposed: one currency per order/expense record | |
 | Operational payment methods to enable | Proposed: cash, UPI, bank transfer, other | |
 | Business reporting timezone | Proposed: Asia/Kolkata, consistent with existing project context | |
@@ -35,7 +35,7 @@ The GST statement is a product-scope constraint only. Do not infer exemption, ta
 | Date basis for expenses | Proposed: expense date; paid-date view separately | |
 | Confirm internal-only terminology and reports | Proposed: order value, payment received, order balance, expense, operational cash movement | |
 
-No real financial values may be persisted until currency code and precision are explicitly confirmed. The system must not silently default to INR or any exponent.
+Currency and precision are now owner-confirmed: INR only, precision 0, whole rupees. Reject fractional rupee values; do not silently round. Payment methods and reporting timezone/date-boundary behaviour remain to be confirmed before dependent workflows are finalized.
 
 ## 3. Current operational records (no accountant approval required)
 
@@ -68,7 +68,7 @@ The following are engineering constraints, not accounting opinions:
 - Server derives administrator identity, timestamps, amounts and internal IDs.
 - All finance APIs/pages/exports require the existing active-admin guard.
 - Firestore client rules remain default-deny.
-- Integer minor units plus explicit currency code; no floating-point money arithmetic.
+- Whole-rupee integer amounts in INR only; precision 0; reject paise/fractional rupee inputs; no floating-point money arithmetic.
 - Idempotent transaction-safe writes and append-only audit/reversal history.
 - Payments are recorded once and linked to one order in the initial scope; no split/unapplied advances in this release.
 - Refund totals cannot exceed the unreversed original payment.
@@ -76,11 +76,11 @@ The following are engineering constraints, not accounting opinions:
 
 ## 6. Confirmation record
 
-Owner confirmation of the currency and precision decision:
+Owner confirmation of the currency and precision decision (confirmed 26 December 2026):
 
 - Owner approval reference/date:
-- Currency code:
-- Minor-unit exponent:
+- Currency code: INR only
+- Minor-unit exponent: 0 (whole rupees only; paise unsupported)
 - Operational payment methods:
 - Reporting timezone/date basis:
 - Any limitations or exclusions:
