@@ -421,7 +421,7 @@ No application implementation, finance data, Firestore collection/index/rule or 
 | `README.md`, `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md` | Project governance / Phase 11 | Reopened minimally to reconcile status, scope and dependencies; no Phase 0–10 implementation changed. |
 | `docs/PROJECT_REQUIREMENTS.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/MASTER_PROJECT_PLAN.md`, `docs/QUERY_CATALOGUE.md` | Earlier phase-owned shared planning contracts | Reopen only as needed to align current Phase 11 scope; preserve historical formal-accounting designs as deferred context and document regression/traceability impact. |
 
-**Impact:** Documentation-only scope change. No application source, accepted Phase 0–10 implementation, Phase 6 deployed schema, Firestore rules/indexes, financial data, dependencies, secrets, Firebase resources, billing or production settings changed. Currency/exponent remains blocked. Re-freeze this documentation batch only after PR-head and post-merge CI pass.
+**Impact:** Documentation-only scope change. No application source, accepted Phase 0–10 implementation, Phase 6 deployed schema, Firestore rules/indexes, financial data, dependencies, secrets, Firebase resources, billing or production settings changed. Owner confirmed INR only, whole rupees, precision 0 (no paise) on 26 December 2026; payment/date defaults remain open. Re-freeze this documentation batch only after PR-head and post-merge CI pass.
 
 
 ### Earlier-phase planning contract reopening for Phase 11 scope — 26 December 2026
