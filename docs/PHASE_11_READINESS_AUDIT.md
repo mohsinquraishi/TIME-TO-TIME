@@ -35,7 +35,7 @@ These facts are already recorded in owner-approved project instructions or the d
 | Financial start date: 1 January 2027 | Confirmed | Financial reporting starts on this date. |
 | Opening balances: zero unless owner changes them explicitly | Confirmed default | Do not import or synthesize opening balances. |
 | No 2026 customers, orders, dues, payments or expenses in the new ledger | Confirmed | No 2026 ledger migration. |
-| GST-specific functionality is deferred until separately requested | Confirmed, D-317 | No GST status, GSTIN, tax rates, tax calculations or GST-bearing documents in current Phase 11 scope. Deferral is not a claim of exemption or non-registration. |
+| GST-specific functionality | Excluded from current scope; owner states the business is not GST-registered | No GST fields, rates, calculations or GST-bearing documents. Owner statement is not independent legal/tax verification or an exemption determination. |
 | Exactly two separately provisioned full admins | Confirmed | Use existing Phase 7 active-admin guard; no new roles or customer finance access. |
 | Financial calculations, issuance, allocation, reversal and reporting are server-authoritative | Confirmed architecture/security constraint | Never trust browser totals, actor IDs, timestamps or numbering values. |
 | Financial history is append-only | Confirmed architecture constraint | Correct through linked reversal/adjustment records, not destructive edits. |
@@ -59,7 +59,9 @@ The following are not safe technical defaults and are not approved by a general 
 
 These require the relevant owner confirmation and/or dated accountant confirmation. No answer is inferred from the business being located in India.
 
-## 5. Feature-by-feature implementation gates
+## 5. Historical formal-accounting implementation gates — deferred only
+
+The following table describes future formal-accounting capabilities and does not block current internal operational bookkeeping. Current-scope implementation gates are in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md.
 
 A feature can be implemented only after its own required facts are complete and reviewed. A missing invoice rule must not block an otherwise approved expense workflow, but no feature may invent shared currency or date semantics.
 
@@ -93,7 +95,7 @@ These are technical constraints already supported by accepted project architectu
 11. Do not create speculative indexes. Add an index only with a shipped query and validate it in an approved non-production Firestore database.
 12. Do not provision Firebase resources, change billing/region, create real admin identities or enable live finance during this phase's code work.
 
-## 7. Work that is safe now — and work that is not
+## 7. Historical audit disposition — safe planning and deferred formal-accounting work
 
 ### Safe and completed by this audit
 
@@ -135,9 +137,9 @@ These are technical constraints already supported by accepted project architectu
 | Product | Actual accountant-approved invoice, receipt, payment, allocation, refund, expense and reporting workflows | Requirements mapped; accountant/owner facts missing |
 | Experience | Protected responsive admin flows, clear monetary states, safe retry/confirmation, accessible screens and reconciled exports | Screen/test requirements identified; UI not started |
 
-## 10. Remaining external inputs and phase status
+## 10. Historical external inputs and phase status (25 December 2026; superseded for current scope)
 
-The only way to remove the accounting blockers is to receive the relevant written decisions from the owner and accountant. The current approval pack is the canonical collection template: [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md).
+The current operational bookkeeping blocker is owner confirmation of currency code and minor-unit exponent. The current owner setup record is [PHASE_11_ACCOUNTANT_APPROVAL_PACK.md](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md). Accountant/professional review is a future gate only if the owner requests excluded statutory/tax/formal-accounting features.
 
 **Audit disposition:** the repository/readiness audit is complete. Phase 11 implementation and final acceptance remain **BLOCKED**, not because of an engineering estimate or a missing generic approval, but because the accounting facts listed above are absent. Once answers arrive, implement each feature in dependency order and keep unresolved features disabled. Do not skip Phase 11 or claim it complete until all in-scope features have their required approvals, implementation and verification evidence.
 
