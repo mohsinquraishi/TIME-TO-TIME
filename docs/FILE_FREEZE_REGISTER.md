@@ -267,3 +267,16 @@ The documentation changes in PR #40 were merged to `main` as `5d622d1b82eb8f255a
 The following documentation is re-frozen for this audit scope: `README.md`, `docs/PROJECT_STATUS.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/FILE_OWNERSHIP.md`, `docs/FILE_FREEZE_REGISTER.md` and the new `docs/PHASE_11_READINESS_AUDIT.md`.
 
 No finance application implementation or financial policy was introduced. Phase 11 remains open and unaccepted pending the feature-specific owner/accountant configuration, implementation and finance verification evidence.
+
+
+## Phase 11 owner-directed operational bookkeeping scope — documentation reopening (26 December 2026)
+
+**Reason:** The owner clarified that the business is not GST-registered and has no accountant. The prior Phase 11 documents treated accountant approval as a blanket prerequisite. That dependency is not appropriate for ordinary internal management records. Current scope is now defined in `docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md`; statutory/tax/formal-accounting features remain excluded.
+
+**Files reopened minimally:** `README.md`, `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md`, `docs/PHASE_11_ARCHITECTURE.md`, `docs/PHASE_11_ACCEPTANCE.md`, `docs/PHASE_11_READINESS_AUDIT.md`, `docs/PHASE_11_ACCOUNTANT_APPROVAL_PACK.md`, `docs/FILE_OWNERSHIP.md`, and this register. Added `docs/PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md` and `docs/CURRENT_TASK.md`.
+
+**Impact:** Documentation-only. No application source, Phase 0–10 accepted implementation, Phase 6 schema/query implementation, Firestore rules/indexes, finance records, credentials, dependencies, billing or Firebase resources changed. D-319 numbering remains inactive. Currency/exponent is still unresolved. Older accountant-dependent documents are retained as historical/future-only context where they conflict with the current scope.
+
+**Verification required:** Review all changed documents and links; run PR-head CI and post-merge main CI; verify no accidental source/config changes. No finance behaviour is claimed or tested by documentation CI.
+
+**Freeze disposition:** Re-freeze the changed documentation only after successful CI and merge. Finance implementation files remain not created/not frozen. Phase 11 remains unaccepted until implementation and finance-specific verification evidence pass.
