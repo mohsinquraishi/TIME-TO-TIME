@@ -176,7 +176,11 @@ Exactly two initial administrators: owner and owner's father, each with a separa
 
 Both admins have full operational access. Record the actual actor for every action. Account provisioning and disabling are server-controlled. Do not assume that hiding UI controls provides authorization.
 
-## 9. Finance
+## 9. Finance and operational bookkeeping
+
+**Current Phase 11 authority:** [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). Current implementation scope is internal order-payment tracking, partial/full payments, linked refunds/reversals, expenses, internal activity statements and management reports/exports. Do not issue statutory/tax invoices or formal receipts, calculate/file tax, or claim legal/accounting compliance. The owner states the business is not GST-registered and has no accountant; this does not establish exemption or legal status. The absence of an accountant is not a blanket blocker for internal records. Currency code and minor-unit exponent require explicit owner confirmation.
+
+The former invoice/advance/allocation/formal-accounting requirements below are deferred and are not current implementation permission unless separately re-approved by the owner with appropriate professional review.
 
 Support quotations, invoices, receipts, payments, allocations, advances, refunds, adjustments and expenses. Support partial and full payments, multiple payments per invoice, and a payment allocated across multiple invoices. Unallocated advances must remain visible.
 
