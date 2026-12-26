@@ -1,9 +1,11 @@
 # Phase 11 — Finance and Reporting Architecture
 
-**Status:** Proposed planning baseline; implementation blocked pending required accountant/owner financial configuration.  
+**Status:** Planning baseline updated; current operational bookkeeping scope is defined in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. Implementation not started.  
 **Owning phase:** 11 — Finance and reporting  
 **Date:** 24 December 2026  
 **Canonical repository:** `mohsinquraishi/TIME-TO-TIME`
+
+> **Current scope authority (26 December 2026):** Follow [PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md](PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md). This owner-directed operational scope supersedes conflicting accountant-gated formal-accounting workflows below. Older invoice/tax/accounting material is retained as future-only design context, not current implementation permission.
 
 ## 1. Purpose and boundary
 
@@ -211,3 +213,14 @@ The current `main` source tree was audited against this architecture and the own
 The feature-specific gate matrix, confirmed facts, deliberately unresolved decisions, safe technical guardrails and implementation sequence are recorded in [PHASE_11_READINESS_AUDIT.md](PHASE_11_READINESS_AUDIT.md). This audit does not relax any accounting gate. It clarifies that an unrelated feature need not wait for another feature's approval, while shared currency/date configuration must be approved before any dependent monetary operation.
 
 **Disposition:** readiness audit complete; implementation and final acceptance remain blocked feature-by-feature until the relevant owner/accountant decisions are recorded. No finance code, schema, indexes, rules, financial data or Firebase resources are introduced by this documentation change.
+
+
+## 13. Owner-directed current scope — 26 December 2026
+
+The owner states the business is not GST-registered and has no accountant. This does not establish any legal exemption or tax treatment. An accountant is not a prerequisite for internal order-payment tracking and ordinary management cashbook records. GST, statutory tax invoices, formal receipt issuance, tax calculations/filing, accounting classifications and audited profit/loss are excluded from current Phase 11 scope.
+
+The current in-scope implementation is limited to accepted-order value snapshots, actual payments received against orders (including partial/full payments), linked refunds/reversals, operational expenses, internal customer/order activity statements and bounded internal reports/exports. Use “order value”, “payment received”, “order balance” and “operational cash movement”; do not label these as invoiced sales, statutory receivables, formal receipts or profit. Internal exports must be clearly labelled as management reports, not tax invoices or statutory accounting documents.
+
+The full scope, data requirements, exclusions, security invariants, implementation order and acceptance criteria are authoritative in PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md. Do not implement monetary persistence until the owner confirms currency code and minor-unit exponent. INR remains a proposal, not a default. Keep D-319 numbering formats inactive; use opaque internal IDs only.
+
+The Phase 6 logical finance schema and query catalogue remain accepted planning contracts, not deployed collections or permission to instantiate excluded invoice/receipt/tax workflows. Any schema/query change must follow documented Phase 6 shared-file reopening and regression controls.
