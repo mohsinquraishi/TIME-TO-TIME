@@ -35,8 +35,8 @@ An accountant is not a prerequisite for the internal operational records in the 
 | Screen/query plan | Bounded admin screens and query families | Proposed; aligns with QUERY_CATALOGUE.md |
 | Owner operational configuration | Currency/precision; payment/date defaults | **Currency confirmed — INR only; whole rupees; precision 0; payment/date defaults open** |
 | Owner commercial approvals | Identity, number formats and any opening-balance change | **Blocked — not supplied** |
-| Finance implementation | Server-only services, protected screens, persisted records | Not started; must wait for configuration |
-| Automated finance tests | Unit/component, emulator concurrency, browser and export/reconciliation tests | Not run; implementation is blocked |
+| Finance implementation | Server-only services, protected screens, persisted records | Not started; proceed after remaining operational defaults and Phase 6 contract reconciliation |
+| Automated finance tests | Unit/component, emulator concurrency, browser and export/reconciliation tests | Not run; implementation not started |
 | CI/merge evidence | PR-head and post-merge main CI on finance implementation | Not applicable |
 | Production activation | Owner-controlled Firebase, admin identities, backup and release gates | Blocked; later phases |
 
@@ -46,7 +46,7 @@ The following items are not prerequisites for the current internal operational b
 
 Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROVAL_PACK.md) as the decision-collection template. Required financial configuration includes:
 
-- Operating currency, minor-unit precision, rounding examples and reporting timezone/periods.
+- Reporting timezone/periods; current currency is INR whole rupees, precision 0.
 - Non-tax invoice/receipt fields, invoice eligibility/timing, due dates and correction/cancellation rules.
 - Receipt recognition, payment evidence, advances, unapplied balances, allocations and reversals.
 - Refund eligibility/approval/treatment, expense classifications/payment states and reporting semantics.
@@ -56,7 +56,7 @@ Use the [Phase 11 Accountant and Owner Approval Pack](PHASE_11_ACCOUNTANT_APPROV
 ## 5. Test plan required after approval
 
 ### Domain/unit tests
-- Currency/exponent validation and integer-only arithmetic.
+- INR whole-rupee integer validation and rejection of fractional rupee amounts.
 - Approved tax/rounding examples supplied by the accountant.
 - Invoice eligibility, immutable snapshots and version/correction links.
 - Partial/full payments, advances, split allocations and unapplied amounts.
@@ -104,7 +104,7 @@ No tests in this plan are claimed as executed.
 
 - Planning baseline may be reviewed now.
 - Monetary implementation may proceed using confirmed INR whole-rupee integer amounts; finalize payment methods and reporting date/timezone defaults before enabling dependent workflows.
-- Once confirmed, update the decision register and implement the current operational scope in a dedicated branch with full tests and PR/CI evidence.
+- Update the decision register for any remaining approved operational defaults, reconcile Phase 6 data contracts, then implement the current operational scope in a dedicated branch with full tests and PR/CI evidence.
 - Accountant/professional review remains a separate gate only for future statutory/tax/formal-accounting features; its absence does not block the current internal bookkeeping scope.
 
 
@@ -132,7 +132,7 @@ A feature may proceed once its own prerequisites are confirmed; unrelated unansw
 
 ### Acceptance evidence boundary
 
-The successful main-branch CI run validates the repository state at its commit; it is not evidence of finance implementation or finance tests. The audit is documentation-only. No financial calculation, issuance, ledger mutation, export reconciliation, non-production Firestore index validation or accountant sample-document review has been executed.
+The successful CI run for the documentation PR validates only repository checks at its tested commit; it is not evidence of finance implementation or finance tests. This audit is documentation-only. No financial calculation, ledger mutation, export reconciliation or non-production Firestore index validation has been executed.
 
 **Phase 11 is not accepted.** The next implementation action is to confirm payment methods and reporting timezone/date-boundary defaults, reconcile Phase 6 data contracts, then implement and test the current operational scope in `PHASE_11_OPERATIONAL_BOOKKEEPING_SCOPE.md`. Accountant review is not required for this scope.
 
